@@ -11,6 +11,7 @@ import Q from "../../../components/Q.astro";
 import Quiz from "../../../components/Quiz.astro";
 import Copy from "../../../components/Copy.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
 
 The owner of a small corner shop keeps the price list as a web page. This month it needs two changes. A few prices went up, and those have to be on the page today. He's also been unhappy for a while with how cramped the list looks and wants to rearrange it into columns, which will take some trial and error, maybe three days of it.
 
@@ -36,6 +37,8 @@ Because the files are separate, two <Term k="智能体" text="agents" /> (an age
 <Copy id="g1-layout" title="To the agent in the layout workspace" code="This price list is too cramped. Could you split it into three columns, drinks, pastries and merchandise, and stack them into one column on a phone? Leave the prices as they are for now. Tell me how to open it when it's done." />
 
 One reminder while we're here: by default Orca lets agents act without asking, and a workspace only separates the project's files. It isn't a security wall. How much an agent may do, and how to make it ask first, is in [step 2](/en/guide/2-agents/).
+
+<Fig id="g1-tree" />
 
 <Quiz q="The shop owner wants the prices done today while he takes his time over the layout. What's the safest setup?" options={["One workspace, one agent doing both", "Two workspaces, one per task", "One workspace with two agents, one task each"]} answer={2} why="The two jobs move at different speeds. In the same files, a half-finished layout holds up prices that are due today. With <strong>one workspace per task</strong> the files and branches are separate, so the prices can be kept as soon as they're right and the layout isn't affected." />
 

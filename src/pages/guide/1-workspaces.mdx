@@ -11,6 +11,7 @@ import Q from "../../components/Q.astro";
 import Quiz from "../../components/Quiz.astro";
 import Copy from "../../components/Copy.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import Fig from "../../components/Fig.astro";
 
 街角一家小店的老板，店里的价目表是一张网页。这个月有两件事要动它：一是几样东西调了价，今天就得改好挂出去；二是他早就嫌这张表太挤，想重新排一排，分成几栏，这件事要慢慢试，说不定试三天都不满意。
 
@@ -36,6 +37,8 @@ import Checkpoint from "../../components/Checkpoint.astro";
 <Copy id="g1-layout" title="给「重排版式」工作区里的智能体" code="这张价目表太挤了。帮我分成饮品、点心、周边三栏，手机上竖着排成一列。价格先别管，照现在的数字放着就行，排好告诉我怎么打开看。" />
 
 顺带提醒一句：Orca 默认让智能体不用问就动手，而工作区隔开的只是项目的文件，不是一道安全的墙。它能做多少、怎么改成先问你，[第 2 步](/guide/2-agents/)讲。
+
+<Fig id="g1-tree" />
 
 <Quiz q="店老板想今天改好价格，同时慢慢试新版式。怎么开最稳妥？" options={["一个工作区，让一个智能体两件一起做", "两个工作区，一件事一个", "一个工作区里开两个智能体，各做一件"]} answer={2} why="两件事进度不一样，放在同一份文件里，没排完的版式会拖住今天要上的价格。<strong>一件事一个工作区</strong>，文件和分支都是分开的，价格改好了先收，版式那边不受影响。" />
 

@@ -11,6 +11,7 @@ import Copy from "../../../components/Copy.astro";
 import Reply from "../../../components/Reply.astro";
 import Quiz from "../../../components/Quiz.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
 
 You've probably used AI like this: you ask a chat box for a web page, it answers with a long block of code, and then you create the file, paste, save, open it, spot something wrong and go back to ask again. A few rounds of that and most of your time has gone into carrying text back and forth.
 
@@ -72,6 +73,8 @@ It narrates what it's doing as it goes, and ends with a short report:
 The column on the right side of the window is the right sidebar (if it's hidden, find the button called **Toggle right sidebar** and click it). Click **Explorer** there to see the files in this project. Right-click `index.html` and choose **Open in Orca Browser**.
 
 Your card shows up beside the conversation, in Orca's built-in browser ([official page](https://orca.dev/docs/browser/overview)). If something bothers you, go back to the conversation and say so, for example "make the intro line bigger". When it's done, reload the page on the browser side and you'll see the new version. That back-and-forth is the whole rhythm of working with an agent: you say, it does, you look.
+
+<Fig id="l1-chain" />
 
 <Quiz q="Agents act without asking by default. Where's the best place for your first try?" options={["The folder with your photos and important files", "A brand-new, empty practice project", "The desktop, because it's easy to find"]} answer={2} why="It won't ask before it acts, and a workspace isn't a security sandbox. An empty practice project has nothing you'd miss, so if it goes wrong you delete it and start over. Take it to a real project once you trust it." />
 

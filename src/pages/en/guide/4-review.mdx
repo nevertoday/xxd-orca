@@ -12,6 +12,7 @@ import Reply from "../../../components/Reply.astro";
 import Quiz from "../../../components/Quiz.astro";
 import Q from "../../../components/Q.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
 
 A teacher keeps a timetable page that goes out to every parent in the class each term. This week, second period on Wednesday changes from music to art, so she asks an agent (an AI that edits files itself, like Claude Code or Codex) to update it. Two minutes later it answers: done.
 
@@ -46,6 +47,8 @@ Don't send notes one at a time. Go through the whole diff, leave every note you 
 
 When it has revised, open the diff again. The notes you sent are still where you left them, which makes it easy to check whether it did what you asked. Leave new notes on anything it missed and send another batch, until the diff is clean. For the case where you want just one line changed, see the how-to [Leave a note on the exact line it changed](/en/howto/annotate-diff/).
 
+<Fig id="l3-review" />
+
 ## Happy with it: commit, push, open a PR
 
 Once it looks right, the next step is keeping it. Three Git words come up here, each going a bit further than the last.
@@ -61,6 +64,8 @@ Before you commit, the changes can keep changing, and a commit only adds one mor
 </Callout>
 
 This step comes down to one habit: look before you keep. Next is the [built-in browser](/en/guide/5-browser/), which lets the agent see the same page you do.
+
+<Fig id="g4-ladder" />
 
 ## Stuck?
 

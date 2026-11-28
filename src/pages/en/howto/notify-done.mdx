@@ -1,8 +1,52 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: notify-done
-tldr: TBD
+step: 6
+time: Five minutes
+for: You hand work to an agent, go do something else, and come back to find it finished long ago or has been waiting for you
+tldr: Turn on the "finished" and "needs you" alerts under Notifications in Settings, send a test notification, and confirm your computer really will call you.
+description: Getting Orca to call you when an agent finishes or is waiting for an answer. What a notification looks like, what each switch under Settings ▸ Notifications does, how to change the sound, how to send a test notification to confirm delivery; catching up from the bell and the feed when you return; and what to do when nothing arrives or it's too noisy.
 ---
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+Before a meeting, an office worker asks an agent (an AI that edits files itself, like Claude Code or Codex) to turn last quarter's twelve sets of meeting minutes into a one-page summary. The meeting runs an hour. Back at his desk he finds the agent stopped four minutes after he left, asked "should I include the figures from the same quarter last year?", and has been waiting ever since. After this page, your computer makes a sound when an agent finishes or needs an answer from you.
+
+<mark>There are two kinds of alert and each has its own switch: "I'm done" and "I'm waiting for you". The second is the one you least want to miss.</mark>
+
+## When you'd run into this
+
+You have two or three <Term k="工作区" /> going at once, or you hand something over and switch to email or a meeting. Orca knows whether the agent inside is working or has gone idle, so the moment an agent goes from working to idle it can send a <Term k="通知" />: a system notification appears, a sound plays, and the workspace gets a mark. See the official [Notifications & Inbox](https://orca.dev/docs/notifications#agent-finished-pings). What this page does is confirm those alerts really reach you, then tune them to a level you can live with.
+
+## How to do it
+
+Open **Settings ▸ Notifications** and go down the list:
+
+- **Agent task complete**: alerts you when an agent finishes and goes idle.
+- **Agent needs input**: alerts you when it wants your approval for something or has a question. This is the one the man in the meeting missed, and it's worth leaving on.
+- **Terminal bell**: alerts you when a background terminal rings its own bell. Turn it off if you don't need it.
+- **Suppress while focused**: when it's on, no notification pops up if the workspace in question is already in front of you.
+
+Further down is **Notification sound**. Pick one from Orca's built-in set, or click **Choose custom file** to use your own audio. The formats the docs list are MP3, WAV, OGG, M4A, AAC and FLAC. Choose something that sounds nothing like your email or chat apps, so you know at once it's an agent calling.
+
+## How to confirm it worked
+
+On the same page, click **Send test notification**. A notification from Orca should pop up in the corner of your screen with a sound. If it does, the path from Orca to your system is clear.
+
+Then try a real one. Give an agent a small job that takes a minute or two and switch to another window. You should hear the sound when it stops. Back in Orca, the bell at the top of the window holds one unread item, and clicking it takes you to that workspace and pane. On macOS, the unread count also shows on Orca's Dock icon.
+
+After a long time away, notifications pile up. You can right-click one in the bell to mark it unread and deal with it later. The sidebar also has one place that gathers what every agent has been up to, which the docs call the [Agents feed](https://orca.dev/docs/activity): who finished, who's waiting and what each one last said, in time order. To be reached when you're away from the computer you need your phone, which is the how-to [Check progress and reply from your phone](/en/howto/phone/).
+
+## Stuck?
+
+<Q q="I clicked Send test notification and nothing appeared.">
+<p>Most likely your system isn't allowing notifications from Orca. The app's own hint is that if no banner appeared on macOS, you should find Orca in the system's notification settings and allow notifications. On other systems, look at Orca's entry in the system notification settings too, then test again.</p>
+</Q>
+<Q q="I was sitting right in front of Orca and got no notification when it finished.">
+<p>Check whether <strong>Suppress while focused</strong> is on. It means: the workspace is already in front of you, so Orca won't interrupt. Turn it off if you want a notification every time.</p>
+</Q>
+<Q q="Too many notifications. It rings all afternoon.">
+<p>Turn them off by kind. If you only care about when an agent is waiting for you, keep <strong>Agent needs input</strong> and turn off <strong>Agent task complete</strong> and <strong>Terminal bell</strong>. For the ones that finished, catch up in the sidebar feed when you're back.</p>
+</Q>
+
+Notifications cover the times you're still at the computer and just not looking at Orca. What happens once you walk away is in [step 6 of the full guide](/en/guide/6-away/).

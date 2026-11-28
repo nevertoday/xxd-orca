@@ -7,11 +7,7 @@
     "steps": [
       {
         "t": "Project",
-        "d": "your folder"
-      },
-      {
-        "t": "Workspace",
-        "d": "a copy for this one task"
+        "d": "a new folder to practice in"
       },
       {
         "t": "Agent",
@@ -22,11 +18,16 @@
         "d": "tell it what to do"
       },
       {
-        "t": "Result",
-        "d": "open it and look"
+        "t": "Look",
+        "d": "open the result right beside it"
+      },
+      {
+        "t": "Save a version",
+        "d": "happy with it, commit once"
       }
     ],
-    "cap": "Five things to meet in this lesson, left to right"
+    "loop": "Not quite right? Say one more sentence and it revises",
+    "cap": "This lesson, left to right: you say, it does, you look"
   },
   "l2-collide": {
     "a": {
@@ -140,5 +141,45 @@
       }
     ],
     "cap": "Going down, further from your laptop and less bothered when you close the lid"
+  },
+  "g0-whose": {
+    "layers": [
+      {
+        "t": "You",
+        "d": "Say what to do, and decide what to keep"
+      },
+      {
+        "t": "The agent",
+        "d": "Installed and signed in by you, on your subscription"
+      },
+      {
+        "t": "Orca",
+        "d": "Gives each task a copy, starts your agent, watches its status and lays out the changes"
+      },
+      {
+        "t": "Your computer",
+        "d": "By default everything runs on this machine"
+      }
+    ],
+    "cap": "Only one of the four layers is Orca. It supplies neither the agent nor the machine"
+  },
+  "g4-ladder": {
+    "high": "Only on your computer",
+    "low": "Others can see it",
+    "rungs": [
+      {
+        "t": "Commit",
+        "d": "Saved as a version, still on your computer"
+      },
+      {
+        "t": "Push",
+        "d": "Uploaded to the online repository, reachable from any computer"
+      },
+      {
+        "t": "Open a PR",
+        "d": "Ask others to look, and merge into the main line once they agree"
+      }
+    ],
+    "cap": "Three separate steps: committing doesn't mean anyone else has seen it"
   }
 }

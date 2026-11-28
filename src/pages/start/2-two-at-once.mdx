@@ -10,10 +10,13 @@ import Q from "../../components/Q.astro";
 import Copy from "../../components/Copy.astro";
 import Quiz from "../../components/Quiz.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import Fig from "../../components/Fig.astro";
 
 名片有了，你马上又想到两件事：加一个深色模式，再加一小段「我最近在做的三件事」。只有一个智能体的话，你得先说第一件，看着它做完，再说第二件。它干活的那几分钟，你只能等。
 
 那在同一个文件夹里再开一个智能体，两个一起做呢？麻烦就来了：两件事改的都是 `index.html`，这个刚写进去几行，那个又按自己看到的旧样子存了一遍，最后剩下的是谁的、少了什么，你根本说不清。
+
+<Fig id="l2-collide" />
 
 ## 一件事，一份副本
 
@@ -56,6 +59,8 @@ Orca 的办法很朴素：<mark><strong>一件事一个工作区，每个智能�
 所以你只用管两种：问号要你去回话，绿点可以去看结果。别的时候让它们自己忙。
 
 智能体从忙变成闲的那一刻，Orca 还会叫你一声：弹一条系统通知，响一下，并在那个工作区上做个记号。窗口顶上的铃铛收着所有还没看的通知，点一条就跳到对应的工作区（[官方说明](https://orca.dev/docs/notifications)）。你完全可以切去做别的事，等它来叫。
+
+<Fig id="l2-status" />
 
 ## 一个快捷键，来回跳
 

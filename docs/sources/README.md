@@ -38,7 +38,8 @@
 | Create Worktree / Create Workspace 对话框 | New workspace（新工作区）、Create workspace（创建工作区） |
 | Settings → Agents → Agent Permissions，Yolo / Manual | Agent permissions（智能体权限），选项是 Approve for me（替我批准）、Full access（完全访问，就是文档说的 Yolo）、Each agent's own settings（各智能体自己的设置，就是文档说的 Manual）；新一点的界面这一栏叫 Permissions（权限），多一个 Ask for approval（请求批准）。Yolo mode 只在第一次打开时的引导里有 |
 | Settings → Agents（中文） | 中文界面的设置侧栏里叫「代理」：设置 ▸ 代理；右侧栏的 Agents、Agent Session History 是「代理」「代理会话历史」。本站正文仍说「智能体」 |
-| Worktree Shared Paths | 以界面为准，查不到就按功能描述 |
+| Worktree Shared Paths | Worktree shared paths（工作树共享路径），在设置里这个项目自己的那一页 |
+| Generate with AI | Generate commit message with AI（使用 AI 生成提交信息） |
 | Annotate AI Diff、Send to agent | 改动对比里的按钮是 Add note（添加备注）；发送是一个纸飞机图标，提示 Send notes to an agent（将笔记发送给智能体）。中文界面里备注 / 笔记 / 注释混用 |
 | Stage Files | Stage All（全部暂存）；第一次推送显示 Publish Branch（发布分支） |
 | Design Mode 开关 | 没有这个名字。浏览器工具栏的图标提示是 Annotate, grab or draw（注释、抓取或绘制），里面有 Annotate / Grab / Draw 三个工具 |

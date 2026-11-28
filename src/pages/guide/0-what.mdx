@@ -10,6 +10,7 @@ import Term from "../../components/Term.astro";
 import Q from "../../components/Q.astro";
 import Quiz from "../../components/Quiz.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import Fig from "../../components/Fig.astro";
 
 周四下午，接活的人收到客户一条消息，里面是三件事：页头的电话号码换成新的，报名表单提交以后没有提示，首页那张大图换成这一季的。三件都不难，她早就把这种活交给 AI 去改了。可 AI 一次只改一处，改电话的时候她只能等，等完再说表单，再等。她也试过开两个 AI 窗口对着同一个文件夹同时改，结果一个刚保存的文件被另一个盖掉了，花了更久才理清。
 
@@ -34,6 +35,8 @@ Orca 是一个装在电脑上的 App。按官方的说法，它让你并排跑�
 它不替代 Git。每个工作区都是一个真正的 Git worktree，你随时可以打开终端，照平常的办法用 Git，Orca 不拦着。
 
 它不是替你托管的云服务。默认一切都在你这台电脑上跑；想让智能体到另一台机器上干活也行，但用的是你自己管的机器和云账号。那是[第 7 步](/guide/7-further/)的事。
+
+<Fig id="g0-whose" />
 
 <Quiz q="在 Orca 里干活的那个智能体，是谁的？" options={["Orca 自带的，装好就能用", "你自己装好、登录好的，Orca 只负责把它启动起来", "Orca 的服务器上跑的，按用量收费"]} answer={2} why="Orca 不是模型，也不带智能体。它启动的是你电脑上已经装好、登录好的 Claude Code、Codex 这一类，订阅是你自己的。" />
 

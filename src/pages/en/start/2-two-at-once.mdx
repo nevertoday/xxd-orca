@@ -10,10 +10,13 @@ import Q from "../../../components/Q.astro";
 import Copy from "../../../components/Copy.astro";
 import Quiz from "../../../components/Quiz.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
 
 The card exists, and you already want two more things: a dark mode, and a short section called "three things I'm doing lately". With one agent you'd ask for the first, watch it finish, then ask for the second. For those few minutes while it works, all you can do is wait.
 
 So what if you started a second agent in the same folder and let both go? That's where the trouble starts. Both jobs edit `index.html`. One agent has just written a few lines when the other saves the file the way it last saw it, and at the end you can't say whose version is left or what went missing.
+
+<Fig id="l2-collide" />
 
 ## One task, one copy
 
@@ -56,6 +59,8 @@ You can't watch both at once, and you don't need to. Every workspace row in the 
 So there are only two you have to act on. A question mark wants your answer, and a green dot means there's a result to look at. The rest of the time, let them get on with it.
 
 The moment an agent goes from working to idle, Orca also pings you: a system notification, a sound, and a mark on that workspace. The bell at the top of the window keeps every notification you haven't read, and clicking one takes you to the matching workspace ([official page](https://orca.dev/docs/notifications)). You really can go do something else and wait to be called.
+
+<Fig id="l2-status" />
 
 ## One shortcut to jump back and forth
 

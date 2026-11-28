@@ -1,8 +1,51 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: pick-agent
-tldr: TBD
+step: 2
+time: 3 minutes
+for: Every new workspace makes you find the same agent in the picker again
+tldr: Make your usual agent the default so every new workspace starts with it, and know where to pick a different one now and then.
+description: Set a default agent from the new-workspace dialog or from Settings ▸ Agents; choose another agent for one workspace only; start a second agent inside a workspace you already have; shorten a long picker; what to do when the agent you want isn't listed.
 ---
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+After this page, the picker in a new <Term k="工作区" /> already shows the <Term k="智能体" /> you normally use (an agent is an AI that edits files itself, like Claude Code or Codex), so you stop hunting for it.
+
+A student is writing a book report, one file per chapter. She opens a workspace per job: one to check the citations, one to tighten the summary, four or five in an evening. She only ever uses one agent, yet every new workspace asks her to pick it again, and by the third time it's getting old.
+
+<mark>You set a default agent once and every new workspace starts from it, and having a default never stops you from picking another one for a single job.</mark>
+
+## Make it the default
+
+The official [Your first 3-agent session](https://orca.dev/docs/first-session) says a new workspace opens with your default agent already selected. There are two places to set it. They do the same thing, so use whichever is closer.
+
+The first is the new-workspace dialog itself. Click **+** next to the project's name in the sidebar, open the agent picker in the dialog, right-click the agent you want and choose **Set as default**. On the one that already is the default, the same menu shows **Current default**. The official [Worktrees](https://orca.dev/docs/model/worktrees) page adds that **Blank Terminal** can be made the default the same way, which suits you if you'd rather start with an empty terminal and decide who to call afterwards.
+
+The second is **Settings ▸ Agents**. Find the agent's row in the **Installed** list, open the actions menu at the end of the row and choose **Set as default**. To undo it, the same menu has **Clear default agent**.
+
+## Switch just this once
+
+A default doesn't lock you in. Click a different name in the picker while creating a workspace and that workspace uses the other agent. The default stays as it was.
+
+To call a different agent inside a workspace that's already open, click **+** on the tab strip and type its name in the search field. The docs say that one field searches open tabs, files, URLs and agents, on [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open). The new agent opens in a new tab and the old one stays where it is. Having two agents do the same job so you can compare them is a different game, with one workspace each. See [Race three agents on the same task](/en/howto/race-agents/).
+
+## Check that it worked
+
+Create one more workspace: when the dialog opens, the picker already shows the agent you chose. Back in **Settings ▸ Agents**, its row now carries a small **Default** badge after the name.
+
+Whichever agent you choose, how much it may do stays the same. By default Orca lets every agent act without asking, and you change that in [Make an agent ask before it acts](/en/howto/ask-first/).
+
+## Stuck?
+
+<Q q="The agent I want isn't in the picker, or the terminal says the command can't be found.">
+<p>A name in the picker doesn't mean the agent is installed on your computer. Install it the way its own site describes, sign in once in any terminal, then come back and pick it. If it lives somewhere unusual, the official fix is to expand its row in <strong>Settings ▸ Agents</strong> and put the full path to the executable in <strong>Command</strong>. The list of agents is on the official <a href="https://orca.dev/docs/agents/supported">Supported agents</a> page.</p>
+</Q>
+<Q q="The picker is too long. I only use two or three of them.">
+<p>The official <a href="https://orca.dev/docs/settings">Settings</a> page says you can enable or disable each detected agent in <strong>Settings ▸ Agents</strong>, and disabled ones no longer show up in launch menus. Nothing is removed from your computer, and you can switch one back on later.</p>
+</Q>
+<Q q="I set a default, but the workspaces I already had open didn't change.">
+<p>The default decides who is selected the next time you create something. It doesn't swap an agent that's already running. To bring someone else into an open workspace, add a tab as described under "Switch just this once".</p>
+</Q>
+
+With the default in place, each new workspace is one click shorter. A good next step is deciding whether it should ask before it acts: [Make an agent ask before it acts](/en/howto/ask-first/).

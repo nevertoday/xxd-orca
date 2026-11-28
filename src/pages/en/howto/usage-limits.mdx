@@ -1,8 +1,56 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: usage-limits
-tldr: TBD
+step: 2
+time: 3 minutes
+for: An agent stops halfway through the job, and only then do you learn your subscription's limit ran out
+tldr: Glance at the status bar to see how much of each agent's limit is used and when it resets, so you know where you stand before starting a big job.
+description: Which agents' usage Orca shows in the status bar; opening the Usage popover to see how much each provider has used and how long until reset; the Detailed and Compact views; choosing used or remaining under Appearance; the warning at 80 percent; what the short messages mean when a row has no numbers.
 ---
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+After this page you can check whether there's enough of your limit left before you hand a big job to an <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex).
+
+A freelancer is laying out a sixty-page product manual for a client. At three in the afternoon the agent stops at page forty. He assumes it's stuck and waits ten minutes before he works it out: the limit for this stretch is used up and won't come back for a few hours, and the pages are due tonight. Had he known before starting that only a sliver was left, he'd have done the most important chapters first.
+
+<mark>The limit is set by your subscription with the agent's vendor and Orca can't change it, but it does look the numbers up for you and puts how much is used, and how long until it resets, in the status bar.</mark>
+
+## Which agents Orca checks
+
+The official [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) page lists Claude Code, Codex, OpenCode Go, Kimi Code, MiniMax, Grok, Cursor and GLM Coding Plan. The same page says Orca can't read Antigravity usage.
+
+Orca asks each vendor's servers over the network, using the login that agent already has, and for a few a credential you add in Orca's settings. So most of the time, once you've signed in from a terminal, the numbers are here. How each vendor counts its limits and how its plans differ is on that vendor's own site, and this site doesn't quote numbers.
+
+## How to read it
+
+The status bar at the bottom of the window has a small usage segment. It shows where the current account stands against its plan. Once you cross 80 percent of a limit, a small warning mark appears there, which the docs explain as a way to know before an agent stalls.
+
+For more detail, click that segment and the **Usage** popover opens:
+
+- One row per provider, with the plan, how long until the nearest reset, and how much of each time window is used. The windows the docs mention are 5-hour, daily and weekly, and which ones apply depends on the provider.
+- The tightest provider is sorted to the top, so the first row is the one to read.
+- The popover has two views, **Detailed** and **Compact**: the first lists every window with its bar and percentage, the second keeps only the tightest window for each provider.
+- A refresh control at the top of the popover fetches the numbers again.
+
+Whether the numbers read as used or remaining is up to you: under **Settings ▸ Appearance**, find **Usage percentages** and choose **Used** or **Remaining**. If "20% left" reminds you to slow down better than "80% used" does, pick the second.
+
+If you've saved more than one account in Orca, the status bar always shows the active one, and the others appear with their own usage in the account switcher. What account switching is and how to set it up is on the official [Settings](https://orca.dev/docs/settings) page.
+
+## Check that it worked
+
+Open the popover: the provider you use has a row with numbers and bars, and the numbers are fresh after a refresh. From now on, look at the status bar before a big job. No warning mark and a reset that's still far off means go ahead. If the mark is already there, cut the job into smaller pieces and do the most important one first.
+
+## Stuck?
+
+<Q q="My provider's row has no numbers, only a short message.">
+<p>The docs list a few. <strong>Loading usage…</strong> means it's still fetching, so wait a moment. <strong>not signed in</strong> means that agent isn't signed in on this computer, so sign in once from a terminal the way its site describes. <strong>Usage unavailable</strong> and <strong>No usage data</strong> mean nothing could be read just now, so refresh a little later. Some rows show the provider's own error instead.</p>
+</Q>
+<Q q="I'd rather Orca didn't query Claude's servers for me.">
+<p>You can turn it off. The docs say the Claude section of <strong>Settings ▸ AI Provider Accounts</strong> has <strong>Claude usage polling</strong>, on by default. With it off, Orca stops sending those requests and falls back on the five-hour and weekly percentages Claude Code reports in the terminal, so there's no reading until a terminal session has reported one.</p>
+</Q>
+<Q q="There's no usage segment in my status bar at all.">
+<p>First make sure your agent is on the list above and signed in. Which items the status bar shows can be adjusted under <strong>Settings ▸ Appearance</strong>, so check whether usage has been hidden there.</p>
+</Q>
+
+Checking the limit is for planning ahead, not for squeezing out more. Whose agent it is and which things Orca looks after for you are in [step 2 of the full guide](/en/guide/2-agents/).

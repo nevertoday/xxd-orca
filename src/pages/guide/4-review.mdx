@@ -12,6 +12,7 @@ import Reply from "../../components/Reply.astro";
 import Quiz from "../../components/Quiz.astro";
 import Q from "../../components/Q.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import Fig from "../../components/Fig.astro";
 
 一位老师有一张课程表网页，每学期发给全班家长。这周三第二节的音乐课要换成美术，她让智能体（能自己动手改文件的 AI，比如 Claude Code、Codex）去改。两分钟后它回话：改好了。
 
@@ -46,6 +47,8 @@ Orca 还会记下哪些行是智能体写的，在行号旁边标一个不起眼
 
 它改完以后，再打开对比看一遍。发过的批注还留在原处，正好拿来核对它有没有照做。没改对的，接着留新的批注，再发一批，直到整份对比干净为止。只想动一行时怎么做，见 How-to 的[在它改的那一行上留意见](/howto/annotate-diff/)。
 
+<Fig id="l3-review" />
+
 ## 满意了：提交、推送、开 PR
 
 看完满意，下一步是把它收下。这里有三个 Git 的词，一个比一个走得远。
@@ -61,6 +64,8 @@ Orca 还会记下哪些行是智能体写的，在行号旁边标一个不起眼
 </Callout>
 
 这一步说的是：看过再收。下一步讲[内置浏览器](/guide/5-browser/)，让智能体和你看到同一张网页。
+
+<Fig id="g4-ladder" />
 
 ## 卡住了？
 

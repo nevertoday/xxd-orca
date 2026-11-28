@@ -10,6 +10,7 @@ import Term from "../../../components/Term.astro";
 import Q from "../../../components/Q.astro";
 import Quiz from "../../../components/Quiz.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
 
 On a Thursday afternoon a freelancer gets one message from a client with three requests in it: put the new phone number in the header, make the sign-up form show something after you submit it, and swap the big picture on the home page for this season's. None of them is hard, and she's been handing this kind of work to an AI for a while. But the AI changes one thing at a time, so while it fixes the phone number she waits, then asks for the form, then waits again. She once tried two AI windows pointed at the same folder, and one of them overwrote a file the other had just saved. Sorting that out took longer than waiting would have.
 
@@ -34,6 +35,8 @@ It isn't a model, and it doesn't come with an agent. Orca starts the one you ins
 It doesn't replace Git. Every workspace is a real Git worktree, so you can open a terminal there and use Git the usual way whenever you like.
 
 It isn't a cloud service that hosts things for you. By default everything runs on your own computer. You can have agents work on another machine, but it's a machine or cloud account you control. That's [step 7](/en/guide/7-further/).
+
+<Fig id="g0-whose" />
 
 <Quiz q="The agent doing the work inside Orca: whose is it?" options={["It comes with Orca and works out of the box", "It's the one you installed and signed in to, and Orca just starts it", "It runs on Orca's servers and is billed by usage"]} answer={2} why="Orca isn't a model and doesn't include an agent. It starts the Claude Code, Codex or similar tool already installed and signed in on your computer, on your own subscription." />
 

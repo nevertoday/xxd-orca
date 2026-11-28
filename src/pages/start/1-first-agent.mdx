@@ -11,6 +11,7 @@ import Copy from "../../components/Copy.astro";
 import Reply from "../../components/Reply.astro";
 import Quiz from "../../components/Quiz.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import Fig from "../../components/Fig.astro";
 
 你大概这样用过 AI：在聊天框里说想要一个网页，它回你一大段代码，你再自己建文件、粘贴、保存，打开一看哪里不对，又回去问。来回几趟，时间都花在搬运上了。
 
@@ -72,6 +73,8 @@ Orca 里的活都发生在<Term k="项目" />里，项目就是一个文件夹�
 窗口右边那一栏叫右侧栏（没显示的话，找那个叫 **切换右侧边栏** 的按钮点一下）。在里面点 **资源管理器**，就看到这个项目里的文件。在 `index.html` 上点右键，选 **在 Orca 浏览器中打开**。
 
 名片出现在旁边了，就在 Orca 自带的浏览器里（[官方说明](https://orca.dev/docs/browser/overview)）。看着哪里不顺眼，回到对话里再说一句，比如「介绍那一行字大一点」，它改完，你在浏览器那边重新加载一下页面，就看到新的。这一来一回，就是用智能体干活的全部节奏：你说，它做，你看。
+
+<Fig id="l1-chain" />
 
 <Quiz q="智能体默认不问就动手。第一次练手，放在哪里最合适？" options={["存着照片和重要文件的那个文件夹", "一个新建的、空的练习项目", "桌面，反正找起来方便"]} answer={2} why="它动手不会先问你，工作区也不是安全沙箱。空的练习项目里没有你舍不得的东西，做坏了删掉重来就行。等你信得过它，再带它去真正的项目。" />
 

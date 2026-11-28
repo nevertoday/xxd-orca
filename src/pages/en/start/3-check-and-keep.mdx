@@ -10,6 +10,7 @@ import Q from "../../../components/Q.astro";
 import Copy from "../../../components/Copy.astro";
 import Quiz from "../../../components/Quiz.astro";
 import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
 
 Both agents say they're done. You've opened both cards and they look fine. But "looks fine" and "I know what it changed" are two different things. Did the one adding dark mode also polish your intro line while it was in there? Did the one adding "three things" touch the contact details above? You can't tell any of that from looking at the page.
 
@@ -37,6 +38,8 @@ That <Term k="批注" text="note" /> is now pinned to the line. If you want othe
 When you're finished, there's a button above the diff showing the count, for example **Send 1 note**. Click it, and under **Send notes to** choose the agent in this workspace. Orca puts your notes, each with the line it belongs to, into one message and hands it over.
 
 The row in the sidebar starts spinning again. When it's back to a green dot, look at the diff once more. The heading line has changed, and your note is still pinned where you left it, which makes it easy to check the agent did what you asked.
+
+<Fig id="l3-review" />
 
 <Quiz q="The agent says it's done. In the diff you notice it also changed a line you never asked it to touch. What's the best move?" options={["Commit now and deal with it some other time", "Leave a note on that line and send it back to be undone", "Delete the whole workspace and start over"]} answer={2} why="The diff let you see that line, and a note lets you point at it and speak. Committing means you approved it, and deleting everything throws away the parts it got right. Saying what's wrong, where it's wrong, is the least work." />
 

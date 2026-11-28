@@ -10,6 +10,7 @@ import Q from "../../components/Q.astro";
 import Copy from "../../components/Copy.astro";
 import Quiz from "../../components/Quiz.astro";
 import Checkpoint from "../../components/Checkpoint.astro";
+import Fig from "../../components/Fig.astro";
 
 两个智能体都说做完了，两张名片你也都打开看过，样子没毛病。可是「看着没毛病」和「知道它改了什么」是两回事：加深色模式的那个，有没有顺手把你那句介绍也润色了一下？加「三件事」的那个，有没有动上面的联系方式？光看网页，这些是看不出来的。
 
@@ -37,6 +38,8 @@ import Checkpoint from "../../components/Checkpoint.astro";
 留完以后，改动对比的上方有一个写着条数的按钮，比如 **发送 1 条备注**。点它，在 **发送注释至** 下面选这个工作区里的那个智能体。Orca 会把你的备注连同各自对应的行，拼成一段话交给它。
 
 侧边栏上这一行又转起圈来。等它变回绿点，再看改动对比：标题那一行变了，你的备注还钉在原处，正好拿来核对它有没有照办。
+
+<Fig id="l3-review" />
 
 <Quiz q="智能体说「改好了」。你打开改动对比，发现它还顺手改了一行你没让它动的地方。这时候怎么办最合适？" options={["先提交，以后有空再说", "在那一行留一条备注发回去，让它改回来", "把整个工作区删掉，从头再来"]} answer={2} why="改动对比让你看见了这一行，备注让你指着这一行说话。提交了就等于你认可了它；全删又把做对的部分也扔了。哪里不对就说哪里，是最省事的。" />
 

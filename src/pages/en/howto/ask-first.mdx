@@ -1,8 +1,66 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: ask-first
-tldr: TBD
+step: 2
+time: 5 minutes
+for: The folder holds things you can't afford to lose, and you don't want an agent acting without a word
+tldr: Swap Orca's default Full access for a setting that asks first, so newly started agents stop and wait for your OK before they act.
+description: In the permissions setting under Settings ▸ Agents, change Full access to Ask for approval, Approve for me or Each agent's own settings; how the app itself describes each choice; the change applies to new launches only; agents with their own launch arguments don't follow; a workspace is not a security sandbox.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
 
-{/* TBD: write this page */}
+After this page, a newly started <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex) stops and asks before it edits files or runs commands, instead of telling you afterwards.
+
+A parent has turned more than ten years of family photos into a list: which year, where, who's in the picture, one line per photo. It took several weekends. Now she'd like an agent to split the list by year. Then she hears that Orca lets agents "act without asking" by default, and she gets nervous. What if it decides a few lines are duplicates and deletes them?
+
+<mark>Whether an agent asks first is a setting you can change. Orca's default is not to ask, so if that worries you, change it before the agent starts work.</mark>
+
+## What the default is, and why change it
+
+The docs are plain about it: when Orca starts any agent it supports, it adds that agent's permission-bypass flag for you, so the agent doesn't pause for confirmation at every command. See [Permissions default](https://orca.dev/docs/agents/supported#permissions-default).
+
+The top of the same page carries a caution: a <Term k="工作区" /> is an isolated checkout, not a security sandbox, and the agent can still reach the files and network its process can reach. So the official advice is to skip the fully automatic choice unless you really do trust both the agent and the task.
+
+## How to change it
+
+1. Open **Settings ▸ Agents**.
+2. Find **Permissions**. Some versions call it **Agent permissions**, and it's the same setting. The menu next to it currently says **Full access**.
+3. Open the menu and pick another choice.
+
+Go by the choices your own screen shows. The description after each one below is the app's own wording:
+
+- **Ask for approval**: asks before edits or commands it isn't already allowed to make. Only the newer pane has this one.
+- **Approve for me**: reviews approval requests for you, and supported agents approve safe actions on their own. Not every agent supports it.
+- **Full access**: never asks before edits or commands. This is the default, and the docs call it Yolo.
+- **Each agent's own settings**: Orca adds no flag at all, and whether the agent asks is up to its own configuration. The docs call it Manual.
+
+To make it ask first, choose **Ask for approval** if you have it. If you don't, choose **Each agent's own settings**, which is also the one the docs recommend. <u>The docs say these flags are applied to new launches, so an agent that's already running won't change</u>: after changing the setting, open a new agent tab or create a new workspace and give the job to that one.
+
+## Check that it worked
+
+Start a new agent somewhere you don't mind breaking and give it a small job that touches a file:
+
+<Copy id="ask-first-test" code="Create a file called test.txt in this folder with one line in it that says hello. Leave every other file alone." />
+
+If it stops to wait for you, an amber question mark appears on the tab and in the sidebar, which the docs define as "waiting on you". Click in, approve or refuse, and only then does it carry on. Exactly which actions it asks about is decided by that agent's own rules, so go by its official documentation.
+
+<Callout type="warn">
+Being asked first isn't the same as having a wall. A workspace only separates the project's files, and with tighter permissions it still isn't a security sandbox. Keep your own copy of anything you can't lose somewhere else. No setting here replaces that.
+</Callout>
+
+## Stuck?
+
+<Q q="I changed it, and one agent still acts without asking.">
+<p>First check whether it was already running before the change: the setting only covers new launches. If a newly started one doesn't ask either, you've probably given that agent its own launch arguments. The docs say an agent whose arguments or environment you customised is left alone by the global switch, so your own setup isn't wiped. Expand its row in <strong>Settings ▸ Agents</strong> and look at its arguments.</p>
+</Q>
+<Q q="My menu has no Ask for approval.">
+<p>That's the older pane, with three choices. Pick <strong>Each agent's own settings</strong>: Orca stops adding the bypass flag, and whether the agent asks goes back to the agent's own configuration. How to configure each agent is in its own documentation.</p>
+</Q>
+<Q q="I want only one agent to ask first and the rest to stay as they are.">
+<p>You can set a single agent differently below the global choice. The way the docs put it: expand that agent's row in <strong>Settings ▸ Agents</strong> and edit its default arguments. Orca remembers the override and uses it on every later launch.</p>
+</Q>
+
+With permissions tightened, you see each step as it happens. How to read what it changed afterwards, line by line, is in [step 4 of the full guide](/en/guide/4-review/).

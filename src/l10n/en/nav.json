@@ -3,7 +3,7 @@
     "1-first-agent": {
       "title": "Install Orca and put your first agent to work",
       "minutes": "20 minutes",
-      "sum": "Download it, open it, add your project folder, create your first workspace, pick an agent and tell it what to do"
+      "sum": "Download it, open it, create a practice project, pick an agent, tell it what to do and see the card it builds right inside Orca"
     },
     "2-two-at-once": {
       "title": "Run two at once without them colliding",
@@ -138,7 +138,7 @@
     },
     "跳转面板": {
       "label": "Jump Palette",
-      "tip": "The search box that opens with Cmd-J (Ctrl-Shift-J on Windows and Linux). Type a few letters to jump to any workspace."
+      "tip": "The search box that opens with Cmd+J (Ctrl+Shift+J on Windows and Linux). Type a few letters to jump to any workspace or tab."
     },
     "改动对比": {
       "label": "diff",
@@ -190,7 +190,7 @@
     },
     "共享路径": {
       "label": "shared paths",
-      "tip": "Big folders Git ignores, like dependencies and caches, that Orca can bring from the main checkout into each new workspace so you don't reinstall."
+      "tip": "Folders and files Git ignores, like dependencies, caches and .env, that Orca can bring from the main checkout into each new workspace so you don't set them up again."
     },
     "SSH": {
       "label": "SSH",

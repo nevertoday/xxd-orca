@@ -1,8 +1,49 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: annotate-diff
-tldr: TBD
+step: 4
+time: Five minutes
+for: The agent's work is mostly fine and you want one line changed, nothing else
+tldr: Click the + next to a line in the diff, write your note, and send the notes in one batch so the agent changes only what you pointed at.
+description: Leaving a note on a single line of Orca's diff. Where to open the diff, how to get the +, how to save, how to send a batch of notes to an agent, how to check afterwards that it did what you asked, and what to do when a note is wrong or a button won't click.
 ---
 import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+A teacher asks an agent (an AI that edits files itself, like Claude Code or Codex) to polish the notice going home to parents about a museum visit. It does a good job, except on line 12. The original said "Please bring a packed lunch", and the agent helpfully turned it into "Lunch will be provided by the school". She goes back to the conversation and says "change line 12 back", and it rewrites the whole paragraph again, including the sentences that were fine. After this page you can pin a note to the exact line it changed, so it touches that one spot and nothing else.
+
+<mark>Put the note on the line, and what the agent gets is "which file, which line, what you said". It no longer has to guess which sentence you mean.</mark>
+
+## When you'd run into this
+
+The work is mostly fine, one or two places need changing, and you don't want the agent to take the chance to rework everything else. Say "that sentence in the third paragraph" in the conversation and it has to go and find the sentence, and a wrong guess costs you a round. Leave a <Term k="批注" /> in the <Term k="改动对比" /> (the view that puts before and after side by side) and Orca records the position for you. All you write is what should change.
+
+## How to do it
+
+1. Select the <Term k="工作区" /> the agent worked in, open **Source Control** in the right sidebar, and click the notice under **Changes** to open its diff.
+2. Move the mouse to line 12. A **+** appears next to the line number. Click it. If your cursor is already on the line, pressing `c` works too.
+3. Write your note as a full sentence, then click **Add note**. On macOS `Cmd+Enter` also saves, and `Esc` cancels.
+4. If other lines need changing, leave notes on those as well. When you're done, click the paper-plane button above the diff (its tooltip says **Send notes to an agent**), and under **Send notes to** pick the agent that did the work, or choose **New agent** to start another one.
+
+<Copy id="h-annot-note" title="A note for line 12" code={`Put this line back to the original "Please bring a packed lunch". The school isn't providing lunch. Leave the other lines alone.`} />
+
+Orca puts every note and its line number into a single message and sends that. The docs recommend collecting your notes first instead of sending them one by one: sent singly, they make the agent swing back and forth, while one batch gets one round of thinking and one round of edits, with a much better chance of landing. See the official [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+## How to confirm it did what you asked
+
+Wait for it to stop, then open the diff again. Line 12 is back to the original, so it shouldn't show red or green any more, and if the other lines look the way they did before you sent the note, it didn't touch anything extra. The notes you sent are still pinned in place. The docs say a note follows its line when the diff shifts, which makes them handy for checking one by one. Where it got something wrong, leave a new note and send another batch, until the whole diff is clean. The docs write this loop up as a recipe in [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+
+## Stuck?
+
+<Q q="I hover over the line and no + appears.">
+<p>Check that you opened the diff and not the file itself. Go back to <strong>Source Control</strong> and click the file under <strong>Changes</strong>. That opens the diff.</p>
+</Q>
+<Q q="I wrote the note wrong, or I don't want it any more.">
+<p>You can change it any time before it's sent. The note card has <strong>Edit note</strong> and <strong>Delete note</strong> buttons. Fix it or remove it, then send.</p>
+</Q>
+<Q q="The paper-plane button won't click.">
+<p>It's greyed out when there are no unsent notes. Leave one on a line first.</p>
+</Q>
+
+One note pinned to a line saves three rounds of "not there, here". For what to do once you've read the whole diff and want to keep it, see [step 4 of the full guide](/en/guide/4-review/).

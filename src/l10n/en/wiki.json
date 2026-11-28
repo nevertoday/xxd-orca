@@ -157,200 +157,316 @@
     },
     "tabs-panes": {
       "title": "Tabs and split panes",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "A tab holds one thing (a terminal, a file, a web page, a diff), and splitting divides the window into panes so you can see several at once. Every workspace remembers its own arrangement.",
+      "like": "Picture a desk with everything spread out. Your homework is on the left, the textbook lies open on the right, and a to-do list sits in the top corner. You can see all three by glancing up, without putting one away to look at another. A different subject gets a different desk, and when you come back to the first one, everything is where you left it, open to the same page.",
       "here": [
-        "TBD: write"
+        "The docs put it simply: each tab holds one thing, whether that's a terminal, an open file, a browser, a [diff](/en/wiki/diff/) or a PR. To see two at once, grab a tab and drag it to the edge of a pane. The right edge splits left and right, and the bottom edge splits top and bottom. Splits can be split again, so you can keep the agent's terminal on the left, the diff at top right and the [built-in browser](/en/wiki/browser/) at bottom right, all in view together ([Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#split-panes)). Terminal tabs have one more option, a split inside the tab itself: the tab's menu has **Split terminal right** and **Split terminal down**.",
+        "Once you've split, the boundaries stay where you put them, and resizing the window doesn't shuffle the layout. Better still, ==each workspace owns its own tabs and splits, and switching workspaces swaps the whole set==, so the browser, terminal and diff come back exactly as you left them ([Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#tab-groups-across-worktrees)). When tabs pile up, switch with the keyboard. On a new install, `Cmd+Shift+]` and `Cmd+Shift+[` go to the next and previous tab (use `Ctrl` in place of `Cmd` on Windows and Linux), and `Ctrl+Tab` returns to the one you used last. You can remap them under **Settings ▸ Shortcuts**."
       ],
       "myths": [
-        "TBD: write"
+        "\"Every split starts another agent.\" It doesn't. Splitting means dragging a tab that's already open to an edge. It sits somewhere new, and whatever was running in it is the same as before ([Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#split-panes)). For one more agent, open another agent tab or create another [workspace](/en/wiki/workspace/).",
+        "\"The layout I set up here will be a mess after I visit another workspace.\" It won't. The docs say each workspace owns its tab layout, and boundary positions are saved per workspace, so you return to what you left ([Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#pinned-boundaries))."
       ]
     },
     "jump-palette": {
       "title": "Jump Palette",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "The Jump Palette is the search box that opens with Cmd+J (Ctrl+Shift+J on Windows and Linux). Type a few letters, press Enter, and you're in the workspace or tab you wanted.",
+      "like": "Think of finding someone in your phone's contacts. With three hundred numbers saved, you don't scroll from the top. You type a letter or two and the name appears. And before you type anything, the people you talked to most recently are already listed first, which is often who you were after.",
       "here": [
-        "TBD: write"
+        "The docs are blunt about it: once you have more than a handful of workspaces, finding your way around becomes the slow part. Press `Cmd+J` (`Ctrl+Shift+J` on Windows and Linux), or click **Search** at the top of the sidebar, and the palette opens. With nothing typed, the top section is **Recent Chats & Terminals**: up to six, with the ones waiting for you first, then finished, then idle. Each row carries the same [status glyph](/en/wiki/status/) as its tab, and `Cmd+1` to `Cmd+6` (`Ctrl+1` to `Ctrl+6` on Windows and Linux) jump straight to them. Recently used workspaces come next. Start typing and it searches every [workspace](/en/wiki/workspace/) and every open tab together, and it even matches a PR's title or number, such as `#123` ([Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)).",
+        "When there are too many results, press `Tab` inside the palette to narrow them to one machine or a few projects. That filter is temporary and resets when the palette closes. If what you typed matches no workspace, the palette adds a row that creates one with that name. As long as a real match exists, Enter still jumps, so you won't create one by accident. Orca has two more search boxes that look for different things, and the table below puts all three side by side. Every shortcut here can be changed under **Settings ▸ Shortcuts**. For moving around ten or so workspaces, the docs have a short recipe, [Jump between 10 worktrees](https://orca.dev/docs/recipes/jump-worktrees)."
+      ],
+      "listTitle": "Three search boxes, three jobs",
+      "listHead": [
+        "How to open it",
+        "What it finds"
+      ],
+      "list": [
+        [
+          "`Cmd+J` (`Ctrl+Shift+J` on Windows and Linux)",
+          "Jump Palette: every workspace, open tabs, recent chats and terminals"
+        ],
+        [
+          "`Cmd+P` (the docs give only the macOS key)",
+          "Quick Open: files in the current workspace, opened in a new editor tab"
+        ],
+        [
+          "The **+** on the tab strip",
+          "The new-tab field: open tabs, files, URLs and agents in one place"
+        ]
       ],
       "myths": [
-        "TBD: write"
+        "\"A workspace hidden by the sidebar filter can't be found in the Jump Palette either.\" Type and you'll find it. The docs state that workspaces hidden only by the sidebar's hide toggles are still reachable once you type a query. What the palette keeps is the sidebar's current machine and project scope, and `Tab` lets you widen that ([Worktrees](https://orca.dev/docs/model/worktrees#sidebar-layout)).",
+        "\"Cmd+J is for finding files.\" Files are a different tool: Quick Open on `Cmd+P` searches files in the current workspace only. The Jump Palette answers \"which workspace, which tab\" ([Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open))."
       ]
     },
     "shared-paths": {
       "title": "Shared paths",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "Shared paths are a list you give Orca: things Git doesn't track, like dependencies, caches and .env, get brought from the main folder into every new workspace, so you don't reinstall or reconfigure.",
+      "like": "Go back to the photocopied handout. A copier only reproduces what's printed on the page. The sticky note tucked inside the original and the key clipped to its cover don't come out the other side. Shared paths are the instruction you leave in advance: \"With every copy you hand out, include these too.\" There are two ways to include them. Everyone can share the one in the drawer, or everyone can get one of their own.",
       "here": [
-        "TBD: write"
+        "A new [workspace](/en/wiki/workspace/) is a clean copy. Clean means it contains only the files Git tracks. The things you deliberately told Git to ignore (installed dependencies, caches, the `.env` holding your local passwords) aren't there, and the docs say they stay missing until you recreate them. So the classic beginner problem, \"the page won't open in my new workspace\", usually isn't a breakage. Those things just didn't come along. Orca offers three complementary fixes, listed in the table below ([Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)). The first lives on this [project](/en/wiki/project/)'s own page in Settings and is called **Worktree shared paths**: add paths one by one, and every new workspace from then on brings them from the main folder.",
+        "The other two are files at the project's root. The docs suggest committing them so everyone working on the project follows the same rules, while passwords and the like stay in the ignored files those rules point to. In `orca.yaml`, `worktree.sharedDirectories` lists folders and always links them, which suits big, rebuildable ones like `node_modules` and `.cache`. `.worktreeinclude` takes one path per line and always copies, which suits `.env` and anything else each workspace should own. The difference is worth remembering: ==a link means everyone shares one copy, so a change in one place shows up everywhere, while a copy belongs to its workspace alone== ([orca.yaml & .worktreeinclude](https://orca.dev/docs/model/orca-yaml#sharing-versus-copying-ignored-paths)). All of these rules are read from the main folder (the one you added to Orca), and they apply only at the moment a workspace is created."
+      ],
+      "listTitle": "The three ways",
+      "listHead": [
+        "Where you write it",
+        "How things come along"
+      ],
+      "list": [
+        [
+          "**Worktree shared paths** on the project's page in Settings (applies to your computer only)",
+          "Files or folders. On macOS it clones an independent copy when it can, and links otherwise"
+        ],
+        [
+          "`worktree.sharedDirectories` in `orca.yaml` at the project root",
+          "Only folders that already exist and that Git ignores. Always a link to the main folder's copy"
+        ],
+        [
+          "`.worktreeinclude` at the project root",
+          "Ignored files or folders, one full path per line (wildcards like `*` are skipped). Always a copy, one per workspace"
+        ]
       ],
       "myths": [
-        "TBD: write"
+        "\"My new workspace has no dependencies and no .env, so Orca lost my files.\" Nothing is lost. They're still in the main folder. A new workspace only ever contains what Git tracks, and the docs describe that as the design. Add the missing paths to shared paths and workspaces you create afterwards will have them ([Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)).",
+        "\"Whatever gets brought over is separate, so changing it here affects nothing else.\" That depends on which kind it is. Copied items really are separate. Linked ones point to the same copy in the main folder, so an edit from any workspace changes that one copy ([orca.yaml & .worktreeinclude](https://orca.dev/docs/model/orca-yaml#sharing-versus-copying-ignored-paths))."
       ]
     },
     "diff": {
       "title": "Diff",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "A diff shows before and after together, so you can see line by line exactly what the agent touched. Every workspace has one built in.",
+      "like": "Imagine asking someone to edit a draft, and instead of handing back a retyped version, they mark up your original: the words they cut are still visible, crossed out, and the new words are written beside them. You don't have to read old and new side by side from start to finish. You only look where the marks are.",
       "here": [
-        "TBD: write"
+        "The docs say Orca's diff is built for serious review, not a quick glance. By default it compares the [workspace](/en/wiki/workspace/) as it is now against the point it branched from (see [base ref](/en/wiki/base-ref/) for how that point is chosen). To compare differently, the diff toolbar lets you switch to any commit, any branch or the project's base ref ([Diff viewer](https://orca.dev/docs/review/diff-viewer#scoping)). You open it from **Source Control** in the right sidebar: click one file to see that file, or click **View all** to read every file's changes as one page from top to bottom.",
+        "It compares more than text. For a changed image you can view the two versions side by side, swipe between them or overlay them. An HTML file in the combined diff gets **Open Preview to the Side**, which opens a browser in a split next to it so you can see the page as it stands. When a line is too long and you'd have to scroll sideways, turn on **Word Wrap** (it's off by default). When there are many changes, `F7` and `Shift+F7` move between them ([Diff viewer](https://orca.dev/docs/review/diff-viewer)). And when something looks wrong, you don't have to go back and describe which line you mean. Leave an [annotation](/en/wiki/annotate/) right on it."
       ],
       "myths": [
-        "TBD: write"
+        "\"Files it just created and changes that aren't committed yet won't show up in the diff.\" They do. The first feature the docs list is the combined diff, which covers staged changes, unstaged changes and new files Git hasn't started tracking ([Diff viewer](https://orca.dev/docs/review/diff-viewer#features)).",
+        "\"It said it's done, so a quick skim of the diff is enough.\" The docs have a whole recipe on reviewing. For each change, ask three things: is it necessary, is it minimal, and does it match the rest of the file? Go through the entire diff, then send your notes back together ([Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff))."
       ]
     },
     "annotate": {
       "title": "Annotations",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "An annotation is a note you leave on one line of the diff. Read the whole diff, then send all your notes back to the agent in one go so it can revise.",
+      "like": "It's like marking up a printed draft. Pen in hand, you write in the margin as you go: \"this sentence is too long\", \"this number is wrong\". When you've read it all, you hand the whole draft back. You don't knock on the writer's door every time you spot something, because they'd be up and down all afternoon and nothing would get fixed properly.",
       "here": [
-        "TBD: write"
+        "The official name for the feature is Annotate AI Diff. In the [diff](/en/wiki/diff/), hover over a line and a **+** appears beside the line number. Click it, write your feedback (Markdown works), then click **Add note**. The note is now pinned to that line, and the docs say it follows the line if later edits shift the diff. There's no copying line numbers and no switching windows to explain which word on which line you mean ([Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#leave-a-comment)).",
+        "Send when you've read everything. Above the diff is a send button whose tooltip reads **Send notes to an agent** (the docs call it Send to agent). Click it and Orca combines all your notes, each tied to its line, into a single message, then lets you choose one of this workspace's agents under **Send notes to**, or start a new one on the spot. The docs explain why batching matters: ==notes sent one at a time make the agent swing back and forth, while one batch gets one round of thinking, one revision pass and a much higher hit rate== ([Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch)). After it revises, your notes are still pinned in place, ready for you to check each one off. Any that aren't resolved go along with the next batch you send."
       ],
       "myths": [
-        "TBD: write"
+        "\"Sending each note the moment I spot something gets it fixed faster.\" It's slower. The docs say that makes the agent swing back and forth, and that batching keeps the feedback coherent ([Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch)). Write in full sentences too, which the docs say works best ([Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff)).",
+        "\"Once sent, the notes are gone, so I have to check its fixes from memory.\" They're still there. The docs state that notes stay pinned to their lines after the agent revises, precisely so you can use them to verify the fix ([Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#reply-resolve-re-review))."
       ]
     },
     "commit-push": {
       "title": "Commit and push",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "A commit saves a batch of changes as one version with a short message, and a push uploads your local commits to the repository on a site like GitHub. In Orca both are buttons.",
+      "like": "Think of writing letters. You finish one, seal it in an envelope and write a line on the front saying what it's about. That's a commit. It's sealed, but it's still in your drawer. Walking to the mailbox and dropping it in is the push, and only then can the other person receive it. Ten sealed letters in a drawer are ten letters nobody has read.",
       "here": [
-        "TBD: write"
+        "Both happen in **Source Control** in the right sidebar. First you stage, which means ticking the files that go into this save, or click **Stage All** to take everything. Then write a message, or click **Generate commit message with AI** and let Orca draft one from the staged changes. Finally click **Commit**, or press `Cmd+Enter` (`Ctrl+Enter` on Windows and Linux). The main button at the bottom of the panel changes with the situation: stage when there's something to stage, then commit, then push. Most of the time you can just keep clicking it ([Commit & push from Orca](https://orca.dev/docs/review/commit-push#source-control-panel)). If the project runs automatic checks before a commit, they run as usual. When one fails, its output appears right in the panel, next to **Fix with AI**, which hands the failure to an agent. The docs make a point of saying the agent gets a repair request only, and isn't asked to bypass the checks, commit or push for you.",
+        "A commit lives only on your computer. Click **Push** and the commits on this [branch](/en/wiki/git/) go up to the remote repository. The first time a branch is uploaded, the button reads **Publish Branch**. One case is worth knowing about: when your branch is behind the remote, ==Orca won't quietly force-push for you==. A force push (overwriting the remote's history with yours) shows up in the panel as its own separate action only when you've rewritten commits that were already pushed, and you have to choose it deliberately. Even then it uses the careful kind, which stops if the remote has new commits you haven't seen, so it won't wipe out someone else's work ([Commit & push from Orca](https://orca.dev/docs/review/commit-push#push)). After pushing, the usual next step is opening a [PR](/en/wiki/pull-request/)."
       ],
       "myths": [
-        "TBD: write"
+        "\"I committed, so other people can see my changes now.\" Not yet. A commit is a version saved on your machine. According to the docs, it's the push that sends the branch to `origin`, the copy of the repository on a site like GitHub ([Commit & push from Orca](https://orca.dev/docs/review/commit-push#push)).",
+        "\"If a push won't go through, Orca will force it and overwrite the remote.\" It won't. The docs say Orca doesn't silently force-push, and that force push is never a fallback for a plain push ([Commit & push from Orca](https://orca.dev/docs/review/commit-push#push)). When a push doesn't succeed, read what the panel says before deciding what to do."
       ]
     },
     "pull-request": {
       "title": "Pull request",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "A pull request (PR) is a proposal you file on a site like GitHub: \"please merge this branch's changes into the main line\". People can read and discuss it before it merges. In Orca you can open one right after pushing.",
+      "like": "Picture a club's notice board. You don't pin your notice up yourself. You hand it to the person in charge with a line of explanation: \"this is next week's schedule\". They may ask for a couple of changes, and it goes on the wall only when they agree. The notices on the wall are the main line. The sheet you handed over, waiting to be looked at, is the PR.",
       "here": [
-        "TBD: write"
+        "The docs use the umbrella term hosted review, because each site has its own name: GitHub says pull request, GitLab says merge request. Start by connecting the site your repository lives on under **Settings ▸ Integrations**. The docs say GitHub has the deepest support ([Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider)). From there the path is: [commit and push](/en/wiki/commit-push/), then click **Create PR** in **Source Control** and confirm the branch to merge into, the title, the description and whether to mark it as a draft. You can have AI draft the title and description from the branch's changes, and the docs remind you to review those fields yourself before creating it ([Commit & push from Orca](https://orca.dev/docs/review/commit-push#open-a-hosted-review)).",
+        "Once it's open, the PR is linked to its [workspace](/en/wiki/workspace/). The sidebar shows whether it's still open, merged or closed. GitHub's automatic checks, reviewers' feedback and comments open in a PR tab inside Orca, so you don't have to switch to a browser. When checks fail, the PR view has **Fix broken checks**, which hands the failed checks and their links to an agent. For an open GitHub PR, the merge button also offers **Enable auto-merge**, meaning GitHub merges it by itself once the checks and required reviews pass ([Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#reviews)). After the merge, the workspace has done its job, and the docs' advice is to delete merged workspaces promptly ([Jump between 10 worktrees](https://orca.dev/docs/recipes/jump-worktrees))."
       ],
       "myths": [
-        "TBD: write"
+        "\"I opened a PR, so my changes are in the main line.\" Not yet. A PR is a proposal, and the docs say the sidebar shows separately whether it's open, merged or closed. The changes go in when someone merges it, or when you've turned on auto-merge and its requirements are met ([Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#auto-merge)).",
+        "\"My project isn't on GitHub, so none of this works.\" It works. GitLab merge requests use the same flow, and Bitbucket Cloud pull requests can be created from Orca too. PRs on Azure DevOps and Gitea also appear in the sidebar and the checks panel. The depth varies, though, and GitHub gets the most ([Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider))."
       ]
     },
     "browser": {
       "title": "Built-in browser",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "The built-in browser is a real browser inside an Orca tab. Each workspace has its own set of web tabs, so the page an agent built opens right next to it.",
+      "like": "Think of a tailor's shop with the fitting room right beside the sewing machine. One more stitch, and you can turn around and try it on in front of the mirror, with no carrying the garment across the street to see how it looks. Each customer gets a fitting room too, so your clothes never end up on someone else's hook.",
       "here": [
-        "TBD: write"
+        "The docs describe it as a real Chromium window, with an address bar, history and developer tools, embedded in a pane. To open one, click the **+** on the tab strip and choose **New Browser Tab**. The biggest difference from the browser you normally use: ==its tabs belong to the workspace==. Say the sign-up page is open in your \"fix sign-up page\" [workspace](/en/wiki/workspace/). Switch to another workspace and you see that one's pages. Switch back and your tabs are still there, scrolled to where you left them ([Per-worktree browser](https://orca.dev/docs/browser/overview#worktree-scoping)). The everyday controls are all present: back, forward, reload, and `Cmd+F` to find text on the page. If you changed a style and nothing looks different, right-click the reload button and choose **Hard Reload**, which skips the cache and reads everything again. To see how a page looks on a phone, give that one tab its own width and height, with no need to shrink the whole window.",
+        "You aren't the only one who can use this browser. Through the [Orca CLI](/en/wiki/orca-cli/), an agent can open URLs, click buttons and fill in forms, and the docs stress that it's the same browser and the same tabs you're looking at ([Per-worktree browser](https://orca.dev/docs/browser/overview#automation)). That raises the question of who it's signed in as. The browser can have several profiles: create one with **Add profile** under **Settings ▸ Browser**, then pick the one to use from the browser toolbar. Each profile has its own cookies, local storage and cache, and nothing crosses between them. You can import cookies from Chrome or Edge, except Google sign-ins, which you do directly in Orca ([Browser-use profiles](https://orca.dev/docs/browser/profiles)). To point at one element on a page and have an agent change it, use [Design Mode](/en/wiki/design-mode/)."
       ],
       "myths": [
-        "TBD: write"
+        "\"It's just a little preview window. For real browsing I still need my usual browser.\" The docs call it a real Chromium window with an address bar, history and developer tools, and text in the address bar that isn't a URL is searched with the search engine you chose ([Per-worktree browser](https://orca.dev/docs/browser/overview#controls)).",
+        "\"When an agent drives the browser, it uses a clean identity that has nothing to do with me.\" No. The docs state that agent-driven browser commands inherit the active profile ([Browser-use profiles](https://orca.dev/docs/browser/profiles#use-a-profile)), so whatever you're signed in to there, the agent has too. Keep the profile it works in down to the sign-ins the job needs."
       ]
     },
     "design-mode": {
       "title": "Design Mode",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "Design Mode is the built-in browser's way of pointing: click an element on the page and Orca gives the agent that element's HTML, styles and a screenshot, so all you add is what you want changed.",
+      "like": "It's like sitting in the barber's chair. You could struggle to describe \"the bit behind my ear, slightly higher, on the left\", or you could just lift a hand and point. Once the spot is clear, the rest is short: \"a little shorter here.\"",
       "here": [
-        "TBD: write"
+        "Design Mode is the name the official docs use. You won't find a button with that name in the app. It's an icon in the [built-in browser](/en/wiki/browser/)'s toolbar whose tooltip reads **Annotate, grab or draw**, and it opens three tools, listed in the table below. The idea is the same for all of them: you click an element on the page (elements highlight as the pointer passes over them), and Orca captures it. According to the docs, the capture includes the element's HTML plus a little of what surrounds it, the styles actually in effect (colors, fonts, spacing), a screenshot cropped to that element and, when the conditions allow, its location in the source file ([Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat)).",
+        "The docs explain the speed this way: ==no screenshot, no digging through the page's structure, no copying selectors, and the agent gets the same context a person helping you would want==. In use it's a small loop. Open the page with the problem, turn the tool on, click the element that looks wrong and write what you want. The agent edits the source, the page refreshes, and you click the same element again to check. If it's still off, go around again. When it's right, [commit](/en/wiki/commit-push/) ([Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix)). The docs describe the clicked element landing straight in the agent's chat. In the current interface, **Grab** copies it for you to paste, and **Annotate** collects several notes and then sends them to an agent, so go by what your screen shows."
+      ],
+      "listTitle": "The three tools behind the icon",
+      "listHead": [
+        "Tool",
+        "What it does"
+      ],
+      "list": [
+        [
+          "**Annotate**",
+          "Click an element and write a comment. Click several in a row and send them to an agent together"
+        ],
+        [
+          "**Grab**",
+          "Click an element to copy its context, then paste it to the agent yourself"
+        ],
+        [
+          "**Draw**",
+          "Draw circles and write on a screenshot of the page to make a marked-up image"
+        ]
       ],
       "myths": [
-        "TBD: write"
+        "\"My Orca has no Design Mode button, so I must be on the wrong version.\" It isn't the version. Design Mode is the name in the official docs ([Design Mode](https://orca.dev/docs/browser/design-mode)). In the app's interface it's the browser toolbar icon whose tooltip reads **Annotate, grab or draw**.",
+        "\"Once I click an element, it knows what I want changed.\" It only knows which one you mean. In the official steps, clicking is followed by typing what you want, for example \"this padding is too tight, increase to match the cards above\" ([Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix)). A precise point plus a clear sentence is what gets the right fix."
       ]
     },
     "notifications": {
       "title": "Notifications",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "A notification is how Orca calls you over: the moment an agent goes from working to idle, you get a system notification, a sound and a mark on that workspace.",
+      "like": "It's the buzzer a food court hands you with your order. You don't stand at the counter watching the kitchen. You find a table and chat, and when the buzzer goes off you know that order is ready and walk over. Order from three stalls at once and it still works: whichever buzzer goes off, that's the counter to visit.",
       "here": [
-        "TBD: write"
+        "Orca can call you because it runs agents, not just terminal windows, and it recognizes what's inside. The docs put it this way: ==it knows when an agent has actually finished and when it has only paused==, so you can queue three jobs, walk away and come back when the first one is done ([Notifications & Inbox](https://orca.dev/docs/notifications)). When an agent goes from working to idle, three things happen together: a system notification, a sound and a mark on the workspace. A bell at the top of the window collects unread notifications from every workspace, and clicking one takes you to the matching workspace and pane. On macOS the Dock icon shows the unread count too ([Notifications & Inbox](https://orca.dev/docs/notifications#persistent-bell)).",
+        "The switches are under **Settings ▸ Notifications**. **Agent task complete** covers \"it finished\", and **Agent needs input** covers \"it stopped and is waiting for you\", which is the amber question mark among the [status glyphs](/en/wiki/status/). You can also swap the sound for an audio file of your own, so it stands apart from mail and chat apps ([Notifications & Inbox](https://orca.dev/docs/notifications#custom-sounds)). After a long time away the notifications pile up, and that's when the sidebar entry that gathers every agent's activity is easier. The docs call it the Agents feed: who finished, who's waiting, and what each said last, all in one place, with the ones still running at the top ([Agents feed](https://orca.dev/docs/activity#what-shows-up)). If you're away from the computer, a paired [mobile app](/en/wiki/mobile/) gets the same agent-finished notifications."
       ],
       "myths": [
-        "TBD: write"
+        "\"A notification means the work is done, and done right.\" It only means the agent went from working to idle. In the docs' list of feed events, a turn ends one of two ways: the agent is idle, or it's blocked on a question for you ([Agents feed](https://orca.dev/docs/activity#what-shows-up)). So check which one it is. And even when it has finished, whether the result is right is yours to judge in the [diff](/en/wiki/diff/).",
+        "\"I was away half the day, so the notifications I missed are gone.\" They aren't. The bell keeps the unread ones, and if you've looked at one but want to come back to it, right-click it to mark it unread again ([Notifications & Inbox](https://orca.dev/docs/notifications#mark-unread)). The Agents feed exists for exactly this: catching up after you've been away ([Agents feed](https://orca.dev/docs/activity#interplay-with-notifications))."
       ]
     },
     "mobile": {
       "title": "Mobile app",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "The mobile app is a companion for iOS and Android (in beta) that pairs with Orca on your computer. You watch your agents and answer them from the phone, while the work still happens on the computer.",
+      "like": "Think of a baby monitor with a talk button. The baby sleeps in the back room while you do something else in the living room. One glance at the screen tells you whether he's awake, and you can press the button and say \"I'm right here\" through the wall. The baby hasn't moved into your hand. He's still in that room, and the monitor just saves you from opening the door every five minutes.",
       "here": [
-        "TBD: write"
+        "Once paired, the phone shows whether the agent in each workspace is working, done or waiting for you, and lets you read what it recently said or asked in its terminal. When it's waiting you can send a short reply like \"continue\" or \"yes\", type something longer, attach a photo, or tap the microphone and dictate. You can also see which files it changed and commit small changes from the phone, and you get the same [notifications](/en/wiki/notifications/) as on the desktop when an agent finishes. The docs are clear about what it is: it's intentionally not a full editor, it's a remote control for the desktop you already have running ([Mobile companion](https://orca.dev/docs/mobile#what-you-can-do-from-mobile)). Install it from the App Store on iOS or Google Play on Android. If Google Play isn't available on your phone, you can install the app file from Orca's download page ([Install Orca Mobile on Android](https://orca.dev/docs/android-apk)).",
+        "Pairing starts on the computer: open **Settings ▸ Mobile**, click **Generate QR code** under **Pair a phone**, then choose **Pair a computer** in the mobile app and scan it. The docs still describe an older flow (a pairing code from the account menu), so go by your screen. There are two ways to connect. **Orca Relay** needs you to sign in to an Orca account. **Local network** needs no sign-in, but the phone has to be able to reach the computer, for example on the same network or over Tailscale ([Mobile companion](https://orca.dev/docs/mobile#pairing)). Think one thing through before you pair, because the docs say it plainly: ==a paired phone can read workspace files, send terminal input and control agents==, and there's no read-only mode ([Mobile companion](https://orca.dev/docs/mobile#access-and-trust)). So treat the QR code and pairing code like a password, show them only to your own phone, and keep the phone locked."
       ],
       "myths": [
-        "TBD: write"
+        "\"With the mobile app, I can turn the computer off.\" No. The docs say the desktop remains the source of truth, and the phone only connects to it to look and reply. Close Orca on the computer and a directly connected phone drops off. Reopen it and the phone reconnects on its own ([Mobile companion](https://orca.dev/docs/mobile#pairing)). If you want the work to have somewhere to run all the time, see [where agents run](/en/wiki/ways-to-run/).",
+        "\"To cut this phone off, I just remove the computer in the phone app.\" That doesn't count. The docs state that removing a saved computer on the phone is not a substitute for revoking it on the computer. Go to **Paired devices** under **Settings ▸ Mobile** on the computer and remove the phone there. Revoking also can't take back files and screenshots already saved on the phone ([Mobile companion](https://orca.dev/docs/mobile#revoke-a-phone-or-respond-to-a-lost-device))."
       ]
     },
     "hibernation": {
       "title": "Hibernation",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "Hibernation is Orca quietly stopping agent terminals that have finished and that you aren't looking at, to free their memory, then picking up the same conversation when you return to the tab. The app calls it \"Agent sleep\".",
+      "like": "Picture the escalator in a shopping mall. With nobody on it, it slows down and stops to save power. Step on, and it starts moving again and carries you upstairs. You never look for a switch, and it doesn't drop you on a different floor just because it had stopped.",
       "here": [
-        "TBD: write"
+        "Keep many workspaces open and the idle agents add up. Each one is a live terminal holding its share of memory, and the docs say hibernation was made for that situation ([Agent hibernation](https://orca.dev/docs/agents/hibernation)). It's experimental and off by default. The docs call it Agent hibernation, but the app uses another name: turn on **Agent sleep** under **Settings ▸ Experimental**. Below it, **Sleep after** sets how long an agent must be idle first. The default is 30 minutes, and it can be anything from 1 minute to 24 hours ([Agent hibernation](https://orca.dev/docs/agents/hibernation#tuning-the-idle-window)). Orca is careful about which agents it puts to sleep, and several things all have to be true: the agent finished its last turn and isn't waiting for your answer, its tab isn't on screen, you haven't typed into it since it finished, nobody is driving it from a phone, and it's an agent that can resume a past conversation, such as Claude or Codex. In the docs' words, ==a terminal that fails any check stays running== ([Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)).",
+        "Waking up takes nothing from you. Switch back to the tab and Orca relaunches the agent the same way a resume from [session history](/en/wiki/session-history/) would, so the conversation and its folder pick up where they left off ([Agent hibernation](https://orca.dev/docs/agents/hibernation#resuming)). Besides letting Orca decide, you can use **Sleep** on a whole workspace from the sidebar yourself. That stops the entire workspace at once instead of choosing terminal by terminal. One limit: only the agents that can resume a conversation are hibernated. Cursor CLI, Copilot and some others aren't among them and are left running ([Agent hibernation](https://orca.dev/docs/agents/hibernation#limitations))."
       ],
       "myths": [
-        "TBD: write"
+        "\"With hibernation on, an agent could be cut off in the middle of its work.\" It won't be. Only agents that have finished and aren't waiting for your answer are stopped. One that's working, one that stopped to ask you something, one you're looking at, or one being driven from a phone doesn't meet the conditions ([Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)).",
+        "\"After an agent has slept, I have to explain everything again.\" You don't. It resumes the same conversation. If that fails, for example because the transcript was deleted, the terminal opens at a fresh prompt and the earlier transcript is still in session history ([Agent hibernation](https://orca.dev/docs/agents/hibernation#resuming))."
       ]
     },
     "session-history": {
       "title": "Session history",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "Session history is a panel in the right sidebar that lists the conversations your agents have left on this computer. Pick one, resume it, and you're talking again in the original folder.",
+      "like": "It's a bookshelf where every half-read book has a bookmark in it. You don't need to remember which page you were on, and you don't start again from page one. Whenever a book comes to mind, you pull it out and open it at the bookmark. You put the bookmarks in as you read. The shelf just keeps the books together so you can find them.",
       "here": [
-        "TBD: write"
+        "What you've said to an agent never really went anywhere. Programs like Claude Code and Codex leave a transcript on disk for every conversation, and the docs say Orca's part is to scan those transcripts and list them in a right-sidebar panel ([Agent session history](https://orca.dev/docs/agents/session-history)). In other words, ==the agents keep the transcripts themselves, and Orca only reads them and lines them up in one place==, with nothing for you to switch on first. Open the right sidebar and switch to the **Agents** tab. The panel's header reads **Agent Session History**. A search box filters by title, folder, branch, model or text from the conversation, and you can set the scope to the current workspace, the current project, or everything Orca found on this computer. Open a session to see its folder, its message count and the first thing you asked. Click **Resume** and Orca opens a new terminal in that folder and reconnects the agent to that conversation for you ([Agent session history](https://orca.dev/docs/agents/session-history#resume-a-session)).",
+        "When do you need it? If you quit Orca normally and open it again, your agents are still running and you don't ([Session restore](https://orca.dev/docs/model/session-restore#what-gets-restored)). But after the computer restarts, workspaces and tab layouts come back while the agent processes are gone. Or you want a conversation from days ago whose tab you closed long since. In both cases, find it in session history and resume it. To continue in the other view, the menu also has **Resume in New Chat** and **Resume in New Terminal**, which open a new tab with a copy of the conversation and leave the original alone. See [Chat UI and terminal](/en/wiki/chat-terminal/). One limit: a workspace on a remote machine can browse this computer's history, but resuming only runs from a local workspace ([Agent session history](https://orca.dev/docs/agents/session-history#scope))."
       ],
       "myths": [
-        "TBD: write"
+        "\"I have to turn on recording in Orca before conversations show up in session history.\" No. The docs say there's nothing extra to enable: if the agent's program writes a transcript, it appears in the panel after the next scan, and a button in the panel's header rescans right away ([Agent session history](https://orca.dev/docs/agents/session-history#where-the-transcripts-come-from)).",
+        "\"Resuming brings back the very tab I had open.\" It doesn't. Resuming opens a new terminal, goes to the original folder and runs that agent's own resume command for you. What comes back is the conversation, not the old tab ([Agent session history](https://orca.dev/docs/agents/session-history#resume-a-session))."
       ]
     },
     "ways-to-run": {
       "title": "Where agents run",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "Every workspace runs on some machine. By default it's the one in front of you, but it can be another machine you control, with the interface staying beside you and the files and agents over there.",
+      "like": "Think about printing a document. You can use the small printer on your desk, or send the job to the big, fast one down the hall that's on all day. Either way you sit where you are and click Print. The only difference is where the paper comes out. Pick the one down the hall, and it keeps printing the remaining pages after you close your laptop and go to a meeting.",
       "here": [
-        "TBD: write"
+        "The docs open by saying Orca isn't locked to your laptop. Every workspace runs somewhere, and there are four options, all in the table below ([Ways to run Orca](https://orca.dev/docs/ways-to-run#at-a-glance)). Most people stay on the first one and never set anything up. The next two are the useful ones for ordinary use. SSH is the usual way to log in to another computer from this one. If that machine already runs an SSH server, add it to Orca and choose it under **Run on** when you create a workspace. The files and agents live there, the editor, diff and interface stay here, and you don't install the Orca app on it ([SSH worktrees](https://orca.dev/docs/ssh#use-a-target)). A Remote Orca Server is another computer with Orca running, which owns the projects, workspaces, terminals and agents while yours only shows the screen and takes your input, so ==the agents keep running after your laptop is closed==. On that computer, open **Settings ▸ Remote Orca Servers**, use **Share this computer** and click **Create link**. On this one, choose **Add server** and paste the **Access link** ([Remote Orca Servers](https://orca.dev/docs/remote-servers)). The feature is in beta.",
+        "A few things to know before you move work to another machine. Orca lets agents act without asking by default, and a workspace isn't a security sandbox. You can keep an eye on an agent working in front of you, but nobody is watching the other machine, so decide whether it should ask first: see [permission mode](/en/wiki/permission-mode/). The access link is the key to that computer. The docs say to treat it like a password and send it only to the device you're pairing. Connect the two computers over a private network you control, such as Tailscale or your home network, and don't forward Orca's port to the public internet ([Remote Orca Servers](https://orca.dev/docs/remote-servers#access-and-security)). That machine also has to stay awake and online. As for which to pick, the docs boil it down: if the other machine already runs an SSH server, use SSH, and if it's a computer you already use with Orca on it, use a Remote Orca Server ([Ways to run Orca](https://orca.dev/docs/ways-to-run#how-to-choose))."
+      ],
+      "listTitle": "The four options",
+      "listHead": [
+        "Where it runs",
+        "What it is and when it fits"
+      ],
+      "list": [
+        [
+          "Local",
+          "Files and agents are on the computer in front of you. This is what you get after installing, and what most people use day to day"
+        ],
+        [
+          "SSH host",
+          "A machine running an SSH server, such as a rented Linux host. Agents run there, the interface stays here, and the Orca app isn't installed on it"
+        ],
+        [
+          "Remote Orca Server",
+          "A computer that keeps Orca running and owns the projects, workspaces and agents. They keep going when your laptop is closed, and your phone can connect to the same place. Beta"
+        ],
+        [
+          "Cloud VM",
+          "A temporary environment started for one workspace and destroyed afterwards, on your own cloud account. Turn it on under the experimental settings first"
+        ]
       ],
       "myths": [
-        "TBD: write"
+        "\"To run remotely, I have to buy a server from Orca.\" Orca doesn't sell hosting. The docs state that the remote options always use machines and cloud accounts you control, and any bill is between you and that provider ([Ways to run Orca](https://orca.dev/docs/ways-to-run#at-a-glance)).",
+        "\"I signed in to Claude Code on my laptop, so the remote machine can use it too.\" It can't. Agents have to be installed and signed in on the machine that does the work. The docs say a login on your laptop doesn't automatically carry over ([Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where)). When the remote side says it can't find an agent, this is usually why."
       ]
     },
     "automation": {
       "title": "Automations",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "An automation is a prompt plus a schedule: when the time comes, Orca starts an agent to run that prompt without you opening a workspace by hand.",
+      "like": "It's a watering timer for the plants on the balcony. Set it to seven every morning for two minutes, and from then on it waters whether you sleep in or go away for a week. And because you won't be standing there when it turns on, the first day you run it once by hand to see that the amount is right and the hose points at the pot. Then you leave it alone.",
       "here": [
-        "TBD: write"
+        "Some jobs repeat: every Monday, check that the dates in two versions of a résumé agree. Every evening, sum up what changed today. The docs say automations are for this kind of recurring triage, review and maintenance, so it can start without you opening a workspace each time ([Scheduled automations](https://orca.dev/docs/cli/automations)). The schedule can be hourly, daily, on weekdays or weekly, or follow a finer rule. Each automation also needs a place to run: give it a project, or point it at an existing [workspace](/en/wiki/workspace/) so every run works inside that one ([Scheduled automations](https://orca.dev/docs/cli/automations#choose-where-runs-happen)). The official page is written around commands, because automations are part of the [Orca CLI](/en/wiki/orca-cli/). You don't have to type them, though. The **Automations** page in the sidebar lists every schedule, with the machine each one lives on and how its last run went.",
+        "It differs from ordinary agent work in one way: you aren't there when it runs. Orca also lets agents act without asking by default (see [permission mode](/en/wiki/permission-mode/)), so start carefully. The official advice is to ==create your first automation disabled== while you tune the prompt and target ([Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation)), then click **Run now** to try it once by hand, and enable it when you like the result ([Scheduled automations](https://orca.dev/docs/cli/automations#run-on-demand)). This site adds a suggestion of its own: make the first few read-only, asking for a list or a summary, before you let one edit files. And an automation runs on the machine it's stored on, when its time comes ([Scheduled automations](https://orca.dev/docs/cli/automations#manage-automations-across-hosts))."
       ],
       "myths": [
-        "TBD: write"
+        "\"Once it's scheduled, it will always run on time.\" Not always. An automation can carry a precheck command, and when the condition isn't met that run is skipped. A run is also skipped while the SSH host it needs isn't connected ([SSH worktrees](https://orca.dev/docs/ssh#advanced-connection-options)). The run history says whether each run succeeded, failed or was skipped ([Scheduled automations](https://orca.dev/docs/cli/automations#precheck-before-a-scheduled-run)).",
+        "\"To find out whether my prompt works, I have to wait for the next scheduled time.\" No need. Click **Run now** and it runs immediately. The docs point out that a manual run deliberately skips the precheck, so that you can test whenever you want ([Scheduled automations](https://orca.dev/docs/cli/automations#run-on-demand))."
       ]
     },
     "bot": {
       "title": "Bots",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "A bot is an agent with a name, a memory and a standing job. It lives in a folder on one computer, works with the Claude Code or Codex you signed in to there, and takes requests from Orca, from places like Slack, or from a schedule.",
+      "like": "Think of an assistant hired for a small shop. They have a name, they remember the regulars, they pick up when someone phones the shop, they report back when a job is done, and they leave the uncertain things for you to decide. But they use your till and stamp things with your shop's stamp, so who gets to give them jobs is your call. And they're only in while the shop is open. After closing, a call can only go in the message book.",
       "here": [
-        "TBD: write"
+        "The official description: each bot has a name, a purpose, a memory and [automations](/en/wiki/automation/), and lives in a folder on one computer. It takes jobs from its chat, Slack, Linear, GitHub or a schedule, works on your computer, reports back where you asked, and waits for you in Orca when it needs a decision ([Bots quickstart](https://orca.dev/docs/bots)). To create one, click **+** in the sidebar's **Bots** section and choose **New bot**. For code changes, it hands the work to an agent in a new [workspace](/en/wiki/workspace/), and the changes come back as a branch and a [pull request](/en/wiki/pull-request/) without touching the files you're working on. Orca ships 24 templates, and most of them report what they found and ask before they change anything ([Bot use cases](https://orca.dev/docs/bots/use-cases)). For requests from Slack, GitHub or Linear you add a connector. Those go through Orca's cloud, so you sign in to an Orca account first ([Bot connectors](https://orca.dev/docs/bots/connectors)).",
+        "Of everything this site covers, a bot reaches the furthest, and the docs give it a security page of its own that opens with: ==a bot works on your behalf, with your access== ([Bot security](https://orca.dev/docs/bots/security)). In practice that means four things. First, on its computer it can reach your files, commands and accounts, and once GitHub is connected it comments and pushes as you. Second, unless you changed your chat permission setting, a bot's new conversations start in **Full access**, where it runs commands and edits files without stopping to ask. Before you let other people ask it, or let it read mail and messages from outside, the docs recommend switching it to **Ask for approval** in its settings. Third, only you can ask it by default: **Who can ask** says **Only you**. Anyone you add uses your access on your computer, and the docs' own words are to add only people you'd trust at your keyboard. Fourth, it only works while its computer is awake and online."
       ],
       "myths": [
-        "TBD: write"
+        "\"A bot runs in Orca's cloud, so it keeps working when I close my computer.\" It doesn't. A bot works on the computer it lives on, and only while that computer is awake and online. Requests from Slack, GitHub and Linear are held for up to a day and run when the computer is back. The **Keep computer awake** setting prevents idle sleep, but closing a Mac's lid still puts it to sleep. To keep a bot reachable, the docs suggest running it on a server you've paired with Orca and keeping that server awake ([Bots quickstart](https://orca.dev/docs/bots)).",
+        "\"Orca gives bots rules, like drafting mail instead of sending it, so a bot can't overstep.\" There are two kinds of rules. Some are enforced by Orca, such as who can ask: every request is checked against the list before it reaches your computer. Others are only instructions given to the bot, such as drafting instead of sending, or treating other people's mail and messages as information and not as instructions. The docs say a model follows rules like these but can't be forced to, and that none of these settings is a guarantee. Other people's words can try to steer the bot, and a model can still be fooled ([Bot security](https://orca.dev/docs/bots/security))."
       ]
     },
     "orchestration": {
       "title": "Orchestration",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "Orchestration puts one agent in charge as coordinator: it splits a big job into tasks, hands them to agents that each do their own part, collects their completion reports and answers their questions.",
+      "like": "Picture a family cooking a big dinner, with one person holding the list and handing out jobs. You wash the vegetables, he makes the soup, and the noodles can't go in until the soup is ready, so the noodles come later. Whoever finishes comes and says so. Anyone unsure how much salt to add asks the person with the list instead of knocking on the guests' door. That person may not cook at all. Their job is that every task has someone on it and someone knows when it's done.",
       "here": [
-        "TBD: write"
+        "The docs call orchestration Orca's structured multi-agent layer, and it has a few parts ([Orchestration](https://orca.dev/docs/cli/orchestration#core-model)). First comes a Run, which you can think of as the register for this whole job plus the coordinator's inbox. The job is split into tasks, each with its own description, dependencies and status: waiting, handed out, completed, failed or blocked. A task goes to an agent the coordinator supervises, which can work in the current [workspace](/en/wiki/workspace/) or in a new one. When it's finished it reports to the coordinator once, saying whether it succeeded or couldn't finish. When it has a question it asks the coordinator, instead of showing a prompt in its own terminal and waiting for someone to pass by. The coordinator can also set a decision gate, which holds a task until a question has an answer. All of this is done with [Orca CLI](/en/wiki/orca-cli/) commands, and the agents type them. Your part is to explain the job clearly to the coordinator.",
+        "When is it worth it? The docs give three conditions: ==you need ownership, completion tracking, or tasks that depend on each other== ([Orchestration](https://orca.dev/docs/cli/orchestration)). If you only want three agents to each attempt the same task so you can keep the best, that's three workspaces and no orchestration ([Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents)). Orchestration is experimental, so turn it on under **Settings ▸ Experimental** first. It also isn't hands-off. When an agent it sent out stops at a permission prompt, the docs say only a person can allow it. The coordinator can carry on with other work, or deny the prompt with a reason so the agent goes another way ([Orchestration](https://orca.dev/docs/cli/orchestration#preferred-supervised-loop)). Orca lets agents act without asking by default, and that deserves more thought when several are sent out at once: see [permission mode](/en/wiki/permission-mode/)."
       ],
       "myths": [
-        "TBD: write"
+        "\"To have several agents work at once, I need to learn orchestration first.\" You don't. Several agents working at once, each in its own workspace, is the most basic way to use Orca: just create the workspaces ([Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents)). What orchestration adds is someone assigning the work, someone keeping track, and an order to follow.",
+        "\"With a coordinator, it will click every approval for me.\" Not by default. Only a person can allow a prompt. There is a setting that lets coordinators approve permission prompts from the agents they sent out, but with it on you still see Allow and Deny, and the first answer wins ([Orchestration](https://orca.dev/docs/cli/orchestration#preferred-supervised-loop))."
       ]
     },
     "orca-cli": {
       "title": "Orca CLI",
-      "one": "TBD: write",
-      "like": "TBD: write",
+      "one": "The Orca CLI is the `orca` command (`orca-ide` on Linux): whatever you do in Orca with the mouse, a script or an agent can do with it.",
+      "like": "Think of a restaurant where, besides ordering out loud at the counter, there's an order slip on the table you can tick. What you say and what you tick come from the same menu and go to the same kitchen, and the dish that arrives is no different. The slip is for guests who can't easily come up to the counter. In Orca that guest is usually an agent, because it has no hand to click buttons with.",
       "here": [
-        "TBD: write"
+        "The official definition: it's for driving a running Orca from any command-line window. Creating and inspecting workspaces, reading a terminal and sending commands to it, opening files and diffs, driving the [built-in browser](/en/wiki/browser/) and managing scheduled [automations](/en/wiki/automation/) all have commands ([Orca CLI overview](https://orca.dev/docs/cli/overview)). It comes with the desktop app. To use it, register it under the Orca CLI item in **Settings ▸ General**, then type `orca status --json`. An answer means it reached the running Orca ([Orca CLI reference](https://orca.dev/docs/cli/reference#verify-the-runtime)). On Linux the command is `orca-ide`, because a screen reader that ships with many Linux desktops is also called Orca and already owns the name `orca`. Inside Orca's own terminals, plain `orca` works too ([Install](https://orca.dev/docs/install#linux)).",
+        "Most of the time it isn't you typing these commands. It's an agent. Orca ships a few \"skills\", short instruction files that an agent installs so it knows when to use Orca and how. They're kept short on purpose and only tell the agent to ask the running CLI for the full guide. The docs explain why: ==the command details live in the program, so they can't drift from the app's version== ([Skills registry & MCP](https://orca.dev/docs/cli/skills#hybrid-stubs-vs-the-live-guide)). When an app update brings a newer skill, Orca tells you, and updating only touches its own copies that you haven't changed ([Skills registry & MCP](https://orca.dev/docs/cli/skills#keep-skills-up-to-date)). [Orchestration](/en/wiki/orchestration/) is built on these commands. Keep in mind that an agent with the skill can create workspaces, open terminals and launch other agents by itself, so it reaches further than before. Whether it acts without asking is still up to [permission mode](/en/wiki/permission-mode/)."
       ],
       "myths": [
-        "TBD: write"
+        "\"The CLI is for people who write scripts. It has nothing to do with me.\" You may never type a single command. The official overview starts with how to install the matching skill for an agent, so that the agent calls these commands ([Orca CLI overview](https://orca.dev/docs/cli/overview)). Automations and orchestration run on it too. Knowing it exists is enough.",
+        "\"On Linux, if my computer has an `orca` command, the Orca CLI is installed.\" Not necessarily. The docs warn that on a GNOME desktop a check for `orca` succeeds, but what it finds is the screen reader, not Orca. In your own terminal, check with `orca-ide` ([Orca CLI reference](https://orca.dev/docs/cli/reference#verify-the-runtime))."
       ]
     }
   }

@@ -1,8 +1,53 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: drag-files
-tldr: TBD
+step: 3
+time: Five minutes
+for: You have photos, screenshots or other files and want an agent to work from them
+tldr: Drag files into the workspace's file tree, then onto the agent's terminal or chat. The agent gets the file's path and reads it itself.
+description: Giving photos, screenshots and files to an agent in Orca. Dropping on the file tree copies into the workspace, dropping on a terminal pastes the path at the prompt, dropping on the Chat UI attaches to your message; what the small image chips at the top of a pane are after you paste a screenshot; how to confirm it worked; and common questions.
 ---
 import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+A parent wants to add Grandma's handwritten recipes to the family recipe folder. He has taken three photos of the notebook and they're sitting on the desktop, but he doesn't know how to "give" a photo to an agent (an AI that edits files itself, like Claude Code or Codex). When he chats with an AI he clicks a paperclip to upload. Here there's a <Term k="终端" />, and no paperclip in sight. After this page you can drag photos, screenshots and other files to an agent and have it work from them.
+
+<mark>What you drag over isn't the file itself, it's the path: you tell the agent where the file is, and it opens it to look.</mark>
+
+## When you'd run into this
+
+You want the agent to work from something, and that something is a file: a photo of handwritten notes, a screenshot of an error, a spreadsheet someone sent you. Retelling it in words is slow and things get lost, so hand over the original.
+
+## How to do it
+
+First get the files into the <Term k="工作区" />, so the agent can always find them later. Drag the three photos from your desktop (Finder on macOS, File Explorer on Windows) onto the file tree in **Explorer** in the right sidebar. The docs describe this as copying them in. Click a copied photo and it opens in Orca's own image viewer, so you can check you dragged the right ones.
+
+Then hand them to the agent. Whether it's running in a terminal or in the <Term k="聊天界面" />, the drag is much the same and the result differs slightly:
+
+- <strong>In a terminal</strong>: drop the files on the agent's terminal and Orca pastes their paths where you type. Add what you want to say and press Enter.
+- <strong>In the Chat UI</strong>: drop the files on the chat and they're attached to the message you're about to send. There's also an **Attach file** button next to the input box. By the app's own description, files are added to your message as paths the agent can read.
+
+<Copy id="h-drag-ask" title="With the paths pasted, you could go on like this" code={`Working from these three photos, type the recipes into this folder, one file per dish, in the same format as the ones already here. Don't guess at words you can't read. Mark them "unreadable" and tell me at the end which photo and which line.`} />
+
+A screenshot doesn't need saving as a file first. Copy one and paste it straight into the terminal. The docs say local images you paste or drop show up at the top of that pane, where hovering shows a thumbnail and the path, clicking opens the image in Orca, and each pane keeps its four most recent. See the official [Terminal](https://orca.dev/docs/terminal#pasted-and-dropped-images) and [File explorer & external drag-drop](https://orca.dev/docs/editing/file-explorer#external-drag-drop).
+
+One thing to watch: when you hand over a screenshot or photo, the agent can see every word on it. If the image shows a password, a key or someone's private details, crop that out first.
+
+## How to confirm it worked
+
+After a drop on the terminal, a path ending in the file's name should appear where you type, and small image chips should show at the top of the pane. After a drop on the chat, the message should carry the attachments. When the agent finishes, open the [diff](/en/guide/4-review/). The new recipe files are listed there, and you can read them against the photos to see whether it copied anything wrong.
+
+## Stuck?
+
+<Q q="After dropping, all I got was a line of text, no picture.">
+<p>That's right. Dropping on a terminal pastes the file's path, not the image itself. The agent follows the path and reads the file.</p>
+</Q>
+<Q q="The workspace is on another computer (SSH). Can the agent read a file I drop?">
+<p>Yes. The docs explain that in this case Orca uploads the file to that computer before completing the drop, so the agent sees a real path on that machine's disk.</p>
+</Q>
+<Q q="I don't want the row of image chips at the top of the pane.">
+<p>Turn off <strong>Pasted and dropped image previews</strong> under <strong>Settings ▸ Terminal</strong>.</p>
+</Q>
+
+Files go into the file tree, paths go to the agent, and it does the reading. For how the terminal and the Chat UI differ, see [step 3 of the full guide](/en/guide/3-chat-terminal/).

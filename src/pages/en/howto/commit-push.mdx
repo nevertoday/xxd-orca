@@ -1,8 +1,55 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: commit-push
-tldr: TBD
+step: 4
+time: Ten minutes
+for: The work is ready for a client or teammate to see, so it has to be saved as a version and uploaded
+tldr: In Source Control you stage, commit and push in turn, then open a PR that puts the changes you reviewed in front of the other person.
+description: Handing over reviewed changes from inside Orca. What staging, committing, pushing and opening a PR each mean and where the buttons are; why pushing needs a remote repository and a PR needs the GitHub CLI installed and signed in; how to confirm it worked; and what to do when a commit fails, a push is rejected or GitHub can't be reached.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+A freelancer has finished updating a client's pricing page. The three plan descriptions are rewritten, the footer has the new contact details, and she has read the changes line by line. The client asked for one thing: no zip files, upload it to our repository on GitHub and I'll look before it goes in. But right now the changes only exist in a <Term k="工作区" /> on her computer. After this page you can save reviewed changes as a version, upload them and open a request for the other person to look at, all inside Orca and without typing a Git command.
+
+<mark>Each of the four steps goes a little further: staging chooses, committing saves, pushing uploads, and a PR asks someone to look.</mark>
+
+## Two things to have in place
+
+A push needs somewhere to go. The project has to have a remote repository on a site like GitHub, and Orca pushes to the one named `origin`. If the project was downloaded from the repository address the client gave you, that's already taken care of.
+
+A PR also needs Orca to reach that site. The docs say Orca talks to GitHub through the GitHub CLI on your computer (a command-line tool called `gh`), so it has to be installed and signed in to your account. You can see the connection under **Settings ▸ Integrations**, which is also where GitLab, Bitbucket and the others are connected. This site doesn't walk through installing or signing in. Follow the official [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider) and [Troubleshooting GitHub errors](https://orca.dev/docs/github-errors).
+
+## How to do it
+
+Select the workspace and open **Source Control** in the right sidebar. All four steps happen in this one panel.
+
+1. <Term k="暂存" /> means picking the files you want to keep this time. Under **Changes**, click **Stage** next to a file, or **Stage All** at the bottom if you want everything.
+2. A <Term k="提交" /> saves what you picked as one version with a short message. Write a line about what changed, or click **Generate commit message with AI** next to the box if you'd rather not, then click **Commit**.
+3. A <Term k="推送" /> uploads your local commits to the remote repository, which is when the other person can see them. Click **Push**. The first time this <Term k="分支" /> (a parallel line of the project's history, one per workspace) is uploaded, the button says **Publish Branch**.
+4. A <Term k="PR" /> is a request on GitHub to merge this branch's changes into the main line. Click **Create PR**, confirm the branch it merges into, the title, the description and whether it's a draft, then submit.
+
+The main button at the bottom changes with the state. The docs describe it as keeping the next useful action one click away, so when you're not sure which step you're on, read what it says. See the official [Commit & push from Orca](https://orca.dev/docs/review/commit-push).
+
+<Callout type="warn">
+Look over the files once more before you push. A commit stays on your own computer, but once you push, everyone who can see that repository can see it. Passwords, keys and a client's private details shouldn't be in there.
+</Callout>
+
+## How to confirm it worked
+
+Once the PR exists, the workspace in the sidebar carries its linked PR and status, and the docs say you can tell from there whether it's still open, merged or closed. The row at the top of **Source Control** that shows the branch also has a link that opens the PR's page in your browser. Open it and send that address to the client. The red and green changes she wants to see are all on that page.
+
+## Stuck?
+
+<Q q="It says the GitHub CLI is not installed, or not authenticated.">
+<p>That's the second thing from the top of this page. If it's missing, the docs say to install <code>gh</code>, then fully quit Orca and open it again. If it's installed but not signed in, run <code>gh auth status</code> in a terminal to see where things stand, then <code>gh auth login</code>. The details are in the official <a href="https://orca.dev/docs/github-errors">Troubleshooting GitHub errors</a>.</p>
+</Q>
+<Q q="The push was rejected because the remote has newer content.">
+<p>Most likely the other person, or you on another computer, uploaded something to this branch. The docs state that Orca won't silently force its way over the remote when the branch is behind. The main button at the bottom turns into <strong>Pull</strong> or <strong>Sync</strong>. Bring the other side's work down first, then push.</p>
+</Q>
+<Q q="I clicked Commit and it failed.">
+<p>Some projects run checks automatically before a commit and refuse it if they don't pass. Orca shows the output of the check right there. You can fix it yourself, or click <strong>Fix with AI</strong> in the failure details to hand it to an agent (an AI that edits files itself). The docs note that the agent is only asked to repair, not to get around the checks, commit or push for you.</p>
+</Q>
+
+You don't have to go all four steps every time. If you only want a version for yourself, a commit is enough. How to read the changes properly before handing them over is in [step 4 of the full guide](/en/guide/4-review/).

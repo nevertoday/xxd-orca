@@ -15,29 +15,31 @@ export const FIG_UI = {
 export const LESSON_FIGS = ["l1-chain", "l2-collide", "l2-status", "l3-review"];
 
 export const FIGS = {
-  // 第 1 课：从项目到看见结果，一共几样东西
+  // 第 1 课：你说、它做、你看，最后存一版
   "l1-chain": {
     type: "flow",
-    base: { icons: ["FolderOpen", "Copy", "Bot", "MessageSquare", "Eye"] },
+    base: { icons: ["FolderOpen", "Bot", "MessageSquare", "Eye", "Check"] },
     zh: {
       steps: [
-        { t: "项目", d: "你的那个文件夹" },
-        { t: "工作区", d: "给这件事的一份副本" },
+        { t: "项目", d: "新建一个练习用的文件夹" },
         { t: "智能体", d: "你自己装好的那个 AI" },
         { t: "一句话", d: "告诉它做什么" },
-        { t: "结果", d: "打开看一眼" },
+        { t: "看结果", d: "就在旁边打开" },
+        { t: "存一版", d: "满意了，提交一次" },
       ],
-      cap: "这一课要认识的就这五样，从左到右走一遍",
+      loop: "哪里不顺眼，再说一句，它再改",
+      cap: "这一课从左到右走一遍：你说，它做，你看",
     },
     en: {
       steps: [
-        { t: "Project", d: "your folder" },
-        { t: "Workspace", d: "a copy for this one task" },
+        { t: "Project", d: "a new folder to practice in" },
         { t: "Agent", d: "the AI you installed" },
         { t: "One sentence", d: "tell it what to do" },
-        { t: "Result", d: "open it and look" },
+        { t: "Look", d: "open the result right beside it" },
+        { t: "Save a version", d: "happy with it, commit once" },
       ],
-      cap: "Five things to meet in this lesson, left to right",
+      loop: "Not quite right? Say one more sentence and it revises",
+      cap: "This lesson, left to right: you say, it does, you look",
     },
   },
   // 第 2 课：两个智能体挤一个文件夹，和各有一个工作区
@@ -145,6 +147,52 @@ export const FIGS = {
         { t: "A cloud machine per workspace", d: "One per workspace, on your own cloud account" },
       ],
       cap: "Going down, further from your laptop and less bothered when you close the lid",
+    },
+  },
+  // 第 0 步：哪样东西是谁的
+  "g0-whose": {
+    type: "stack",
+    base: { icons: ["User", "Bot", "Copy", "Laptop"], hi: 2 },
+    zh: {
+      layers: [
+        { t: "你", d: "说要做什么，最后决定收不收" },
+        { t: "智能体", d: "你自己装好、登录好的，订阅也是你的" },
+        { t: "Orca", d: "给每件事一份副本，替你启动智能体、盯着状态、摆出改动" },
+        { t: "你的电脑", d: "默认一切都在这台机器上跑" },
+      ],
+      cap: "四层里只有中间这一层是 Orca：它不出智能体，也不出机器",
+    },
+    en: {
+      layers: [
+        { t: "You", d: "Say what to do, and decide what to keep" },
+        { t: "The agent", d: "Installed and signed in by you, on your subscription" },
+        { t: "Orca", d: "Gives each task a copy, starts your agent, watches its status and lays out the changes" },
+        { t: "Your computer", d: "By default everything runs on this machine" },
+      ],
+      cap: "Only one of the four layers is Orca. It supplies neither the agent nor the machine",
+    },
+  },
+  // 第 4 步：提交、推送、PR，各走到哪一步谁看得见
+  "g4-ladder": {
+    type: "ladder",
+    base: { icons: ["Check", "Cloud", "Users"] },
+    zh: {
+      high: "只在你这台电脑上", low: "别人也看得到",
+      rungs: [
+        { t: "提交", d: "存成一个版本，还在你的电脑里" },
+        { t: "推送", d: "传到网上的仓库，换台电脑也拿得到" },
+        { t: "开 PR", d: "请别人看一看，同意了再合进主线" },
+      ],
+      cap: "三步是分开的：提交了不等于别人已经看到",
+    },
+    en: {
+      high: "Only on your computer", low: "Others can see it",
+      rungs: [
+        { t: "Commit", d: "Saved as a version, still on your computer" },
+        { t: "Push", d: "Uploaded to the online repository, reachable from any computer" },
+        { t: "Open a PR", d: "Ask others to look, and merge into the main line once they agree" },
+      ],
+      cap: "Three separate steps: committing doesn't mean anyone else has seen it",
     },
   },
 };

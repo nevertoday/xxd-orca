@@ -1,8 +1,58 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: resume-session
-tldr: TBD
+step: 6
+time: 5 minutes
+for: What you settled with an agent yesterday is nowhere to be found when you open your computer today
+tldr: Find yesterday's conversation in the session history in the right sidebar, click once, and carry on with an agent that still remembers where you were.
+description: What comes back by itself when Orca reopens and what doesn't; finding a past conversation in Agent Session History by scope and keyword; Resume in New Tab; continuing a terminal conversation in the Chat UI or the other way round; what to do when it's missing or the button won't click.
 ---
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
 
-{/* TBD: write this page */}
+After this page you can bring back the conversation you left half-finished with an <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex) and keep going, without explaining the whole background again.
+
+Someone is writing a small book about the old street she grew up on. Last night she and an agent went back and forth for over an hour and settled the order of nine chapters: which one opens with the shops, which one is kept for the people. Overnight the computer installed a system update and restarted. This morning Orca opens with all its tabs, but the agent inside them is gone, and so, it seems, is that conversation.
+
+<mark>The conversation isn't lost: the agent saves every conversation on your computer, Orca lists them under <Term k="会话历史" /> in the right sidebar, and picking the right one puts you back in it.</mark>
+
+## First: what comes back by itself
+
+After an ordinary quit and reopen you don't have to do anything. The official [Session restore](https://orca.dev/docs/model/session-restore) page says agents keep running in the background after a normal quit, and the next launch brings back each <Term k="工作区" />, its tabs, its splits and the text that scrolled past in the terminals, right down to the tab you were looking at.
+
+What breaks the chain is the whole machine stopping: a restart, a system update, a power cut. The layout and the last terminal text still return, but the agent program itself is gone. That's what happened to our writer, and it's when you go to the session history to fetch the conversation back.
+
+## Find the conversation and pick it up
+
+1. Open the right sidebar and switch to **Agents**. The panel's title is **Agent Session History**.
+2. Look at the scope at the top: **Workspace** lists only conversations from the current workspace, **Project** covers the whole <Term k="项目" />, and **All** shows every conversation found on this computer. Start with **Workspace** and widen it if you come up empty.
+3. Type a few words you remember into the search box. The docs say it matches the title, the folder, the <Term k="分支" />, the model and snippets of the conversation, so something like "chapter three" or "shops" will do.
+4. Click the row to open it. You'll see the first thing you said in that conversation and the latest few turns, enough to be sure it's the one.
+5. Click **Resume in New Tab**. Orca opens a new terminal in the folder you were in and starts the agent with its own "continue from last time" command.
+
+The docs call this button Resume. In the current app the name is longer, so go by your screen. The docs also mention that you can drag the row straight into the workspace.
+
+If you'd rather continue in the other kind of view, the row's menu has **Resume in New Chat** and **Resume in New Terminal**: the first brings a terminal conversation into the <Term k="聊天界面" />, the second goes the other way. Both open a new tab with a copy of the conversation and leave the original untouched. The docs note that they depend on the agent and on the saved conversation, so not every row has them. See [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+## Check that it worked
+
+In the new tab, once the agent is up, the earlier conversation is visible. If you want to be sure, ask:
+
+<Copy id="resume-check" code="Let's pick up from yesterday. Don't touch any files yet. Show me the chapter order we agreed on so I can confirm it before we write more." />
+
+If it can answer, you're back in. There's no switch to turn on for this panel: the docs say it reads the conversation records each agent already keeps on your computer. See [Agent session history](https://orca.dev/docs/agents/session-history).
+
+## Stuck?
+
+<Q q="Yesterday's conversation isn't in the list.">
+<p>Change the scope from <strong>Workspace</strong> to <strong>All</strong> and search again. Still nothing? Open the view options next to the search box and check whether that agent is switched off there, or whether <strong>Hide empty sessions</strong> is hiding it. You can also click <strong>Refresh Session History</strong> at the top of the panel to make Orca scan again.</p>
+</Q>
+<Q q="The resume button can't be clicked.">
+<p>Check whether the current workspace runs on another machine. The docs say a remote workspace can browse local history, but resuming only works from a local workspace, and the panel tells you so. Switch to a local workspace and click again.</p>
+</Q>
+<Q q="Orca tells me to stop the original agent first.">
+<p>A running terminal agent still holds that conversation. According to the docs, Orca then asks you to stop or exit it before you continue from the session history. It won't close that terminal for you by force.</p>
+</Q>
+
+Getting a conversation back is the session history's job, and an ordinary quit and reopen needs nothing from you. For keeping an agent going while you're away from the desk, see [step 6 of the full guide](/en/guide/6-away/).
