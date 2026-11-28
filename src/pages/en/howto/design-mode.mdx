@@ -5,7 +5,7 @@ step: 5
 time: Five minutes
 for: Something on the page is wrong, you've described it several times, and the agent keeps changing the wrong thing
 tldr: In the built-in browser, use the Annotate tool to click the button, write what should change and send it. The agent gets that button itself.
-description: Handing one element of a page to an agent with the Annotate, grab or draw tool in Orca's built-in browser (the docs call it Design Mode). How to open the page, pick the element, write and send your note; what the docs say gets handed over; how to confirm the fix; and what to do when you can't find the button or the page doesn't change.
+description: Handing one element of a page to an agent with the Annotate, grab or draw tool in Orca's built-in browser (the docs call it Design Mode). How to open the page, pick the element, write and send your note; what gets handed over; how to confirm the fix; and what to do when you can't find the button or the page doesn't change.
 ---
 import Term from "../../../components/Term.astro";
 import Callout from "../../../components/Callout.astro";
@@ -31,10 +31,10 @@ Orca's <Term k="内置浏览器" /> has a tool for exactly this. The official do
 
 <Copy id="h-design-ask" title="With Reserve picked, you could write" code={`This button is too small to hit on a phone. Make it one and a half times as tall, bump the text up one size, keep the color. Don't touch the "Today's bread" button in the middle of the page.`} />
 
-This time she doesn't have to write "top right" at all. According to the docs, when you click an element Orca captures these things: the element's HTML plus a small neighborhood around it, its computed styles (colors, fonts, spacing) and a screenshot cropped to that element. When the page is a development build that carries source mapping, it also captures where the element lives in the source file. See the official [Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat).
+This time she doesn't have to write "top right" at all. The message **Annotate** sends carries more than her sentence: the page's address, which element she clicked (its tag and the text on it) and a selector that finds it on the page. When the page is a development build that carries source mapping, it also says where the element lives in the source file. To add the element's HTML and its computed styles (colors, fonts, spacing), tick **Include page details** in the send menu. The docs describe HTML, styles and a screenshot cropped to the element all going over together. That's the docs' wording, so go by what your screen shows. See the official [Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat).
 
 <Callout type="warn">
-What's captured can include text that's visible on the page. If the order page is already showing customers' names and phone numbers, look at what you're about to send first. With the <strong>Grab</strong> tool, the app itself reminds you to review before attaching.
+What you send includes the text visible on the element, and with <strong>Include page details</strong> ticked, the text next to it as well. If the order page is already showing customers' names and phone numbers, don't click those spots and leave that box unticked.
 </Callout>
 
 ## How to confirm it worked
@@ -50,7 +50,7 @@ When the agent says it's done, go back to the browser tab and reload. "Reserve" 
 <p>Reload first. If nothing changes, right-click the reload button and choose <strong>Hard Reload</strong>, which skips the cache and reads everything again. Then make sure you're looking at the page in the workspace the agent worked in. Every workspace is its own separate copy.</p>
 </Q>
 <Q q="I only want this element's details, to paste somewhere else.">
-<p>Switch to the <strong>Grab</strong> tool. After you click an element you can copy its context, or choose <strong>Attach to AI</strong>. To circle things and draw arrows on a screenshot, use <strong>Draw</strong>.</p>
+<p>Switch to the <strong>Grab</strong> tool. After you click an element, click <strong>Copy</strong> in the tool strip to copy its context as text, or <strong>Screenshot</strong> to copy a picture of it, then paste it where you need it. To mark up a screenshot of the page, use <strong>Draw</strong>.</p>
 </Q>
 
 One click is more accurate than saying it three times. The rest of what the built-in browser can do is in [step 5 of the full guide](/en/guide/5-browser/).

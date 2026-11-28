@@ -8,7 +8,7 @@ import { load, overlay, L10N_LANGS } from "../l10n/load.js";
 
 const zh = {
   site: {
-    brand: "Orca 新手教程", desc: "Orca 的非官方学习站：在一个窗口里让好几个 AI 智能体同时干活，各有各的工作区，互不打架。从装好它、让第一个智能体开工，到看懂它的改动、用手机盯进度，说人话。",
+    brand: "Orca 新手教程", desc: "Orca 的非官方学习站：在一个窗口里让好几个 AI 智能体同时干活，各有各的工作区，互不覆盖。从装好它、让第一个智能体开工，到看懂它的改动、用手机盯进度，说人话。",
     skip: "跳到正文", menu: "打开目录", search: "搜索教程", searchPh: "搜课程、步骤、How-to、名词、问题……", searchEmpty: "没找到，换个词试试", look: "外观", lang: "语言",
     repo: "本教程的 GitHub 仓库", repoMore: "更多：Orca 官方文档和官网", repoDefault: "默认",
     repos: [["本教程", "教程的源码，有问题在这里提"], ["Orca 官方文档", "功能和用法以这里为准"], ["Orca 官网", "下载"]],
@@ -20,7 +20,7 @@ const zh = {
   },
   home: {
     h1: "让好几个 AI 同时替你干活，还不打架",
-    lead: ["Orca 是一个开源的桌面 App。你已经在用的 Claude Code、Codex 这类 AI 智能体，它帮你一次开好几个：每件事有自己的一份项目副本，谁也碰不到谁；谁在忙、谁在等你、谁做完了，一眼看得见；它改了什么，一行一行摆给你看。这个网站讲给刚开始用 AI 改文件的人，也讲给已经在用 Orca、想弄明白的人。", "这是非官方学习站", "，和 Orca 的开发团队没有关系；功能和用法以官方文档为准。"],
+    lead: ["Orca 是一个开源的桌面 App。你已经在用的 Claude Code、Codex 这类 AI 智能体，它帮你一次开好几个：每件事有自己的一份项目副本，各改各的，谁也盖不掉谁；谁在忙、谁在等你、谁做完了，一眼看得见；它改了什么，一行一行摆给你看。这个网站讲给刚开始用 AI 改文件的人，也讲给已经在用 Orca、想弄明白的人。", "这是非官方学习站", "，和 Orca 的开发团队没有关系；功能和用法以官方文档为准。"],
     cta: "新手从第 1 课开始", ctaHowto: "已经在用了？看 How-to",
     ctaNote: "三课做的是同一个小练习：一张你自己的名片网页。第 1 课让一个智能体把它做出来，第 2 课两个智能体同时给它加东西，第 3 课你来验收。不用自己写代码。",
     painH: "你是不是也这样",
@@ -108,7 +108,7 @@ const en = {
   home: {
     h1: "Put several AIs to work at once, without them colliding",
     // lead：前半句、荧光笔那一句、后半句
-    lead: ["Orca is an open-source desktop app. It takes the AI agents you already use, like Claude Code or Codex, and runs several of them at once: every task gets its own copy of the project, so no agent can touch another's files. You can see at a glance who is working, who is waiting for you and who is done, and every change is laid out line by line. This site is for people who have just started letting AI edit files, and for people who already use Orca and want to understand it. ", "This is an unofficial guide", ", not affiliated with the team that builds Orca. For features and how they work, the official docs are the source of truth."],
+    lead: ["Orca is an open-source desktop app. It takes the AI agents you already use, like Claude Code or Codex, and runs several of them at once: every task gets its own copy of the project, so no agent overwrites another's work. You can see at a glance who is working, who is waiting for you and who is done, and every change is laid out line by line. This site is for people who have just started letting AI edit files, and for people who already use Orca and want to understand it. ", "This is an unofficial guide", ", not affiliated with the team that builds Orca. For features and how they work, the official docs are the source of truth."],
     // cta：第 1 课的按钮；ctaHowto：How-to 的按钮
     cta: "New? Start with lesson 1", ctaHowto: "Already using it? The how-tos",
     ctaNote: "All three lessons build one small thing: a personal card page of your own. In lesson 1 one agent makes it, in lesson 2 two agents add to it at the same time, and in lesson 3 you review their work. You won't write any code yourself.",

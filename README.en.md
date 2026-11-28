@@ -16,7 +16,7 @@
 
 You ask an AI to change one thing and it takes ten minutes, so you wait. You open two windows so two AIs can work at once, and they edit the same file and one wipes out the other's changes. It says it's done, but you can't tell which lines it touched.
 
-Those three things are what Orca handles. Each task gets a workspace, a separate copy of the project, so whatever an agent changes there can't touch another workspace. The sidebar shows who is working, who is waiting for you and who is done. Every change is laid out line by line, and you decide what to keep after you've looked.
+Those three things are what Orca handles. Each task gets a workspace, a separate copy of the project, so edits made in one workspace don't show up in another. The sidebar shows who is working, who is waiting for you and who is done. Every change is laid out line by line, and you decide what to keep after you've looked.
 
 Orca isn't a model and doesn't include an AI. It starts the agent you installed and signed in to, on your own subscription.
 

@@ -18,14 +18,14 @@ export const WIKI_C = [
   },
   {
     slug: "mobile", title: "手机 App", group: "不守着它",
-    one: "手机 App 是和电脑上的 Orca 配对的伴侣应用（iOS 和 Android，目前是测试版）：在手机上看智能体的进度、回它一句话，活还是在电脑上干。",
+    one: "手机 App 是和电脑上的 Orca 配对的伴侣应用（iOS 和 Android，目前是测试版）：在手机上看智能体的进度、回它一句话、顺手做点小的收尾，活还是在电脑上干。",
     like: "像带对讲的婴儿监视器。孩子睡在里屋，你在客厅做别的事，瞄一眼屏幕就知道他醒了没有，按住按钮还能隔着墙说一句「妈妈在呢」。孩子并没有搬到你手里，他还在那间屋里；监视器只是让你不用每隔五分钟推门进去看一次。",
     here: [
-      "配对以后，手机上能看到每个工作区里的智能体是在忙、做完了，还是在等你，能读它最近在终端里说了什么、问了什么；它等你的时候，可以回一句「继续」「可以」，也可以打一段字、附一张照片，或者点话筒说。它改了哪些文件也看得到，小的改动能直接在手机上提交，智能体做完时手机会收到和电脑上一样的[通知](/wiki/notifications/)。官方给它的定位很清楚：它有意不做成完整的编辑器，是你那台正开着的电脑的遥控器（[Mobile companion](https://orca.dev/docs/mobile#what-you-can-do-from-mobile)）。iOS 从 App Store 装，Android 从 Google Play 装；用不了 Google Play 的手机，可以从 Orca 的下载页装安装包（[Install Orca Mobile on Android](https://orca.dev/docs/android-apk)）。",
+      "配对以后，手机上能看到每个工作区里的智能体是在忙、做完了，还是在等你，能读它最近在终端里说了什么、问了什么；它等你的时候，可以回一句「继续」「可以」，也可以打一段字、附一张照片，或者点话筒说。它改了哪些文件也看得到，小的改动能直接在手机上暂存、提交，还能往终端里打字、新建工作区、运行你存好的快捷命令；智能体做完时手机会收到和电脑上一样的[通知](/wiki/notifications/)。官方给它的定位很清楚：它有意不做成完整的编辑器，是你那台正开着的电脑的遥控器（[Mobile companion](https://orca.dev/docs/mobile#what-you-can-do-from-mobile)）。iOS 从 App Store 装，Android 从 Google Play 装；用不了 Google Play 的手机，可以从 Orca 的下载页装安装包（[Install Orca Mobile on Android](https://orca.dev/docs/android-apk)）。",
       "配对从电脑这边开始：**设置 ▸ 移动端**，在 **配对手机** 下面点 **生成二维码**，再到手机 App 里选 **配对电脑** 去扫。官方文档写的还是旧流程（从账号菜单里拿配对码），以你屏幕上的为准。连接有两种：**Orca Relay** 要登录 Orca 账户；**局域网** 不用登录，但手机得够得着电脑，比如在同一个网络里，或者通过 Tailscale 连着（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。配对之前有一件事要想清楚，官方写得很直白：==配对好的手机能读工作区里的文件、往终端里输入、指挥智能体==，没有「只读」这一档（[Mobile companion](https://orca.dev/docs/mobile#access-and-trust)）。所以二维码和配对码当密码看待，只给你自己的手机，手机要设锁屏。",
     ],
     myths: [
-      "「有了手机 App，电脑就可以关了。」不行。官方说电脑那边才是准的，手机只是连过去看和回。电脑上的 Orca 一关，直连的手机就断了，重新打开以后手机会自己连回来（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。想让活一直有地方跑，看[在哪台机器上跑](/wiki/ways-to-run/)。",
+      "「有了手机 App，电脑就可以关了。」不行。官方说电脑那边才是准的，你在手机上做的事，都是在那台电脑上发生的。电脑上的 Orca 一关，直连的手机就断了，重新打开以后手机会自己连回来（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。想让活一直有地方跑，看[在哪台机器上跑](/wiki/ways-to-run/)。",
       "「不想让这部手机再连了，在手机上把那台电脑删掉就行。」不算数。官方写明，在手机上删掉保存的电脑，不能代替在电脑这边撤销。要到电脑上 **设置 ▸ 移动端** 的 **配对设备** 里把这部手机移除；而且撤销收不回已经存在手机里的文件和截图（[Mobile companion](https://orca.dev/docs/mobile#revoke-a-phone-or-respond-to-a-lost-device)）。",
     ],
     see: ["notifications", "status", "ways-to-run"],
@@ -36,7 +36,7 @@ export const WIKI_C = [
     one: "休眠是 Orca 把做完了、你又没在看的智能体终端悄悄停掉，把内存让出来；等你回到它的标签页，再用同一段对话接上。App 的界面里它叫「代理睡眠」。",
     like: "像商场里的自动扶梯。没人的时候它慢下来、停住，省着电；有人一脚踏上去，它又转起来，把你送到楼上。你用不着找开关，也不会因为它刚才停过，就被送到别的楼层去。",
     here: [
-      "工作区开得多了，闲着的智能体也会越积越多。每一个都是一个活着的终端，各占着一份内存，官方说休眠就是为这种情况做的（[Agent hibernation](https://orca.dev/docs/agents/hibernation)）。它还在实验阶段，默认是关的。官方文档叫它 Agent hibernation，App 里的名字不一样：到 **设置 ▸ 实验性** 打开 **代理睡眠**，下面的 **睡眠等待时间** 是它闲多久才睡，默认 30 分钟，可以设成 1 分钟到 24 小时（[Agent hibernation](https://orca.dev/docs/agents/hibernation#tuning-the-idle-window)）。Orca 挑谁去睡很小心，要好几条同时成立：它做完了上一轮、不在等你回话；它的标签页不在屏幕上；做完以后你没再往里面打过字；手机上没人正在操作它；它是一种能接着原来对话恢复的智能体，比如 Claude、Codex。官方的原话是，==一个终端只要有一条不满足，就照常开着==（[Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)）。",
+      "工作区开得多了，闲着的智能体也会越积越多。每一个都是一个活着的终端，各占着一份内存，官方说休眠就是为这种情况做的（[Agent hibernation](https://orca.dev/docs/agents/hibernation)）。它还在实验阶段，默认是关的。官方文档叫它 Agent hibernation，App 里的名字不一样：到 **设置 ▸ 实验性** 打开 **代理睡眠**，下面的 **睡眠等待时间** 是它闲多久才睡，默认 30 分钟，可以设成 1 分钟到 24 小时（[Agent hibernation](https://orca.dev/docs/agents/hibernation#tuning-the-idle-window)）。Orca 挑谁去睡很小心，官方列的条件要全部成立，其中有：它做完了上一轮、不在等你回话；它的标签页不在屏幕上；做完以后你没再往里面打过字；手机上没人正在操作它；它是一种能接着原来对话恢复的智能体，比如 Claude、Codex。官方的原话是，==一个终端只要有一条不满足，就照常开着==（[Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)）。",
       "醒过来不用你做什么。切回那个标签页，Orca 就用和[会话历史](/wiki/session-history/)里恢复时一样的办法，把智能体重新启动起来，对话、所在的文件夹都接着上次的来（[Agent hibernation](https://orca.dev/docs/agents/hibernation#resuming)）。除了让 Orca 自己判断，你也可以在侧边栏里手动让一整个工作区 **休眠**，这是把那个工作区整个停下，不是一个个终端地挑。还有一条限制：只有能恢复对话的那几种智能体会被休眠，Cursor CLI、Copilot 这些不在其中，会一直开着（[Agent hibernation](https://orca.dev/docs/agents/hibernation#limitations)）。",
     ],
     myths: [
@@ -102,11 +102,11 @@ export const WIKI_C = [
   },
   {
     slug: "bot", title: "Bot", group: "再往深走",
-    one: "Bot 是一个有名字、有记忆、有固定差事的智能体：它住在某一台电脑的一个文件夹里，用你在那台电脑上登录好的 Claude Code 或 Codex 干活，你在 Orca 里、在 Slack 这类地方、或者靠时间表都叫得动它。",
+    one: "Bot 是一个有名字、有记忆、有固定差事的智能体：它住在某一台电脑的一个文件夹里，用你在那台电脑上登录好的 Claude Code、Codex 或别的受支持的智能体干活，你在 Orca 里、在 Slack 这类地方、或者靠时间表都叫得动它。",
     like: "像小店里请的一位店员。他有名字，记得老主顾的习惯，电话打到店里他就接，办完了回个话，拿不准的留着等你定。可他用的是你的收银台、盖的是你的店章，谁有资格给他派活得由你定；而且店门开着他才在，店一关，打来的电话只能先记在留言本上。",
     here: [
       "官方的介绍是：每个 Bot 有一个名字、一份职责、一份记忆和它的[自动化](/wiki/automation/)，住在一台电脑的一个文件夹里。它从自己的聊天、Slack、Linear、GitHub 或时间表接活，在你的电脑上干，在你问它的地方回话，需要你拿主意的时候，就在 Orca 里等你（[Bots quickstart](https://orca.dev/docs/bots)）。建一个，是在侧边栏的 **Bots** 一栏点 **+**，选 **新建 bot**。要改代码的活，它会交给一个开在新[工作区](/wiki/workspace/)里的智能体去做，改动以分支和 [PR](/wiki/pull-request/) 的样子回来，不碰你手上的那份文件。官方备了 24 个模板，多数是先汇报看到了什么，动手之前先问你（[Bot use cases](https://orca.dev/docs/bots/use-cases)）。想让它从 Slack、GitHub、Linear 接活，要给它加连接器，这几样都经过 Orca 的云端转接，所以要先登录 Orca 账户（[Bot connectors](https://orca.dev/docs/bots/connectors)）。",
-      "它是这个站讲到的东西里够得最远的一样，官方专门写了一页安全说明，开头第一句就是：==Bot 替你办事，用的是你的权限==（[Bot security](https://orca.dev/docs/bots/security)）。这句话落到实处有四条。第一，在它那台电脑上，它碰得到你的文件、命令和账户；接了 GitHub，它是以你的身份评论和推送。第二，除非你改过聊天的权限设置，Bot 的新对话默认是 **完全访问**，不停下来问就跑命令、改文件；要让别人也叫得动它，或者让它读外面来的邮件、消息之前，官方建议先在它的设置里改成 **请求批准**。第三，默认只有你叫得动它，**谁可以提问** 里是 **仅你**；加进去的人用的是你的权限、你的电脑，官方的原话是只加那些你放心让他坐到你键盘前的人。第四，它那台电脑得醒着、连着网，它才干活。",
+      "它是这个站讲到的东西里够得最远的一样，官方专门写了一页安全说明，开头第一句就是：==Bot 替你办事，用的是你的权限==（[Bot security](https://orca.dev/docs/bots/security)）。这句话落到实处有四条。第一，在它那台电脑上，它碰得到你的文件、命令和账户；接了 GitHub，它是以你的身份评论和推送。第二，除非你改过聊天的权限设置，Bot 的新对话默认是 **完全访问**，不停下来问就跑命令、改文件；要让别人也叫得动它，或者让它读外面来的邮件、消息之前，官方建议先在它的设置里改成 **请求批准**。有的智能体没有这一档，它们的 Bot 只能是完全访问，官方的办法是换一个有的，比如 Claude Code 或 Codex。第三，默认只有你叫得动它，**谁可以提问** 里是 **仅你**；加进去的人用的是你的权限、你的电脑，官方的原话是只加那些你放心让他坐到你键盘前的人。第四，它那台电脑得醒着、连着网，它才干活。",
     ],
     myths: [
       "「Bot 跑在 Orca 的云上，我合上电脑它也在干活。」不是。Bot 在它住的那台电脑上干活，那台电脑醒着、连着网才行；从 Slack、GitHub、Linear 来的请求最多替你留一天，等电脑回来再办。**防止电脑休眠** 这个设置能让电脑不因为闲置而睡过去，可是 Mac 合上盖子照样会睡。官方的建议是，想让它随叫随到，就把它放在一台和 Orca 配对好、一直开着的服务器上（[Bots quickstart](https://orca.dev/docs/bots)）。",
@@ -120,7 +120,7 @@ export const WIKI_C = [
     one: "编排是让一个智能体当协调人：把一件大事拆成几个任务，派给几个各干各的智能体，再收它们的完成报告、回答它们的问题。",
     like: "像一家人准备一顿大餐，有一个人拿着清单分工：你洗菜，他炖汤，汤好了才能下面条，所以面条排在后头。谁做完了过来说一声，拿不准放多少盐的，先来问拿清单的人，不要各自去敲客人的门。拿清单的人自己不一定下厨，他管的是每件事有人做、做完了有人知道。",
     here: [
-      "官方把编排叫作 Orca 里有章法的多智能体那一层，里面有几样东西（[Orchestration](https://orca.dev/docs/cli/orchestration#core-model)）。先有一个 Run，可以理解成这一摊事的名册，加上协调人的收件箱。大事拆成一个个任务，每个任务有自己的说明、依赖和状态，等着的、派出去了的、完成的、失败的、卡住的，都记着。任务派给一个受协调人照看的智能体，它可以就在当前的[工作区](/wiki/workspace/)里干，也可以在新开的一个工作区里干。做完了，它向协调人报告一次，成功还是没做成都要说；有问题，它问的是协调人，不是在自己的终端里弹个提示等人路过。协调人还能设一道「决定关卡」，一个任务要等某个问题有了答案才往下走。这些都是靠 [Orca CLI](/wiki/orca-cli/) 的命令做的，命令由智能体去敲，你要做的是跟协调人把事情说清楚。",
+      "官方把编排叫作 Orca 里有章法的多智能体那一层，里面有几样东西（[Orchestration](https://orca.dev/docs/cli/orchestration#core-model)）。先有一个 Run，可以理解成这一摊事的名册，加上协调人的收件箱。大事拆成一个个任务，每个任务有自己的说明、依赖和状态，等着的、可以派了的、派出去了的、完成的、失败的、卡住的，都记着。任务派给一个受协调人照看的智能体，它可以就在当前的[工作区](/wiki/workspace/)里干，也可以在新开的一个工作区里干。做完了，它向协调人报告一次，成功还是没做成都要说；有问题，它问的是协调人，不是在自己的终端里弹个提示等人路过。协调人还能设一道「决定关卡」，一个任务要等某个问题有了答案才往下走。这些都是靠 [Orca CLI](/wiki/orca-cli/) 的命令做的，命令由智能体去敲，你要做的是跟协调人把事情说清楚。",
       "什么时候才用得上？官方给了三个条件：==需要分清谁负责哪一件、追踪每件做没做完，或者几件事之间有先后依赖==（[Orchestration](https://orca.dev/docs/cli/orchestration)）。只是想让同一件事由三个智能体各做一遍，挑最好的，那是开三个工作区的事，用不着编排（[Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents)）。编排目前是实验功能，要先在 **设置 ▸ 实验性** 里打开。它也不是派出去就不用管：被派去的智能体停在一个要批准的提示上时，官方写的是只有人能点允许，协调人能做的是先忙别的，或者带着理由拒绝，让它换条路走（[Orchestration](https://orca.dev/docs/cli/orchestration#preferred-supervised-loop)）。Orca 默认让智能体不问就动手，一次派出去好几个的时候，这件事更要先想清楚，见[权限模式](/wiki/permission-mode/)。",
     ],
     myths: [

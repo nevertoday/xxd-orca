@@ -126,7 +126,7 @@ export const wikiHref = (slug, lang = "zh") => href(`/wiki/${slug}/`, lang);
 // 依据 Orca 官方文档（orca.dev/docs），出处跟着各自的 Wiki 条目走。tip 一句话说清楚，像朋友顺口解释。
 // 键是本站正文里用的中文说法；Orca 中文界面上的字不一样时，以 App 的中文界面为准写进正文的加粗里（见 docs/MAINTAINING.md「界面名字」）。
 export const GLOSSARY = {
-  工作区: { tip: "给一件事单独准备的一份项目副本：自己的文件夹、自己的分支。智能体在里面怎么改，都碰不到别的工作区。", wiki: "workspace", en: { label: "workspace", tip: "A separate copy of your project for one task, with its own folder and branch. Whatever an agent changes there can't touch another workspace." } },
+  工作区: { tip: "给一件事单独准备的一份项目副本：自己的文件夹、自己的分支。在这里改的东西，不会出现在别的工作区里。", wiki: "workspace", en: { label: "workspace", tip: "A separate copy of your project for one task, with its own folder and branch. Edits made in one workspace don't show up in another." } },
   智能体: { tip: "Claude Code、Codex 这类能自己读文件、改文件、跑命令的 AI 帮手。Orca 不自带，用的是你自己装好、登录好的那个。", wiki: "agent", en: { label: "agent", tip: "An AI helper like Claude Code or Codex that reads files, edits them and runs commands on its own. Orca doesn't include one; it runs the one you installed and signed in to." } },
   项目: { tip: "你加进 Orca 的那个文件夹，通常是一个 Git 仓库。工作区都是从它分出来的。", wiki: "project", en: { label: "project", tip: "The folder you add to Orca, usually a Git repository. Every workspace branches off it." } },
   Git: { tip: "给文件夹记历史的工具：每次提交存一个版本，随时能回到以前。Orca 的工作区就建在它上面。", wiki: "git", en: { label: "Git", tip: "A tool that keeps a folder's history: each commit saves a version you can go back to. Orca's workspaces are built on it." } },

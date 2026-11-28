@@ -3,15 +3,15 @@ export const WIKI_A = [
   // ---------- 基本概念 ----------
   {
     slug: "workspace", title: "工作区", group: "基本概念",
-    one: "工作区是给一件事单独准备的一份项目副本：自己的文件夹、自己的分支、自己的智能体终端，在里面怎么改，都碰不到别的工作区。",
+    one: "工作区是给一件事单独准备的一份项目副本：自己的文件夹、自己的分支、自己的智能体终端，在一个工作区里改的东西，不会出现在别的工作区里。",
     like: "像老师把同一份讲义复印了三份，发给三个同学各自写批注。谁也写不到别人那张纸上，原件还好好地收在抽屉里；最后挑写得最好的那份留下，另外两份扔掉也不心疼。工作区就是这样一份复印件，只是在上面写字的是智能体。",
     here: [
-      "官方文档里它叫 worktree，因为背后用的是 Git 的 worktree。平常让 AI 改文件，大家挤在同一个文件夹里，一个还没改完，另一个就没法开工。Orca 的做法是每件事都在磁盘上另放一份项目副本，每份有自己的[分支](/wiki/git/)、自己的文件和自己的智能体终端，官方说==正因为这样，几个智能体同时干活才不会踩到彼此的文件==（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）。新建一个的时候，起个名字（不填的话 Orca 会用一种海洋生物给它起名），再选好从哪里分出来，也就是[基准分支](/wiki/base-ref/)。对话框一提交就关了，副本在后台准备，侧边栏上看得到进度（[Your first 3-agent session](https://orca.dev/docs/first-session)）。",
+      "官方文档里它叫 worktree，因为背后用的是 Git 的 worktree。平常让 AI 改文件，大家挤在同一个文件夹里，一个还没改完，另一个就没法开工。Orca 的做法是每件事都在磁盘上另放一份项目副本，每份有自己的[分支](/wiki/git/)、自己的文件和自己的智能体终端，官方说==正因为这样，几个智能体同时干活才不会踩到彼此的文件==（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）。新建一个的时候，起个名字（不填的话 Orca 会用一种海洋生物给它起名），再选好从哪里分出来，通常就是[基准分支](/wiki/base-ref/)（[Your first 3-agent session](https://orca.dev/docs/first-session)）。对话框一提交就关了，副本在后台准备，侧边栏上看得到进度（[Worktrees](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)）。",
       "一个工作区从头到尾大致是这样走的：建出来，让智能体在里面干活，看它的[改动对比](/wiki/diff/)，满意了提交、推送，最后删掉。有一件事新手常被绊到：新工作区是一份干净的副本，依赖、缓存、`.env` 这类不进 Git 的东西不在里面，要靠[共享路径](/wiki/shared-paths/)带过去。这些都写在官方的 [Worktrees](https://orca.dev/docs/model/worktrees) 一页里。",
     ],
     myths: [
       "「智能体关在自己的工作区里，出不去，所以很安全。」不是这样。工作区隔开的是文件的改动，官方的原话是它是一份隔离的副本，不是安全沙箱，智能体仍然碰得到它那个进程能碰到的文件和网络（[Supported agents](https://orca.dev/docs/agents/supported)）。要不要让它先问你再动手，看[权限模式](/wiki/permission-mode/)。",
-      "「删掉工作区，只是把它从侧边栏拿掉。」不止。删除会连那个文件夹和它的分支一起删，删之前会让你确认；Git 觉得分支上可能还有没合并的提交时，Orca 会留着分支让你再看一眼（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）。想留下的改动，先提交。",
+      "「删掉工作区，只是把它从侧边栏拿掉。」不止。删除会连那个文件夹、里面还没提交的改动和它的分支一起删，删之前会让你确认；Git 觉得分支上可能还有没合并的提交时，Orca 可以留着分支让你再看一眼（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）。没提交的改动会跟着文件夹一起没掉，想留下的，先提交、推送。",
     ],
     see: ["project", "base-ref", "shared-paths"],
     step: 1, howto: "race-agents",
@@ -104,7 +104,7 @@ export const WIKI_A = [
     list: [
       ["转圈", "在忙，正在干活"],
       ["琥珀色问号", "在等你：要你批准，或者有问题问你"],
-      ["绿色对勾，或者侧边栏上的绿点", "做完了，停下来了"],
+      ["绿色对勾，或者侧边栏上的绿点", "做完了。侧边栏上的绿点也可能是会话还开着、只是暂时没动静"],
       ["红点", "卡住了、被打断了，或者失败了"],
       ["灰点", "闲着"],
       ["什么都没有", "普通终端，里面不是 Orca 认识的智能体"],
@@ -122,7 +122,7 @@ export const WIKI_A = [
     one: "同一个智能体有两种看法：聊天界面只给你看对话，终端把它打印的每一行都原样给你；两种都是正式支持的，可以按智能体分别选。",
     like: "像一家餐馆里的两种座位。坐大堂，菜做好了端上来，你只管吃；坐开放式厨房前的吧台，师傅切菜、颠锅、擦灶台，每个动作都在你眼前。菜是同一个厨房做的，区别只在你想看到多少。",
     here: [
-      "聊天界面长得像聊天软件：上面是对话记录，下面是输入框，旁边有几样智能体的开关。终端就是智能体本来的样子，Orca 的终端和 VS Code 用的是同一种（[Terminal](https://orca.dev/docs/terminal)）。官方是这样分的：聊天界面给你看对话，包括消息、它用了哪些工具、图片和文件链接；终端给你看它打印的一切，连每一行状态都在。聊天界面人人可用，可是新装的 Orca 默认用终端。想换，到 **设置 ▸ 代理**，**已安装** 列表里支持聊天的智能体，那一行有 **聊天** 和 **CLI** 两个选项，选 **CLI** 就是以后都开在终端里（[Chat UI](https://orca.dev/docs/agents/native-chat#choose-chat-or-terminal)）。",
+      "聊天界面长得像聊天软件：上面是对话记录，下面是输入框，还有几样智能体的控制项。终端就是智能体本来的样子，Orca 的终端和 VS Code 用的是同一种（[Terminal](https://orca.dev/docs/terminal)）。官方是这样分的：聊天界面给你看对话，包括消息、它用了哪些工具、图片和文件链接；终端给你看它打印的一切，连每一行状态都在。聊天界面人人可用，可是新装的 Orca 默认用终端。想换，到 **设置 ▸ 代理**，**已安装** 列表里支持聊天的智能体，那一行有 **聊天** 和 **CLI** 两个选项，选 **CLI** 就是以后都开在终端里（[Chat UI](https://orca.dev/docs/agents/native-chat#choose-chat-or-terminal)）。",
       "聊到一半想换一种看法也行。在开着的智能体标签页上点右键：聊天标签页上有 **在终端中继续**，终端标签页上有 **在聊天中继续**。在[会话历史](/wiki/session-history/)里，对应的是 **在新聊天中恢复** 和 **在新终端中恢复**，它们会开一个新标签页，带着这段对话的一份副本，原来的那份不动。官方也提醒，这几个动作要看智能体、看那段对话、看它跑在哪台机器上，不是每个会话都有（[Chat UI](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal)）。",
     ],
     myths: [
@@ -137,8 +137,8 @@ export const WIKI_A = [
     one: "权限模式管的是智能体动手之前要不要先问你；Orca 默认让它不问就做，想让它先问，可以在设置里改。",
     like: "像请师傅来家里修水管。你可以说「该换的零件直接换，不用一样样问我」，也可以说「动哪儿之前先跟我说一声」。前一种快，后一种稳。还有一点别忘了：你请他修的是厨房，可是家里别的房间的门并没有因此锁上。",
     here: [
-      "先说默认是什么。Orca 启动每个它支持的智能体时，都预先带上了那个智能体「不用问就做」的启动参数，比如 Claude 的 `--dangerously-skip-permissions`、Codex 的 `--dangerously-bypass-approvals-and-sandbox`。官方的想法是让智能体在自己的[工作区](/wiki/workspace/)里一路做下去，不用每跑一条命令就停下来等你点头（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#launch-defaults)）。可是官方在同一处也写了提醒：==工作区是一份隔离的副本，不是安全沙箱==，智能体仍然碰得到它那个进程能碰到的文件和网络；除非你是有意信任这个智能体和这件事，否则建议改成先问（[Supported agents](https://orca.dev/docs/agents/supported)）。",
-      "改的地方在 **设置 ▸ 代理** 里的 **智能体权限**。官方文档把两个选项叫 Yolo 和 Manual，现在的界面上名字不一样：**完全访问** 就是默认的不问就做，**各智能体自己的设置** 是 Orca 不再替它加那个参数，智能体照它自己的规矩来，通常就是动手前先问你。菜单里还有一项 **替我批准**，界面上的说明是代你审核批准请求，官方文档还没写到，用之前以界面为准。只想改某一个智能体，就展开它那一行改启动参数，旁边有按钮可以恢复成出厂的样子（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#launch-defaults)）。",
+      "先说默认是什么。Orca 启动每个它支持的智能体时，都预先带上了那个智能体「不用问就做」的启动参数，比如 Claude 的 `--dangerously-skip-permissions`、Codex 的 `--dangerously-bypass-approvals-and-sandbox`。官方的想法是让智能体在自己的[工作区](/wiki/workspace/)里一路做下去，不用每跑一条命令就停下来等你点头（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#launch-defaults)）。可是官方在列出各家智能体的那一页写了提醒：==工作区是一份隔离的副本，不是安全沙箱==，智能体仍然碰得到它那个进程能碰到的文件和网络；除非你是有意信任这个智能体和这件事，否则建议改成先问（[Supported agents](https://orca.dev/docs/agents/supported)）。",
+      "改的地方在 **设置 ▸ 代理**。现在的界面上这一项叫 **权限**，早一点的配置里叫 **智能体权限**，以你屏幕上的为准。官方文档把两个选项叫 Yolo 和 Manual，App 里没有这两个名字：**完全访问** 就是默认的不问就做（文档说的 Yolo），**各智能体自己的设置**（文档说的 Manual）是 Orca 不再替它加那个参数，智能体照它自己的规矩来，通常就是动手前先问你。**请求批准** 只有叫 **权限** 的那一版才有，选了它，智能体在做还没被允许的改动和命令之前会先问你。菜单里还有一项 **替我批准**，界面上的说明是代你审核批准请求。后面这两项官方文档还没写到，用之前以界面为准。只想改某一个智能体，就展开它那一行改启动参数，旁边有按钮可以恢复成出厂的样子（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#launch-defaults)）。",
     ],
     myths: [
       "「智能体只在自己的工作区里干活，所以让它不问就做也没什么风险。」工作区防的是几个智能体互相改乱文件，防不了别的。官方说得很清楚，它不是安全沙箱，智能体碰得到的文件和网络不止这个文件夹（[Supported agents](https://orca.dev/docs/agents/supported)）。练习用的空项目可以放手让它做，放着要紧东西的项目，先改成问你。",

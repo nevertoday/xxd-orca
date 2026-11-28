@@ -56,4 +56,65 @@
 本站每一页链了哪些官方页面，由 `node scripts/source-map.mjs --write` 从页面里的 orca.dev/docs 链接数出来，写在下面两行标记之间（中英文两页合在一起，不算 #锚点；两页链的不一样，它会提醒）。改了页面的链接，或者 `sync-docs` 报了改动的页面，重跑一遍，再按这张表找本站要改的地方。
 
 <!-- source-map:start -->
+| 本站 | 链到的官方页面 |
+| --- | --- |
+| 第 1 课 装好 Orca，让第一个智能体开工 | `agents/claude-code`、`agents/codex`、`agents/supported`、`browser/overview`、`index`、`install`、`model/agents-sessions`、`troubleshooting` |
+| 第 2 课 同时开两个，各干各的 | `first-session`、`model/agents-sessions`、`model/quick-open`、`model/tabs-panes-splits`、`model/worktrees`、`notifications`、`troubleshooting` |
+| 第 3 课 看它改了什么，满意再收下 | `model/worktrees`、`review/annotate-ai-diff`、`review/commit-push`、`review/diff-viewer`、`settings`、`troubleshooting` |
+| 0 Orca 是什么，适合谁 | `agents/supported`、`first-session`、`index`、`install` |
+| 1 工作区：一件事一份副本 | `model/worktrees` |
+| 2 智能体：选谁、它在干嘛、它能做多少 | `agents/claude-code`、`agents/codex`、`agents/cursor-cli`、`agents/supported`、`agents/usage-tracking`、`model/agents-sessions` |
+| 3 聊天还是终端，窗口怎么摆 | `agents/native-chat`、`model/tabs-panes-splits`、`terminal` |
+| 4 审它的改动，再提交 | `recipes/review-ai-diff`、`review/annotate-ai-diff`、`review/attribution`、`review/commit-push`、`review/diff-viewer`、`review/github` |
+| 5 内置浏览器：让它看见网页 | `browser/design-mode`、`browser/overview`、`browser/profiles`、`recipes/design-mode-fix` |
+| 6 人不在电脑前的时候 | `activity`、`agents/hibernation`、`bots`、`mobile`、`model/session-restore`、`notifications` |
+| 7 再往深走：远程、编排、自动化和 Bot | `bots`、`bots/security`、`cli/automations`、`cli/computer-use`、`cli/orchestration`、`cli/overview`、`cli/skills`、`remote-servers`、`ssh`、`ways-to-run` |
+| How-to 换一个智能体，或者设个默认的 | `agents/supported`、`first-session`、`model/quick-open`、`model/worktrees`、`settings` |
+| How-to 让它动手之前先问你 | `agents/supported` |
+| How-to 找回昨天聊到一半的对话 | `agents/native-chat`、`agents/session-history`、`model/session-restore` |
+| How-to 看额度还剩多少 | `agents/usage-tracking`、`settings` |
+| How-to 同一件事让三个智能体各做一遍 | `model/agents-sessions`、`recipes/parallel-agents` |
+| How-to 一个快捷键跳到任何工作区 | `model/quick-open` |
+| How-to 把终端、改动和网页并排放 | `model/session-restore`、`model/tabs-panes-splits` |
+| How-to 新工作区里少了依赖和 .env | `model/orca-yaml`、`model/worktrees` |
+| How-to 做完的工作区怎么收拾 | `model/worktrees` |
+| How-to 在它改的那一行上留意见 | `recipes/review-ai-diff`、`review/annotate-ai-diff` |
+| How-to 提交、推送，开一个 PR | `github-errors`、`review/commit-push`、`review/github` |
+| How-to 指着网页上的按钮让它改 | `browser/design-mode`、`recipes/design-mode-fix` |
+| How-to 把文件和截图拖给智能体 | `editing/file-explorer`、`terminal` |
+| How-to 它做完了叫你一声 | `activity`、`notifications` |
+| How-to 用手机看进度、回一句话 | `android-apk`、`mobile` |
+| How-to 让闲着的智能体休眠 | `agents/hibernation` |
+| How-to Orca 变卡、吃内存怎么办 | `model/worktrees`、`terminal`、`troubleshooting` |
+| How-to 让智能体在另一台电脑上跑 | `remote-servers`、`ways-to-run` |
+| How-to 给一句话定个时间表 | `cli/automations` |
+| How-to 建你的第一个 Bot | `bots`、`bots/connectors`、`bots/security` |
+| Wiki 工作区 | `agents/supported`、`first-session`、`model/worktrees` |
+| Wiki 智能体 | `agents/supported`、`first-session`、`index`、`model/agents-sessions` |
+| Wiki 项目 | `first-session`、`model/worktrees` |
+| Wiki Git 和分支 | `index`、`model/worktrees` |
+| Wiki 基准分支 | `first-session`、`model/worktrees` |
+| Wiki 会话 | `agents/session-history`、`model/agents-sessions`、`model/worktrees` |
+| Wiki 状态图标 | `first-session`、`model/agents-sessions` |
+| Wiki 聊天界面和终端 | `agents/native-chat`、`terminal` |
+| Wiki 权限模式 | `agents/supported`、`model/agents-sessions` |
+| Wiki 标签页和分屏 | `model/tabs-panes-splits` |
+| Wiki 跳转面板 | `model/quick-open`、`model/worktrees`、`recipes/jump-worktrees` |
+| Wiki 共享路径 | `model/orca-yaml`、`model/worktrees` |
+| Wiki 改动对比 | `recipes/review-ai-diff`、`review/diff-viewer` |
+| Wiki 批注 | `recipes/review-ai-diff`、`review/annotate-ai-diff` |
+| Wiki 提交和推送 | `review/commit-push` |
+| Wiki PR | `recipes/jump-worktrees`、`review/commit-push`、`review/github` |
+| Wiki 内置浏览器 | `browser/overview`、`browser/profiles` |
+| Wiki 设计模式 | `browser/design-mode`、`recipes/design-mode-fix` |
+| Wiki 通知 | `activity`、`notifications` |
+| Wiki 手机 App | `android-apk`、`mobile` |
+| Wiki 休眠 | `agents/hibernation` |
+| Wiki 会话历史 | `agents/session-history`、`model/session-restore` |
+| Wiki 在哪台机器上跑 | `remote-servers`、`ssh`、`ways-to-run` |
+| Wiki 自动化 | `cli/automations`、`ssh` |
+| Wiki Bot | `bots`、`bots/connectors`、`bots/security`、`bots/use-cases` |
+| Wiki 编排 | `cli/orchestration`、`recipes/parallel-agents` |
+| Wiki Orca CLI | `cli/overview`、`cli/reference`、`cli/skills`、`install` |
+| 常见问题 | `agents/hibernation`、`agents/supported`、`index`、`install`、`mobile`、`model/session-restore`、`model/worktrees`、`settings`、`telemetry`、`troubleshooting`、`ways-to-run` |
 <!-- source-map:end -->

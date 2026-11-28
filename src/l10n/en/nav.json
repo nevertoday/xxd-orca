@@ -90,7 +90,7 @@
   "glossary": {
     "工作区": {
       "label": "workspace",
-      "tip": "A separate copy of your project for one task, with its own folder and branch. Whatever an agent changes there can't touch another workspace."
+      "tip": "A separate copy of your project for one task, with its own folder and branch. Edits made in one workspace don't show up in another."
     },
     "智能体": {
       "label": "agent",

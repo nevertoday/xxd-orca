@@ -59,7 +59,7 @@
   "home": {
     "h1": "Put several AIs to work at once, without them colliding",
     "lead": [
-      "Orca is an open-source desktop app. It takes the AI agents you already use, like Claude Code or Codex, and runs several of them at once: every task gets its own copy of the project, so no agent can touch another's files. You can see at a glance who is working, who is waiting for you and who is done, and every change is laid out line by line. This site is for people who have just started letting AI edit files, and for people who already use Orca and want to understand it. ",
+      "Orca is an open-source desktop app. It takes the AI agents you already use, like Claude Code or Codex, and runs several of them at once: every task gets its own copy of the project, so no agent overwrites another's work. You can see at a glance who is working, who is waiting for you and who is done, and every change is laid out line by line. This site is for people who have just started letting AI edit files, and for people who already use Orca and want to understand it. ",
       "This is an unofficial guide",
       ", not affiliated with the team that builds Orca. For features and how they work, the official docs are the source of truth."
     ],

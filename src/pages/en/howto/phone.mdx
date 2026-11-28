@@ -29,7 +29,7 @@ The job will run for a long time and you can't sit at the computer. Orca's <Term
 Once connected, the phone lists your workspaces with their status. Open the one that's waiting, read what it asked, and answer. The docs' examples are short replies like `continue` and `yes`, and you can also type a longer message, attach a photo or tap the microphone and dictate. Supported agents can also be opened in a chat-style view on the phone, which is easier to read than a terminal.
 
 <Callout type="warn">
-Pairing hands this phone the keys. The docs state that a paired phone can read workspace files, type into terminals and control agents on that computer. There's no read-only level and no way to open up just one project. So treat the QR code and the pairing code like a password: use them only on your own phone, don't send a screenshot of them to anyone, and keep a screen lock on the phone. The docs also warn that alerts pushed to the phone may contain project and agent text.
+Pairing hands this phone the keys. The docs state that a paired phone can read workspace files, type into terminals and control agents on that computer, and on remote machines connected through it. There's no read-only level and no way to open up just one project. So treat the QR code and the pairing code like a password: use them only on your own phone, don't send a screenshot of them to anyone, and keep a screen lock on the phone. The docs also warn that alerts pushed to the phone may contain project and agent text.
 </Callout>
 
 ## How to confirm it worked
@@ -38,7 +38,7 @@ Back on the computer, under **Settings ▸ Mobile**, your phone should be listed
 
 ## If the phone is lost or replaced
 
-On the computer, go to **Paired devices** under **Settings ▸ Mobile** and revoke that phone (the button is **Revoke device**). Its connections to this computer are closed. The docs make two points clearly. Removing the computer from the phone's list isn't revocation, which has to happen on the computer. And revoking doesn't erase files or screenshots already saved on the phone, so a lost phone still needs locking or wiping with the system's own tools. If you think someone saw a pairing code, generate a new one and look through the paired devices list. See the official [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#revoke-a-phone-or-respond-to-a-lost-device).
+On the computer, go to **Paired devices** under **Settings ▸ Mobile** and revoke that phone (the button is **Revoke device**), and make sure it succeeded. If the phone was paired with several computers, do this on each one. Revoking removes the phone's authorization on this computer and closes its connections. The docs make three points clearly. Removing the computer from the phone's list isn't revocation, which has to happen on the computer. If a computer is offline or its cleanup hasn't finished, revocation isn't guaranteed to take effect right away, and the docs' advice is to restrict that computer's network access until it's confirmed. And revoking doesn't erase files or screenshots already saved on the phone, so a lost phone still needs locking or wiping with the system's own tools. If you think someone saw a pairing code, generate a new one and look through the paired devices list. See the official [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#revoke-a-phone-or-respond-to-a-lost-device).
 
 ## Stuck?
 
