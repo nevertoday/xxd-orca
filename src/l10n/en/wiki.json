@@ -1,0 +1,308 @@
+{
+  "groups": {
+    "基本概念": "Basics",
+    "和它一起干活": "Working with agents",
+    "看和收": "Review and keep",
+    "不守着它": "Not babysitting",
+    "再往深走": "Going further"
+  },
+  "entries": {
+    "workspace": {
+      "title": "Workspace",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "agent": {
+      "title": "Agent",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "project": {
+      "title": "Project",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "git": {
+      "title": "Git and branches",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "base-ref": {
+      "title": "Base ref",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "session": {
+      "title": "Session",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "status": {
+      "title": "Status glyphs",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "chat-terminal": {
+      "title": "Chat UI and the terminal",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "permission-mode": {
+      "title": "Permission mode",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "tabs-panes": {
+      "title": "Tabs and split panes",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "jump-palette": {
+      "title": "Jump Palette",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "shared-paths": {
+      "title": "Shared paths",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "diff": {
+      "title": "Diff",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "annotate": {
+      "title": "Annotations",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "commit-push": {
+      "title": "Commit and push",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "pull-request": {
+      "title": "Pull request",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "browser": {
+      "title": "Built-in browser",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "design-mode": {
+      "title": "Design Mode",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "notifications": {
+      "title": "Notifications",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "mobile": {
+      "title": "Mobile app",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "hibernation": {
+      "title": "Hibernation",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "session-history": {
+      "title": "Session history",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "ways-to-run": {
+      "title": "Where agents run",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "automation": {
+      "title": "Automations",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "bot": {
+      "title": "Bots",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "orchestration": {
+      "title": "Orchestration",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    },
+    "orca-cli": {
+      "title": "Orca CLI",
+      "one": "TBD: write",
+      "like": "TBD: write",
+      "here": [
+        "TBD: write"
+      ],
+      "myths": [
+        "TBD: write"
+      ]
+    }
+  }
+}

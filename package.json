@@ -1,0 +1,27 @@
+{
+  "name": "xxd-orca-site",
+  "private": true,
+  "license": "MIT",
+  "description": "Orca 新手教程站（非官方）：在一个窗口里让好几个 AI 智能体同时干活，各有各的工作区。从让第一个智能体开工到看懂它的改动，说人话。界面用 xxd-ui-kit。",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4470",
+    "build": "astro build && node scripts/l10n-dist.mjs && node scripts/search-sections.mjs && node scripts/base-links.mjs",
+    "preview": "astro preview --port 4470",
+    "og": "python3 tools/build_og.py",
+    "labels": "node scripts/orca-labels.mjs",
+    "sync-docs": "node scripts/sync-docs.mjs",
+    "sync-xxd": "node scripts/sync-xxd.mjs",
+    "release": "npm run build && npm run check && ! grep -rlE '待写|TBD:' src/pages src/views src/l10n && wrangler deploy",
+    "check": "node scripts/l10n.mjs check && node scripts/check-site.mjs && node scripts/check-ui-labels.mjs && node scripts/check-examples.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "7.0.3",
+    "astro": "7.2.8",
+    "micromark": "4.0.3",
+    "micromark-extension-gfm": "3.0.0"
+  },
+  "devDependencies": {
+    "wrangler": "4.127.1"
+  }
+}

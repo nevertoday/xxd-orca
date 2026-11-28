@@ -1,0 +1,216 @@
+{
+  "lessons": {
+    "1-first-agent": {
+      "title": "Install Orca and put your first agent to work",
+      "minutes": "20 minutes",
+      "sum": "Download it, open it, add your project folder, create your first workspace, pick an agent and tell it what to do"
+    },
+    "2-two-at-once": {
+      "title": "Run two at once without them colliding",
+      "minutes": "15 minutes",
+      "sum": "Open a second workspace and give another agent a different job, read the spinner, question mark and check in the sidebar, and jump between them with one shortcut"
+    },
+    "3-check-and-keep": {
+      "title": "See what it changed and keep only what you like",
+      "minutes": "15 minutes",
+      "sum": "Open the diff and see exactly what it touched. Leave a note on a line and send it back, commit when you're happy, and delete the workspaces you don't need"
+    }
+  },
+  "steps": {
+    "0-what": {
+      "title": "What Orca is and who it's for",
+      "minutes": "5-minute read",
+      "sum": "A desktop app that runs several AI agents side by side, each task in its own copy of the project. It isn't a model: the agents and subscriptions are yours"
+    },
+    "1-workspaces": {
+      "title": "Workspaces: one copy per task",
+      "minutes": "15 minutes",
+      "sum": "Behind a workspace is a git worktree with its own folder and branch. Where it branches from, what happens when you create one, and how to delete it when you're done"
+    },
+    "2-agents": {
+      "title": "Agents: which one, what it's doing, how much it may do",
+      "minutes": "15 minutes",
+      "sum": "Which agents Orca knows, what each status glyph means, what the default full-autonomy launch means, and how to restart one that exited"
+    },
+    "3-chat-terminal": {
+      "title": "Chat or terminal, and arranging the window",
+      "minutes": "10 minutes",
+      "sum": "The same agent can run in Chat UI or as the raw terminal, and a conversation can continue in either. Drag a tab to an edge to split the pane"
+    },
+    "4-review": {
+      "title": "Review its changes, then commit",
+      "minutes": "20 minutes",
+      "sum": "How to read the diff, batch your notes and send them back, then commit, push and open a PR without leaving Orca"
+    },
+    "5-browser": {
+      "title": "The built-in browser: let it see the page",
+      "minutes": "10 minutes",
+      "sum": "Every workspace has its own browser tabs, and Design Mode lets you click an element on the page and hand it to the agent"
+    },
+    "6-away": {
+      "title": "When you're away from the desk",
+      "minutes": "15 minutes",
+      "sum": "Get notified when work finishes, check progress and reply from your phone. Idle agents sleep on their own, and everything is still there when you reopen Orca"
+    },
+    "7-further": {
+      "title": "Going further: remote machines, orchestration, automations and bots",
+      "minutes": "10-minute read",
+      "sum": "Run agents on another machine, let one agent direct several, put a prompt on a schedule, or create a bot you can call from elsewhere"
+    }
+  },
+  "howtoGroups": {
+    "agents": "Agents",
+    "workspaces": "Workspaces",
+    "review": "Review and keep",
+    "away": "Away from the desk",
+    "further": "Going further"
+  },
+  "howto": {
+    "pick-agent": "Switch agents or set a default",
+    "ask-first": "Make an agent ask before it acts",
+    "resume-session": "Pick up yesterday's conversation",
+    "usage-limits": "See how much of your limit is left",
+    "race-agents": "Race three agents on the same task",
+    "jump-around": "Jump to any workspace with one shortcut",
+    "split-panes": "Put the terminal, diff and browser side by side",
+    "missing-files": "A new workspace is missing dependencies and .env",
+    "clean-up": "Tidy up finished workspaces",
+    "annotate-diff": "Leave a note on the exact line it changed",
+    "commit-push": "Commit, push and open a PR",
+    "design-mode": "Point at a button on the page and have it fixed",
+    "drag-files": "Drag files and screenshots to an agent",
+    "notify-done": "Get pinged when an agent finishes",
+    "phone": "Check progress and reply from your phone",
+    "sleep-agents": "Let idle agents sleep",
+    "slow-memory": "When Orca gets slow or eats memory",
+    "remote-machine": "Run agents on another computer",
+    "schedule-prompt": "Put a prompt on a schedule",
+    "first-bot": "Create your first bot"
+  },
+  "glossary": {
+    "工作区": {
+      "label": "workspace",
+      "tip": "A separate copy of your project for one task, with its own folder and branch. Whatever an agent changes there can't touch another workspace."
+    },
+    "智能体": {
+      "label": "agent",
+      "tip": "An AI helper like Claude Code or Codex that reads files, edits them and runs commands on its own. Orca doesn't include one; it runs the one you installed and signed in to."
+    },
+    "项目": {
+      "label": "project",
+      "tip": "The folder you add to Orca, usually a Git repository. Every workspace branches off it."
+    },
+    "Git": {
+      "label": "Git",
+      "tip": "A tool that keeps a folder's history: each commit saves a version you can go back to. Orca's workspaces are built on it."
+    },
+    "分支": {
+      "label": "branch",
+      "tip": "A parallel line of history in the same project. Changes on a branch leave the main line alone until you merge them back."
+    },
+    "基准分支": {
+      "label": "base ref",
+      "tip": "Where a new workspace branches from by default, usually origin/main, the project's main line."
+    },
+    "会话": {
+      "label": "session",
+      "tip": "One conversation with one agent in one workspace. Orca keeps track of whether it's working, waiting for you, or done."
+    },
+    "状态图标": {
+      "label": "status glyph",
+      "tip": "The small mark on a tab or sidebar row: a spinner means working, an amber question mark means waiting for you, green means done, red means something went wrong."
+    },
+    "聊天界面": {
+      "label": "Chat UI",
+      "tip": "A chat-style view of an agent: the transcript above, a composer below. The other way to run an agent is the raw terminal."
+    },
+    "终端": {
+      "label": "terminal",
+      "tip": "The text window where you type commands. Agents are programs that run in a terminal, and Orca puts that terminal in a tab."
+    },
+    "权限模式": {
+      "label": "permission mode",
+      "tip": "Whether an agent asks before it acts. By default Orca lets it act without asking, and you can change that."
+    },
+    "分屏": {
+      "label": "split pane",
+      "tip": "Dividing the window into panes so the terminal, the diff and a web page are visible together. Drag a tab to an edge to split."
+    },
+    "跳转面板": {
+      "label": "Jump Palette",
+      "tip": "The search box that opens with Cmd-J (Ctrl-Shift-J on Windows and Linux). Type a few letters to jump to any workspace."
+    },
+    "改动对比": {
+      "label": "diff",
+      "tip": "Before and after shown together: red for what was removed, green for what was added."
+    },
+    "批注": {
+      "label": "annotation",
+      "tip": "A note you leave on one line of a diff. Collect several and send them back to the agent in one go."
+    },
+    "提交": {
+      "label": "commit",
+      "tip": "Saving a batch of changes as one version with a short message. Once committed it's kept, and you can always come back to it."
+    },
+    "推送": {
+      "label": "push",
+      "tip": "Uploading your local commits to the repository on a site like GitHub, so others can see them and you can get them on another computer."
+    },
+    "PR": {
+      "label": "PR",
+      "tip": "A pull request: a proposal on GitHub to merge a branch's changes into the main line, which people can review and discuss first."
+    },
+    "通知": {
+      "label": "notification",
+      "tip": "The moment an agent goes from working to idle, Orca shows a system notification, plays a sound and marks the workspace."
+    },
+    "手机 App": {
+      "label": "mobile app",
+      "tip": "Orca's companion app for iOS and Android. Pair it with your computer to watch agents and answer them from your phone."
+    },
+    "休眠": {
+      "label": "hibernation",
+      "tip": "Orca pauses idle agent terminals in the background to free memory, and resumes them when you come back."
+    },
+    "会话历史": {
+      "label": "session history",
+      "tip": "A panel in the right sidebar listing past conversations with your agents. Pick one to continue it."
+    },
+    "内置浏览器": {
+      "label": "built-in browser",
+      "tip": "A browser tab inside Orca that belongs to the workspace, so the page an agent built opens right next to it."
+    },
+    "设计模式": {
+      "label": "Design Mode",
+      "tip": "Click an element in the built-in browser and Orca copies its HTML, styles and selector for you to paste to the agent."
+    },
+    "共享路径": {
+      "label": "shared paths",
+      "tip": "Big folders Git ignores, like dependencies and caches, that Orca can bring from the main checkout into each new workspace so you don't reinstall."
+    },
+    "SSH": {
+      "label": "SSH",
+      "tip": "The usual way to log in to another computer from this one. Orca can use it to create workspaces on that machine."
+    },
+    "远程 Orca 服务器": {
+      "label": "Remote Orca Server",
+      "tip": "Orca kept running on another computer, so agents there keep working after your laptop sleeps."
+    },
+    "自动化": {
+      "label": "automation",
+      "tip": "A prompt on a schedule: when the time comes, Orca starts an agent to run it."
+    },
+    "Bot": {
+      "label": "bot",
+      "tip": "An agent with a name, a memory and a standing job. Ask it in chat, from Slack, GitHub or Linear, or on a schedule."
+    },
+    "编排": {
+      "label": "orchestration",
+      "tip": "One agent acts as coordinator: it splits a big task, hands the parts to agents in their own workspaces and collects the results."
+    },
+    "Orca CLI": {
+      "label": "Orca CLI",
+      "tip": "The orca command. Anything you can click in Orca an agent can do with it: create workspaces, open terminals, drive the browser."
+    }
+  }
+}

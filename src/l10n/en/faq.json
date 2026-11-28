@@ -1,0 +1,38 @@
+{
+  "before": {
+    "title": "Before you install",
+    "items": [
+      [
+        "TBD: write",
+        "TBD: write"
+      ]
+    ]
+  },
+  "start": {
+    "title": "Getting started",
+    "items": [
+      [
+        "TBD: write",
+        "TBD: write"
+      ]
+    ]
+  },
+  "daily": {
+    "title": "Day to day",
+    "items": [
+      [
+        "TBD: write",
+        "TBD: write"
+      ]
+    ]
+  },
+  "site": {
+    "title": "About this site",
+    "items": [
+      [
+        "TBD: write",
+        "TBD: write"
+      ]
+    ]
+  }
+}

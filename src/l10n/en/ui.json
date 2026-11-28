@@ -1,0 +1,243 @@
+{
+  "site": {
+    "brand": "Orca for beginners",
+    "desc": "An unofficial guide to Orca: run several AI agents in one window, each in its own workspace so they never collide. From installing it and putting your first agent to work to reading its changes and checking in from your phone, in plain words.",
+    "skip": "Skip to content",
+    "menu": "Open menu",
+    "search": "Search the guide",
+    "searchPh": "Search lessons, steps, how-tos, terms, questions…",
+    "searchEmpty": "Nothing found. Try another word",
+    "look": "Appearance",
+    "lang": "Language",
+    "repo": "This guide on GitHub",
+    "repoMore": "More: the official Orca docs and website",
+    "repoDefault": "Default",
+    "repos": [
+      [
+        "This guide",
+        "Source for this guide; file issues here"
+      ],
+      [
+        "Orca docs",
+        "The source of truth for features and how they work"
+      ],
+      [
+        "Orca website",
+        "Download"
+      ]
+    ],
+    "navLabel": "Site navigation",
+    "start": "Start",
+    "home": "Home",
+    "lessons": "Beginner track: three lessons",
+    "main": "Full guide: to understand it",
+    "pending": "In progress",
+    "ref": "Reference",
+    "howto": "How-to: how exactly",
+    "wiki": "Wiki: what is it",
+    "faq": "FAQ",
+    "toc": "On this page",
+    "tocLabel": "On this page",
+    "hintMain": "Full guide",
+    "hintLesson": "Beginner track",
+    "hintFaq": "FAQ",
+    "section": "Section",
+    "docsLink": "official docs",
+    "foot": "An unofficial guide to Orca, not affiliated with the team that builds it. Orca is open-source software under the MIT License. For features and how they work, the {docs} are the source of truth. Source and feedback for this guide are on {github}.",
+    "appearance": {
+      "group": "Appearance",
+      "theme": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System",
+      "corners": "Rounded corners",
+      "cornersDesc": "Off keeps every corner square",
+      "accent": "Accent",
+      "accentDesc": "Used for buttons, selection and focus"
+    }
+  },
+  "home": {
+    "h1": "Put several AIs to work at once, without them colliding",
+    "lead": [
+      "Orca is an open-source desktop app. It takes the AI agents you already use, like Claude Code or Codex, and runs several of them at once: every task gets its own copy of the project, so no agent can touch another's files. You can see at a glance who is working, who is waiting for you and who is done, and every change is laid out line by line. This site is for people who have just started letting AI edit files, and for people who already use Orca and want to understand it. ",
+      "This is an unofficial guide",
+      ", not affiliated with the team that builds Orca. For features and how they work, the official docs are the source of truth."
+    ],
+    "cta": "New? Start with lesson 1",
+    "ctaHowto": "Already using it? The how-tos",
+    "ctaNote": "All three lessons build one small thing: a personal card page of your own. In lesson 1 one agent makes it, in lesson 2 two agents add to it at the same time, and in lesson 3 you review their work. You won't write any code yourself.",
+    "painH": "Sound familiar?",
+    "PAIN": [
+      "You ask an AI to change one thing and it takes ten minutes. All you can do is wait, with the next job stuck behind it.",
+      "You opened two windows so two AIs could work at once. They edited the same file and one wiped out the other's changes.",
+      "With five or six windows open, you click through them one by one to find which is finished and which is sitting there waiting for your OK.",
+      "The AI says it's done. Which files did it touch, and which lines? You're not sure, so you don't dare use it.",
+      "You'd like two different AIs to each have a go so you can compare, but setting up two folders that don't interfere is a chore in itself.",
+      "You went out for lunch and came back to find it stopped ten minutes in to ask you one question, and has been waiting ever since."
+    ],
+    "lessonsH": "Beginners need just three lessons",
+    "lessonsP": "Read them in order. Each takes fifteen or twenty minutes and you build as you go. After these three you can keep several agents working at once and make sense of what they hand back. Everything else on the site is there to look up when you need it.",
+    "lessonsLabel": "Beginner track: 3 lessons",
+    "tracksH": "Once you're comfortable",
+    "tracksP": "After a few days you'll want to know what's going on underneath. The full guide runs in 8 steps, roughly along three tracks. Start with whichever one you need right now.",
+    "TRACKS": [
+      [
+        "How Orca fits together",
+        "Workspaces decide where changes happen, agents are who makes them, and chat and the terminal are two ways to talk to an agent. Understand those three and everything on screen makes sense."
+      ],
+      [
+        "Making sense of what comes back",
+        "How to read a diff, leave a note on the exact line and send it back, open the page next to the agent to see if it's right, and commit once you're happy."
+      ],
+      [
+        "Not babysitting, and going further",
+        "Have it ping you when it's done and answer from your phone while you're out. Later, run agents on another machine, on a schedule, or as a bot."
+      ]
+    ],
+    "tracksLabel": "Matching steps in the full guide",
+    "stepLink": "Step {n}: {title}",
+    "pending": "In progress",
+    "fitH": "Is it for you?",
+    "yesH": "Yes, if",
+    "noH": "Not yet, if",
+    "YES": [
+      "You already use, or are about to use, an AI agent that edits files on its own, like Claude Code or Codex",
+      "You often want two or three things done at once instead of waiting for one to finish",
+      "You want to see exactly what the AI changed before you decide to keep it",
+      "You're willing to meet a few Git words: commit, branch, push. The beginner lessons explain each one as it comes up"
+    ],
+    "NO": [
+      "You only chat with AI in a web page and never let it touch files on your computer. Orca has nothing to add",
+      "You want a tool where you never deal with project files. The official docs say it themselves: Orca isn't that kind of tool",
+      "You do one small thing at a time and one agent is plenty. Use it directly without another layer"
+    ]
+  },
+  "lesson": {
+    "eyebrow": "Beginner track · lesson {n} of {total}",
+    "prog": "Progress: lesson {n} of {total}",
+    "nav": "Previous and next lesson",
+    "prev": "Previous",
+    "next": "Next",
+    "title": "Lesson {n}: {title}",
+    "tldr": "In one line"
+  },
+  "guide": {
+    "head": "Step {n}: {title}",
+    "eyebrow": "Full guide · step {n} of {last}",
+    "prog": "Progress: step {n} of {last}",
+    "need": "You need: ",
+    "nav": "Previous and next step",
+    "prev": "Previous",
+    "next": "Next",
+    "pending": "Next (in progress)",
+    "tldr": "In one line"
+  },
+  "howto": {
+    "tldr": "In one line",
+    "for": "For: ",
+    "step": "Full guide step {n}: ",
+    "related": "Related articles",
+    "more": "More in “{group}”"
+  },
+  "howtoIndex": {
+    "h": "How-to: how exactly",
+    "p": "One task per article: find the one that matches your situation and follow it."
+  },
+  "faq": {
+    "h": "FAQ",
+    "p": [
+      "The questions that come up most when people first use Orca. Didn't find yours? Open one on ",
+      ", or press ",
+      " to search the whole site."
+    ]
+  },
+  "notFound": {
+    "h": "Page not found",
+    "p": [
+      "The link may be wrong, or the page has moved. Press ",
+      " to search, or start again from here:"
+    ],
+    "home": "Home",
+    "step0": "Beginner track: lesson 1",
+    "howto": "How-to",
+    "faq": "FAQ"
+  },
+  "wikiIndex": {
+    "h": "Wiki: what is it",
+    "p1": "Every term in the guide, explained in plain words. Each one starts with a single sentence; read on only if you want more.",
+    "p2": "Don't want the full article? Hover over any word with a dotted underline in the guide for a one-line explanation; click it to come here."
+  },
+  "wikiEntry": {
+    "like": "An analogy",
+    "here": "In Orca",
+    "list": "List",
+    "head": [
+      "Name",
+      "In plain words"
+    ],
+    "myths": "Common misconceptions",
+    "try": "Try it: ",
+    "step": "Full guide step {n}: ",
+    "see": "Related: ",
+    "sep": ", "
+  },
+  "callout": {
+    "ok": "You should see",
+    "warn": "Heads up",
+    "no": "Don't do this",
+    "tip": "Tip"
+  },
+  "checkpoint": {
+    "title": "Before moving on, check",
+    "done": "All ticked — on to the next step."
+  },
+  "copy": {
+    "title": "Copy this",
+    "copy": "Copy"
+  },
+  "cmd": {
+    "done": "Command copied",
+    "label": "Copy command: {c}"
+  },
+  "reply": {
+    "title": "Illustration: roughly what Orca shows"
+  },
+  "tabs": {
+    "label": "Choose"
+  },
+  "shot": {
+    "stamp": "Screenshot {date}; the interface may have changed since."
+  },
+  "annot": {
+    "stamp": "Screenshot {date}; the page may have changed since."
+  },
+  "feedback": {
+    "lead": "Something on this page unclear, or didn't work as written?",
+    "gh": "Bring it up on GitHub",
+    "faq": [
+      ". Or check the ",
+      "FAQ",
+      " first."
+    ]
+  },
+  "contact": {
+    "h": "Questions and discussion",
+    "p": "Stuck on a step, found something unclear, or have a way of using Orca worth sharing? Bring it to GitHub. The questions that come up most get worked into the guide. Writing in your own language is fine.",
+    "faq": [
+      "Before asking, check the ",
+      "FAQ",
+      ": many answers are already there."
+    ],
+    "btn": "Ask or discuss on GitHub",
+    "x": "The author is on X",
+    "privacy": "Before sending screenshots or terminal text, remove keys, tokens, account emails and any project content you don't want public."
+  },
+  "partial": {
+    "more": "More (in English)",
+    "main": "Full guide: 8 steps",
+    "hintMain": "Full guide (English)",
+    "hintFaq": "FAQ (English)",
+    "ctaHowto": "Already using it? The how-tos (English)",
+    "devNote": "The full guide is in English (and Chinese) for now. The three beginner lessons are in your language."
+  }
+}
