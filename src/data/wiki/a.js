@@ -67,7 +67,7 @@ export const WIKI_A = [
     like: "像借同学的笔记抄一份，再接着往下写。你抄的是哪一天的版本，你的起点就是那天的内容。平时抄的都是全班公认的那份定稿，偶尔也会特意去抄某个同学还没交上去的那一版，因为你要接着他的往下做。",
     here: [
       "你把一个[项目](/wiki/project/)加进 Orca 的时候，它会读这个文件夹的 Git 状态，把默认分支记成基准分支。官方管它叫 base ref，说它是每个新工作区分出来的地方，通常是 `origin/main`，以后想换，可以在这个项目的设置里改（[Your first 3-agent session](https://orca.dev/docs/first-session)）。",
-      "基准分支只是默认值。每次新建[工作区](/wiki/workspace/)，都可以在 **创建起点** 那里单独挑这一个从哪里开始：项目的基准分支（最快的一条路）、本机的另一条分支、某一次具体的提交，或者远程上已有的一条分支，Orca 会替你取下来。从别的分支开始，最常见的用处是那边有一份还在等人审的改动，你想接着它往下做（[Worktrees](https://orca.dev/docs/model/worktrees#start-from-picker)）。之后看[改动对比](/wiki/diff/)，比的也是这个起点。",
+      "基准分支只是默认值。每次新建[工作区](/wiki/workspace/)，都可以在 **创建来源** 那里单独挑这一个从哪里开始：项目的基准分支（最快的一条路）、本机的另一条分支、某一次具体的提交，或者远程上已有的一条分支，Orca 会替你取下来。从别的分支开始，最常见的用处是那边有一份还在等人审的改动，你想接着它往下做（[Worktrees](https://orca.dev/docs/model/worktrees#start-from-picker)）。之后看[改动对比](/wiki/diff/)，比的也是这个起点。",
     ],
     myths: [
       "「基准分支定了，所有工作区都只能从主线开始。」不是。它只管默认从哪里分；新建工作区的时候，随时可以换成别的分支或某一次提交（[Worktrees](https://orca.dev/docs/model/worktrees#start-from-picker)）。",
