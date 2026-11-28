@@ -1,8 +1,100 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 3
-tldr: TBD
+need: The three beginner lessons done, and at least one conversation with an agent
+tldr: You can tell what Chat UI and the terminal each show you, set which one is the default, and move a conversation to the other side halfway through. You can also drag a tab to an edge to split the window so the agent, a file and the changes are all in view.
+description: Chat or terminal. Two views of the same agent, where chat shows the conversation and the terminal shows everything it prints; choosing the default in Settings and a different one for a single agent; continuing a conversation in the other view; the handful of composer and terminal features a beginner needs; tabs, split panes and each workspace's own layout.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+A writer has a book manuscript of a hundred thousand words or so, one file per chapter, all in one folder. She has an <Term k="智能体" /> help her revise (an agent is an AI that edits files itself, like Claude Code or Codex), and she talks to it much as she would to an editor: "chapter three drags, tighten it", "move this example". A terminal with white text on black makes her uneasy. In a screen of scrolling output she can't find the one line where it actually answered her.
+
+Then one day it says "I checked the headings in all twelve chapters", and she hesitates. Did it really look at all twelve? Now she does want the scrolling text, because which files it read and which commands it ran are all in there.
+
+<mark><strong>Chat UI and the terminal are two views of the same agent: chat shows you the conversation, and the terminal shows you everything it prints. Use whichever is easier on your eyes, and when you want the other one, the conversation can come with you.</strong></mark>
+
+## Two views, and what each shows
+
+The <Term k="终端" /> is the agent in its original form: it's a program that runs in a terminal, and Orca puts that terminal in a tab. <Term k="聊天界面" /> is a layer Orca built on top, with the transcript above, a composer below and a few agent controls. The docs keep the difference short. Chat shows the conversation: messages, tool activity, visuals and file links. The terminal shows everything the agent prints, down to every status line. Both are fully supported. See the official [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+Chat UI is available to everyone, but the docs note that a fresh install defaults to the terminal. To change that, go to **Settings ▸ Agents**. **Open agents as** sets the overall default, and in the **Installed** list below, each agent's row has its own choice between **Chat** and **CLI**, so one agent can differ from the rest. CLI means running it in the terminal.
+
+Two things are worth knowing up front, so you don't think the change failed. Only some agents support Chat UI, and one that doesn't still opens in the terminal whatever you pick. And the setting only applies to <strong>new</strong> <Term k="会话" text="sessions" />. Ones already open stay as they are.
+
+The writer switches the default to chat, starts a new session and types the way she'd normally talk:
+
+<Copy id="g3-draft" code="Chapter three drags. Could you cut it to about half its current length, keep both examples, and leave my voice alone? Before you touch anything, tell me which paragraphs you plan to cut and why." />
+
+## Halfway through, switch sides
+
+When she wants to check that "all twelve chapters" claim, she doesn't have to start over. She right-clicks the chat tab and chooses **Continue in terminal**, and Orca starts a terminal agent with a copy of the conversation. It works the other way too: right-clicking a supported terminal agent tab offers **Continue in chat**.
+
+A conversation you've already closed can be picked up the same way. Open **Agent Session History** in the right sidebar and, from that conversation's menu, choose **Resume in New Chat** or **Resume in New Terminal**. Either way you get a new tab holding a copy of the conversation, and the original is left untouched. The docs also say these actions depend on the agent, the saved conversation and the machine it runs on, so not every session has them. See the official [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal), and for finding old conversations, the how-to [Pick up yesterday's conversation](/en/howto/resume-session/).
+
+<Quiz q="She wants to see for herself which files the agent read and which commands it ran. Which view should she look at?" options={["Chat UI, it's the clearest", "The terminal, where everything it prints is shown", "Either, they're the same"]} answer={2} why="Chat UI shows the conversation tidied up. <strong>The terminal</strong> is the raw thing, with every line the agent prints. To check the details, right-click the chat tab and choose Continue in terminal, and the conversation comes along." />
+
+## A few handy things on each side
+
+In the Chat UI composer, besides typing and sending, the docs list these: you can stop the agent while it's working, attach files and images, type `/` to see slash commands and the skills this agent knows, and use small buttons next to the composer for options such as the model when the agent offers them. When the agent asks you a question, it shows up as a card in the conversation, and you answer right on the card.
+
+In the terminal a beginner needs very little. Three things from the official [Terminal](https://orca.dev/docs/terminal) page are worth remembering:
+
+- Find text: `Cmd+F` searches what has scrolled past. If she wants to know whether "chapter seven" ever appeared, one search tells her.
+- Click a link: clicking a link in the terminal first opens a small menu where you choose between Orca's own browser and your system browser.
+- Copy a stretch out: right-click in the terminal and choose **Copy Context** to copy a recent stretch of that terminal, ready to paste somewhere else.
+
+A new terminal tab is `Cmd+T`. The docs give both of those keys for macOS. What they are on other systems, and what you'd like them to be, is under **Settings ▸ Shortcuts**.
+
+## Arranging the window
+
+While revising, she wants to see what the agent says and what chapter three itself has turned into. In Orca each tab holds one thing: a terminal, an open file, a web page, a <Term k="改动对比" />. Tabs can be dragged, and dragging is how you get a <Term k="分屏" />:
+
+- Drag a tab to the <strong>right edge</strong> of a pane to split it left and right.
+- Drag it to the <strong>bottom edge</strong> to split it top and bottom.
+
+A split can be split again. The arrangement the docs describe is the agent on the left, the diff top right and a web page bottom right, all in view at once. Hers is simpler: chat on the left, the chapter three file on the right. A terminal tab can also divide itself, with **Split terminal right** and **Split terminal down** in its tab menu. See the official [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits).
+
+Once there are many tabs, the keyboard is quicker:
+
+<Tabs id="g3-tabkeys" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Next / previous tab: <code>Cmd+Shift+]</code> / <code>Cmd+Shift+[</code>. Back to the tab you just used: <code>Ctrl+Tab</code>.</p>
+</div>
+<div slot="win">
+<p>Next / previous tab: <code>Ctrl+Shift+]</code> / <code>Ctrl+Shift+[</code>. Back to the tab you just used: <code>Ctrl+Tab</code>.</p>
+</div>
+</Tabs>
+
+Two details make this easy to live with. A divider stays where you drag it, and resizing the window doesn't shuffle the layout. And each <Term k="工作区" /> remembers its own layout, so switching to another workspace swaps the whole view, and when you switch back, the chat, the file and the web page are where you left them.
+
+<Callout type="tip">
+For more arrangements, see the how-to [Put the terminal, diff and browser side by side](/en/howto/split-panes/). When you have many workspaces and want to get to one right away, use the <Term k="跳转面板" />, covered in [Jump to any workspace with one shortcut](/en/howto/jump-around/).
+</Callout>
+
+That's this step: chat and terminal are two sides of the same agent, so use the one you like and flip to the other when you need to check, and the window is divided by dragging tabs. The next step is the part that matters most: once it has made its changes, how you read them and how you keep them.
+
+## Stuck?
+
+<Q q="I switched the setting to chat, but what I have open is still a terminal.">
+<p>The setting only applies to new sessions, and open ones stay as they are. To move the one in front of you, right-click its tab and choose <strong>Continue in chat</strong>, or start a new session.</p>
+</Q>
+<Q q="The right-click menu has no Continue in chat.">
+<p>Not every agent or conversation supports it. The docs say it depends on the agent, the saved conversation and the machine it runs on. An agent without Chat UI support can only be used in the terminal.</p>
+</Q>
+<Q q="In chat I only see it say it's done, not what it actually did.">
+<p>Chat UI shows which tools it used, but the terminal is the complete raw output. Right-click the chat tab and choose <strong>Continue in terminal</strong>, and a copy of the conversation opens in a terminal. To see exactly which lines it changed, the more direct way is the diff, which is <a href="/en/guide/4-review/">step 4</a>.</p>
+</Q>
+<Q q="My split panes are a mess and I want to merge them back.">
+<p>Drag the tab you split off back onto the original group of tabs and it rejoins them. As the docs put it, dropping a tab on another group moves it, and only dropping it on an edge makes a split.</p>
+</Q>
+<Q q="I switched workspaces and the split I set up is gone.">
+<p>It isn't lost. Each workspace has its own layout, and you're looking at another workspace's. Switch back and it's exactly as you left it.</p>
+</Q>
+
+<Checkpoint id="guide-3" items={["I can say what Chat UI and the terminal each show me", "I know where to choose the default, and that it only applies to new sessions", "I can continue a conversation in the other view", "I can drag a tab to an edge to split the window, and I know each workspace has its own layout"]} />

@@ -36,8 +36,19 @@
 | --- | --- |
 | Add Repo | Add project（添加项目）；菜单里有 Browse folder…、Clone from URL…、Create new project… |
 | Create Worktree / Create Workspace 对话框 | New workspace（新工作区）、Create workspace（创建工作区） |
-| Settings → Agents → Agent Permissions，Yolo / Manual | Agent permissions（智能体权限）；选项名以界面为准 |
+| Settings → Agents → Agent Permissions，Yolo / Manual | Agent permissions（智能体权限），选项是 Approve for me（替我批准）、Full access（完全访问，就是文档说的 Yolo）、Each agent's own settings（各智能体自己的设置，就是文档说的 Manual）；新一点的界面这一栏叫 Permissions（权限），多一个 Ask for approval（请求批准）。Yolo mode 只在第一次打开时的引导里有 |
+| Settings → Agents（中文） | 中文界面的设置侧栏里叫「代理」：设置 ▸ 代理；右侧栏的 Agents、Agent Session History 是「代理」「代理会话历史」。本站正文仍说「智能体」 |
 | Worktree Shared Paths | 以界面为准，查不到就按功能描述 |
+| Annotate AI Diff、Send to agent | 改动对比里的按钮是 Add note（添加备注）；发送是一个纸飞机图标，提示 Send notes to an agent（将笔记发送给智能体）。中文界面里备注 / 笔记 / 注释混用 |
+| Stage Files | Stage All（全部暂存）；第一次推送显示 Publish Branch（发布分支） |
+| Design Mode 开关 | 没有这个名字。浏览器工具栏的图标提示是 Annotate, grab or draw（注释、抓取或绘制），里面有 Annotate / Grab / Draw 三个工具 |
+| Agent hibernation、Hibernate after | Agent sleep（代理睡眠）、Sleep after（睡眠等待时间），在 Settings ▸ Experimental |
+| 手机配对：账号菜单里的配对码 | Settings ▸ Mobile ▸ Pair a phone ▸ Generate QR code；手机 App 里是 Pair a computer（配对电脑） |
+| SSH 的 Add Target | Add host / Add SSH host |
+| Parent workspace | Parent worktree（父工作树）；新建工作区的按钮是 Create（创建） |
+| 每个智能体的 Chat \| CLI | 对得上（聊天 / CLI）；全局默认是 Open agents as（智能体打开方式），文档没提名字 |
+
+权限那一栏有两种样子（读源码得知，没在运行的 App 里看过）：存过 `agentPermissionDefault` 的配置显示 Permissions 那一版（带 Ask for approval），新装的默认就是它；Agent permissions 是给更早的配置留的。页面里两种都提，让读者以屏幕为准。
 
 ## 和本站的对应
 

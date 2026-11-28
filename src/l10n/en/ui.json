@@ -78,6 +78,8 @@
     "lessonsH": "Beginners need just three lessons",
     "lessonsP": "Read them in order. Each takes fifteen or twenty minutes and you build as you go. After these three you can keep several agents working at once and make sense of what they hand back. Everything else on the site is there to look up when you need it.",
     "lessonsLabel": "Beginner track: 3 lessons",
+    "lessonDone": "Done",
+    "lessonsAllDone": "All three lessons done. You can keep several agents working at once and make sense of what they hand back. From here, look things up as you need them.",
     "tracksH": "Once you're comfortable",
     "tracksP": "After a few days you'll want to know what's going on underneath. The full guide runs in 8 steps, roughly along three tracks. Start with whichever one you need right now.",
     "TRACKS": [
@@ -189,7 +191,12 @@
   },
   "checkpoint": {
     "title": "Before moving on, check",
-    "done": "All ticked — on to the next step."
+    "done": "All ticked. On to the next step."
+  },
+  "quiz": {
+    "title": "Quick guess",
+    "right": "Right. ",
+    "wrong": "Not quite. Try another."
   },
   "copy": {
     "title": "Copy this",

@@ -1,8 +1,79 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 6
-tldr: TBD
+need: The three beginner lessons done, and you can put an agent to work in a workspace
+tldr: Orca pings you when an agent finishes or needs you, and your phone can check progress and reply. Idle agents sleep, and everything is still there after you quit and reopen.
+description: Using Orca when you're not at the computer. Notifications and the feed for agents that finish or wait on you; what the mobile app can do, how pairing works and what pairing hands over; idle agents going to sleep; what survives a quit or a reboot and what doesn't; finding old conversations; and the usual ways to get stuck.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+Someone is looking after his mother while she's ill, and most days that means going with her to the hospital. At home there's a folder with forty-odd recipes she has collected over the years. Some give amounts, some just say "a little salt", and no two are laid out the same way. Before leaving today, he asks an agent (an AI that edits files itself, like Claude Code or Codex) to sort them out:
+
+<Copy id="g6-ask" title="What he asked before leaving" code={`Put every recipe in this folder into one format: name, servings, ingredients with amounts, steps. Where the original gives no amount, don't make one up. Mark it "to confirm" and give me a list of those at the end.`} />
+
+Then he closes the door behind him. In the waiting area he can't help wondering: is it finished? Or did it stop five minutes after he left to ask a question, and has it been waiting ever since?
+
+<mark><strong>You don't have to watch it. Orca can tell an agent that has finished from one that's waiting for you, and it pings you when that happens. Wherever you are, you answer from there.</strong></mark>
+
+## It tells you when it's done or waiting
+
+Orca isn't just running a terminal window. It knows whether the agent inside is working or has gone idle. The moment an agent goes from working to idle, Orca sends a <Term k="通知" />: a system notification appears, a sound plays, and the <Term k="工作区" /> gets a mark. There's also a bell at the top of the window that collects unread notifications from every workspace, and clicking one takes you to the right workspace and pane. On macOS the unread count shows on Orca's Dock icon too. See the official [Notifications & Inbox](https://orca.dev/docs/notifications).
+
+The switches are under **Settings ▸ Notifications**. **Agent task complete** covers "it finished". **Agent needs input** covers "it wants your approval or has a question", which is exactly the one the man in the waiting area is afraid of missing. The how-to [Get pinged when an agent finishes](/en/howto/notify-done/) covers the settings.
+
+After a long time away you may come back to a pile of notifications. Orca's sidebar also has one place that gathers what every agent has been up to, which the docs call the Agents feed: who finished, who's waiting for an answer and what each one last said, in time order, with the ones still working at the top. A glance there beats opening workspaces one by one. See the official [Agents feed](https://orca.dev/docs/activity).
+
+## Check and reply from your phone
+
+Notifications ring on the computer, which doesn't help at the hospital. Orca has a <Term k="手机 App" /> (iOS and Android, in beta). Once it's paired with your computer you can:
+
+- see whether the agent in each workspace is working, done or waiting for you, and get the same finished pings the desktop gets;
+- read what it said or asked most recently;
+- reply when it's waiting, with a quick "continue" or "yes", a longer message, a photo, or by dictating;
+- see which files it changed, and commit small changes right from the phone.
+
+The docs are clear about what it is: not a full editor, but a remote control for the computer you already have running. The work still happens on the computer. The phone is for looking and answering.
+
+Pairing starts on the computer. Open **Settings ▸ Mobile**, click **Generate QR code** under **Pair a phone**, then choose **Pair a computer** in the mobile app and scan the code. There are two ways to connect. **Orca Relay** reaches the computer from any network and needs you to sign in to an Orca account. **LAN** needs no account, but the phone has to be on the same Wi-Fi as the computer or connected through Tailscale. The step-by-step version is the how-to [Check progress and reply from your phone](/en/howto/phone/), and the official page is [Mobile companion](https://orca.dev/docs/mobile).
+
+<Callout type="warn">
+Pairing hands this phone the keys. The docs state that a paired phone can read workspace files, type into terminals and control agents, and there's no read-only level. So treat the QR code and pairing code like a password and use them only on your own phone, and keep a screen lock on it. If the phone is lost or replaced, revoke it on the computer under <strong>Paired devices</strong> in <strong>Settings ▸ Mobile</strong>. Removing the computer from the phone's list doesn't count.
+</Callout>
+
+## Idle agents sleep, and it's all still there after a restart
+
+While you're away, Orca looks after two more things on the computer.
+
+One is memory. Every open agent holds on to some memory even when it's idle, and enough workspaces will slow the computer down. <Term k="休眠" /> lets Orca quietly stop agents that have finished and that you aren't looking at. When you click back to that tab, it picks up the same conversation with nothing for you to press. The feature is experimental and off by default. Turn on **Agent sleep** under **Settings ▸ Experimental**. **Sleep after** is how long an agent stays idle before it sleeps, 30 minutes by default. Agents that are waiting for your answer, that you're looking at, or that a phone is driving are never stopped. You can also do it by hand and **Sleep** a whole workspace from the sidebar. See the official [Agent hibernation](https://orca.dev/docs/agents/hibernation) and the how-to [Let idle agents sleep](/en/howto/sleep-agents/).
+
+The other is "will I lose it if I close the app?" Quit Orca the normal way (`Cmd+Q` on macOS) and the agents don't stop. They keep running in the background, and when you reopen Orca your workspaces, tabs, split layout and terminal scrollback all come back, including what the agents printed while Orca was closed. The same goes for Orca restarting to update itself, or even crashing. See the official [Session restore](https://orca.dev/docs/model/session-restore).
+
+<u>But once the computer shuts down or restarts, running agents really do stop.</u> After it boots, the workspaces and window layout are back, and the agents have to be started again. So if you want work to continue while you're out, the computer has to stay on. The **Keep computer awake** setting stops the computer from sleeping out of idleness while agents work, though the docs warn in the [Bots pages](https://orca.dev/docs/bots) that a Mac still sleeps when you close the lid. To stop the background agents along with the app, use **Quit Completely** in the menu.
+
+<Quiz q="You quit Orca the normal way while an agent is halfway through a job. What happens to it?" options={["It stops at once and its work so far is gone", "It keeps working in the background and reattaches when you reopen Orca", "It freezes and starts over when you reopen Orca"]} answer={2} why="A normal quit only closes the window. <strong>A background process keeps the agents running</strong>, and even their output while Orca was closed is kept. What stops them is the computer shutting down or restarting, or choosing Quit Completely." />
+
+Even if it does get cut off, what you said to each other can still be found. The **Agents** tab in the right sidebar holds your <Term k="会话历史" />: pick a conversation and click **Resume** to carry on. See the how-to [Pick up yesterday's conversation](/en/howto/resume-session/).
+
+So that's this step: once the work is handed over you can walk away. Orca does the pinging, and your phone lets you answer. Next come the roads for [going further](/en/guide/7-further/).
+
+## Stuck?
+
+<Q q="It finished long ago and I never got a notification.">
+<p>Open <strong>Settings ▸ Notifications</strong>, check that the matching switch is on, then click <strong>Send test notification</strong>. If the test doesn't show up either, your system probably isn't allowing notifications from Orca. Turn them on for Orca in the system's notification settings.</p>
+</Q>
+<Q q="My phone can't reach the computer.">
+<p>Make sure the computer is on and Orca is running. Closing Orca on the computer drops a directly connected phone, and reopening it reconnects by itself. If you paired over <strong>LAN</strong>, the phone and computer have to be on the same network. QR codes and pairing codes expire after a while, so generate a fresh one if yours is old.</p>
+</Q>
+<Q q="I came back to a tab and it says it's sleeping.">
+<p>It was put to sleep. Click it and it resumes with the conversation where it left off. If it can't pick up the old conversation, the terminal starts fresh and the earlier transcript is still in session history.</p>
+</Q>
+<Q q="After restarting the computer, the agents are gone.">
+<p>The workspaces, tabs and layout come back, but the agent processes ended with the restart. Start the agent again in its tab, or find the earlier conversation in the <strong>Agents</strong> tab of the right sidebar and click <strong>Resume</strong>.</p>
+</Q>
+
+<Checkpoint id="guide-6" items={["I know how Orca tells me an agent finished or is waiting, and where the switches are", "I know what a paired phone can do and how to revoke a phone on the computer", "I can say how a normal quit and a computer restart differ for running agents"]} />

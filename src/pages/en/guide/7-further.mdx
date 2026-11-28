@@ -1,8 +1,89 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 7
-tldr: TBD
+need: You've skimmed the earlier steps of the full guide and have used Orca for a while
+tldr: Know what remote machines, orchestration, automations and bots each are, when you'd want one, what to think through before turning it on, and where the instructions live.
+description: Four roads further into Orca, as a map. Running agents on another machine (SSH and Remote Orca Server), letting one agent direct several (the Orca CLI and orchestration), putting a prompt on a schedule (automations), and creating a bot you can call from elsewhere. For each one, when you'd need it, what to be careful about and where to find the steps.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+Someone is looking for a job. His résumé folder holds two versions, one for teaching posts and one for office posts, with different openings and a different amount of detail on each job. Every new bit of experience means changing both, and he already knows how to open two <Term k="工作区" text="workspaces" /> and have two agents (AIs that edit files themselves, like Claude Code or Codex) update one each.
+
+Once that feels easy, new wishes turn up one after another. The laptop goes with him to interviews and the work stops when the lid closes, yet the old computer at home is on all day. Couldn't he say what he wants once for both résumés? Couldn't something check every Monday that the two still agree? And when he thinks of a fix while he's out, couldn't he just send a message and have it done?
+
+Orca has a road for each of those four wishes. This page is a map, not a manual. For each road it only says what it is, when it's worth taking and what to be careful about. The steps are in the how-tos and the official docs.
+
+<mark><strong>All four roads do the same thing: they widen what an agent can reach, onto another machine, across several helpers, without waiting for you to ask, and from other places. The wider the reach, the more it pays to think before you switch it on.</strong></mark>
+
+One thing applies to all four. By default Orca lets agents act without asking, and the docs themselves warn that a workspace is an isolated copy, not a security sandbox. While an agent works in front of you, you can keep an eye on that. On another machine, in the middle of the night, or when someone else sets it going, nobody is watching. To make agents ask first, the setting is **Agent permissions**. See the how-to [Make an agent ask before it acts](/en/howto/ask-first/).
+
+## Run it on another computer
+
+The docs list several ways, in [Ways to run Orca](https://orca.dev/docs/ways-to-run). Two of them matter to most people.
+
+If the old computer at home also has Orca installed, use a <Term k="远程 Orca 服务器" />. That computer holds the projects, workspaces and agents, and the laptop is only the screen and keyboard, so when the laptop closes the other one carries on. On the old computer, go to **Settings ▸ Remote Orca Servers**, choose **Share this computer** and click **Create link**. On the laptop, choose **Add server** and paste the **Access link**. The other way is <Term k="SSH" />, for a machine that already runs an SSH server, such as a rented Linux host. You don't install the Orca app on it. You add it to Orca and pick it under **Run on** when you create a workspace.
+
+What to be careful about:
+
+- The access link is the key to that computer. The docs say to treat it like a password and send it only to the device you mean to pair.
+- Keep the two computers on a private network you control (the docs recommend Tailscale, or your home network), and don't expose Orca's port straight to the public internet.
+- The agents and their sign-ins have to be on the machine that does the work. Being signed in on the laptop doesn't count. That machine also has to stay on and online.
+- Remote Orca Servers are in beta. And Orca doesn't sell hosting: remote always means a machine of your own.
+
+The steps are in the how-to [Run agents on another computer](/en/howto/remote-machine/), and the official pages are [Remote Orca Servers](https://orca.dev/docs/remote-servers) and [SSH worktrees](https://orca.dev/docs/ssh).
+
+## Let one agent direct several
+
+The things you click in Orca, like creating a workspace, opening a terminal or opening a web page, an agent can do too. It does them with the <Term k="Orca CLI" />, the `orca` command (`orca-ide` on Linux). Orca also provides a few "skills", and once they're installed into an agent it knows how to use those commands. See the official [Orca CLI overview](https://orca.dev/docs/cli/overview) and [Skills registry & MCP](https://orca.dev/docs/cli/skills).
+
+<Term k="编排" text="Orchestration" /> is built on top of that. One agent acts as coordinator. It splits a big task into parts and gives each part to an agent in its own workspace. They report back to the coordinator when they're done, and they ask it first when they have questions. With the two résumés, you'd tell the coordinator once to "add this experience" and it would arrange both sides.
+
+The docs say it fits when you need to know who owns which part, track whether each part is finished, or handle parts that depend on each other. If you only want two agents to do one version each, opening two workspaces yourself is enough. See [Race three agents on the same task](/en/howto/race-agents/). What to be careful about: orchestration is experimental and has to be turned on in settings first. And an agent that was sent off stops when it reaches something that needs approval, which by default only a person can allow, so it isn't "send it off and forget it". See the official [Orchestration](https://orca.dev/docs/cli/orchestration).
+
+The same set of commands includes computer use, which lets an agent operate other desktop apps on the computer. It's in beta and needs permissions that you grant yourself in the system. See the official [Computer use](https://orca.dev/docs/cli/computer-use).
+
+## Put a prompt on a schedule
+
+An <Term k="自动化" /> is a prompt plus a schedule: hourly, daily, on weekdays, weekly, or a finer rule. When the time comes, Orca starts an agent to run that prompt. The **Automations** page in the sidebar lists every schedule and how its last run went. It suits jobs that repeat, aren't urgent and can be read later, like checking every Monday that the dates and contact details in both résumés agree and listing whatever doesn't.
+
+What to be careful about is that you won't be there when it runs. So the docs suggest creating your first automation disabled, tuning the prompt and the target, clicking **Run now** once to see the result, and only then enabling it. This site adds one more: start with a read-only prompt ("list", "summarize") and don't have it change files on day one. An automation runs on whichever machine it's stored on. See the how-to [Put a prompt on a schedule](/en/howto/schedule-prompt/) and the official [Scheduled automations](https://orca.dev/docs/cli/automations).
+
+## Create a bot you can call from elsewhere
+
+A <Term k="Bot" /> is an agent with a name, a memory and a standing job. It lives in a folder on one computer and runs on the Claude Code or Codex you installed and signed in to there. Jobs can come from its chat in Orca, from Slack, GitHub or Linear, or from a schedule. To start, click **+** in the sidebar's **Bots** section and choose **New bot**.
+
+Being out and sending a message that says "change the phone number on the teaching version" is this road. It's also the one that reaches furthest of the four, and the docs have a whole page on it, [Bot security](https://orca.dev/docs/bots/security). Please read it before you start. The points that matter most:
+
+<Callout type="warn">
+<ul>
+<li>A bot runs with your access. On its computer it can reach your files, commands and accounts, and once GitHub is connected it comments and pushes as you.</li>
+<li>Unless you've changed your chat permission setting, new conversations with a bot start in <strong>Full access</strong>: no stopping to ask before running commands or editing files. Before letting other people ask it, or letting it read mail and messages from outside, switch it to <strong>Ask for approval</strong> in its settings.</li>
+<li>By default only you can ask it (<strong>Who can ask</strong> says <strong>Only you</strong>). Anyone you add uses your access on your computer. The docs put it this way: add only people you'd trust at your keyboard.</li>
+<li>A bot only works while its computer is awake and online. Requests from Slack, GitHub and Linear wait for up to a day.</li>
+<li>Mail, messages and files written by other people can carry words meant to steer it. The docs say it plainly: a model can still be fooled.</li>
+</ul>
+</Callout>
+
+The steps are in the how-to [Create your first bot](/en/howto/first-bot/) and the official [Bots quickstart](https://orca.dev/docs/bots).
+
+There's no hurry to take any of these roads. What the earlier steps taught, one computer, a few workspaces, look before you keep, goes a long way. Come back to this page when something really starts to chafe. And each time you open one, ask the question from the top again: what can it reach now, and who can set it going?
+
+## Stuck?
+
+<Q q="SSH or Remote Orca Server: which one do I pick?">
+<p>It depends on the machine. If it's a computer you already use and can install Orca on, pick Remote Orca Server. You don't need an SSH server or an extra user account. If it already runs an SSH server, such as a Linux host, use SSH, and you don't install the Orca app on it. The official comparison table is in <a href="https://orca.dev/docs/ways-to-run">Ways to run Orca</a>.</p>
+</Q>
+<Q q="There's no Bots section in my sidebar.">
+<p>Bots are on by default. If you don't see them, turn on <strong>Enable bots</strong> under <strong>Settings ▸ Bots</strong>. Turning it off only hides bots and stops new messages and automation runs. Their folders, memory and chats stay where they are.</p>
+</Q>
+<Q q="The scheduled time passed and my automation didn't run.">
+<p>On the <strong>Automations</strong> page, check that it's enabled, then look at its run history, which says whether each run succeeded, failed or was skipped. To test the prompt right away, click <strong>Run now</strong>.</p>
+</Q>
+<Q q="I sent the access link to the wrong person.">
+<p>On the computer you shared, open <strong>Share this computer</strong> under <strong>Settings ▸ Remote Orca Servers</strong> and revoke that link. Any device using it is disconnected at once.</p>
+</Q>
+
+<Checkpoint id="guide-7" items={["I can say which kind of trouble each of remote machines, orchestration, automations and bots solves", "I know agents act without asking by default, and that all four roads widen what they can reach", "I know a bot runs with my access, starts new conversations in Full access by default, and can only be asked by me by default"]} />

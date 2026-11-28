@@ -22,7 +22,7 @@ The sister site in `/Volumes/T7-usb/js/xxd-keyboard-maestro` (read-only for you)
 - The site is unofficial. Don't speak for the Orca team.
 
 ## UI labels
-- zh pages use Orca's **Chinese** interface; en pages use its **English** interface. Write every button, menu, tab and setting name exactly as the app shows it, in bold: `**添加项目**` / `**Add project**`. Menu paths use ▸: `**设置 ▸ 智能体**`.
+- zh pages use Orca's **Chinese** interface; en pages use its **English** interface. Write every button, menu, tab and setting name exactly as the app shows it, in bold: `**添加项目**` / `**Add project**`. Menu paths use ▸: `**设置 ▸ 代理**` (the Chinese UI calls the Settings entry 代理; site prose still says 智能体).
 - Look labels up, don't guess, and don't copy them from the docs: `node scripts/orca-labels.mjs find "<English or Chinese fragment>"` prints matching English ⇄ Chinese pairs from the app's strings. For context (which screen a string is on), grep the key in `docs/sources/raw/orca/src/renderer/src/i18n/locales/en.json` and `zh.json` (same key in both; mobile app: `mobile/src/i18n/locales/`).
 - `**…**` is only for UI labels. For emphasis use `<strong>` (in wiki/faq data strings, rephrase instead; `==highlight==` at most once per entry).
 - Product names (Orca, Claude Code, Codex, Cursor, Git, GitHub) are not bold.

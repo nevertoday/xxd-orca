@@ -1,8 +1,107 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 2
-tldr: TBD
+need: The three beginner lessons done, and at least one agent installed and signed in on your computer
+tldr: You know which agents Orca recognizes and how to get it to see yours, can tell at a glance whether one is working, waiting for you or in trouble, understand what the default of acting without asking means and where to change it, and can bring back an agent that exited.
+description: Agents. Orca doesn't include one and starts the one you installed and signed in to; what Claude Code, Codex and Cursor CLI each need; the six status glyphs and the four stages of a session; agents launch with full autonomy by default, a workspace isn't a security sandbox, and where to change that in Settings; restarting after an exit; where to see usage.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+Two weeks before finals, a student opens her Statistics folder. It holds a term's worth of notes in a dozen files, some typed in a hurry during lectures, some added while revising, with the same formula written three different ways in three places. She wants them turned into one revision outline, chapter by chapter. She has two <Term k="智能体" text="agents" /> on her computer (an agent is an AI that edits files itself, like Claude Code or Codex) and usually grabs whichever comes to mind. This time she wants a proper comparison: the same request to both, and see which outline is clearer.
+
+Opening two <Term k="工作区" text="workspaces" /> with one agent in each is the previous step. But once she actually runs them, three questions come up. There are so many names in the picker, so which can I use? It's been quiet for a while, so is it thinking or stuck? And could it delete my original notes without a word?
+
+<mark><strong>The agent is yours, and Orca does three things with it: starts it, watches its status for you, and lets it act within the permission you set. That permission, by default, is "act without asking".</strong></mark>
+
+## Which one
+
+Orca doesn't come with an agent, as [step 0](/en/guide/0-what/) said. The docs put it this way: it works with any agent that runs in a terminal, because all the picker does is start a program in a terminal. Dozens come already set up in the picker. See [Supported agents](https://orca.dev/docs/agents/supported).
+
+"Already set up" doesn't mean "ready to go". A name in the picker only starts if the agent really is installed and signed in on your computer. For the three most common ones, the docs have a page each on what to prepare:
+
+- [Claude Code](https://orca.dev/docs/agents/claude-code): install it from its own site and sign in once from any terminal. Orca picks it up by itself with nothing more to configure.
+- [Codex](https://orca.dev/docs/agents/codex): install it following OpenAI's docs and sign in from a terminal.
+- [Cursor CLI](https://orca.dev/docs/agents/cursor-cli): install it following Cursor's docs and sign in once. Which model it uses is decided by its own settings, and Orca leaves that alone.
+
+All three need their own subscription. For prices and limits, see each vendor's site.
+
+The student has two of them installed, so she picks one in each workspace and pastes in the same request:
+
+<Copy id="g2-notes" code="This folder has my statistics notes for the whole term. They're a mess, and the same idea is scattered across several files. Please turn them into one revision outline organized by chapter, in a new file, without changing or deleting any of the original notes. When you're done, tell me which parts you weren't sure about." />
+
+Giving several agents the same request and picking the best result is exactly what the official getting-started page teaches. The details are in the how-to [Race three agents on the same task](/en/howto/race-agents/). You can also swap agents midway: in an agent terminal's right-click menu choose **Hand off to agent**, and Orca opens a fresh <Term k="会话" /> that carries over the gist of the conversation so far, leaving the original one as it was.
+
+If picking the same agent every time gets old, make it the default. See [Switch agents or set a default](/en/howto/pick-agent/).
+
+## What it's doing
+
+With two agents running, she doesn't have to keep clicking into each one. Tabs and the workspace rows in the sidebar share one set of <Term k="状态图标" text="status glyphs" />. The docs list six, under [State indicators](https://orca.dev/docs/model/agents-sessions#state-indicators):
+
+- A spinner: working.
+- An amber question mark: waiting for you, either to approve something or to answer a question.
+- A green check or green dot: done.
+- A red dot: blocked, interrupted or failed.
+- A gray dot: idle.
+- Nothing at all: a plain terminal with no agent Orca recognizes in it.
+
+The docs split a session into four stages: launch, work, idle, exit. The moment an agent goes from working to idle, Orca sends a <Term k="通知" />, so you can safely do something else. Setting that up is in [Get pinged when an agent finishes](/en/howto/notify-done/).
+
+A while later she sees one check and one question mark. She clicks into the one with the question mark:
+
+<Reply code={"The outline is in revision-outline.md, in 9 chapters following the textbook.\nTwo things I wasn't sure about:\n1. Lecture 4 and lecture 7 write the confidence interval formula differently. I used the lecture 7 version. Please confirm.\n2. midterm-review.md has a section with no heading. I guessed hypothesis testing and put it at the end of chapter 6.\nAlso, the drafts folder looks empty. Do you want me to delete it?"} />
+
+That last line is where the amber question mark came from. This time it asked. It didn't have to.
+
+## How much it may do
+
+The docs are blunt about this next part, and this site will be too.
+
+When Orca starts any agent it supports, it adds that agent's full-autonomy launch flag for you by default. The stated reasoning is that the workspace is where the agent operates, so it shouldn't have to stop and wait for a nod at every step. See the official [Launch defaults](https://orca.dev/docs/model/agents-sessions#launch-defaults).
+
+On another page the same docs follow up with a warning: a workspace is an isolated checkout, not a security sandbox, and the agent can still reach the files and network resources available to its process. See [Permissions default](https://orca.dev/docs/agents/supported#permissions-default). In plain words, only the project files are separated. Things outside the workspace are still technically within its reach to read or change.
+
+<Callout type="warn">
+By default an agent edits files and runs commands <strong>without asking you first</strong>. On a practice project that saves a lot of clicking. But if the folder holds things you can't afford to lose, or you don't yet trust it with this task, tighten the permission first. The docs advise the same: don't use full autonomy unless you really do trust the agent and the task.
+
+The place to change it is **Permissions** under **Settings ▸ Agents** (some versions title it **Agent permissions**, and the docs name the options differently from the current app, so go by what's on screen). It starts on **Full access**. Choose **Each agent's own settings** and Orca adds no flag at all, leaving it to the agent's own configuration. If the menu has **Ask for approval**, pick that and the agent asks before edits and commands it isn't already allowed to make. The step-by-step is in the how-to [Make an agent ask before it acts](/en/howto/ask-first/).
+</Callout>
+
+That menu covers every agent you haven't set individually. If you've changed one agent's launch arguments yourself, Orca treats that as deliberate and the main setting leaves it alone.
+
+<Quiz q="A workspace is a separate copy. Does that mean the agent can't touch files outside it?" options={["Yes, the workspace is a wall", "No, only the project files are separated, and it can reach whatever its process can reach", "It depends on which vendor made the agent"]} answer={2} why="The docs' own words: a workspace is an isolated checkout, <strong>not a security sandbox</strong>. It keeps several agents' changes from colliding, but it doesn't stop an agent that acts without asking from reading or writing elsewhere. How much it may do is set under permissions." />
+
+## When it exits
+
+An agent is a program. It can finish normally or quit unexpectedly, and either way the tab shows **Restart**. One click brings the same agent back in the same workspace. See the official [Restart chip](https://orca.dev/docs/model/agents-sessions#restart-chip). To carry on the earlier conversation, see [Pick up yesterday's conversation](/en/howto/resume-session/).
+
+## How much of your limit is left
+
+Sometimes an agent stops partway and nothing is broken. Your subscription's limit has simply run out. Orca fetches usage for Claude Code, Codex and several others and shows it in the status bar, with a warning once you pass 80 percent. See the official [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking), and for how to read it, the how-to [See how much of your limit is left](/en/howto/usage-limits/).
+
+So that's this step: the agent is yours, the glyph tells you its status, and permission starts wide open and can be tightened. The next step covers the two ways to talk to it, chat and terminal, and how to arrange the window.
+
+## Stuck?
+
+<Q q="I picked an agent and the terminal says the command wasn't found.">
+<p>A name in the picker doesn't mean the agent is installed. Install it following that agent's own site, sign in once from any terminal, then come back and pick it again. If it's installed somewhere unusual, the docs' fix is to expand its row under <strong>Settings ▸ Agents</strong> and enter the full path to the executable.</p>
+</Q>
+<Q q="The agent is clearly running, but the tab has no status glyph.">
+<p>No glyph means Orca didn't recognize which agent is in there. The docs' advice is to start it from the picker instead of typing its command into a terminal yourself.</p>
+</Q>
+<Q q="It's sitting there with an amber question mark.">
+<p>It's waiting for you, either to approve something or to answer a question it asked. Click into that tab and reply, and it carries on.</p>
+</Q>
+<Q q="The glyph turned into a red dot.">
+<p>A red dot means blocked, interrupted or failed. Click in and read the last thing it said, which usually gives the reason. If it has exited, the tab shows <strong>Restart</strong>.</p>
+</Q>
+<Q q="I changed the permission, but the agent that was already open still acts without asking.">
+<p>According to the docs these flags are added for <strong>new launches</strong>. For the one already running, exit it and restart it, and the new setting takes effect.</p>
+</Q>
+
+<Checkpoint id="guide-2" items={["I know an agent in the picker has to be installed and signed in by me before it works", "I can tell the spinner, amber question mark, green, red dot and gray dot apart", "I know it acts without asking by default, that a workspace isn't a security sandbox, and where to change that", "I know where to click to bring back an agent that exited"]} />

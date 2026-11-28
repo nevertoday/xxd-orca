@@ -1,8 +1,123 @@
 ---
 layout: ../../../layouts/Lesson.astro
 lesson: 1
-tldr: TBD
+tldr: Install Orca, create a practice project, tell an agent what you want, and see the card page it built right inside Orca
+description: "Beginner lesson 1: install Orca, create an empty practice project, have one agent build a personal card page, see it in Orca's built-in browser, and save the first version."
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+You've probably used AI like this: you ask a chat box for a web page, it answers with a long block of code, and then you create the file, paste, save, open it, spot something wrong and go back to ask again. A few rounds of that and most of your time has gone into carrying text back and forth.
+
+An <Term k="智能体" /> takes the carrying away. It's an AI that edits files on its own, like Claude Code or Codex: you say what you want, and it creates the files, writes them and fixes them until they work. In this lesson you'll spend twenty minutes having one agent build you a card page, and you'll see it without leaving Orca. All three lessons work on this same card, so relax. It's only practice.
+
+## First, the honest part: Orca isn't an AI
+
+<mark><strong>Orca is the workbench between you and your agents: you say what you want, an agent does it, and the result sits right next to it for you to look at.</strong></mark> The AI doing the work doesn't live inside Orca. The official docs say so themselves: it isn't a model, it runs agents you already use, and the subscription is yours ([official page](https://orca.dev/docs#what-orca-is-not)). Orca itself is free and open source.
+
+So before you start, you need one agent installed and signed in on your computer. Orca knows dozens of them, all listed on the [official supported-agents page](https://orca.dev/docs/agents/supported), each with a link to its own install docs. For subscriptions and prices, see each vendor's site. For the two most common ones, the official setup is two steps: install it the way its own docs say, sign in once from any terminal, and Orca picks it up on its own ([Claude Code](https://orca.dev/docs/agents/claude-code), [Codex](https://orca.dev/docs/agents/codex)).
+
+## Install it and open it
+
+Download the build for your system from [orca.dev/download](https://orca.dev/download). There's one for macOS, Windows and Linux ([official install page](https://orca.dev/docs/install)). On first launch it asks for access to your home folder so it can add projects.
+
+Then Orca walks you through a few setup steps. Two are worth a pause, and for the rest the defaults are fine:
+
+1. "How do you want to work with agents?" Pick **Chat UI** (it's marked **Recommended**). It looks like a chat app, with the conversation above and a box to type in below.
+2. **Pick your default agent**. The one you installed shows up under **Detected on your system**. Click it.
+
+Right below that list there's a switch that starts out on, called **Yolo mode**. Don't click on yet. Read the next part first.
+
+<Callout type="warn" title="The default is act without asking">
+When Orca starts an agent, it adds that agent's "don't ask me at every step" flag by default. It creates files, edits them and runs commands without stopping for your OK ([official page](https://orca.dev/docs/model/agents-sessions#launch-defaults)). The docs add a caution: a <Term k="工作区" /> is a separate copy of your project, not a security sandbox, and the agent can still reach the files and network its process can reach ([official wording](https://orca.dev/docs/agents/supported)).
+
+It's fine to let it run free in this lesson because you're about to create an empty practice project with nothing in it you'd miss. When you take it to a real project and want it to ask before it acts, [this how-to](/en/howto/ask-first/) shows the change. It takes a minute.
+</Callout>
+
+If your Orca shows another language, switch it under **Settings ▸ Appearance ▸ Language** so the button names here match what you see.
+
+## Create a practice project
+
+Everything in Orca happens inside a <Term k="项目" />, and a project is just a folder. You won't touch any folder you already have. Make a new one:
+
+1. At the top of the left sidebar, click **Add project** (a folder icon with a plus) and choose **Create new project…** from the menu.
+2. Type `my-card` under **Name**. The line below says it will be a **Git repository** and which folder it goes in. Leave that alone.
+3. Click **Create project**.
+
+<Callout type="ok">
+A **Project created** message flashes by, `my-card` appears in the sidebar, and Orca has already opened it for you.
+</Callout>
+
+A quick word on <Term k="Git" />: it's a tool that keeps a folder's history, and every save adds a version you can go back to. Orca's best tricks are built on it, which is why it set this folder up as a Git one for you. You don't need to learn Git now. Knowing it's there is enough.
+
+## Say your first sentence to it
+
+If your agent's conversation is already in front of you, carry on. If you see an empty terminal, or nothing at all, click the **+** on the tab strip and pick your agent from the list.
+
+Then type what you want. A made-up name and contact details are fine:
+
+<Copy id="l1-card" code={"Please build me a personal card web page in this folder. Call the file index.html and don't make it depend on any other file. Put my name on it (use \"Sam Rivers\" for now), a one-line intro (\"I like making complicated things simple\") and three ways to contact me. Make those up. When you're done, tell me which files you created."} />
+
+It narrates what it's doing as it goes, and ends with a short report:
+
+<Reply code={"Done. I created one file in this folder:\n\nindex.html   the card page, with its styles in the same file\n\nThe name, intro and three contact details are sample content. Give me the real ones and I'll swap them in."} />
+
+## Take a look
+
+The column on the right side of the window is the right sidebar (if it's hidden, find the button called **Toggle right sidebar** and click it). Click **Explorer** there to see the files in this project. Right-click `index.html` and choose **Open in Orca Browser**.
+
+Your card shows up beside the conversation, in Orca's built-in browser ([official page](https://orca.dev/docs/browser/overview)). If something bothers you, go back to the conversation and say so, for example "make the intro line bigger". When it's done, reload the page on the browser side and you'll see the new version. That back-and-forth is the whole rhythm of working with an agent: you say, it does, you look.
+
+<Quiz q="Agents act without asking by default. Where's the best place for your first try?" options={["The folder with your photos and important files", "A brand-new, empty practice project", "The desktop, because it's easy to find"]} answer={2} why="It won't ask before it acts, and a workspace isn't a security sandbox. An empty practice project has nothing you'd miss, so if it goes wrong you delete it and start over. Take it to a real project once you trust it." />
+
+## Save this version
+
+One last small thing, to get ready for the next lesson. Tell it:
+
+<Copy id="l1-save" code={"Save this version to Git: make one commit with the message \"First version of the card\"."} />
+
+That action is a <Term k="提交" />, which means saving how things look right now as one version. In the next lesson two agents each get their own copy of the project, and a copy is taken from the saved version, so anything unsaved wouldn't come along. You'll make a commit with your own hands in lesson 3.
+
+<strong>Just for fun (optional)</strong>: an orca is a killer whale. Ask it to draw a tiny one in a corner of the card and see what it thinks "tiny" means. If you like it, save another version. Skipping this won't affect the next lesson.
+
+<Checkpoint id="lesson-1" items={["I know the agent doing the work is one I installed, and Orca only starts it", "The practice project my-card is in my sidebar", "I saw the card in Orca's built-in browser", "I had the agent commit the first version"]} />
+
+You installed Orca, made a practice project you can mess up freely, had an agent build a card, and saw it with your own eyes. In the next lesson a second agent joins in: two working at once, each on its own copy, neither touching the other. Leave the other features alone for now. Anything beyond these three lessons is look-it-up-when-you-need-it.
+
+## If something's off
+
+<Q q="At the default-agent step, no agent was detected.">
+
+Either none is installed on this computer yet, or one is and Orca can't find it. Click the one you want at that step and **Install instructions** appears next to it. Follow them, then sign in. If it still doesn't work, the official check is to open a terminal yourself and run that agent's command directly. If it fails there too, the problem is the agent's own install or sign-in, not Orca ([official troubleshooting page](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="Creating the project says Git is required.">
+
+Orca's projects are built on Git, so Git has to be on your computer first. Install it for your system from the Git site, [git-scm.com](https://git-scm.com/), then reopen Orca and create the project again.
+
+</Q>
+<Q q="Creating the project shows red text saying the Git author identity isn't configured.">
+
+When Git saves a version it records who saved it, and you haven't told it yet. The red text gives you two commands: `git config --global user.name` followed by your name, and `git config --global user.email` followed by your email. Run each once in a terminal, then come back and click **Create project** again.
+
+</Q>
+<Q q="The right-click menu has no Open in Orca Browser, or the page opens blank.">
+
+First check that you clicked the file `index.html` and not a folder. If the agent gave the file another name or put it in a subfolder, ask it "which file is the card?" If it really won't open, have it tell you the file's full location and open that in your usual browser. It looks the same there.
+
+</Q>
+<Q q="The agent stopped halfway and its tab shows an amber question mark.">
+
+The question mark means it's waiting for you. It may be asking a question, or you turned **Yolo mode** off and it wants approval for its next step. Read what it's asking and answer, and it carries on. The next lesson covers these little marks properly.
+
+</Q>
+<Q q="I already have a project folder. Can I use that instead?">
+
+Yes. In the **Add project** menu, choose **Browse folder…**. Still, it's worth finishing the three lessons in the practice project first, so you know what an agent at work looks like before you take it to a real project. And read [how to make it ask first](/en/howto/ask-first/) before you do.
+
+</Q>

@@ -1,8 +1,75 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 0
-tldr: TBD
+need: Nothing. This step is reading only
+tldr: You can say what Orca is and isn't. It's a desktop app that runs several agents at once, each task in its own copy of the project, with agents and subscriptions that are yours. You also know who it was built for and whether that's you.
+description: What Orca is. A desktop app that runs several AI agents side by side, each task in its own copy of the project. It isn't a model, a Git replacement or a hosted service. The official docs say it's built for people who write code, and this site fills in what a beginner is missing. Supported systems, free and open source, and the agent you bring yourself.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+On a Thursday afternoon a freelancer gets one message from a client with three requests in it: put the new phone number in the header, make the sign-up form show something after you submit it, and swap the big picture on the home page for this season's. None of them is hard, and she's been handing this kind of work to an AI for a while. But the AI changes one thing at a time, so while it fixes the phone number she waits, then asks for the form, then waits again. She once tried two AI windows pointed at the same folder, and one of them overwrote a file the other had just saved. Sorting that out took longer than waiting would have.
+
+The three jobs have nothing to do with each other. They queue up only because they share one folder.
+
+<mark><strong>Orca splits that folder up: every task gets its own copy of the project with an agent working inside it, so several tasks move forward at once and none can touch another.</strong></mark>
+
+## What it is
+
+Orca is an app you install on your computer. In the official wording, it runs several <Term k="智能体" text="agents" /> side by side (an agent is an AI that edits files itself, like Claude Code or Codex), and every task gets its own copy, its own agent terminal and its own browser tab. See the official [What is Orca?](https://orca.dev/docs).
+
+This site calls that copy a <Term k="工作区" />. Behind it is a <Term k="Git" /> worktree. Git is a tool that keeps a folder's history, and for now you only need one fact about it: the copy really is a separate folder, so whatever an agent does in it, the files in other copies don't change. [Step 1](/en/guide/1-workspaces/) is all about this.
+
+Back to the freelancer. In Orca she adds the client's <Term k="项目" /> folder, opens three workspaces, one for the phone number, one for the form and one for the picture, and gives each to an agent. The sidebar shows who's still working, who's waiting for her answer and who's finished. When one is done she opens its <Term k="改动对比" />, sees which lines it touched, and keeps it if she's happy, without waiting for the other two. The docs sum the whole flow up as a chain: add a project, create a workspace, pick an agent, watch them, read the diff, ship it. Every other page of the docs looks closer at one of those links. See the official [Your first 3-agent session](https://orca.dev/docs/first-session).
+
+## What it isn't
+
+There are three easy things to get wrong, and the docs clear them up on their first page.
+
+It isn't a model, and it doesn't come with an agent. Orca starts the one you installed and signed in to. Claude Code, Codex and the rest need your own subscription, and for prices and limits you should see each vendor's site. Orca itself is free and open source under the MIT license.
+
+It doesn't replace Git. Every workspace is a real Git worktree, so you can open a terminal there and use Git the usual way whenever you like.
+
+It isn't a cloud service that hosts things for you. By default everything runs on your own computer. You can have agents work on another machine, but it's a machine or cloud account you control. That's [step 7](/en/guide/7-further/).
+
+<Quiz q="The agent doing the work inside Orca: whose is it?" options={["It comes with Orca and works out of the box", "It's the one you installed and signed in to, and Orca just starts it", "It runs on Orca's servers and is billed by usage"]} answer={2} why="Orca isn't a model and doesn't include an agent. It starts the Claude Code, Codex or similar tool already installed and signed in on your computer, on your own subscription." />
+
+## Who it was built for
+
+This part deserves a straight answer. The docs say Orca is designed for people who already write code for a living and want AI as leverage. It assumes you read diffs and care about every <Term k="提交" />, and if you're looking for a no-code tool, it isn't one. See the official [Who it's for](https://orca.dev/docs#who-its-for).
+
+So if you've never let an AI edit files, Orca will throw a lot of new words at you, and the official docs won't stop to explain them. That gap is what this site fills. It explains the things Orca takes for granted, like workspaces, branches and commits, in plain words, with examples anyone can follow: a personal card page, a price list, a pile of course notes. One thing nobody can do for you, though, is <strong>look at what the agent changed</strong>. Orca is built around you checking the work, and this site teaches it that way too.
+
+The docs list the situations where Orca helps most: you want three agents trying the same task so you can pick the best result, you want to review AI changes properly before they go out, you already pay for Claude Code, Codex or Cursor CLI and want one place to direct them, or you want agents running on another machine. If you normally have one AI do one thing and then the next, you'll get less out of it.
+
+## Where it runs and what you need
+
+Orca runs on macOS (Apple silicon and Intel), Windows and Linux, and there's a companion app for your phone (iOS and Android) so you can check progress away from the desk. Once installed it updates itself by default, following the stable channel. Downloads and per-system notes are on the official [Install](https://orca.dev/docs/install) page.
+
+What you bring is at least one agent. According to the docs, Orca can start any agent that runs in a terminal, and the picker comes with dozens already set up, Claude Code, Codex and Cursor CLI among them. The list is on [Supported agents](https://orca.dev/docs/agents/supported).
+
+<Callout type="tip">
+If you haven't installed it yet, you don't need to read all eight steps first. Go to [beginner lesson 1](/en/start/1-first-agent/), spend twenty minutes getting your first agent to work, and this page will mean more when you come back.
+</Callout>
+
+That's the one idea of this step: Orca is about several tasks moving at once without getting in each other's way, and the agents are yours. The next step covers what makes that possible, the workspace.
+
+## Stuck?
+
+<Q q="I can't write code. Can I use it?">
+<p>You can install it and use it, but know that it wasn't designed for people who never touch code, and the docs say so themselves. You don't have to write any, but you do have to be willing to look at what the agent changed, read its explanation and decide whether to keep it. Do the <a href="/en/start/1-first-agent/">three beginner lessons</a> on a practice project you wouldn't mind breaking, and you'll know whether it suits you.</p>
+</Q>
+<Q q="Do I have to learn Git first?">
+<p>No. Orca creates the copies and branches for you, so the Git work happens behind the scenes. The few words you'll need (branch, commit, push) get a quick explanation the first time this site uses them, and hovering over any dotted-underlined word shows a one-line definition.</p>
+</Q>
+<Q q="Does Orca cost money?">
+<p>Orca itself is free and open source (MIT license). What costs money is the agent: Claude Code, Codex and the others each have their own subscription, and for prices and limits you should see each vendor's site.</p>
+</Q>
+<Q q="I use one AI for one thing at a time. Is it still useful?">
+<p>Less so. Orca's strength is doing things at once: several tasks side by side, or the same task done by several agents so you can choose. With a single task it still gives you a separate copy and a place to read the changes. Whether that's worth installing is something you'll be able to judge after lesson 1.</p>
+</Q>
+
+<Checkpoint id="guide-0" items={["I can say in one sentence what Orca does", "I know the agents and subscriptions are mine, and that Orca itself is free and open source", "I know the docs say it's built for people who write code, and that I need to be willing to read the changes"]} />

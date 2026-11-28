@@ -1,97 +1,73 @@
 <div align="center">
 
-# Keyboard Maestro 新手教程
+# Orca 新手教程
 
-**中文** · [English](./README.en.md) · [日本語](./README.ja.md) · [한국어](./README.ko.md) · [Español](./README.es.md) · [Português](./README.pt.md) · [Français](./README.fr.md) · [Deutsch](./README.de.md) · [Русский](./README.ru.md) · [العربية](./README.ar.md)
+**中文** · [English](./README.en.md)
 
-### 如何爽用 Keyboard Maestro：重复的事，交给一个键
+### 让好几个 AI 同时替你干活，还不打架
 
-Keyboard Maestro 是 Mac 上的自动化工具：你在编辑器里写宏，后台的引擎替你跑。<br>这个教程对照 Keyboard Maestro 官方 Wiki，把它讲成三节课，从来没做过自动化的人也能跟着做完。
+[Orca](https://orca.dev) 是一个开源的桌面 App：你已经在用的 Claude Code、Codex 这类 AI 智能体，它帮你一次开好几个，每件事有自己的一份项目副本。<br>这个教程对照 Orca 官方文档，把它讲成三节课，没学过 Git 的人也能跟着做完。
 
-**[从第 1 课开始 →](https://keyboardmaestro.xiaoxiaodong.ai/start/1-first-macro/)**　·　**[已经在用了，看完整教程 →](https://keyboardmaestro.xiaoxiaodong.ai/guide/0-what/)**
-
-<sub>非官方 · 免费 · 开源 · 全站 10 种语言</sub>
+<sub>非官方 · 免费 · 开源 · 中文和英文</sub>
 
 </div>
 
-<p align="center">
-  <img src="assets/hero.svg" width="100%" alt="演示：按下 ⌃⌥⌘T 四个键，一个叫「每天开工」的宏开始跑。宏卡片上 Hot Key 那一行先亮，接着三个动作一行行亮起：Activate a Specific Application 打开日历，Open a URL 打开一个网页，Manipulate a Window 把浏览器窗口挪到屏幕右半边；旁边的小屏幕跟着出现日历和浏览器窗口。左边的新手入门三课跟着依次亮起：装好它，按一个键打开常用的 App；打几个字，出来一整段；一个键，做完一串事">
-</p>
-
 ## 你可能也这样
 
-早上打开电脑，先点开日历，再打开那个每天都看的网页，再把窗口一个个拖到顺手的位置。一天里，同一段地址、同一句回复要打好几遍。每次只花几秒，可是天天都在重复。
+让 AI 改一个地方，它一改就是十分钟，你只能干等。开两个窗口让两个 AI 同时干活，它们又改了同一个文件，一个把另一个的改动冲掉了。它说「改好了」，可它到底动了哪几行，你心里没数。
 
-Keyboard Maestro 把这些交给宏。一个宏写清两件事：什么时候开始（触发器），开始以后做什么（动作）。以后按一个键、打几个字母，它就替你一步步做完。宏放在宏组里，宏组像文件夹，还管着里面的宏在哪些 App 里、什么时候生效。
+Orca 管的就是这三件事。每件事开一个工作区，那是项目的一份独立副本，智能体在里面怎么改都碰不到别的工作区。侧边栏上看得见谁在忙、谁在等你、谁做完了。它改了什么，一行一行摆出来，你看过再决定收不收。
 
-<p align="center">
-  <img src="assets/readme/macro.svg" width="100%" alt="Keyboard Maestro 编辑器的三栏。第一栏 Macro Groups（宏组）：宏放在哪、在哪里生效，选中的是 Global Macro Group，下面还有 Mail、Safari。第二栏 Macros（宏）：一件小差事，选中的是「每天开工」。第三栏是这个宏：Triggered by any of the following 下面是 Hot Key ⌃⌥⌘T 和 Time of Day 9:00，任何一个都能让它开始；Will execute the following actions 下面是 Activate a Specific Application、Open a URL、Manipulate a Window，从上往下一个个做。底下一句：宏和它所在的宏组都要打开、宏组正在生效，宏才会被触发。">
-</p>
+Orca 不是模型，也不自带 AI。它启动的是你自己装好、登录好的智能体，用的是你自己的订阅。
 
-## 两个程序，一个写，一个跑
+## 新手三课
 
-装好以后你会有两个程序。**Keyboard Maestro** 是编辑器，写宏、改宏时才打开，改完几秒就自动存好，没有保存按钮，改完可以关掉。**Keyboard Maestro Engine** 是引擎，在后台一直开着，听你按的热键、看时间、盯着哪个 App 开了、记下剪贴板历史，真正执行宏的是它。引擎没开，宏就都不灵，所以官方建议在偏好设置里打开 **Launch Engine at Login**。
+三课做同一个小练习：一张你自己的名片网页。练习用一个新建的项目，做坏了也不心疼。
 
-<p align="center">
-  <img src="assets/readme/editor-engine.svg" width="100%" alt="左边是编辑器 Keyboard Maestro：写宏、改宏的地方；改完几秒就自动存好，没有保存按钮；改完就可以关掉。右边是引擎 Keyboard Maestro Engine：在后台一直开着，没有窗口；听热键、看时间、盯着 App、记剪贴板历史；真正替你执行宏的是它。你写的宏从编辑器流到引擎；编辑器关掉以后，按 ⌃⌥⌘T，宏照样跑。底下一句：引擎要一直开着，在偏好设置里打开 Launch Engine at Login。">
-</p>
-
-## 三节课，跟着做就会
-
-不用会写代码，也不用先认识一百个动作。一节课只做一件事，做完你手里就多一个能用的宏。
-
-<p align="center">
-  <img src="assets/readme/lessons.svg" width="100%" alt="新手入门三课。第 1 课，15 分钟：装好它，按一个键打开常用的 App，学完你有一个热键，打开你每天都开的 App。第 2 课，10 分钟：打几个字，出来一整段，学完你打几个字母，整段文字自己出现。第 3 课，15 分钟：一个键，做完一串事，学完你一个键做完开工那几下：开 App、开网页、摆窗口。">
-</p>
-
-1. **[装好它，按一个键打开常用的 App](https://keyboardmaestro.xiaoxiaodong.ai/start/1-first-macro/)**（15 分钟）：下载、给权限、让引擎一直开着，然后做出你的第一个宏：一个热键，打开你每天都要开的那个 App。
-2. **[打几个字，出来一整段](https://keyboardmaestro.xiaoxiaodong.ai/start/2-type-less/)**（10 分钟）：每天重复打的地址、自我介绍、回复，交给一个输入字符串触发器：打出几个字母，整段文字自己出现。
-3. **[一个键，做完一串事](https://keyboardmaestro.xiaoxiaodong.ai/start/3-one-key-routine/)**（15 分钟）：把每天开工要点的那几下排成一个宏：打开几个 App、打开一个网页、把窗口摆好；再学会让它停下、不灵时去哪看。
-
-## 完整教程
-
-做完三课，想让宏看情况办事、管好剪贴板、查出哪里不灵，按顺序往下走：
-
-| 步 | 讲什么 | 一句话 |
+| 课 | 做什么 | 时间 |
 | --- | --- | --- |
-| 0 | [Keyboard Maestro 是什么](https://keyboardmaestro.xiaoxiaodong.ai/guide/0-what/) | Mac 上的自动化工具：编辑器里写宏，后台的引擎替你跑；每个宏就是「什么时候」加「做什么」 |
-| 1 | [宏组：宏在哪里生效](https://keyboardmaestro.xiaoxiaodong.ai/guide/1-groups/) | 宏组像文件夹，又管着开关：只在某个 App 里生效、按一下才生效、显示成面板 |
-| 2 | [触发器：什么时候开始](https://keyboardmaestro.xiaoxiaodong.ai/guide/2-triggers/) | 热键、打出的字、时间、打开某个 App、连上某个 Wi-Fi、文件夹里来了新文件……选一个最自然的时机 |
-| 3 | [动作：它替你做什么](https://keyboardmaestro.xiaoxiaodong.ai/guide/3-actions/) | 打字、按键、选菜单、开 App、摆窗口、点鼠标、动文件：先认识最常用的十几个动作，其余的遇到再搜 |
-| 4 | [变量、条件和循环：让宏看情况办事](https://keyboardmaestro.xiaoxiaodong.ai/guide/4-variables/) | 记住一段文字，问你一句话，看情况走不同的路，等某件事发生再往下：宏从此不只是一串固定的按键 |
-| 5 | [剪贴板：复制过的都还在](https://keyboardmaestro.xiaoxiaodong.ai/guide/5-clipboard/) | 剪贴板历史让你贴回前几次复制的东西；命名剪贴板替你长期保管几段常用内容；粘贴前还能先改一改 |
-| 6 | [宏不灵的时候](https://keyboardmaestro.xiaoxiaodong.ai/guide/6-debug/) | 先看权限和引擎，再看宏组有没有生效；还不行，用调试器一步一步走，或者翻引擎日志 |
-| 7 | [再往深走：脚本、子程序、同步和分享](https://keyboardmaestro.xiaoxiaodong.ai/guide/7-advanced/) | 接上 Shell、AppleScript 和 JavaScript，把常用的几步做成子程序，在两台 Mac 之间同步，把宏分享给别人 |
+| 第 1 课 | 装好 Orca，让第一个智能体开工 | 20 分钟 |
+| 第 2 课 | 同时开两个，各干各的 | 15 分钟 |
+| 第 3 课 | 看它改了什么，满意再收下 | 15 分钟 |
 
-## How-to：具体的事怎么做
+每课有一道「猜一猜」，点一下就知道对不对。课末的检查点都勾上，首页那一课就亮起「做完了」。
 
-- **打字和文字**：[把常打的话做成缩写](https://keyboardmaestro.xiaoxiaodong.ai/howto/text-snippets/) · [一键插入今天的日期](https://keyboardmaestro.xiaoxiaodong.ai/howto/insert-date/) · [粘贴时去掉格式](https://keyboardmaestro.xiaoxiaodong.ai/howto/paste-plain/) · [重复的表格一键填好](https://keyboardmaestro.xiaoxiaodong.ai/howto/fill-form/)
-- **App 和窗口**：[一个键切到某个 App](https://keyboardmaestro.xiaoxiaodong.ai/howto/app-hotkeys/) · [把窗口摆到固定的位置](https://keyboardmaestro.xiaoxiaodong.ai/howto/window-layout/) · [给没有快捷键的菜单配一个](https://keyboardmaestro.xiaoxiaodong.ai/howto/menu-shortcut/)
-- **文件**：[批量给文件改名](https://keyboardmaestro.xiaoxiaodong.ai/howto/rename-files/) · [文件一进文件夹就自动归档](https://keyboardmaestro.xiaoxiaodong.ai/howto/watch-folder/)
-- **屏幕和鼠标**：[找到屏幕上的按钮，点它](https://keyboardmaestro.xiaoxiaodong.ai/howto/click-image/) · [把屏幕上的字认出来](https://keyboardmaestro.xiaoxiaodong.ai/howto/ocr-text/)
-- **到点就做**：[每天到点自动跑](https://keyboardmaestro.xiaoxiaodong.ai/howto/daily-schedule/) · [连上某个 Wi-Fi、插上某个设备时自动做事](https://keyboardmaestro.xiaoxiaodong.ai/howto/wifi-usb/)
-- **和你商量**：[先问你一句，再动手](https://keyboardmaestro.xiaoxiaodong.ai/howto/ask-input/) · [做一排点一下就跑的按钮](https://keyboardmaestro.xiaoxiaodong.ai/howto/palette/)
-- **保管和分享**：[两台 Mac 用同一套宏](https://keyboardmaestro.xiaoxiaodong.ai/howto/sync-macs/) · [导出、导入和分享宏](https://keyboardmaestro.xiaoxiaodong.ai/howto/share-macros/) · [宏停不下来怎么办](https://keyboardmaestro.xiaoxiaodong.ai/howto/stop-macro/)
+## 学完三课以后
 
-遇到不懂的词、拿不准的事，查 **[Wiki](https://keyboardmaestro.xiaoxiaodong.ai/wiki/)** 和 **[常见问题](https://keyboardmaestro.xiaoxiaodong.ai/faq/)**。
+- **完整教程**（8 步）：Orca 是什么、工作区、智能体、聊天还是终端、审改动、内置浏览器、人不在电脑前的时候、再往深走。
+- **How-to**（20 篇）：一篇只讲一件事。同一件事让三个智能体各做一遍、让它动手之前先问你、新工作区里少了依赖、用手机回一句话、Orca 变卡怎么办……
+- **Wiki**（27 条）：教程里出现的每个词，一句话、一个比方、在 Orca 里是什么、常见误区。
+- **常见问题**：要不要会写代码、要花多少钱、默认的全自动权限安不安全。
 
-## 这个教程从哪来
+## 适不适合你
 
-功能、选项和菜单路径，每一条都对照 [Keyboard Maestro 官方 Wiki](https://wiki.keyboardmaestro.com/)，页面里附原文链接。Keyboard Maestro 只有英文界面，所以按钮名照 App 自带的英文写，中文页第一次出现时在括号里给中文意思。写的时候对照的是 Keyboard Maestro 11.1.1（2026-11-24），它要 macOS 10.13 或更新。论坛上的经验只当作「有人这样用过」来引用，标明出处。
+适合：你已经在用（或者正打算用）能自己改文件的 AI 智能体；你常常想同时做两三件事；你想看清 AI 改了什么再决定要不要。
 
-本站不放许可证密钥、破解或下载镜像，下载请到 [Keyboard Maestro 官网](https://www.keyboardmaestro.com/)。也不教你关掉 macOS 的安全设置，权限照官方说的方式给。
+先不用：你只在网页里和 AI 聊天，从不让它动电脑上的文件；你一次只做一件小事，一个智能体就够用。
 
-这是一个非官方的学习站，和 Stairways Software 没有关系，也不代表它的说法。Keyboard Maestro 是 Stairways Software Pty Ltd 的商标。功能会变，以官方 Wiki 和 App 里显示的为准。
+Orca 的官方文档自己说，它是给已经在写代码、会看改动的人设计的。这个教程多做的一步，是把这些前提用大白话讲清楚。
+
+## 这个教程怎么保证没讲错
+
+- 每条事实都对照 [Orca 官方文档](https://orca.dev/docs)，页面里附了出处链接。
+- 按钮和菜单的名字照 App 屏幕上的字写：中文页照中文界面，英文页照英文界面。`npm run check` 会把每个加粗的名字和 Orca 源码里的界面字符串比一遍。
+- 官方文档没写的，不写。
+
+Orca 几乎每天更新，教程核对到的版本写在 [docs/MAINTAINING.md](./docs/MAINTAINING.md)。发现哪里对不上了，欢迎提 issue。
 
 ## 本地运行
 
 ```bash
 npm install
-npm run dev        # http://localhost:4446
+npm run dev        # http://localhost:4470
 npm run build      # 输出到 dist/
-npm run check      # 构建以后跑：多语言、整站、界面名字
+npm run check      # 构建以后跑：整站、界面名字、例子
 ```
 
-README 的插画和分享大图都是生成的：`python3 tools/build_hero.py`、`python3 tools/build_readme_svgs.py`、`npm run og`，见 [docs/MAINTAINING.md](docs/MAINTAINING.md) 的「README 插画和分享大图」。写作规矩、资料来源、同步官方 Wiki 和核对按钮名的脚本也在那里。网站骨架沿用 [Saily 新手教程](https://github.com/nevertoday/xxd-saily) 和 [Grok Bot 新手教程](https://github.com/nevertoday/xxd-grokbot)，界面用小小东 UI Kit。
+怎么改内容、写作的规矩、资料从哪来，见 [docs/MAINTAINING.md](./docs/MAINTAINING.md)。
 
-代码和文字用 MIT 许可，见 [LICENSE](LICENSE)；`public/xxd/` 是小小东 UI Kit 的构建产物，不在 MIT 范围内，见 `public/xxd/LICENSE`。
+## 声明
+
+本站是 Orca 的非官方学习站，和 Orca 的开发团队没有关系。Orca 是 [stablyai/orca](https://github.com/stablyai/orca) 的开源软件（MIT 许可）。功能和用法以[官方文档](https://orca.dev/docs)为准。
+
+本教程的文字和代码以 MIT 许可发布。界面用 [xxd-ui-kit](https://github.com/nevertoday/xxd-ui-kit)。

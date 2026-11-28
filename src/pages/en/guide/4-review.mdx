@@ -1,8 +1,83 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 4
-tldr: TBD
+need: The three beginner lessons done, and a workspace where an agent has changed something
+tldr: Open the diff to see exactly which lines it touched, send your notes back in one batch, then commit, push and open a PR when you're happy.
+description: Reviewing an agent's changes. Where the diff is and how to read it (red and green, what it compares against, the page preview), leaving notes on a line and sending them to the agent as one batch, what staging, commit, push and PR each mean, and the usual ways to get stuck.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+A teacher keeps a timetable page that goes out to every parent in the class each term. This week, second period on Wednesday changes from music to art, so she asks an agent (an AI that edits files itself, like Claude Code or Codex) to update it. Two minutes later it answers: done.
+
+But this page goes to more than thirty families. Did it change that one cell, or did it also "tidy up" Friday afternoon's club session while it was there? Its reply can't tell her. And checking the whole table by eye from top to bottom would mean doing the job over again herself.
+
+<mark><strong>When an agent says "done", that's its account of things. The diff is what it actually did. Read it line by line first, then decide what to keep.</strong></mark>
+
+## Where the diff is and how to read it
+
+Every <Term k="工作区" /> comes with its own <Term k="改动对比" />, the view that puts before and after next to each other. Open **Source Control** in the right sidebar. Under **Changes** you'll see every file the agent touched. Click a file name to open that file's diff, or click **View all** to get every file's changes on one page that you read from top to bottom.
+
+<Reply code={`- <td>Wed, period 2: Music</td>
++ <td>Wed, period 2: Art</td>`} />
+
+Reading it is simple. Red lines with a minus were removed, green lines with a plus were added, and lines with no color weren't touched. A red line right above a green one, like here, means "this line was replaced with that one". That's the teacher's answer: this is the only red and green on the page, and Friday's row has no color, so the agent left it alone.
+
+By default the diff compares against the point this workspace started from, so you're seeing everything this task has changed so far. The official explanation is in [Diff viewer](https://orca.dev/docs/review/diff-viewer#scoping). A changed image shows both versions side by side. An HTML file has an eye icon (**Open Preview to the Side**) that shows the finished page next to the diff. If lines are too long and you have to scroll sideways, turn on **Word Wrap** in the **⋯** menu at the top right of the diff. `F7` and `Shift+F7` jump to the next and previous change.
+
+Orca also keeps track of which lines an agent wrote and puts a subtle marker beside the line number. Lines you edit by hand afterwards go back to being yours. The marker stays inside Orca and never goes into Git. See [Attribution](https://orca.dev/docs/review/attribution).
+
+For each change, the official advice is to ask three questions. Is it necessary? Is it as small as it could be? Does it match the rest of the file? See [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+
+<Quiz q={`The agent says "the timetable is updated." Before it goes to parents, what tells you most reliably what it changed?`} options={[`Its reply saying "done"`, "The red and green lines in the diff", `Asking it again, "are you sure?"`]} answer={2} why="A reply is the agent describing itself, and it can leave things out or get them wrong. <strong>The diff is the real difference between the files before and after</strong>, and a line with no color wasn't touched." />
+
+## Collect what's wrong and send it back in one batch
+
+Say you spot one change too many. You don't have to switch back and type out which line and which word. Hover over that line in the diff and a **+** appears beside the line number. Click it, write what you think, then click **Add note**. That's an <Term k="批注" />, and it's pinned to that line.
+
+<Copy id="g4-note" title="A note can read like this" code={`Leave this line alone. Friday afternoon's club session hasn't changed. Only Wednesday, period 2.`} />
+
+Don't send notes one at a time. Go through the whole diff, leave every note you need, then click the paper-plane button above the diff (its tooltip reads **Send notes to an agent**). Under **Send notes to**, pick one of this workspace's agents, or choose **New agent** to start another. Orca puts all your notes, each with its line number, into one message. The docs explain why batching matters: notes sent one by one make the agent swing back and forth, while one batch gets one round of thinking and one round of edits, and a much better hit rate. See [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+When it has revised, open the diff again. The notes you sent are still where you left them, which makes it easy to check whether it did what you asked. Leave new notes on anything it missed and send another batch, until the diff is clean. For the case where you want just one line changed, see the how-to [Leave a note on the exact line it changed](/en/howto/annotate-diff/).
+
+## Happy with it: commit, push, open a PR
+
+Once it looks right, the next step is keeping it. Three Git words come up here, each going a bit further than the last.
+
+A <Term k="提交" /> saves this batch of changes as one version with a short message. Once committed, that version is in the history and you can always come back to it. It happens in the same **Source Control** panel. First you "stage" the files you're keeping, which just means ticking which ones go into this save (**Stage** beside a file, or **Stage All** at the bottom). Then write a message, or click **Generate commit message with AI** beside the box if you'd rather not. Then click **Commit**. The main button at the bottom changes with the situation: it offers staging when there's something to stage, committing when there's something to commit, and pushing after that.
+
+A <Term k="推送" /> uploads your local commits to the repository on a site like GitHub, so other people can see them. Click **Push**. The first time this <Term k="分支" /> (a parallel line of the project's history, and every workspace has its own) goes up, the button reads **Publish Branch**. A <Term k="PR" /> goes one step further: it's a proposal on GitHub to merge this branch into the main line, which people can read and discuss first. After pushing, click **Create PR**, confirm which branch it merges into, the title and the description, and submit.
+
+You don't need all three every time. The teacher is the only one who looks after her timetable, so a commit is enough. Push when it has to be online for others, and open a PR when someone should look it over first. Pushing and PRs need the project to have a repository on a site like GitHub, and Orca connected to it. The step-by-step version is the how-to [Commit, push and open a PR](/en/howto/commit-push/), and the official pages are [Commit & push from Orca](https://orca.dev/docs/review/commit-push) and [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github).
+
+<Callout type="tip">
+Before you commit, the changes can keep changing, and a commit only adds one more version, so there's no need to fear a wrong click. The step worth a second thought is pushing: once it's up, other people can see it.
+</Callout>
+
+This step comes down to one habit: look before you keep. Next is the [built-in browser](/en/guide/5-browser/), which lets the agent see the same page you do.
+
+## Stuck?
+
+<Q q="Source Control is empty. Not a single file.">
+<p>First check that the workspace selected on the left is the one the agent worked in, because each workspace has its own changes. If it's the right one and still empty, there's nothing uncommitted there: either the agent hasn't changed anything yet, or the changes are already committed.</p>
+</Q>
+<Q q="I hover over a line and no + appears.">
+<p>The <strong>+</strong> only shows in a diff. If you opened the file itself instead, go back to <strong>Source Control</strong> and click the file under <strong>Changes</strong>.</p>
+</Q>
+<Q q="The button for sending notes is grayed out.">
+<p>It can't be clicked while there are no unsent notes. Leave one on a line first.</p>
+</Q>
+<Q q="I clicked commit and it failed.">
+<p>Some projects run checks automatically before each commit and refuse the commit when they fail. Orca shows you the output of the check right there. You can fix it yourself, or click <strong>Fix with AI</strong> in the failure details to hand that output to an agent. The docs say the agent is only asked to repair things; it isn't asked to skip the checks, commit or push for you.</p>
+</Q>
+<Q q="The push was rejected because the remote has newer content.">
+<p>Orca won't quietly overwrite what's on the remote, and that's on purpose. Most likely someone else (or you, on another computer) pushed to this branch. Pull those changes down first, then push. If you're not sure, leave it and follow the <a href="/en/howto/commit-push/">how-to</a> step by step.</p>
+</Q>
+
+<Checkpoint id="guide-4" items={["I can open a workspace's diff and tell what red and green mean", "I've left a note on a line and sent my notes to the agent as one batch", "I can say how far commit, push and PR each go"]} />

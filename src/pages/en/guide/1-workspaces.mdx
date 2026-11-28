@@ -1,8 +1,99 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 1
-tldr: TBD
+need: The three beginner lessons done, and one project already in Orca
+tldr: You know what a workspace is (one copy per task, with its own folder and branch), can choose where it branches from, understand what you're waiting for while it's created, and know how to delete it and what goes with it.
+description: Workspaces. Behind each one is a Git worktree, one copy per task with its own folder and branch; the base ref and where a workspace starts from; creation in the background; how branches get their names; how the sidebar is grouped and filtered; deleting removes the folder and the branch, and when Git keeps a branch; it's still plain Git.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+The owner of a small corner shop keeps the price list as a web page. This month it needs two changes. A few prices went up, and those have to be on the page today. He's also been unhappy for a while with how cramped the list looks and wants to rearrange it into columns, which will take some trial and error, maybe three days of it.
+
+Do both in the same folder and the trouble starts right away. Halfway through the new layout the page is a mess, but the new prices are due today. Wait for the layout to be finished? He can't. Throw away the layout changes so far? That's work wasted.
+
+<mark><strong>Open one workspace per task: each workspace is a complete copy of the project with its own folder and its own branch, so the prices and the layout can be worked on at the same time, and whichever is ready first gets kept while the other carries on.</strong></mark>
+
+## What a workspace is
+
+Behind a <Term k="工作区" /> is a <Term k="Git" /> worktree, and the official docs mostly just say worktree. Git is a tool that keeps a folder's history, and it has one trick that matters here: it can lay out several copies of the same <Term k="项目" /> on disk at once, each on its own <Term k="分支" />. A branch is a parallel line of history in the same project, and whatever you change on it leaves the main line alone.
+
+The docs boil the model down to four statements, on [Worktrees](https://orca.dev/docs/model/worktrees):
+
+- Each project has a <Term k="基准分支" />, usually `origin/main`, which is the project's main line.
+- Each workspace has a starting point, and the new copy is made from how things looked there.
+- Each workspace has its own branch, its own files on disk and its own agent terminals.
+- Deleting a workspace removes the folder and the branch together (after asking you).
+
+Because the files are separate, two <Term k="智能体" text="agents" /> (an agent is an AI that edits files itself, like Claude Code or Codex) can work at the same time without stepping on each other. So the shop owner opens two workspaces, one called "prices" and one called "layout", and gives each a sentence:
+
+<Copy id="g1-price" title="To the agent in the prices workspace" code="Three prices on the list have changed: pour-over goes up by 2, latte up by 3, scones down by 1. Change those three numbers and nothing else, not a single word, then read the three lines back to me." />
+
+<Copy id="g1-layout" title="To the agent in the layout workspace" code="This price list is too cramped. Could you split it into three columns, drinks, pastries and merchandise, and stack them into one column on a phone? Leave the prices as they are for now. Tell me how to open it when it's done." />
+
+One reminder while we're here: by default Orca lets agents act without asking, and a workspace only separates the project's files. It isn't a security wall. How much an agent may do, and how to make it ask first, is in [step 2](/en/guide/2-agents/).
+
+<Quiz q="The shop owner wants the prices done today while he takes his time over the layout. What's the safest setup?" options={["One workspace, one agent doing both", "Two workspaces, one per task", "One workspace with two agents, one task each"]} answer={2} why="The two jobs move at different speeds. In the same files, a half-finished layout holds up prices that are due today. With <strong>one workspace per task</strong> the files and branches are separate, so the prices can be kept as soon as they're right and the layout isn't affected." />
+
+## What happens when you create one
+
+Click **+** next to the project's name in the sidebar and the new-workspace dialog opens. You can leave the name empty, and Orca will name it after a sea creature. If you don't change the starting point, it branches from the base ref. Click **Create** and the dialog closes at once, so you can get on with something else.
+
+The real work continues in the background: Orca fetches the project's latest state and then lays out the copy. Meanwhile the sidebar shows a new row with progress, and the workspace's tab shows which setup stage it's at, then switches to the terminal when the copy is ready. You can move to another workspace while you wait, or cancel from that tab. If it fails, the error appears there with a way to retry. See the official [Creation runs in the background](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background).
+
+The starting point doesn't have to be the main line. The docs list four choices: the project's base ref (the fast path), another local branch, one specific commit, or a branch that already exists on the remote. If the shop owner wants to try a second colour scheme on top of the half-done layout, he can branch another workspace off that branch and try the two schemes separately.
+
+<Callout type="warn">
+A new workspace is a <strong>clean</strong> copy that holds only the files Git tracks. Things Git was never given, such as installed dependencies, caches, or a `.env` with settings for this machine, don't come along, so some projects won't run in a fresh workspace at first. Orca has a few ways to bring them over. See the how-to [A new workspace is missing dependencies and .env](/en/howto/missing-files/).
+</Callout>
+
+## The name and the branch name
+
+Orca derives the branch name from the name you give the workspace, and normally you can ignore it. To choose the branch name yourself, expand **Advanced** in the dialog and fill in **Branch name**. The same place has **Parent worktree**, which hangs the new workspace under another workspace of the same project. The docs are explicit that this only affects how the sidebar is arranged. It doesn't change Git history or branches.
+
+You can rename later too: double-click the workspace's title in the sidebar and type.
+
+## The sidebar when workspaces pile up
+
+By default the sidebar groups workspaces by project. Once you have a lot of them, a few things help, all from the official [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout):
+
+- A filter box at the top narrows the list as you type, and the filter menu next to it can hide a few kinds for now, such as sleeping workspaces or the one on the main line.
+- A workspace you use a lot can be pinned to the top of its project.
+- Right-click a workspace for archive, sleep and delete. Hold `Cmd` (`Ctrl` on Windows / Linux) and click to pick several, or hold `Shift` to pick a range, and the right-click action applies to everything selected.
+
+For a faster way to move around, see the how-to [Jump to any workspace with one shortcut](/en/howto/jump-around/).
+
+## When it's done, delete it
+
+The docs draw a workspace's life in five stages: create, work, review, ship, then archive or delete. Don't skip the last one or the sidebar fills up fast.
+
+Deleting removes the folder and the branch together, after a confirmation dialog. Besides the right-click menu, you can hover over a workspace and press `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` on Windows / Linux), and the confirmation still appears. <u>So keep the changes you want before you delete</u>: committing and merging back into the main line are in [step 4](/en/guide/4-review/).
+
+In one case Git holds something back for you. When you delete several workspaces at once and a branch may still have commits that never reached the main line, Git refuses to drop that branch, so Orca keeps it and shows a notice asking you to review: tick the ones you really don't want and force-delete them, and the rest stay in the project. The folders don't come back. What's kept is the branch and its commits. See the official [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches), and for clearing out in bulk, the how-to [Tidy up finished workspaces](/en/howto/clean-up/).
+
+## It's still plain Git
+
+A workspace isn't a format Orca invented. Each one is a real Git worktree. You can open a terminal in it and type `git status` to see where things stand, and anyone who knows Git can use any other command there too. Orca catches up the next time it refreshes. The other way round, a worktree you create with Git outside Orca isn't pulled in on its own. It shows up in the sidebar only after you choose to show it. See the official [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git).
+
+This step in one line: a workspace is one task's copy of the project, branched from the starting point you choose, and deleted along with its branch when you're done. Next up is the one who works inside it, the agent.
+
+## Stuck?
+
+<Q q="The page won't open in a new workspace, or it complains that something's missing.">
+<p>A new workspace has only the files Git tracks. Dependencies, caches and things like <code>.env</code> that Git was never given don't arrive on their own. Set it up once with <a href="/en/howto/missing-files/">A new workspace is missing dependencies and .env</a> and every new workspace will have them.</p>
+</Q>
+<Q q="I deleted a workspace. Can I get its changes back?">
+<p>Deleting removes the folder and the branch together, which is why there's a confirmation dialog. Changes you committed and merged into the main line aren't affected. Changes you never committed are gone with the folder. If Git kept the branch because it still had unmerged commits, Orca asks you to review it, and at that point the branch and its commits are still there but the folder isn't.</p>
+</Q>
+<Q q="I don't want to start from the main line. I want to continue from another branch.">
+<p>Change the starting point when you create the workspace: another local branch, a specific commit, or a branch that already exists on the remote. The use the docs mention is building on top of a change that's still waiting for someone's review.</p>
+</Q>
+<Q q="A workspace is missing from the sidebar.">
+<p>A filter is probably hiding it. If the filter button shows a number, filters are on, and clearing them brings it back. Typing its name in the filter box or the Jump Palette also finds workspaces that are hidden.</p>
+</Q>
+
+<Checkpoint id="guide-1" items={["I can say what a workspace is: one task's copy of the project, with its own folder and branch", "I know a new workspace branches from the base ref by default, and that I can pick another starting point", "I know a new workspace is a clean copy, so files Git doesn't track don't come along", "I know deleting a workspace deletes its branch too, so I keep what I want first"]} />

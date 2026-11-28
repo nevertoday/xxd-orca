@@ -195,12 +195,12 @@ const arr = "ArrowRight";
     {type === "tree" && (
       <div class="fig-tree">
         <div class="fig-tree__root" data-k="1">
-          <i data-xxd-icon="MessageSquare" data-size="16"></i>
+          <i data-xxd-icon={B.rootIcon ?? "MessageSquare"} data-size="16"></i>
           <div><b>{T.root.t}</b><span>{T.root.d}</span></div>
           <em class="fig-tag is-strong">{T.root.tag}</em>
         </div>
         <ul class="fig-tree__kids" data-k="2">
-          {T.kids.map((k) => <li><i data-xxd-icon="Bot" data-size="14"></i><code>{k.t}</code><em class="fig-tag is-cheap">{k.tag}</em></li>)}
+          {T.kids.map((k) => <li><i data-xxd-icon={B.kidIcon ?? "Bot"} data-size="14"></i><code>{k.t}</code><em class="fig-tag is-cheap">{k.tag}</em></li>)}
         </ul>
         <p class="fig-tree__note" data-k="3">{T.note}</p>
       </div>

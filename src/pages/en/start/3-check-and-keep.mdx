@@ -1,8 +1,109 @@
 ---
 layout: ../../../layouts/Lesson.astro
 lesson: 3
-tldr: TBD
+tldr: Open the diff to see exactly which lines it touched, leave a note on a line and send it back, commit when you're happy, and delete the workspace you don't need
+description: "Beginner lesson 3: open the diff in each of your two workspaces and read what the agent changed line by line. Leave a note on one line and send it back, make a commit yourself, then delete a workspace you don't need."
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+Both agents say they're done. You've opened both cards and they look fine. But "looks fine" and "I know what it changed" are two different things. Did the one adding dark mode also polish your intro line while it was in there? Did the one adding "three things" touch the contact details above? You can't tell any of that from looking at the page.
+
+That's why the last step of working with an agent is always yours: <mark><strong>"done" doesn't count until you've read the diff and clicked commit. Only then is it kept.</strong></mark> This lesson walks through that last step once: look, give feedback, keep it, then clear away what you don't need.
+
+## Open the diff and see what it really touched
+
+Go to the workspace that added "three things" first (press `Cmd+J` or `Ctrl+Shift+J` and type the first letters of its name). In the right sidebar, click **Source Control**. Under **Changes** you'll see the files this agent touched. There should be just one, `index.html`. If other files show up, that's exactly the kind of thing you want to know.
+
+Click `index.html` and what opens beside it is the <Term k="改动对比" />: before and after shown together, green for lines it added, red for lines it removed. Each workspace's diff is compared against where that workspace started ([official page](https://orca.dev/docs/review/diff-viewer)), so you see only what this one agent did, never mixed up with the other's. When there are many files, click **View all** to read every change on one page.
+
+Scan it from top to bottom. The green block should be the new "Three things I'm doing lately" section. If the lines above it, your name, intro and contact details, have no color, it didn't touch them.
+
+## Leave a note on that line
+
+Say the heading feels too long and the three items are wordy. You don't have to go back to the conversation and struggle to describe "that heading in the section below". Point at the line and say it:
+
+1. Move the mouse over the heading line. A **+** appears next to the line number. Click it.
+2. Type your feedback in the small box, then click **Add note**:
+
+<Copy id="l3-note" code={"Change the heading to \"Lately\". Cut each of the three items to eight words or fewer, and don't touch anything else."} />
+
+That <Term k="批注" text="note" /> is now pinned to the line. If you want other changes, keep leaving notes on those lines and don't send yet. The docs recommend saving them up into one batch: sent one at a time, notes make the agent swing back and forth, while one full batch gets one round of thinking and one round of edits, and is more likely to come back right ([official page](https://orca.dev/docs/review/annotate-ai-diff)).
+
+When you're finished, there's a button above the diff showing the count, for example **Send 1 note**. Click it, and under **Send notes to** choose the agent in this workspace. Orca puts your notes, each with the line it belongs to, into one message and hands it over.
+
+The row in the sidebar starts spinning again. When it's back to a green dot, look at the diff once more. The heading line has changed, and your note is still pinned where you left it, which makes it easy to check the agent did what you asked.
+
+<Quiz q="The agent says it's done. In the diff you notice it also changed a line you never asked it to touch. What's the best move?" options={["Commit now and deal with it some other time", "Leave a note on that line and send it back to be undone", "Delete the whole workspace and start over"]} answer={2} why="The diff let you see that line, and a note lets you point at it and speak. Committing means you approved it, and deleting everything throws away the parts it got right. Saying what's wrong, where it's wrong, is the least work." />
+
+## Happy with it? Commit it yourself
+
+Once you have nothing left to say, keep it. Still in **Source Control**:
+
+1. The button at the bottom now says **Stage All**. Click it. Staging means "these are the files I'm saving this time". When several things changed in a folder, you can pick only some of them.
+2. In the box for the commit message, write one line that says what this version does, for example `Add the "Lately" section`.
+3. The button now says **Commit**. Click it.
+
+This is the same action you asked the agent to do for you in lesson 1, and now you can do it yourself. After the <Term k="提交" />, the list under **Changes** is empty and this version is saved on the workspace's own branch, where you can always come back to it ([official page](https://orca.dev/docs/review/commit-push)).
+
+Then jump to the `dark-mode` workspace and read its diff the same way.
+
+## Delete what you don't need
+
+After reading both, there's bound to be one you want less. Use it to practice deleting: right-click that workspace in the sidebar and choose **Delete**. Orca asks first, and the dialog spells out what will go: the workspace's folder along with any changes in it you haven't committed, and its branch too if that branch was already merged ([official page](https://orca.dev/docs/model/worktrees)). Check that the name is the one you mean, then confirm.
+
+<Callout type="warn">
+<u>Commit the changes you want to keep before you delete a workspace.</u> Uncommitted changes exist only in that folder. When the folder goes, they go with it, and there's no getting them back.
+</Callout>
+
+The row disappears from the sidebar, and `my-card` and the other workspace aren't affected at all. Clear one away each time a task is finished and your sidebar won't keep growing.
+
+One honest note to finish: the version you kept now lives on that workspace's own branch, and the card in the original `my-card` copy is still the first version. Bringing it back into the main line is called merging. The usual route is to <Term k="推送" /> it to GitHub and open a <Term k="PR" />, which [step 4](/en/guide/4-review/) of the full guide covers.
+
+<strong>Just for fun (optional)</strong>: to see the merged card right now, go back to the row that was already there under `my-card` and tell the agent there to "merge the such-and-such branch in" (the branch name is shown at the top of that workspace's Source Control panel). Then reload the card page.
+
+<Checkpoint id="lesson-3" items={["In the diff I saw which lines the agent added and whether it touched anything else", "I left a note on a line, sent it back, and the agent made the change", "I clicked Commit myself and kept one set of changes", "I deleted a workspace I didn't need, and I know uncommitted changes disappear with it"]} />
+
+That's all three lessons. You had one agent build something, had two work at once without getting in each other's way, and then checked their results yourself: look, give feedback, keep, clean up. Those four steps, plus "say what you want" before them, are the whole skeleton of working in Orca, and it's the same on a real project. To understand workspaces better, read [step 1](/en/guide/1-workspaces/) of the full guide. None of the other features are urgent. Come back and look them up when you need them.
+
+## If something's off
+
+<Q q="Source Control is empty and there's nothing under Changes.">
+
+First check you're in the right place. You want the two workspaces you created last lesson, not the original row under `my-card`. If you are in the right place, the agent may have committed its own work when it finished. In that case its changes are listed under **Committed on Branch**, and you can open them the same way.
+
+</Q>
+<Q q="The agent made changes, but the diff still shows the old state.">
+
+Click the refresh icon on the diff toolbar so Orca reads the workspace again ([official troubleshooting page](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="No + appears next to the line number when I hover.">
+
+Hover over a line inside the diff itself, not over the file list. The docs also give a keyboard way: put the cursor on the line and press `c` ([official page](https://orca.dev/docs/review/annotate-ai-diff)).
+
+</Q>
+<Q q="When I send the notes, it tells me to open the agent terminal in this workspace first.">
+
+There's no agent open in this workspace right now, so nobody is there to receive the notes. Click the **+** on the tab strip to open your agent and send again. Or choose **New agent** in the send menu and Orca starts a fresh one to take the batch.
+
+</Q>
+<Q q="The commit button is grayed out.">
+
+Most likely nothing is staged yet, or the message box is empty. Click **Stage All**, write a one-line message, and the button becomes clickable.
+
+</Q>
+<Q q="When I delete, it says the workspace has changed files.">
+
+It's reminding you there's uncommitted work inside. If you want to keep it, cancel and commit first. If you're sure you don't, click the **Force Delete** it offers.
+
+</Q>
+<Q q="I want to keep both, so there's nothing to delete.">
+
+Then commit both and delete neither. A workspace left sitting there does no harm. For clearing out finished ones later, see [Tidy up finished workspaces](/en/howto/clean-up/).
+
+</Q>

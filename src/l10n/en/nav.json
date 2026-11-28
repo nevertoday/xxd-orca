@@ -45,7 +45,7 @@
     "5-browser": {
       "title": "The built-in browser: let it see the page",
       "minutes": "10 minutes",
-      "sum": "Every workspace has its own browser tabs, and Design Mode lets you click an element on the page and hand it to the agent"
+      "sum": "Every workspace has its own browser tabs, and you can click an element on the page to hand it to the agent"
     },
     "6-away": {
       "title": "When you're away from the desk",
@@ -148,6 +148,10 @@
       "label": "annotation",
       "tip": "A note you leave on one line of a diff. Collect several and send them back to the agent in one go."
     },
+    "暂存": {
+      "label": "staging",
+      "tip": "Choosing before you commit: putting the changes you want to keep this time into a to-be-committed basket. Anything left out isn't committed this time."
+    },
     "提交": {
       "label": "commit",
       "tip": "Saving a batch of changes as one version with a short message. Once committed it's kept, and you can always come back to it."
@@ -182,7 +186,7 @@
     },
     "设计模式": {
       "label": "Design Mode",
-      "tip": "Click an element in the built-in browser and Orca copies its HTML, styles and selector for you to paste to the agent."
+      "tip": "The official docs' name for clicking an element in the built-in browser so Orca hands its HTML, styles and a screenshot to the agent. In the app's toolbar the tool is called Annotate, grab or draw."
     },
     "共享路径": {
       "label": "shared paths",

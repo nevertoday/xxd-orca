@@ -1,8 +1,109 @@
 ---
 layout: ../../../layouts/Lesson.astro
 lesson: 2
-tldr: TBD
+tldr: Open two more workspaces and have two agents add to your card at once. Read the spinner, question mark and green dot, and jump between them with one shortcut
+description: "Beginner lesson 2: open two workspaces on the card project, one agent adds a dark mode while another adds a short \"three things I'm doing lately\" section, both at once without colliding. Meet status glyphs, notifications and the jump shortcut."
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+The card exists, and you already want two more things: a dark mode, and a short section called "three things I'm doing lately". With one agent you'd ask for the first, watch it finish, then ask for the second. For those few minutes while it works, all you can do is wait.
+
+So what if you started a second agent in the same folder and let both go? That's where the trouble starts. Both jobs edit `index.html`. One agent has just written a few lines when the other saves the file the way it last saw it, and at the end you can't say whose version is left or what went missing.
+
+## One task, one copy
+
+Orca's answer is plain: <mark><strong>one task, one workspace. Each agent changes its own copy, and neither can touch the other's.</strong></mark>
+
+A <Term k="工作区" /> is a separate copy of your project made for one task, with its own folder. Behind it is a Git worktree. Each workspace also has its own <Term k="分支" />, a parallel line of history in the same project, so nothing you change there affects the main line ([official page](https://orca.dev/docs/model/worktrees)). The copy is taken from the saved version, which is why the last lesson ended with a commit. Without it, a new workspace would be empty.
+
+<Quiz q="Two agents, each in its own workspace, both edit index.html. What happens?" options={["Whichever saves last overwrites the other", "Each changes its own copy and they don't affect each other", "Orca blocks the second one and makes it wait"]} answer={2} why="Each workspace is a separate copy, so the two index.html files are two different files. Whether you keep the changes, and which ones, is yours to decide in the next lesson." />
+
+## Open the first workspace: dark mode
+
+1. At the top of the sidebar there's a plus. Hover over it and it says **New workspace**. Click it. The dialog that opens is titled **Create worktree**. In Orca's interface, "worktree" and "workspace" mean the same thing.
+2. **Project** should already say `my-card`. If it doesn't, choose it.
+3. In the box under **Create From**, type a name for this workspace: `dark-mode`.
+4. **Agent [Optional]** shows the default agent you picked in the last lesson. Leave it.
+5. Click **Create**.
+
+The dialog closes right away and the copying happens in the background. A new row, `dark-mode`, appears under `my-card` in the sidebar, and once it's ready the agent is waiting for you inside ([official page](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Tell it:
+
+<Copy id="l2-dark" code={"Add a dark mode to this card. Put a small button in the top right corner that switches between light and dark, and remember my choice the next time the page opens. Only change index.html."} />
+
+## Don't wait. Open the second one
+
+It's busy now. You don't have to watch. Do the same five steps again with one difference: leave the name empty this time. When you don't name a workspace, Orca names it after a marine creature ([official page](https://orca.dev/docs/first-session)). See which one you get. Then, in that new workspace, ask for the second thing:
+
+<Copy id="l2-three" code={"Below the card I'd like one more short section with the heading \"Three things I'm doing lately\". List three items, one sentence each. Make the content up for now, and keep the look consistent with the part above."} />
+
+Two agents are now working at the same time, each in its own copy.
+
+## Read the little marks in the sidebar
+
+You can't watch both at once, and you don't need to. Every workspace row in the sidebar has a <Term k="状态图标" /> in front of it. Here's what the docs say they mean ([official page](https://orca.dev/docs/model/agents-sessions#state-indicators)):
+
+- A spinner: it's working.
+- An amber question mark: it's waiting for you, either for approval or with a question.
+- A green dot: it's done.
+- A red dot: it's blocked, was interrupted, or failed.
+- A gray dot: it's idle.
+
+So there are only two you have to act on. A question mark wants your answer, and a green dot means there's a result to look at. The rest of the time, let them get on with it.
+
+The moment an agent goes from working to idle, Orca also pings you: a system notification, a sound, and a mark on that workspace. The bell at the top of the window keeps every notification you haven't read, and clicking one takes you to the matching workspace ([official page](https://orca.dev/docs/notifications)). You really can go do something else and wait to be called.
+
+## One shortcut to jump back and forth
+
+Clicking the sidebar works, of course, but once you have more workspaces the keyboard is faster. Press `Cmd+J` on macOS, or `Ctrl+Shift+J` on Windows and Linux. The search box that opens is the <Term k="跳转面板" />. Type `dark`, press Enter, and you're in the dark-mode workspace. Press the shortcut again, type the first letters of the other name, and you're back ([official page](https://orca.dev/docs/model/quick-open)).
+
+Each workspace remembers its own tabs and layout, so switching to it shows things the way you left them ([official page](https://orca.dev/docs/model/tabs-panes-splits)). When both rows show a green dot, look at each result the way you did last lesson: in the right sidebar's **Explorer**, right-click `index.html` and choose **Open in Orca Browser**.
+
+<Callout type="ok">
+Three places, three different cards. The one in `dark-mode` has a button for switching to dark. The one in the marine-creature workspace has "Three things I'm doing lately". And in the row that was already there under `my-card`, the copy you used last lesson, the card looks exactly as it did. Not a word has changed.
+</Callout>
+
+That's what "each doing its own thing" looks like when you can see it. Both sets of changes are only proposals for now. Neither one counts yet.
+
+<strong>Just for fun (optional)</strong>: while you're warmed up, open a third workspace, leave its name empty too, and ask the agent to redo the card in colors you like. See which marine creature you get this time, then hop between all three with the Jump Palette. Skipping this won't affect the next lesson.
+
+<Checkpoint id="lesson-2" items={["There are two new workspaces under my-card in the sidebar, each with an agent", "I can say what the spinner, the amber question mark and the green dot mean", "I jumped between the two workspaces with the shortcut", "I saw a different card in each of the two workspaces, and the original hasn't changed"]} />
+
+In this lesson two agents did two jobs at once, neither stepped on the other, and you didn't have to sit over either of them. But when they say "done", which lines did they actually touch, and did they change anything else along the way? In the next lesson you'll open the diff and read it line by line, keep what you like, and delete what you don't need.
+
+## If something's off
+
+<Q q="The new workspace was created, but there's no card in it.">
+
+The copy is taken from the saved version, so most likely the commit at the end of the last lesson didn't go through. Go back to the row that was already there under `my-card`, tell the agent again to "commit this version to Git", wait until it says the commit is made, and create a new workspace. Leave the empty one for now. The next lesson shows how to delete it.
+
+</Q>
+<Q q="I clicked Create and the row stays stuck getting ready, or shows an error.">
+
+The new workspace's tab shows how far the setup has got. If it fails, it tells you why and offers a retry ([official page](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). One cause the official troubleshooting page mentions is a name that clashes with an existing one, so try again with a different name ([official troubleshooting page](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="A row in the sidebar has no mark at all.">
+
+No mark means that tab isn't running an agent Orca recognizes. It's a plain terminal. The docs suggest starting the agent from Orca's agent picker and not by typing its command in a terminal yourself ([official page](https://orca.dev/docs/model/agents-sessions)).
+
+</Q>
+<Q q="It clearly finished, but I got no notification.">
+
+Check that your system allows Orca to send notifications, then check whether a category is turned off in Orca's own notification settings. For the step-by-step, see [Get pinged when an agent finishes](/en/howto/notify-done/).
+
+</Q>
+<Q q="I pressed the shortcut and no search box appeared.">
+
+The shortcut may have been changed, or another app may be using it. There's a **Search** button at the top of the sidebar that opens the same Jump Palette. To pick different keys, see [Jump to any workspace with one shortcut](/en/howto/jump-around/).
+
+</Q>
+<Q q="Does running two at once use up my limit faster?">
+
+Each agent runs on your own subscription's limit, so two at once naturally use it faster. To see what's left, read [See how much of your limit is left](/en/howto/usage-limits/). For the exact rules, see each vendor's site.
+
+</Q>

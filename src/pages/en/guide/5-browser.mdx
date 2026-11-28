@@ -1,8 +1,76 @@
 ---
 layout: ../../../layouts/Guide.astro
 step: 5
-tldr: TBD
+need: The three beginner lessons done, and a workspace with a web page you can open
+tldr: Open the page right beside the workspace and click the element that's wrong to hand it to the agent, instead of describing "that button on the right".
+description: Orca's built-in browser. Every workspace has its own browser tabs; how to open one, reload it and view it at phone width; clicking an element on the page to hand it to the agent (the docs call this Design Mode); browser profiles and sign-ins; and the usual ways to get stuck.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
 
-{/* TBD: write this page */}
+A volunteer looks after her club's sign-up page. People have been complaining: the "Submit" button at the bottom is pale gray and looks disabled, and a few of them assumed sign-ups had closed. She asks an agent (an AI that edits files itself, like Claude Code or Codex) to make the button stand out, and it says it's done.
+
+She switches to her regular browser, finds the file and reloads. The button is still gray. What turned blue is "See event details" at the top of the page. No wonder: the page has three buttons, and to say which one "that button" is, she'd have to write a paragraph about its position, its label and its color. And the agent would still be guessing.
+
+<mark><strong>Let it see the same page you see: open the page right beside the workspace, and when something's wrong, click it.</strong></mark>
+
+## Every workspace has its own browser
+
+Orca has a <Term k="内置浏览器" />. It's a real browser with an address bar, back and forward, and history, living in an Orca tab. There are two ways to open it. Click **+** on the tab bar, choose **New Browser Tab** and type an address. Or right-click the page's file in **Explorer** in the right sidebar and choose **Open in Orca Browser**.
+
+The big difference from a regular browser is that tabs belong to the <Term k="工作区" />. The volunteer has the sign-up page open in her "fix the button" workspace. When she switches to the "rewrite the event blurb" workspace she sees that workspace's own tabs, and when she switches back the sign-up page is still there, scrolled to the same spot. Two workspaces, two sets of changes, two views of the page, and they never get mixed up. See the official [Per-worktree browser](https://orca.dev/docs/browser/overview).
+
+Drag the browser tab to one edge of the window and it sits next to the agent's conversation. That's the <Term k="分屏" /> from [step 3](/en/guide/3-chat-terminal/). The agent changes something, you click reload and see the result. Right-click the reload button for **Reload** and **Hard Reload**. The second one skips the cache, which helps when you've changed a style and can't see the difference.
+
+Most people will open a sign-up page on a phone. The browser's menu has **Viewport Size**, which makes this one tab render at a width and height you choose, so you can see the phone layout without squeezing the whole window.
+
+## Point instead of describing
+
+Back to that gray button. The docs call this feature Design Mode, and so does this site: <Term k="设计模式" />. In the app you won't find a button with that name. It's an icon on the browser toolbar whose tooltip reads **Annotate, grab or draw**. It opens three tools:
+
+- **Annotate**: click an element on the page and write what you want changed. You can click several, and your notes collect and go to the agent together.
+- **Grab**: click an element to copy its context, then paste it to the agent.
+- **Draw**: circle things, draw arrows and write on a screenshot of the page, then paste the marked-up image to the agent.
+
+All the volunteer has to do is choose **Annotate**, move the mouse over "Submit" (elements highlight as you pass over them), click, and write one sentence:
+
+<Copy id="g5-ask" title="With the button picked, you could say" code={`This button is pale gray and people think it can't be clicked. Make it the same blue as the page heading, with white text. Leave the other buttons alone.`} />
+
+No more "at the bottom" or "middle right". According to the docs, what Orca hands the agent is the element's own HTML, the styles actually applied to it (colors, fonts, spacing) and a screenshot cropped to that element, which is what a person helping you would want to see. The agent makes the change, you reload, and you click the same button once more to check. See the official [Design Mode](https://orca.dev/docs/browser/design-mode) and [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). The step-by-step version is the how-to [Point at a button on the page and have it fixed](/en/howto/design-mode/).
+
+<Callout type="warn">
+What you hand over can include text that's visible on the page. If the sign-up page already lists real names and contact details, look at what's about to be sent first. The app reminds you to review it too.
+</Callout>
+
+<Quiz q="A page has three buttons and you want the agent to change only the middle one. Which way is it least likely to get wrong?" options={["Describe where the button is and what it looks like", "Pick the button in the built-in browser, then say what to change", "Copy out the labels of all three buttons for it"]} answer={2} why="However carefully you describe it, the agent is guessing which one you mean. <strong>When you pick an element, what it gets is that element</strong>: its HTML, its styles and a screenshot. Nothing is left to guess." />
+
+One more thing: agents can drive this browser too. Through the <Term k="Orca CLI" /> an agent can open an address, click buttons, fill in forms and take screenshots, in the very tabs you're looking at.
+
+## Sign-ins and profiles
+
+Some pages only show up after you sign in. The built-in browser can have several profiles, each with its own sign-ins and cache, kept apart from the others. Click **Add profile** under **Settings ▸ Browser** to make one, then switch profiles from the browser toolbar. You can also import the sign-ins you already have in Chrome or Edge. Google sign-ins aren't imported, so you sign in to Google again inside Orca. See the official [Browser-use profiles](https://orca.dev/docs/browser/profiles).
+
+One thing to keep in mind: when an agent drives the browser, it uses the sign-ins in whichever profile is active. So in the profile an agent works with, keep only the sign-ins its task needs.
+
+That's this step: don't describe a web page in words, put the page itself in front of the agent. Next up is what to do [when you're away from the desk](/en/guide/6-away/).
+
+## Stuck?
+
+<Q q="It says it's done, but the page looks the same.">
+<p>Reload first. If nothing changes, right-click the reload button and choose <strong>Hard Reload</strong>, which skips the cache and reads everything again. Then check that you're in the workspace the agent worked in: each workspace is a separate copy, so the same page in another workspace won't change.</p>
+</Q>
+<Q q="I can't find a button called Design Mode.">
+<p>The app doesn't use that name; it's what the docs call the feature. Look for the icon on the browser toolbar whose tooltip reads <strong>Annotate, grab or draw</strong>.</p>
+</Q>
+<Q q="I click a link in the terminal and it opens in my regular browser.">
+<p>Whether links open in Orca or in the system browser is a choice under <strong>Settings ▸ Browser</strong>. See the official <a href="https://orca.dev/docs/browser/overview#link-routing">Link routing</a>.</p>
+</Q>
+<Q q="I switched workspaces and the page I had open is gone.">
+<p>It isn't lost. Browser tabs belong to the workspace, so switch back to the first workspace and it's right where you left it.</p>
+</Q>
+
+<Checkpoint id="guide-5" items={["I've opened the built-in browser in a workspace and know its tabs belong to that workspace only", "I've picked an element on a page and handed it to the agent with one sentence", "I know an agent driving the browser uses the sign-ins in the active profile"]} />

@@ -28,11 +28,10 @@
 </head>
 <body>
 <div class="copy"><p class="group" id="group"></p><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
-<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 20 20"><rect width="20" height="20" fill="#111"/><path fill="#fff" fill-rule="evenodd" d="M3 3H17V15H3ZM4.5 4.5V13.5H15.5V4.5Z"/><path fill="#fff" d="M8.5 6.5V11.5L12.5 9Z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="mark" viewBox="0 0 20 20"><rect width="20" height="20" fill="#111"/><path fill="#fff" d="M3 4.25H11V5.75H3ZM11.5 3.5H14.5V6.5H11.5ZM3 9.25H13.5V10.75H3ZM14 8.5H17V11.5H14ZM3 14.25H7V15.75H3ZM7.5 13.5H10.5V16.5H7.5Z"/></symbol></svg>
 <div class="key"><svg viewBox="0 0 280 280" aria-hidden="true">
   <rect x="5" y="5" width="270" height="270" rx="30" fill="#fff" stroke="#111" stroke-width="10"/>
-  <rect x="40" y="38" width="200" height="168" rx="16" fill="#fafaf8" stroke="#111" stroke-width="6"/>
-  <path d="M118 88V156L174 122Z" fill="#111"/>
+  <path d="M44 70H140V84H44ZM148 58H186V96H148ZM44 133H176V147H44ZM184 121H222V159H184ZM44 196H92V210H44ZM100 184H138V222H100Z" fill="#111"/>
 </svg></div>
 <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg><span id="brand"></span></div>
 <script>
@@ -45,12 +44,12 @@
   if (q.get("kind") === "wiki") wikiCard(); else siteCard();
 
   function siteCard() {
-    // 2026-11-25 定稿：和 README 头图同一句标题；副标题是新手三课各自学会的那件事
-    const SUB = { zh: "一个键开 App · 几个字母出一段话 · 一个键做完一串事", en: "Hot keys · text snippets · one key, a whole routine" };
-    const BRAND = { zh: "Keyboard Maestro 新手教程 · 非官方", en: "Keyboard Maestro for beginners · unofficial" };
+    // 标题是首页那句话的短版；副标题是新手三课各自学会的那件事
+    const SUB = { zh: "一件事一个工作区 · 谁在等你一眼看见 · 改动一行行验收", en: "A workspace per task · see who needs you · review every change" };
+    const BRAND = { zh: "Orca 新手教程 · 非官方", en: "Orca for beginners · unofficial" };
     const COPY = {
-      zh: "如何爽用<br><em>Keyboard Maestro</em>",
-      en: "Get the most out of<br><em>Keyboard Maestro</em>",
+      zh: "让几个 AI<br><em>同时干活</em>",
+      en: "Several AIs,<br><em>working at once</em>",
     };
     h1.innerHTML = COPY[lang];
     if (lang === "en") { h1.style.fontFamily = EN_FONT; h1.style.fontWeight = "800"; }
@@ -65,7 +64,7 @@
   }
 
   function wikiCard() {
-    const BRAND = { zh: "Keyboard Maestro 新手教程 · Wiki · 非官方", en: "Keyboard Maestro for beginners · Wiki · unofficial" };
+    const BRAND = { zh: "Orca 新手教程 · Wiki · 非官方", en: "Orca for beginners · Wiki · unofficial" };
     document.body.classList.add("wiki");
     document.getElementById("group").textContent = q.get("group") ?? "";
     document.getElementById("brand").textContent = BRAND[lang];

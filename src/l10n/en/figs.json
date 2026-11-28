@@ -2,5 +2,143 @@
   "ui": {
     "label": "Diagram",
     "replay": "Replay"
+  },
+  "l1-chain": {
+    "steps": [
+      {
+        "t": "Project",
+        "d": "your folder"
+      },
+      {
+        "t": "Workspace",
+        "d": "a copy for this one task"
+      },
+      {
+        "t": "Agent",
+        "d": "the AI you installed"
+      },
+      {
+        "t": "One sentence",
+        "d": "tell it what to do"
+      },
+      {
+        "t": "Result",
+        "d": "open it and look"
+      }
+    ],
+    "cap": "Five things to meet in this lesson, left to right"
+  },
+  "l2-collide": {
+    "a": {
+      "who": "Two agents, one folder",
+      "steps": [
+        "Both work in the same files",
+        "One adds dark mode, one adds a section",
+        "Both edit the same file"
+      ],
+      "end": "The later save wipes out the earlier one"
+    },
+    "b": {
+      "who": "A workspace each",
+      "steps": [
+        "Each task has its own copy",
+        "One adds dark mode, one adds a section",
+        "Each edits its own copy"
+      ],
+      "end": "Both changes survive, and you choose"
+    },
+    "cap": "The same two jobs at the same time. The only difference is whether each has its own files"
+  },
+  "l2-status": {
+    "layers": [
+      {
+        "t": "Spinner",
+        "d": "It's working. Leave it alone"
+      },
+      {
+        "t": "Amber question mark",
+        "d": "It stopped for you: it needs your OK or asked a question"
+      },
+      {
+        "t": "Green",
+        "d": "Done. Go and look at the result"
+      },
+      {
+        "t": "Red dot",
+        "d": "Blocked, interrupted or failed"
+      },
+      {
+        "t": "Gray dot",
+        "d": "Idle, not doing anything"
+      }
+    ],
+    "cap": "Of the five, the question mark matters most: it won't move on until you answer"
+  },
+  "l3-review": {
+    "steps": [
+      {
+        "t": "Read the diff",
+        "d": "red was removed, green was added"
+      },
+      {
+        "t": "Leave a note",
+        "d": "on the line you don't like"
+      },
+      {
+        "t": "Send it back",
+        "d": "it revises from your notes"
+      },
+      {
+        "t": "Commit",
+        "d": "happy with it, save a version"
+      }
+    ],
+    "gate": "your call",
+    "loop": "Still not right? Read, note and send again",
+    "cap": "Whether to keep it is always your decision in the end"
+  },
+  "g1-tree": {
+    "root": {
+      "t": "Project",
+      "d": "the folder you added to Orca",
+      "tag": "main line"
+    },
+    "kids": [
+      {
+        "t": "update-prices",
+        "tag": "own branch"
+      },
+      {
+        "t": "new-layout",
+        "tag": "own branch"
+      },
+      {
+        "t": "add-opening-hours",
+        "tag": "own branch"
+      }
+    ],
+    "note": "Each workspace has its own folder and branch off the main line, and can't see the others' changes",
+    "cap": "One project can carry several workspaces at once, one per task"
+  },
+  "g7-where": {
+    "layers": [
+      {
+        "t": "This computer",
+        "d": "The default. Close the lid and work stops"
+      },
+      {
+        "t": "A machine over SSH",
+        "d": "The workspace lives there while the window stays in front of you"
+      },
+      {
+        "t": "A Remote Orca Server",
+        "d": "Orca stays running on that machine and keeps going when you quit yours"
+      },
+      {
+        "t": "A cloud machine per workspace",
+        "d": "One per workspace, on your own cloud account"
+      }
+    ],
+    "cap": "Going down, further from your laptop and less bothered when you close the lid"
   }
 }
