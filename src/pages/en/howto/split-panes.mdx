@@ -1,8 +1,54 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: split-panes
-tldr: TBD
+step: 3
+time: 5 minutes
+for: The agent works in one tab and the page is in another, and flipping between them wears you out
+tldr: Drag a tab to the edge of a pane and the window splits, so the agent, the diff and the web page are all visible at once.
+description: Drag a tab to a pane's right or bottom edge to split off a new pane; splits nest, for example agent on the left, diff top right, page bottom right; a terminal tab can also split inside itself; boundary positions are remembered per workspace and are still there when you come back; how to move a tab back after a wrong drop.
 ---
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+After this page your window is divided into panes: one where the <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex) is working, one showing what it changed, and one showing how the finished page looks, all in view together.
+
+A teacher has asked an agent to edit her class timetable page: swap the two Wednesday afternoon lessons and make the text a bit larger so parents can read it on a phone. The agent is printing line after line in one tab, the page is open in another, and every half minute she flips over to see whether anything changed, then back to see what it said. By the tenth flip she wonders whether everything could just be laid out at once.
+
+<mark>Tabs can be dragged: drop one on the edge of a pane and a new pane opens there. That's a <Term k="分屏" />.</mark>
+
+## Three words first
+
+The official [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits) page puts it this way: a tab holds one thing, which can be a <Term k="终端" />, a file, a web page or a <Term k="改动对比" />. Several tabs in a row make a tab group. A window can hold several groups, each in its own area, and that area is a pane. So putting things side by side means dragging a tab out of its group so it gets an area to itself.
+
+## How to drag
+
+Have all three things open first. The agent's tab is already there. The page opens in the <Term k="内置浏览器" />, covered in [step 5 of the full guide](/en/guide/5-browser/). Opening the diff is in [step 4 of the full guide](/en/guide/4-review/). At this point they all sit in the same row of tabs.
+
+1. Press and hold the page's tab, drag it to the <strong>right edge</strong> of the pane and let go. The window splits left and right, agent on the left, page on the right.
+2. Now hold the diff's tab, drag it to the <strong>bottom edge</strong> of the right-hand pane and let go. The right side splits top and bottom.
+
+The docs say splits nest, and the example they give is this very layout: the agent's terminal on the left, the diff top right, the browser bottom right. Which of the two goes on top depends on which you look at more.
+
+The boundary between two panes can be moved, so push it across when one side needs more room. A colour bar on the tab shows which pane is the active one.
+
+Terminals have an easier way that needs no dragging: right-click the terminal's tab, open **Split terminal** and choose **Split terminal right** or **Split terminal down**, and a second terminal appears inside the same tab. The docs add that the header of a terminal pane has a button for a right split. It's handy when you want to watch the agent and type a quick `git status` yourself.
+
+## Check that it worked
+
+Three panes are visible at once, each with its own tabs. Ask the agent for one more change and you can watch it talk on the left without switching, with the two panes on the right in view the whole time.
+
+Try one more thing: switch to another <Term k="工作区" /> and come back. The layout should be exactly as you left it. In the docs' words, each workspace owns its own tab layout, boundary positions are saved per workspace, and resizing the window doesn't shuffle them. Quit Orca and reopen it, and the splits return as well. See the official [Session restore](https://orca.dev/docs/model/session-restore).
+
+## Stuck?
+
+<Q q="I dragged the tab over, but it joined the other tabs instead of opening a new pane.">
+<p>Where you let go decides what happens. Dropping on another group's tabs moves the tab into that group. Dropping on a pane's right or bottom edge makes a split. Drag again and aim closer to the edge this time.</p>
+</Q>
+<Q q="I split too much and want to put a tab back.">
+<p>Drag it onto the tabs of the group where you want it and let go, and it moves there. Dragging within one group changes its position in that group.</p>
+</Q>
+<Q q="I arranged this workspace, but another workspace is one big pane again.">
+<p>The layout belongs to the workspace. It isn't global. Each workspace has a different job and keeps its own arrangement, so a new workspace needs arranging once, and after that it remembers.</p>
+</Q>
+
+With the window split, you can watch the agent and the result together without flipping tabs. Choosing between the chat view and the terminal is in [step 3 of the full guide](/en/guide/3-chat-terminal/).

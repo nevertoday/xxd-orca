@@ -1,8 +1,84 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: missing-files
-tldr: TBD
+step: 1
+time: 10 minutes
+for: Everything works in the original folder, but in a new workspace the page won't open and commands say something is missing
+tldr: Add two small files to the project that tell Orca what to bring into every new workspace, and new ones stop missing dependencies and .env.
+description: Why a new workspace is missing things, namely dependencies and .env that Git was never given; three ways to bring them over, the Worktree shared paths setting, sharedDirectories in orca.yaml (one shared copy) and .worktreeinclude (a private copy per workspace); the smallest version of each file; having an agent set it up; rules are read from the main folder and apply only to newly created workspaces.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
 
-{/* TBD: write this page */}
+After this page, every <Term k="工作区" /> you create runs as soon as it opens, and you stop staring at a red "module not found".
+
+The owner of a corner shop has a price-list page that a friend set up for him. In the original folder, one command shows a preview. Today he opened a new workspace to try giving desserts their own column, and the agent came back with this:
+
+<Reply code={"The preview won't start: it says dependencies are missing.\nAlso, I can't find a .env file in this folder. How was it configured before?"} />
+
+He hasn't touched a thing. How can it be missing just because the workspace is new?
+
+<mark>A new workspace copies only the files <Term k="Git" /> tracks. Dependencies and `.env` are kept out of Git on purpose, so they don't come along by themselves, and you tell Orca once to bring them too.</mark>
+
+## What's missing
+
+Meet the two things first. <strong>Dependencies</strong> are the ready-made parts written by other people that the project needs in order to run. Once installed they usually sit in a folder with a name like `node_modules`, which is large and can be reinstalled at any time, so it isn't worth having Git track it. <strong>`.env`</strong> is a small file with settings for this machine, often including passwords and keys that mustn't be made public, so it's kept out of Git deliberately as well.
+
+The official [Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files) page says it clearly: a brand-new workspace is a clean checkout, and dependencies, caches and local secrets that live in paths Git ignores are missing until you recreate them.
+
+## Three ways to bring them over
+
+The docs offer three, and they can be combined:
+
+1. <strong>Fill it in under the project's settings.</strong> Open Settings, find this <Term k="项目" />, and add each path under **Worktree shared paths**. This is a personal setting and doesn't travel with the project.
+2. <strong>List folders to share in `orca.yaml`.</strong> In a new workspace that folder is a link back to the main folder, so everyone uses the same copy. Good for dependencies, which are large and can be reinstalled.
+3. <strong>List things to copy in `.worktreeinclude`.</strong> Each new workspace gets a copy of its own, and changing it affects nobody else. Good for `.env`, which is small and matters.
+
+The last two are text files at the top level of the project folder. The docs suggest committing both to Git so the rules travel with the project. The secrets themselves still live only in the ignored files and don't go in with them.
+
+The smallest version, following the docs' example:
+
+```yaml
+# orca.yaml
+worktree:
+  sharedDirectories:
+    - node_modules
+```
+
+```text
+# .worktreeinclude
+.env
+```
+
+Your project's dependency folder may not be called `node_modules`, so write its real name. In `.worktreeinclude` it's one path per line, spelled out in full. The docs say wildcard patterns with `*` aren't supported yet.
+
+## Have an agent set it up
+
+You don't have to write these yourself. It's just the kind of job to hand to an <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex). Go back to the project's <strong>original folder</strong> (in the sidebar that's the project's main workspace) and say:
+
+<Copy id="missing-setup" code="New Orca workspaces for this project are missing dependencies and .env. Please look at which folders and files here are ignored by Git but needed at run time, then write worktree.sharedDirectories in orca.yaml and a .worktreeinclude at the top level of the project. Share the big dependency folders and copy things like .env. Don't read out what's inside .env or write it anywhere else, just use its file name. Tell me which lines you added when you're done." />
+
+<Callout type="warn">
+Don't paste the passwords and keys from `.env` into what you say to an agent, and don't send screenshots of them to anyone. This setup needs only the file's name, never its contents.
+</Callout>
+
+## Check that it worked
+
+The rules act only at the moment a workspace is <strong>created</strong>. Workspaces that are already open aren't topped up. So create a new one and try: run the preview there again, and if the page opens, the files came along. You can also simply ask the agent in the new workspace whether this folder has a `.env` and the dependency folder.
+
+## Stuck?
+
+<Q q="The files are written, but a new workspace still has nothing.">
+<p>The docs list a few things that have to line up. The rules and the things to bring are read from the <strong>main folder</strong>, the one you originally added to Orca, so editing the rules in some other workspace doesn't count. Each path has to exist in the main folder and really be ignored by Git. <code>sharedDirectories</code> takes folders only. To check whether a path is ignored, the command the docs give is <code>git check-ignore -- path</code>, and any output means yes.</p>
+</Q>
+<Q q="I reinstalled dependencies in one workspace and the others changed too.">
+<p>That's what sharing means: <code>sharedDirectories</code> gives each workspace a link, and they all look at the same copy in the main folder. If you want a copy per workspace, use <code>.worktreeinclude</code>. The docs do point out that very large dependency folders are better shared, or reinstalled at creation.</p>
+</Q>
+<Q q="I'd rather not share. Can dependencies be installed automatically for each new workspace?">
+<p>Yes. <code>orca.yaml</code> can also hold a setup script that runs when a workspace is created. The official <a href="https://orca.dev/docs/model/orca-yaml">orca.yaml and .worktreeinclude</a> page has a full example and explains every key. An agent can write that for you from the same page.</p>
+</Q>
+
+Set this up once and every new workspace arrives with what it needs. Why a workspace is a "clean copy" in the first place is back in [step 1 of the full guide](/en/guide/1-workspaces/).

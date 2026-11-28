@@ -19,7 +19,7 @@ Orca has a road for each of those four wishes. This page is a map, not a manual.
 
 <mark><strong>All four roads do the same thing: they widen what an agent can reach, onto another machine, across several helpers, without waiting for you to ask, and from other places. The wider the reach, the more it pays to think before you switch it on.</strong></mark>
 
-One thing applies to all four. By default Orca lets agents act without asking, and the docs themselves warn that a workspace is an isolated copy, not a security sandbox. While an agent works in front of you, you can keep an eye on that. On another machine, in the middle of the night, or when someone else sets it going, nobody is watching. To make agents ask first, the setting is **Agent permissions**. See the how-to [Make an agent ask before it acts](/en/howto/ask-first/).
+One thing applies to all four. By default Orca lets agents act without asking, and the docs themselves warn that a workspace is an isolated copy, not a security sandbox. While an agent works in front of you, you can keep an eye on that. On another machine, in the middle of the night, or when someone else sets it going, nobody is watching. To make agents ask first, the setting is **Permissions** under **Settings ▸ Agents** (some versions title it **Agent permissions**). See the how-to [Make an agent ask before it acts](/en/howto/ask-first/).
 
 ## Run it on another computer
 
@@ -42,7 +42,7 @@ The steps are in the how-to [Run agents on another computer](/en/howto/remote-ma
 
 The things you click in Orca, like creating a workspace, opening a terminal or opening a web page, an agent can do too. It does them with the <Term k="Orca CLI" />, the `orca` command (`orca-ide` on Linux). Orca also provides a few "skills", and once they're installed into an agent it knows how to use those commands. See the official [Orca CLI overview](https://orca.dev/docs/cli/overview) and [Skills registry & MCP](https://orca.dev/docs/cli/skills).
 
-<Term k="编排" text="Orchestration" /> is built on top of that. One agent acts as coordinator. It splits a big task into parts and gives each part to an agent in its own workspace. They report back to the coordinator when they're done, and they ask it first when they have questions. With the two résumés, you'd tell the coordinator once to "add this experience" and it would arrange both sides.
+<Term k="编排" text="Orchestration" /> is built on top of that. One agent acts as coordinator. It splits a big task into parts and gives each part to an agent, which can work in a workspace of its own. They report back to the coordinator when they're done, and they ask it first when they have questions. With the two résumés, you'd tell the coordinator once to "add this experience" and it would arrange both sides.
 
 The docs say it fits when you need to know who owns which part, track whether each part is finished, or handle parts that depend on each other. If you only want two agents to do one version each, opening two workspaces yourself is enough. See [Race three agents on the same task](/en/howto/race-agents/). What to be careful about: orchestration is experimental and has to be turned on in settings first. And an agent that was sent off stops when it reaches something that needs approval, which by default only a person can allow, so it isn't "send it off and forget it". See the official [Orchestration](https://orca.dev/docs/cli/orchestration).
 
@@ -56,14 +56,14 @@ What to be careful about is that you won't be there when it runs. So the docs su
 
 ## Create a bot you can call from elsewhere
 
-A <Term k="Bot" /> is an agent with a name, a memory and a standing job. It lives in a folder on one computer and runs on the Claude Code or Codex you installed and signed in to there. Jobs can come from its chat in Orca, from Slack, GitHub or Linear, or from a schedule. To start, click **+** in the sidebar's **Bots** section and choose **New bot**.
+A <Term k="Bot" /> is an agent with a name, a memory and a standing job. It lives in a folder on one computer and runs on the Claude Code, Codex or other supported agent you installed and signed in to there. Jobs can come from its chat in Orca, from Slack, GitHub or Linear, or from a schedule. To start, click **+** in the sidebar's **Bots** section and choose **New bot**.
 
 Being out and sending a message that says "change the phone number on the teaching version" is this road. It's also the one that reaches furthest of the four, and the docs have a whole page on it, [Bot security](https://orca.dev/docs/bots/security). Please read it before you start. The points that matter most:
 
 <Callout type="warn">
 <ul>
 <li>A bot runs with your access. On its computer it can reach your files, commands and accounts, and once GitHub is connected it comments and pushes as you.</li>
-<li>Unless you've changed your chat permission setting, new conversations with a bot start in <strong>Full access</strong>: no stopping to ask before running commands or editing files. Before letting other people ask it, or letting it read mail and messages from outside, switch it to <strong>Ask for approval</strong> in its settings.</li>
+<li>Unless you've changed your chat permission setting, new conversations with a bot start in <strong>Full access</strong>: no stopping to ask before running commands or editing files. Before letting other people ask it, or letting it read mail and messages from outside, switch it to <strong>Ask for approval</strong> in its settings. Some agents have no such mode, so their bots always run in Full access, and the docs' answer is to pick an agent that has one, such as Claude Code or Codex.</li>
 <li>By default only you can ask it (<strong>Who can ask</strong> says <strong>Only you</strong>). Anyone you add uses your access on your computer. The docs put it this way: add only people you'd trust at your keyboard.</li>
 <li>A bot only works while its computer is awake and online. Requests from Slack, GitHub and Linear wait for up to a day.</li>
 <li>Mail, messages and files written by other people can carry words meant to steer it. The docs say it plainly: a model can still be fooled.</li>

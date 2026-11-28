@@ -1,8 +1,70 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: race-agents
-tldr: TBD
+step: 1
+time: 15 minutes
+for: You want several agents to each take a shot at the same job without their edits ending up mixed together
+tldr: Open three workspaces, put a different agent in each, paste the same prompt, compare the three results side by side and keep the best.
+description: The move the official quickstart teaches. Create three workspaces from the same starting point, start a different agent in each and paste the same prompt; watch the sidebar status glyphs while they work; read each diff, keep one and delete the other two along with their branches; why this beats trying one after another.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
 
-{/* TBD: write this page */}
+After this page you'll have three answers to the same job, each from a different <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex), none of them in the others' way, and you keep one.
+
+Someone looking for work has a file called "about-me.md" in the résumé folder. He's been rewriting its opening paragraph for a week and still doesn't like it: it reads like boilerplate and says nothing about who he is. He has three agents installed and wants a version from each. But if all three edit the same file, each one overwrites the last and he ends up with a single version.
+
+<mark>Each of the three agents gets its own <Term k="工作区" /> and works from the same prompt separately, so you end up with three complete results instead of one result that was rewritten three times.</mark>
+
+The docs call this a race and describe it as the thing Orca does best. See [Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents).
+
+## How to do it
+
+Before you start, all three agents need to be installed and signed in on your computer. Two is fine as well. The steps are the same with one workspace fewer.
+
+1. Click **+** next to the <Term k="项目" /> name in the sidebar and create the first workspace with a name you'll recognise, such as "about-me-1". Leave the starting point alone so all three branch from the same place. That way they're all working from the same draft.
+2. Choose the first agent in the picker and click **Create**.
+3. Do it twice more, with the names "about-me-2" and "about-me-3" and a different agent each time.
+4. Go into each of the three workspaces and paste the same prompt:
+
+<Copy id="race-intro" code="The opening paragraph of about-me.md reads like boilerplate. Please rewrite that paragraph in under 80 words so a reader comes away knowing what I've done and what I'm good at. Change only that paragraph and leave the rest alone. When you're done, tell me why you wrote it the way you did." />
+
+<Callout type="warn">
+You've just let three agents loose at once. By default Orca lets them act without asking, and a workspace only separates the project's files. In the docs' own words it is not a security sandbox. For a practice folder that's exactly right. If the folder holds things you can't lose, tighten permissions first with [Make an agent ask before it acts](/en/howto/ask-first/), then start.
+</Callout>
+
+## While they work
+
+There's no need to keep clicking through three windows. Each workspace's row in the sidebar carries a <Term k="状态图标" />: a spinner means working, an amber question mark means it's waiting for your answer, green means done. See the official [State indicators](https://orca.dev/docs/model/agents-sessions#state-indicators). Look at whichever turns green first. When you see a question mark, click in and answer, or it will wait forever.
+
+To move between the three, clicking the sidebar is enough. If that feels slow, press `Cmd+J` (`Ctrl+Shift+J` on Windows / Linux) and type a name to jump there. See [Jump to any workspace with one shortcut](/en/howto/jump-around/).
+
+## Pick one, keep it, delete the other two
+
+When all three have stopped, open each one's <Term k="改动对比" />, which shows before and after together. The how is in [step 4 of the full guide](/en/guide/4-review/).
+
+The docs explain why this is worth it in a way that's worth remembering: different agents make different mistakes. Where all three wrote the same thing, it's probably right. Where they went different ways, you've found the hard part of the job, and that part deserves more of your own thought.
+
+Pick the one that came closest. If it's nearly there, leave an <Term k="批注" /> on its changes and have it try again, as in [Leave a note on the exact line it changed](/en/howto/annotate-diff/). When you're happy, keep the result in that workspace, as in [Commit, push and open a PR](/en/howto/commit-push/).
+
+The other two workspaces can go. The docs describe deleting as one click that takes the folder and the <Term k="分支" /> together, so if a losing version has a sentence you'd like to keep, <u>copy it out first, then delete</u>.
+
+## Check that it worked
+
+Of the three workspaces you created, only the one you chose is left in the sidebar. Its "about-me.md" opens with the new paragraph, and every other paragraph is as it was.
+
+## Stuck?
+
+<Q q="One finished long ago and the other two are still spinning.">
+<p>You don't have to wait for all of them. Read the finished one now, and the other two keep running in the background without affecting it. If one has been spinning for a long time with nothing to show, click in and read the last thing it said. It may be asking you a question and you missed the glyph.</p>
+</Q>
+<Q q="Two versions each have one good sentence. I want both.">
+<p>Choose one as the base, copy the sentence you like out of the other, paste it to the agent in the base workspace and say where it goes. Files in different workspaces are kept apart, so the simplest way is to carry the sentence over yourself.</p>
+</Q>
+<Q q="In a new workspace the agent says right away that something is missing and it can't run.">
+<p>A new workspace is a clean copy, and files Git was never given don't come along. Editing a single document rarely runs into this. If the project needs installed dependencies to run, see <a href="/en/howto/missing-files/">A new workspace is missing dependencies and .env</a>.</p>
+</Q>
+
+One job, three answers, one kept: that's the routine the official quickstart teaches. What a workspace really is comes in [step 1 of the full guide](/en/guide/1-workspaces/).

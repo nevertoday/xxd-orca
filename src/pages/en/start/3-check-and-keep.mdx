@@ -35,9 +35,9 @@ Say the heading feels too long and the three items are wordy. You don't have to 
 
 That <Term k="批注" text="note" /> is now pinned to the line. If you want other changes, keep leaving notes on those lines and don't send yet. The docs recommend saving them up into one batch: sent one at a time, notes make the agent swing back and forth, while one full batch gets one round of thinking and one round of edits, and is more likely to come back right ([official page](https://orca.dev/docs/review/annotate-ai-diff)).
 
-When you're finished, there's a button above the diff showing the count, for example **Send 1 note**. Click it, and under **Send notes to** choose the agent in this workspace. Orca puts your notes, each with the line it belongs to, into one message and hands it over.
+When you're finished, there's a button above the diff showing the count, for example **Send 1 note** (in a narrow window it shrinks to a paper-plane icon and the number). Click it, and under **Send notes to** choose the agent in this workspace. Orca puts your notes, each with the line it belongs to, into one message and hands it over.
 
-The row in the sidebar starts spinning again. When it's back to a green dot, look at the diff once more. The heading line has changed, and your note is still pinned where you left it, which makes it easy to check the agent did what you asked.
+The row in the sidebar starts spinning again. When it's back to a green dot, look at the diff once more. The heading line has changed. The note you sent is no longer on that line (once it's delivered to the agent, Orca clears it away), so check the line itself against what you asked for.
 
 <Fig id="l3-review" />
 
@@ -57,7 +57,7 @@ Then jump to the `dark-mode` workspace and read its diff the same way.
 
 ## Delete what you don't need
 
-After reading both, there's bound to be one you want less. Use it to practice deleting: right-click that workspace in the sidebar and choose **Delete**. Orca asks first, and the dialog spells out what will go: the workspace's folder along with any changes in it you haven't committed, and its branch too if that branch was already merged ([official page](https://orca.dev/docs/model/worktrees)). Check that the name is the one you mean, then confirm.
+After reading both, there's bound to be one you want less. Use it to practice deleting: right-click that workspace in the sidebar and choose **Delete**. Orca asks first, and the dialog spells out what will go: the workspace's folder along with any changes in it you haven't committed, and its branch too if that branch was already merged ([official page](https://orca.dev/docs/model/worktrees)). Check that the name is the one you mean, then confirm. If a message pops up afterwards saying the branch was kept, you can leave it alone: that branch has commits that were never merged, so Orca keeps it for you.
 
 <Callout type="warn">
 <u>Commit the changes you want to keep before you delete a workspace.</u> Uncommitted changes exist only in that folder. When the folder goes, they go with it, and there's no getting them back.
@@ -82,17 +82,17 @@ First check you're in the right place. You want the two workspaces you created l
 </Q>
 <Q q="The agent made changes, but the diff still shows the old state.">
 
-Click the refresh icon on the diff toolbar so Orca reads the workspace again ([official troubleshooting page](https://orca.dev/docs/troubleshooting)).
+The official fix is to click the refresh icon on the diff toolbar so Orca reads the workspace again ([official troubleshooting page](https://orca.dev/docs/troubleshooting)). If you can't find that icon, close the diff tab, go back to **Source Control** and click the file again.
 
 </Q>
 <Q q="No + appears next to the line number when I hover.">
 
-Hover over a line inside the diff itself, not over the file list. The docs also give a keyboard way: put the cursor on the line and press `c` ([official page](https://orca.dev/docs/review/annotate-ai-diff)).
+Hover over a line inside the diff itself, not over the file list. There's a keyboard way too: click the line to put the cursor on it, then press `Cmd+Shift+A` on macOS or `Ctrl+Shift+A` on Windows and Linux ([official shortcut list](https://orca.dev/docs/settings)).
 
 </Q>
 <Q q="When I send the notes, it tells me to open the agent terminal in this workspace first.">
 
-There's no agent open in this workspace right now, so nobody is there to receive the notes. Click the **+** on the tab strip to open your agent and send again. Or choose **New agent** in the send menu and Orca starts a fresh one to take the batch.
+There's no agent open in this workspace right now, so nobody is there to receive the notes. Click the **+** on the tab strip to open your agent and send again. Or pick one under **New agent** in the send menu and Orca starts a fresh one to take the batch.
 
 </Q>
 <Q q="The commit button is grayed out.">
@@ -100,9 +100,9 @@ There's no agent open in this workspace right now, so nobody is there to receive
 Most likely nothing is staged yet, or the message box is empty. Click **Stage All**, write a one-line message, and the button becomes clickable.
 
 </Q>
-<Q q="When I delete, it says the workspace has changed files.">
+<Q q="When I delete, it says uncommitted changes will be lost, or that Git couldn't delete it.">
 
-It's reminding you there's uncommitted work inside. If you want to keep it, cancel and commit first. If you're sure you don't, click the **Force Delete** it offers.
+It's reminding you there's uncommitted work inside. If you want to keep it, cancel and commit first. Only go on if you're sure you don't: when Git refuses because of those changes, the button turns into **Force delete**, and clicking it removes the changes along with the workspace for good.
 
 </Q>
 <Q q="I want to keep both, so there's nothing to delete.">

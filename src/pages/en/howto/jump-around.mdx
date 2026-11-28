@@ -1,8 +1,72 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: jump-around
-tldr: TBD
+step: 3
+time: 3 minutes
+for: With a lot of workspaces open, finding one in the sidebar takes far too long
+tldr: Press one shortcut, type a few letters of the workspace's name and hit Enter. Before you type anything, the sessions most worth a look are already at the top.
+description: The Jump Palette. Open it with Cmd+J (Ctrl+Shift+J on Windows / Linux), type part of a name and press Enter; the recent sessions listed for an empty query and their number keys; what else it finds; narrowing by host and project with Tab; the create row when nothing matches; the Search button in the sidebar; remapping the shortcut.
 ---
+import Tabs from "../../../components/Tabs.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+After this page, however many <Term k="工作区" text="workspaces" /> you have open, you're standing in the one you want after two or three keystrokes.
+
+An office worker looks after his department's internal help page. This week the colleagues sent more requests than usual, and following the habit of one workspace per job he opened eight in a row: fix the footer, swap the pictures, add to the FAQ, adjust the font size, and so on. In the afternoon someone stops by to ask how the footer is going. He scans the sidebar from the top, row by row, and by the time he finds it the colleague is back at their desk.
+
+<mark>You remember the name, so don't look for it with your eyes. Look with your keyboard: open the <Term k="跳转面板" />, type "footer", press Enter.</mark>
+
+## How to do it
+
+<Tabs id="jump-os" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Open the palette: <code>Cmd+J</code>. With the palette open and nothing typed, go straight to recent sessions 1 to 6: <code>Cmd+1</code> to <code>Cmd+6</code>.</p>
+</div>
+<div slot="win">
+<p>Open the palette: <code>Ctrl+Shift+J</code>. With the palette open and nothing typed, go straight to recent sessions 1 to 6: <code>Ctrl+1</code> to <code>Ctrl+6</code>.</p>
+</div>
+</Tabs>
+
+Press the key that opens the palette and a search field appears. Type any part of the workspace's name, such as "footer", and the list shrinks at once to the rows that match. Enter takes you there. The official [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) page says the field understands "project/workspace", and you can type either half, so with many projects the project's name narrows things down too.
+
+If you'd rather not memorise a shortcut, the **Search** button at the top of the sidebar opens the same palette.
+
+## It's useful before you type, too
+
+When the palette has just opened and the field is empty, it starts with **Recent Chats & Terminals**: up to six recent sessions, with the ones waiting for your answer first, then the finished ones, then the idle ones. The tab you're already looking at is left out if it's idle, which the docs explain as keeping the list to things worth acting on.
+
+Those rows have the number keys shown above. So "go and see the one that's waiting for me" becomes two keystrokes: open the palette, then press the combination for number 1.
+
+The section below is **Recent Workspaces**, in the order you last visited them.
+
+## What else it finds
+
+Once you start typing, it finds more than workspaces. The docs list:
+
+- Every workspace, grouped by <Term k="项目" />.
+- Projects themselves, so a project's name takes you to its section of the sidebar.
+- Every open tab, first those in the current workspace, then the rest.
+- Workspaces linked to a <Term k="PR" />, by the PR's title or number (for example `#123`).
+
+When there are too many results, `Tab` opens a menu for filtering by host and project. Each choice becomes a small chip you can remove one at a time. The filter is temporary and is gone once the palette closes. When a section has more matches than it shows, click **See more** in that row for 20 more at a time.
+
+Workspaces hidden by the sidebar's filters can still be found here by typing their name, and the sidebar's own filter box behaves the same way.
+
+## Check that it worked
+
+Press the shortcut, type "footer", press Enter. The whole window switches to the footer workspace, with its tabs and <Term k="分屏" text="split panes" /> the way you left them. Press the shortcut again without typing, and the place you just came from should be in one of the two recent lists.
+
+## Stuck?
+
+<Q q="The shortcut does nothing, or something else opens.">
+<p>The shortcut may have been changed, or another app is using the same keys. The docs say every binding can be reassigned under <strong>Settings ▸ Shortcuts</strong>, where this one is called <strong>Search everything</strong>. Until then, the <strong>Search</strong> button at the top of the sidebar does the job.</p>
+</Q>
+<Q q="The workspace exists, but typing its name finds nothing.">
+<p>The palette opens with the sidebar's current host and project scope. If the sidebar is showing a single project, the palette searches only that project. Press <code>Tab</code>, look for a filter chip that shouldn't be there, remove it and search again. Also, the docs say typing finds workspaces that aren't archived.</p>
+</Q>
+<Q q="I mistyped the name and a row offering to create a worktree appeared.">
+<p>When what you typed matches no workspace, the palette offers a row that creates one with that text as its name. As long as a real match exists, the existing one stays selected first, so Enter jumps and doesn't create anything by accident. If you don't want a new one, press <code>Esc</code> or fix the spelling.</p>
+</Q>
+
+From now on, finding a workspace is a matter of typing. Once you're there, arranging the terminal, the changes and the web page in the window is covered in [Put the terminal, diff and browser side by side](/en/howto/split-panes/).

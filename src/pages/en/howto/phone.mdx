@@ -1,8 +1,55 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: phone
-tldr: TBD
+step: 6
+time: Ten minutes
+for: You're away from the computer and an agent has stopped to wait for one sentence from you
+tldr: Pair the mobile app with your computer to see on your phone whether agents are working or waiting, and to reply. If the phone is lost, revoke it on the computer.
+description: Checking progress and replying with Orca's mobile app. Which app to install, how to generate the QR code on the computer, how to choose between the two connection types, how to pair and reply on the phone; what pairing hands over and how to revoke a phone; and what to do when it can't connect, pairing fails or it asks for an update.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+Someone has been taking his father to the hospital a lot lately. Before leaving, he asks an agent (an AI that edits files itself, like Claude Code or Codex) to turn a year of the household's utility bills into one table. Sitting in the corridor waiting to be called, he's uneasy: how far has it got? In fact it stopped in the third minute to ask "there are two identical bills for March, which one do I keep?", and the computer is at home, where he won't be until evening. After this page, a question like that is one you can answer from your phone.
+
+<mark>The phone isn't a second Orca. It's a remote control for the computer at home: the work still happens there, and you look in and reply from the phone.</mark>
+
+## When you'd run into this
+
+The job will run for a long time and you can't sit at the computer. Orca's <Term k="手机 App" /> comes for iOS and Android, and the docs mark it as beta. Once paired, it shows whether the agent in each <Term k="工作区" /> is working, done or waiting for you, lets you read what it said most recently and reply when it's waiting, and gets the same "finished" alerts the desktop gets. The computer has to stay on, with Orca running.
+
+## How to do it
+
+1. Install the app on your phone. iOS is on the App Store and Android is on Google Play, and both links are on the official [Mobile companion](https://orca.dev/docs/mobile) page. For Android phones without Google Play, the docs have a separate page on [installing the APK](https://orca.dev/docs/android-apk).
+2. On the computer, open **Settings ▸ Mobile**, find **Pair a phone** and choose how to connect. **Orca Relay** reaches the computer from any network and needs you to sign in to an Orca account. **LAN** needs no account, but the phone has to be on the same Wi-Fi as the computer or connected through Tailscale. If you're heading to the hospital, pick the first.
+3. Click **Generate QR code**.
+4. In the mobile app, choose **Pair a computer** and scan the screen. If you can't scan, copy the pairing code from the computer and choose **Paste code** on the phone.
+
+Once connected, the phone lists your workspaces with their status. Open the one that's waiting, read what it asked, and answer. The docs' examples are short replies like `continue` and `yes`, and you can also type a longer message, attach a photo or tap the microphone and dictate. Supported agents can also be opened in a chat-style view on the phone, which is easier to read than a terminal.
+
+<Callout type="warn">
+Pairing hands this phone the keys. The docs state that a paired phone can read workspace files, type into terminals and control agents on that computer. There's no read-only level and no way to open up just one project. So treat the QR code and the pairing code like a password: use them only on your own phone, don't send a screenshot of them to anyone, and keep a screen lock on the phone. The docs also warn that alerts pushed to the phone may contain project and agent text.
+</Callout>
+
+## How to confirm it worked
+
+Back on the computer, under **Settings ▸ Mobile**, your phone should be listed under **Paired devices**. Then try a real one: give an agent a job it will stop and ask about, leave the computer, pick up the phone. If you can see its question and answer it, you're set.
+
+## If the phone is lost or replaced
+
+On the computer, go to **Paired devices** under **Settings ▸ Mobile** and revoke that phone (the button is **Revoke device**). Its connections to this computer are closed. The docs make two points clearly. Removing the computer from the phone's list isn't revocation, which has to happen on the computer. And revoking doesn't erase files or screenshots already saved on the phone, so a lost phone still needs locking or wiping with the system's own tools. If you think someone saw a pairing code, generate a new one and look through the paired devices list. See the official [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#revoke-a-phone-or-respond-to-a-lost-device).
+
+## Stuck?
+
+<Q q="My phone can't reach the computer.">
+<p>Make sure the computer is on and Orca is running. Closing Orca on the computer drops a directly connected phone, and the phone reconnects by itself when you open Orca again. If you paired over <strong>LAN</strong>, the phone and computer have to be on the same network.</p>
+</Q>
+<Q q="Pairing fails.">
+<p>The docs list three causes. With <strong>Orca Relay</strong>, the computer has to be signed in first. With <strong>LAN</strong>, the phone has to be able to reach the computer's address. And if the QR code has expired, generate a new one. A pairing code generated on the computer for a phone is good for ten minutes.</p>
+</Q>
+<Q q="The phone says to update the mobile app, or to update Orca on the computer.">
+<p>The phone and the computer speak a versioned protocol, and when either side is too old the phone won't connect to that computer. Update whichever side it names, then refresh the connection. If that doesn't do it, remove the computer on the phone and pair again.</p>
+</Q>
+
+"Keep the one with the larger amount", sent from the corridor. For what else to know about the computer while you're away, see [step 6 of the full guide](/en/guide/6-away/).

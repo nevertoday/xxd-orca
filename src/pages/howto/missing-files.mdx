@@ -1,8 +1,84 @@
 ---
 layout: ../../layouts/HowTo.astro
 slug: missing-files
-tldr: 待定
+step: 1
+time: 十分钟
+for: 原来的文件夹里好好的，一到新工作区，网页就打不开、命令就报缺东西
+tldr: 在项目里写两个小文件，告诉 Orca 哪些东西要带进每个新工作区，以后新建的就不再缺依赖和 .env。
+description: 新工作区为什么缺东西：依赖和 .env 没交给 Git 管；三种带过去的办法：项目设置里的工作树共享路径、orca.yaml 的 sharedDirectories（共用一份）、.worktreeinclude（每个工作区各抄一份）；最小的写法；让智能体替你设；规则从主文件夹读，只对新建的工作区生效。
 ---
+import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
+import Q from "../../components/Q.astro";
+import Copy from "../../components/Copy.astro";
+import Reply from "../../components/Reply.astro";
 
-{/* 待写：这一页还没写 */}
+做完这一页，你新建的每个<Term k="工作区" />一打开就能跑，不用再对着「找不到模块」的红字发愣。
+
+街角小店的老板，价目表网页是朋友帮忙搭的，平时在原来那个文件夹里一条命令就能预览。这天他新开了一个工作区，想试试把甜品单独列一栏，结果智能体回他一句：
+
+<Reply code={"预览跑不起来：提示缺少依赖。\n另外，这个文件夹里没有找到 .env 文件，你原来是怎么配置的？"} />
+
+他没动过任何东西，怎么换个工作区就缺了？
+
+<mark>新工作区只抄 <Term k="Git" /> 记着的文件；依赖和 `.env` 是故意不交给 Git 的，所以不会自己过来，要你告诉 Orca 一次「这几样也带上」。</mark>
+
+## 缺的是什么
+
+先认一下这两样东西。<strong>依赖</strong>，是项目跑起来要用到的、别人写好的一大堆现成零件，装好以后通常放在一个叫 `node_modules` 之类的文件夹里，又大又能随时重装，所以不值得让 Git 记。<strong>`.env`</strong>，是一个写着本机配置的小文件，里面常有密码、密钥这类不能公开的东西，所以也特意不让 Git 记。
+
+官方的 [Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files) 里说得很明白：全新的工作区是一份干净的副本，放在 Git 忽略的路径里的依赖、缓存和本机的密钥，在你重新弄出来之前都是缺的。
+
+## 三种带过去的办法
+
+官方给了三种，可以一起用：
+
+1. <strong>在项目的设置里填。</strong>打开设置，找到这个<Term k="项目" />，里面有一栏 **工作树共享路径**，把要带的路径一条条加进去。这是你个人的设置，不跟着项目走。
+2. <strong>在 `orca.yaml` 里写要共用的文件夹。</strong>新工作区里的这个文件夹是一条通往主文件夹的链接，大家用的是同一份。适合依赖这种又大又能重装的。
+3. <strong>在 `.worktreeinclude` 里写要各抄一份的东西。</strong>每个新工作区拿到自己的一份副本，改了不影响别人。适合 `.env` 这种小而要紧的。
+
+后两种是放在项目文件夹最外层的两个文本文件。官方建议把这两个文件提交进 Git，这样规则跟着项目走；密钥本身仍然只待在被忽略的那些文件里，不会跟着进去。
+
+最小的写法，照官方的例子：
+
+```yaml
+# orca.yaml
+worktree:
+  sharedDirectories:
+    - node_modules
+```
+
+```text
+# .worktreeinclude
+.env
+```
+
+你的项目里依赖的文件夹不一定叫 `node_modules`，照实际的名字写。`.worktreeinclude` 里一行一个路径，要写完整的名字，官方说带 `*` 的通配写法现在不认。
+
+## 让智能体替你设
+
+不想自己写也完全可以，这正是适合交给<Term k="智能体" />（能自己动手改文件的 AI，比如 Claude Code、Codex）的活。回到项目<strong>原来的那个文件夹</strong>（在侧边栏里是项目的主工作区），对它说：
+
+<Copy id="missing-setup" code="新建的 Orca 工作区里缺依赖和 .env。请看看这个项目里有哪些文件夹和文件是被 Git 忽略、但运行时要用到的，然后在项目最外层写好 orca.yaml 的 worktree.sharedDirectories 和 .worktreeinclude。大的依赖文件夹用共享，.env 这类用复制。不要把 .env 里的内容念出来或者写到别处，只用它的文件名。写完告诉我你加了哪几行。" />
+
+<Callout type="warn">
+`.env` 里的密码和密钥不要贴进给智能体的话里，也不要截图发给别人。设这件事只需要文件的名字，用不着里面的内容。
+</Callout>
+
+## 做完怎么确认
+
+规则只在<strong>新建</strong>工作区的那一刻起作用，已经开着的工作区不会补。所以新建一个工作区试试：在里面再跑一次预览，网页打得开，就是带过来了。也可以直接问新工作区里的智能体「这个文件夹里有没有 `.env` 和依赖的文件夹」。
+
+## 卡住了？
+
+<Q q="文件写好了，新工作区里还是没有。">
+<p>官方列了几条要对上的：规则和要带的东西都是从<strong>主文件夹</strong>读的，也就是你当初加进 Orca 的那个文件夹，在别的工作区里改规则不算数；要带的路径得在主文件夹里真的存在，并且确实被 Git 忽略着；<code>sharedDirectories</code> 里只能写文件夹。想确认一个路径是不是被忽略，官方给的命令是 <code>git check-ignore -- 路径</code>，有输出就是。</p>
+</Q>
+<Q q="我在一个工作区里重装了依赖，别的工作区也跟着变了。">
+<p>这就是「共用」的意思：<code>sharedDirectories</code> 给的是一条链接，所有工作区看的是主文件夹里的同一份。想让每个工作区各有一份，就用 <code>.worktreeinclude</code>。不过官方也提醒，很大的依赖文件夹更适合共用，或者干脆在新建时重新装一遍。</p>
+</Q>
+<Q q="我不想共用，能不能每次新建都自动装一遍依赖？">
+<p>可以。<code>orca.yaml</code> 里还能写一段新建时要跑的安装脚本，官方的 <a href="https://orca.dev/docs/model/orca-yaml">orca.yaml & .worktreeinclude</a> 一页有完整的例子和每个键的说明。这个也可以请智能体照那一页替你写。</p>
+</Q>
+
+设过这一次，以后每个新工作区都带着该带的东西。工作区为什么是一份「干净的副本」，回头看[完整教程第 1 步](/guide/1-workspaces/)。

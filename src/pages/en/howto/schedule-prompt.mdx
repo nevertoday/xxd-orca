@@ -1,8 +1,73 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: schedule-prompt
-tldr: TBD
+step: 7
+time: 15 minutes
+for: There's a check you should run every week, and it slips whenever things get busy
+tldr: Create an automation so Orca starts an agent every Monday morning, runs the prompt you wrote, and keeps the result for you to read.
+description: Creating your first scheduled task on Orca's Automations page; writing the prompt as look-only first, pausing it right after creating, trying it once with Run Now, and resuming when you're happy; what goes in each field, what happens to a run missed while the computer was off, and how to confirm it's scheduled.
 ---
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
 
-{/* TBD: write this page */}
+After this page, Orca starts an <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex) every Monday morning, runs the prompt you wrote, and leaves the result there for you to read.
+
+A small shop's price-list page always carries a few limited-time offers, each with an end date beside it. The dates pass and nobody remembers to take them down. Last month a customer pointed at an offer that had ended weeks earlier. The owner would like to check every Monday before opening, but Monday morning is exactly when she's busiest.
+
+<mark>An automation is a prompt plus a schedule; make the first one look without changing anything, try it once by hand, and then let the schedule have it.</mark>
+
+## When the time comes, you won't be there
+
+What an <Term k="自动化" /> does on schedule is what you'd do yourself by starting an agent and sending it that prompt. The only difference is that nobody is watching. And Orca starts agents so that they act without asking by default, while a <Term k="工作区" /> is an isolated copy, not a security sandbox. That's why the docs teach the first automation the careful way: create it disabled, tune the prompt and the target, run it once by hand to see the result, then enable it. See [Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation).
+
+That official page works from the command line. Below, the **Automations** page in the desktop app does the same job, with one rule added by this site: write the first prompt as read-only, so it makes a list and doesn't edit files. To tighten permissions as well, see [Make an agent ask before it acts](/en/howto/ask-first/).
+
+## Create a Monday check
+
+1. Click **Automations** in the sidebar, then **New Automation**.
+2. Give it a name you'll recognize, like "Monday offer check". For **Project**, pick the one with the price list, and for **Agent**, the agent you normally use.
+3. The **Workspace** field offers two ways to run, and the app explains them itself: **New run** creates a fresh workspace from the selected <Term k="分支" /> (a parallel line of the project's history) each time, and **Worktree** runs in the workspace you select. For a check, **New run** is fine.
+4. In **Prompt**, write what you want done:
+
+<Copy id="schedule-prompt-check" code="Go through the price-list page in this project and find every offer that has an end date. Tell me which ones have already ended and which end within seven days, with the file and line number for each. Give me a list only, and don't change any file." />
+
+5. For **Schedule**, choose **Weekly**, then set Monday and a time before you open.
+6. Click **Create**.
+
+A small line at the bottom of the dialog warns you that once saved, it runs automatically until paused. So click **Pause** on it as soon as it's created. That is the docs' "disabled while you tune it".
+
+## Run it once yourself
+
+A paused automation can still be run by hand. Click **Run Now**; the docs say this is there so you can check the prompt and target before waiting for the next scheduled time. When it finishes, open that run in the automation's run history and see what came back:
+
+<Reply code={"Done. I didn't change any files.\n\nAlready ended (2)\n① price-list.html line 48: early-bird 10% off, ended on the 30th of last month\n② price-list.html line 73: second item half price, ended three weeks ago\n\nEnding within seven days (1)\n③ price-list.html line 91: free snack over a minimum spend, ends this Sunday\n\nThe other 4 offers all end more than a month from now."} />
+
+If the list isn't what you wanted, say it counted offers with no date, click **Edit**, change the prompt, and run it again. When you're happy, click **Resume**, and the schedule counts from then on.
+
+## Check that it worked
+
+Back on the **Automations** page, this one no longer says **Paused**, **Next run** shows next Monday at your time, and **Last run** is the one you just started by hand.
+
+One more thing decides whether it can run on time: <u>an automation is run by the computer it's stored on, so that computer has to be on, with Orca available</u>. If the shop's computer isn't switched on until half past eight, the eight o'clock run is missed. The editor has a **Grace** field, and the app explains it this way: if Orca or that computer wasn't available at the scheduled time, Orca runs one missed occurrence when it comes back within this window, and older missed runs are skipped. The choices go from **No grace** up to two days, so pick one that fits when you usually switch on.
+
+## Stuck?
+
+<Q q="There's no Automations in my sidebar.">
+
+Turn on **Show automations button** under **Settings ▸ Automations**, and it's back in the sidebar.
+
+</Q>
+<Q q="The time came and it didn't run.">
+
+First see whether it's still **Paused**, and click **Resume** if so. Then think about whether the computer was on and Orca was there at that hour. After that, open the automation's run history: each run says whether it finished, failed or was skipped, and why. If the computer often starts late, lengthen **Grace**.
+
+</Q>
+<Q q="The run history says the agent is waiting for me.">
+
+It stopped somewhere that needs your answer. Common cases are an agent entering this folder for the first time and asking whether you trust it, or waiting for you to approve an action. Open that run, answer it, and it carries on.
+
+</Q>
+
+Once a look-only check runs smoothly, you know how automations behave. When you later want one to make changes, try it paused like this first. Automations and the other three ways to go further are in [step 7 of the full guide](/en/guide/7-further/).

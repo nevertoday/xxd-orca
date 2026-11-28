@@ -174,7 +174,7 @@
     },
     "休眠": {
       "label": "hibernation",
-      "tip": "Orca pauses idle agent terminals in the background to free memory, and resumes them when you come back."
+      "tip": "Orca pauses idle agent terminals in the background to free memory, and resumes them when you come back. The app calls it Agent sleep."
     },
     "会话历史": {
       "label": "session history",
@@ -186,7 +186,7 @@
     },
     "设计模式": {
       "label": "Design Mode",
-      "tip": "The official docs' name for clicking an element in the built-in browser so Orca hands its HTML, styles and a screenshot to the agent. In the app's toolbar the tool is called Annotate, grab or draw."
+      "tip": "The official docs' name for clicking an element in the built-in browser to hand it to the agent, so you only say what to change. In the app's toolbar the tool is called Annotate, grab or draw."
     },
     "共享路径": {
       "label": "shared paths",

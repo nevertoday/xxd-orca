@@ -1,8 +1,59 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: sleep-agents
-tldr: TBD
+step: 6
+time: Five minutes
+for: Your computer doesn't have much memory and gets sluggish with a few agents open
+tldr: Turn on Agent sleep in the experimental settings. Agents that have finished and aren't being watched stop after a while to free memory, and pick up the conversation when you return.
+description: Letting Orca stop idle agents to save memory. Where to turn on Agent sleep, how to set Sleep after, the cases where an agent is never stopped, how to sleep a whole workspace by hand, how resuming works, which agents aren't supported and what happens when a resume fails.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+Before finals, a student opens one <Term k="工作区" /> for each of five courses, each with an agent (an AI that edits files itself, like Claude Code or Codex) putting together a review outline. Four finished long ago and he's busy editing the fifth. But the laptop he has had for years keeps getting slower. The fan won't stop and even switching windows takes a moment. After this page, agents that have finished and aren't being watched stop by themselves and give their memory to the one you're using.
+
+<mark>A finished agent still holds memory as long as it's open. Letting it sleep isn't closing it: the conversation is kept, and it carries on when you come back.</mark>
+
+## When you'd run into this
+
+The trouble starts when workspaces pile up. The docs explain that every idle agent is a live terminal holding its session in memory, and enough of them add up. <Term k="休眠" /> lets Orca quietly stop those terminals and pick up the same conversation when you return to the tab. The official docs call it Agent hibernation, and the app's interface says "Agent sleep".
+
+## How to do it
+
+The feature is experimental and off by default.
+
+1. Open **Settings ▸ Experimental** and turn on **Agent sleep**.
+2. **Sleep after**, just below, is how many minutes a finished agent has to stay idle before it's stopped. The default is 30 minutes and it can be anything from 1 minute to 24 hours. Set it shorter if memory is tight: agents stop sooner, and you wait a moment for the resume each time you go back. Set it longer for fewer interruptions and less memory saved.
+
+If you don't want to wait, do it by hand: right-click a workspace in the sidebar and choose **Sleep**. The open panels in that workspace all close, freeing memory and CPU.
+
+Orca is careful about which agents it stops. According to the docs, none of these are stopped automatically:
+
+- one that's still waiting for your answer, since only a truly finished agent counts;
+- one whose tab is showing on screen;
+- one you've typed into since it finished;
+- one a phone is currently driving;
+- the kinds of agent that can't pick up a past conversation. The docs name Cursor CLI, Hermes, Copilot and Trae. The list of agents that can sleep is in the official [Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated).
+
+<Callout type="tip">
+To see it work right away, set <strong>Sleep after</strong> to 1 minute, leave a finished agent in the background and come back a little later. Once you've seen it, remember to set a number you're comfortable with.
+</Callout>
+
+## How to confirm it worked
+
+After the time you set has passed, go back to the finished agent's tab. If it was stopped, the tab says **Sleeping**. According to the docs, as soon as you return Orca starts it again with the same conversation and there's nothing to press. If it doesn't resume by itself, click it. Everything you said before is there and you just carry on. A workspace you put to sleep by hand is also marked **Sleeping** in the sidebar. If those get in the way, the sidebar's filter menu has **Hide sleeping**.
+
+## Stuck?
+
+<Q q="I can't find Agent sleep in Settings.">
+<p>It isn't under <strong>Settings ▸ Agents</strong>. It's under <strong>Settings ▸ Experimental</strong>. The official docs call it Agent hibernation, and the app calls it <strong>Agent sleep</strong>.</p>
+</Q>
+<Q q="The time has passed and that agent still hasn't slept.">
+<p>Go through the list above. The usual reasons are that it's actually waiting for an answer from you, or its tab has been on screen the whole time, for example in a split next to what you're working on.</p>
+</Q>
+<Q q="When I went back, it didn't remember what we'd talked about.">
+<p>The docs explain that when the agent can't pick up the old conversation, the terminal opens to a fresh start, and the earlier transcript stays in session history. You can find it in the <strong>Agents</strong> tab of the right sidebar. See <a href="/en/howto/resume-session/">Pick up yesterday's conversation</a>.</p>
+</Q>
+
+A sleeping agent gives its memory back, and waking it takes no effort. If the computer is still slow, carry on to [When Orca gets slow or eats memory](/en/howto/slow-memory/).

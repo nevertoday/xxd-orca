@@ -1,8 +1,82 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: remote-machine
-tldr: TBD
+step: 7
+time: 20 minutes
+for: Your laptop has to close and leave, but the job you gave an agent isn't finished
+tldr: Let an always-on computer hold the projects and agents while your laptop only watches and steers, so closing the lid doesn't stop the work.
+description: The officially recommended route, the desktop app plus Tailscale, for turning an always-on computer into a Remote Orca Server; what each computer does; creating an access link on the server; adding the server on your laptop; checking that it's connected; and the rules for the access link and the port.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+After this page your <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex) works on another computer that stays on, so you can close the laptop and leave without stopping the job.
+
+A freelancer is turning a client's forty-page training handbook into web pages, one chapter at a time, and the agent has reached chapter fifteen. At three she has to take the laptop to another client. The lid closes, the agent stops with it, and tonight she'll be waiting again. Meanwhile the desktop in her studio is on all day with nothing to do.
+
+<mark>Run the work on the computer that stays on, and treat the laptop as a window for watching and steering it: close the window and the people in the room keep working.</mark>
+
+## What each computer does
+
+The feature is called a <Term k="远程 Orca 服务器" />, and the docs are clear about who does what. The computer that stays behind (the "server" below, though it's an ordinary computer) keeps the projects, <Term k="工作区" />, terminals and agents. The laptop you carry only shows the interface and sends your input. See the official [Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where) page.
+
+So three things need to be in place first. One is Orca, installed and up to date on both computers. Two is your agent and Git, installed and signed in on the server; the docs point out that a login on your laptop doesn't carry over. Three is a network path only you can use. The docs recommend [Tailscale](https://tailscale.com/): install it on both computers, sign both in to the same private network (it calls this a tailnet), and they can find each other. For installing it, follow its own site.
+
+What follows is the route the docs recommend, done entirely in the desktop app with no commands. If the other machine already runs an <Term k="SSH" /> server, a rented Linux host for example, a different route suits it, and the official comparison is on [Ways to run Orca](https://orca.dev/docs/ways-to-run).
+
+## Create an access link on the server
+
+Sit down at the computer that stays behind:
+
+1. Open **Settings ▸ Remote Orca Servers**.
+2. Find the **Share this computer** row and click **Share** beside it. If links already exist, the button reads **Manage**.
+3. Under **Who will open the link**, choose **Another device**.
+4. For **Address**, pick the Tailscale one. It usually starts with `100.`.
+5. Click **Create link** and copy the **Access link** it gives you.
+
+<Callout type="warn" title="This link is the key to that computer">
+<ul>
+<li>The docs say to treat it like a password and give it only to the device you mean to pair. The app says so itself in this dialog: anyone with the link can run commands as you on this computer until you revoke it.</li>
+<li>Each paired device gets its own grant, and you can take one back on its own: under <strong>Active links</strong> in <strong>Share this computer</strong>, click <strong>Revoke</strong>, and the device using it is disconnected immediately.</li>
+<li>Don't forward the Orca port straight to the public internet. Keep the two computers on a private network such as Tailscale, or a local network you trust. And don't pick <code>127.0.0.1</code> as the address, because it only works on the server itself.</li>
+<li>Agents on the server behave as usual: by default they act without asking, and a workspace is an isolated copy, not a security sandbox. This time you aren't sitting at that computer, so if you want them to ask first, see <a href="/en/howto/ask-first/">Make an agent ask before it acts</a>.</li>
+<li>Remote Orca Servers are still in beta.</li>
+</ul>
+</Callout>
+
+## Add the server on your laptop
+
+Back on the computer you carry:
+
+1. Open **Settings ▸ Remote Orca Servers** here too, and click **Add server**.
+2. Paste the link into **Access link**. **Name** is optional; use something you'll recognize, like "Studio desktop".
+3. Click **Add server**. If it shows **Disconnected**, click **Connect**.
+
+## Check that it worked
+
+When the server's row shows **Connected**, you're through. From then on, select it, or one of its projects, and use Orca the way you always do: terminals, agents, files and workspaces all live on that computer. The project has to be on that computer too, and the easiest way is to sit at it and add the project to its Orca first.
+
+The docs add one more point: adding a server doesn't move your future projects onto it. If you want new projects to open on the server by default, change **New projects open on** on the same page.
+
+The real test is closing the lid once. In a project on the server, give an agent something that takes a few minutes, close the laptop, and open it again a little later. According to the docs, once you reconnect you're back in the same workspace and tab, and the agent never stopped in between. That holds as long as the server is awake and online, with Orca still running.
+
+## Stuck?
+
+<Q q="There's no Tailscale entry in the Address list.">
+
+First check that Tailscale is connected on the server, then click the refresh button beside **Address**. Both computers have to be signed in to the same tailnet, and a Tailscale address usually starts with `100.`. See the official [Troubleshooting](https://orca.dev/docs/remote-servers#troubleshooting) section.
+
+</Q>
+<Q q="On the laptop, the server stays Disconnected.">
+
+The docs have you confirm three things in turn: the server computer is awake, Orca is still running on it, and Tailscale shows both devices online. If the row reports incompatible versions, update Orca on both computers.
+
+</Q>
+<Q q="It's connected, but the server says it can't find the agent.">
+
+The agent has to be installed on the server and signed in there as well. The docs explain that remote sessions use the server's own environment and logins, not the laptop's. Sit at that computer, install the agent the way its own docs describe, sign in once, and try again.
+
+</Q>
+
+The work now runs on the computer that stays on, and the laptop is only your window onto it. How this route and the other three widen an agent's reach, and what to watch for with each, is in [step 7 of the full guide](/en/guide/7-further/).

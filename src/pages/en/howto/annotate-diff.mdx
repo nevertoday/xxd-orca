@@ -5,7 +5,7 @@ step: 4
 time: Five minutes
 for: The agent's work is mostly fine and you want one line changed, nothing else
 tldr: Click the + next to a line in the diff, write your note, and send the notes in one batch so the agent changes only what you pointed at.
-description: Leaving a note on a single line of Orca's diff. Where to open the diff, how to get the +, how to save, how to send a batch of notes to an agent, how to check afterwards that it did what you asked, and what to do when a note is wrong or a button won't click.
+description: Leaving a note on a single line of Orca's diff. Where to open the diff, how to get the +, how to save, how to send a batch of notes to an agent, how to check afterwards that it did what you asked, and what to do when a note is wrong or you can't find the send button.
 ---
 import Term from "../../../components/Term.astro";
 import Copy from "../../../components/Copy.astro";
@@ -22,9 +22,9 @@ The work is mostly fine, one or two places need changing, and you don't want the
 ## How to do it
 
 1. Select the <Term k="工作区" /> the agent worked in, open **Source Control** in the right sidebar, and click the notice under **Changes** to open its diff.
-2. Move the mouse to line 12. A **+** appears next to the line number. Click it. If your cursor is already on the line, pressing `c` works too.
+2. Move the mouse to line 12. A **+** appears next to the line number. Click it. If your cursor is already on the line, pressing `Cmd+Shift+A` (`Ctrl+Shift+A` on Windows / Linux) works too.
 3. Write your note as a full sentence, then click **Add note**. On macOS `Cmd+Enter` also saves, and `Esc` cancels.
-4. If other lines need changing, leave notes on those as well. When you're done, click the paper-plane button above the diff (its tooltip says **Send notes to an agent**), and under **Send notes to** pick the agent that did the work, or choose **New agent** to start another one.
+4. If other lines need changing, leave notes on those as well. When you're done, click the button above the diff that shows the count, for example **Send 2 notes** (in a narrow window it shrinks to a paper-plane icon and a number). In the menu, choose whether to send only **This file** or **All unsent notes**, then under **Send notes to** pick the agent that did the work. To start another one instead, pick from the agents listed under **New agent**.
 
 <Copy id="h-annot-note" title="A note for line 12" code={`Put this line back to the original "Please bring a packed lunch". The school isn't providing lunch. Leave the other lines alone.`} />
 
@@ -32,7 +32,7 @@ Orca puts every note and its line number into a single message and sends that. T
 
 ## How to confirm it did what you asked
 
-Wait for it to stop, then open the diff again. Line 12 is back to the original, so it shouldn't show red or green any more, and if the other lines look the way they did before you sent the note, it didn't touch anything extra. The notes you sent are still pinned in place. The docs say a note follows its line when the diff shifts, which makes them handy for checking one by one. Where it got something wrong, leave a new note and send another batch, until the whole diff is clean. The docs write this loop up as a recipe in [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+Wait for it to stop, then open the diff again. Line 12 is back to the original, so it shouldn't show red or green any more, and if the other lines look the way they did before you sent the note, it didn't touch anything extra. Once the notes reach the agent, Orca takes them off their lines (the docs still say they stay pinned, but the app no longer works that way), so check by reading what each line became. Where it got something wrong, leave a new note and send another batch, until the whole diff is clean. The docs write this loop up as a recipe in [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
 
 ## Stuck?
 
@@ -42,8 +42,8 @@ Wait for it to stop, then open the diff again. Line 12 is back to the original, 
 <Q q="I wrote the note wrong, or I don't want it any more.">
 <p>You can change it any time before it's sent. The note card has <strong>Edit note</strong> and <strong>Delete note</strong> buttons. Fix it or remove it, then send.</p>
 </Q>
-<Q q="The paper-plane button won't click.">
-<p>It's greyed out when there are no unsent notes. Leave one on a line first.</p>
+<Q q="There's no send button above the diff.">
+<p>It only appears when this file has notes that haven't been sent yet. Leave one on a line first.</p>
 </Q>
 
 One note pinned to a line saves three rounds of "not there, here". For what to do once you've read the whole diff and want to keep it, see [step 4 of the full guide](/en/guide/4-review/).

@@ -1,8 +1,68 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: clean-up
-tldr: TBD
+step: 1
+time: 10 minutes
+for: The job is over and a dozen workspaces you no longer need are still sitting in the sidebar
+tldr: Make sure the changes you want are kept, then select several workspaces and delete them together, and know how to review the branches Git holds back for you.
+description: What deleting a workspace removes, the folder and the branch together, with uncommitted changes going too; reading the confirmation dialog first; multi-selecting with Cmd or Shift and deleting in one go; choosing by size and status in Clean up workspaces under the Resource Manager; what to do with branches Git refuses to delete; filters and sleep for when you only want a quieter sidebar.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+After this page the sidebar holds only what you're still working on, and you know that no deleted <Term k="工作区" /> took something you wanted with it.
+
+The club's welcome event was last week. The volunteer in charge of the sign-up page opened a dozen or more workspaces along the way: change the time, swap the poster, add a field for dietary needs, try three colour schemes. The event is over and sign-ups are closed, but those workspaces are all still in the sidebar, with the new term's work scattered among them.
+
+<mark>Tidying up takes two steps: keep the changes you want, then delete. Deleting a workspace removes its folder and its <Term k="分支" /> together, and changes you haven't kept won't wait for you.</mark>
+
+## Before deleting, sort them into three kinds
+
+The docs say deleting a workspace removes both its folder and its branch, after asking you to confirm. See [Worktrees](https://orca.dev/docs/model/worktrees). So sort the dozen into three piles first:
+
+- <strong>Already kept</strong>: the changes went into a <Term k="提交" /> and were merged into the main line. Delete these freely. The work is in the main line.
+- <strong>Tried and rejected</strong>: the two colour schemes that lost, say. Once you're sure you don't want them, delete.
+- <strong>Not kept yet</strong>: there are changes you want in there, still uncommitted, or committed but not yet merged into the main line. Don't delete yet. Keep them first with [Commit, push and open a PR](/en/howto/commit-push/), then come back.
+
+<Callout type="warn">
+Uncommitted changes exist only in that workspace's folder. When the folder goes, they're gone and can't be brought back. If the confirmation dialog says uncommitted changes will be lost, stop, cancel, and go and look at what they are.
+</Callout>
+
+## One at a time, or several at once
+
+To delete one, right-click the workspace in the sidebar and choose **Delete**. Or hover over it and press `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` on Windows / Linux). Either way the confirmation dialog comes first.
+
+To delete several, hold `Cmd` (`Ctrl` on Windows / Linux) and click each one, or hold `Shift` and click the first and last of a run. Then right-click any of the selected ones, and the action applies to all of them. The docs cover all of this under [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout).
+
+The main workspace of a <Term k="项目" /> (the folder you first added) can't be deleted. The menu says so, and you can leave it be.
+
+## When there are too many to tell apart
+
+When the names were chosen in a hurry and the sidebar alone won't tell you which is which, use the **Resource Manager** in the status bar and open **Clean up workspaces** inside it. According to the docs, this list puts all your workspaces in one place and shows each one's status, when it was last active, how much space it takes, its Git state and any linked review such as a <Term k="PR" />. You can search, filter and sort, and tick what to remove once you've had a proper look. See [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
+
+## The branches Git keeps for you
+
+After deleting several at once, a notice sometimes appears saying a few local branches were kept. That's Git holding something back: a branch may still have commits that never reached the main line, Git refuses to delete it, and Orca keeps the branch. Click the review button on the notice, tick the ones you truly don't want and force-delete them. Leave the doubtful ones unticked and they stay in the project. The thing to remember: <u>what's kept is only the branch and its commits, and the workspace folder doesn't come back</u>. See the official [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches).
+
+## When you only want it quieter
+
+Some workspaces should stay, and you'd just rather not see them now. The filter menu at the top of the sidebar has a few switches, such as **Hide sleeping**, that tuck a whole kind out of sight. Hidden workspaces aren't deleted, and typing a name still finds them. For putting idle ones to sleep, see [Let idle agents sleep](/en/howto/sleep-agents/).
+
+## Check that it worked
+
+What's left in the sidebar is what you're still doing, and the sign-up page in the main workspace has every change it should. The docs add a line about habits: delete merged workspaces early, because leaving dozens around only slows down the <Term k="跳转面板" />.
+
+## Stuck?
+
+<Q q="After deleting, I remembered something in there I still wanted.">
+<p>It depends which kind it was. Committed and merged into the main line: it's in the main line and nothing is lost. Committed but never merged: if Git kept the branch, the commits are still on it, so open the notice, have a look, and don't tick it for force delete. Never committed: it went with the folder.</p>
+</Q>
+<Q q="A workspace has vanished from the sidebar, and I didn't delete it.">
+<p>A filter is probably hiding it. A number on the filter button means filters are on, and <strong>Clear</strong> brings everything back.</p>
+</Q>
+<Q q="Besides Delete, the right-click menu has Sleep, and the docs also mention archive. Which one do I use?">
+<p>It depends what you're after. <strong>Delete</strong> means you're done with it, and the folder and branch both go. <strong>Sleep</strong> closes what's open in that workspace to free memory and CPU, and everything stays. For archive, go by the menu on your own screen: if this version's right-click menu doesn't have it, the two above are what you use.</p>
+</Q>
+
+Once you've tidied up, the sidebar is back to the work in hand. A workspace's whole life, from creating it to deleting it, is in [step 1 of the full guide](/en/guide/1-workspaces/).

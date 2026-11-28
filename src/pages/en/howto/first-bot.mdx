@@ -1,8 +1,92 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: first-bot
-tldr: TBD
+step: 7
+time: 20 minutes
+for: Every time someone asks the same kind of question, you dig through the same few files yourself
+tldr: Create a bot with a name and a memory, give it one small look-only job, learn what Needs you means, then let it work on a schedule.
+description: Creating your first bot from scratch; how it differs from an ordinary agent; four official cautions to know first (it acts with your access, new conversations start in Full access, only you can ask by default, its computer has to be awake); giving it a read-only first job in chat; what Needs you is; putting it on a schedule; and where to read about connectors.
 ---
+import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
 
-{/* TBD: write this page */}
+After this page you'll have a <Term k="Bot" /> with a name: ask it how an event is arranged and it goes through the folder and answers, and once a week it sums up the week ahead on its own.
+
+The volunteer who runs a club's events keeps a schedule, a venue plan and a volunteer rota in one folder. A few days before each event the questions start: what time do we meet on Saturday, at which gate, who's bringing the sign-in sheet. Each time, he opens all three files again.
+
+<mark>A bot is an agent with a name, a memory and a standing job; it reads your files for you, but with your access, so make its first job look-only.</mark>
+
+## How it differs from an ordinary agent
+
+An ordinary <Term k="智能体" /> (an AI that edits files itself, like Claude Code or Codex) is something you start and use once. A bot stays around. The docs say each bot has a name, a purpose, a memory and <Term k="自动化" />, and lives in a folder on one computer; its jobs can come from its chat, Slack, Linear, GitHub or a schedule. See the [Bots quickstart](https://orca.dev/docs/bots).
+
+It doesn't bring its own AI. The work is still done by the agent you installed and signed in on that computer, so what the bot does counts against that plan. For chat and schedules alone you don't need to sign in to an Orca account. The docs add that a bot on Claude Code or Codex does two small jobs by itself: every few hours during the day it looks at what's waiting for you (read-only), and at night it tidies its memory. Both count against the plan too, and you can adjust them or turn them off under **Look around** and **Memory upkeep** in its settings.
+
+<Callout type="warn" title="Four things the docs want you to know first">
+<ul>
+<li><strong>It acts with your access.</strong> On its computer it can reach your files, commands and accounts.</li>
+<li><strong>New conversations act without asking.</strong> Unless you've set something else, a bot's new conversations start in <strong>Full access</strong>: no stopping to ask before running commands or editing files. To make it ask, switch it to <strong>Ask for approval</strong> in its settings.</li>
+<li><strong>Only you can ask it by default.</strong> <strong>Who can ask</strong> starts as <strong>Only you</strong>. Adding someone lets them work with your access, on your computer, and the docs' own wording is to add only people you'd trust at your keyboard.</li>
+<li><strong>Its computer has to be awake and online.</strong> When the computer sleeps, the bot does nothing.</li>
+</ul>
+All of this comes from the official <a href="https://orca.dev/docs/bots/security">Bot security</a> page, which is worth reading in full before you add people or let in messages from outside.
+</Callout>
+
+## Create one
+
+1. In the sidebar's **Bots** section, click **+**, choose **New bot**, then **Start from scratch**.
+2. Give it a name and pick a picture.
+3. In the box that says "Who it is and what it does", describe its job in a sentence. You can skip this and tell it in chat in a moment.
+4. Check which computer it runs on and which agent it uses, and change them here if they're wrong. A bot stays on the computer you create it on.
+5. Click **Create**. The docs note that nothing is created until you do.
+
+## Give it a small first job
+
+A bot started from scratch greets you and asks what to work on first. Answer with one real, small task, and say plainly that it should only look:
+
+<Copy id="first-bot-job" code="Everything for the spring event is in the Spring Event folder inside my Documents: a schedule, a venue plan and a volunteer rota. From now on, when people ask me how the event is arranged, I'll ask you. For now don't change any file. Just tell me what time we meet this Saturday, where, and who's bringing the sign-in sheet." />
+
+The docs describe what happens next: it looks at what the task needs, does one small piece right away and shows you, then writes down what it's for. What it learns goes into its memory, so you can start a new chat for each job later without explaining everything again.
+
+<Reply code={"I read the three files in Spring Event and changed nothing.\n\nThis Saturday: meet at 9:00 am at the east gate. The sign-in sheet is with the first volunteer listed under Saturday in the rota.\n\nOne thing doesn't match: the schedule says meet at 9:00, and the venue plan says the doors open at 9:30. Which one should I go by?"} />
+
+## Read Needs you
+
+As in the reply above, when a bot needs a decision from you, or a sign-in or an approval, it says so, and the request also waits under **Needs you** on its **Home** until you answer. You can pick one of the replies it suggests or answer in your own words.
+
+## Put it on a schedule
+
+There's no other page to visit. Say it in chat:
+
+<Copy id="first-bot-schedule" code="Every Friday at 5 pm from now on, write me a short paragraph on next week's event arrangements, and list anything where two of the files disagree. Still look-only, no file changes." />
+
+It sets up an automation for you and tells you where it runs and where the results go. The automation shows in the bot's panel, where you can pause it or resume it.
+
+## Check that it worked
+
+Its name is under **Bots** in the sidebar; it answered your question by reading the files; and its panel lists the Friday automation with the time of the next run.
+
+To let other people ask it from Slack, GitHub or Linear, you add those from the bot's **Connectors** tab, and they need you to sign in to an Orca account first. That widens its reach another step, so this site stops here; the how is on the official [Connectors](https://orca.dev/docs/bots/connectors) page.
+
+## Stuck?
+
+<Q q="There's no Bots section in my sidebar at all.">
+
+Bots are on by default. If you don't see the section, turn on **Enable bots** under **Settings ▸ Bots**. The docs say turning it off only hides bots and stops new messages and automation runs; their folders, memory and chats stay where they are.
+
+</Q>
+<Q q="Friday's run didn't happen, or it went quiet after I closed the laptop.">
+
+A bot works only while its computer is awake and online. Orca has a **Keep computer awake** setting that stops the computer from going to sleep from idleness while agents work, but the docs also say a Mac still sleeps when you close the lid. To keep a bot reachable, the docs suggest running it on a paired server that stays awake; see [Run agents on another computer](/en/howto/remote-machine/).
+
+</Q>
+<Q q="I want it to ask me before it does anything.">
+
+In this bot's settings, switch the permission for new conversations to **Ask for approval**. Two things to know: conversations that are already open keep the permission they had, and only new ones follow the change; and some agents have no approval modes, so their bots always run in **Full access**. The docs say to pick an agent that has them, such as Claude Code or Codex, if you need approvals.
+
+</Q>
+
+You now have a helper with a name and a memory that only looks for now and answers only to you. Before you let it change things, or let others ask it, read those four points again. Of the four ways to go further, bots reach the farthest, and the whole map is in [step 7 of the full guide](/en/guide/7-further/).

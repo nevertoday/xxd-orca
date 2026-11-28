@@ -1,8 +1,53 @@
 ---
 layout: ../../../layouts/HowTo.astro
 slug: slow-memory
-tldr: TBD
+step: 6
+time: Ten minutes
+for: After a day of use, typing and switching in Orca start to stutter
+tldr: Close the workspaces and browser tabs you aren't using, let idle agents sleep, then check Resource Manager to see what's using the most. If it's still slow, send feedback with the logs.
+description: What to do when Orca gets slow or uses a lot of memory, in the order the official docs give. Why unused workspaces and browser tabs cost resources, how to let agents sleep, what Resource Manager in the status bar shows, where Clean up workspaces is, the Windows case where memory vanishes with no app to blame, and where the logs are and where to report.
 ---
 import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
 
-{/* TBD: write this page */}
+A writer has been revising a long manuscript since morning, with one <Term k="工作区" /> per chapter. By the end of the day there are nine, and three of them have half the screen split off for a browser previewing the typeset pages. By early evening, when she types a line into the input box the letters come out in bursts, and switching workspaces takes a second or two. After this page you know where to look first when Orca slows down, and in what order to tidy up.
+
+<mark>Slowness mostly comes from having too much spread out: every open workspace, every browser tab and every idle agent holds on to its own share.</mark>
+
+## When you'd run into this
+
+It was fine when you opened it and has been getting slower all day, or the system warns that memory is nearly full. This page covers only what the official docs suggest. All of it amounts to putting away what you aren't using, and there are no commands to type.
+
+## How to do it
+
+Go in this order, and try typing after each step. Once it's smooth again you can stop.
+
+1. <strong>Close the workspaces you aren't using right now.</strong> This is the first item in the docs, and the reason given is that every workspace keeps something watching its files for changes. Remove the finished ones as described in [Tidy up finished workspaces](/en/howto/clean-up/). For ones you want to keep, right-click the workspace in the sidebar and choose **Sleep**. Its open panels close, freeing memory and CPU.
+2. <strong>Close browser tabs you don't need.</strong> The docs say split layouts with many browser tabs use the most memory. Of those three previews, she's only looking at one, so the other two can close and be opened again when needed.
+3. <strong>Let idle agents sleep.</strong> An agent (an AI that edits files itself, like Claude Code or Codex) that has finished but stays open still holds its session in memory. Turn on **Agent sleep** under **Settings ▸ Experimental**. The details are in [Let idle agents sleep](/en/howto/sleep-agents/).
+4. <strong>See what's using the most.</strong> The status bar at the bottom of the window has **Resource Manager**, which shows CPU, memory and open sessions. If it isn't in the status bar, turn it on under **Settings ▸ Appearance**. Inside there's also **Clean up workspaces**, which lists every workspace in one table with its recent activity, its size and whether it has uncommitted changes, so you can see clearly before choosing what to remove.
+
+<Callout type="warn">
+Resource Manager can also end a terminal. The docs warn that ending one removes its saved history too, the same as closing its tab. If you can't tell whose terminal it is, leave it alone here and go look at its own tab first.
+</Callout>
+
+The official explanations are spread across three pages: [Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting), [Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) and [Terminal](https://orca.dev/docs/terminal#resource-manager-terminals).
+
+## How to confirm it worked
+
+Go back to where it was stuttering and type a line. The letters should keep up with your hands. Then open **Resource Manager** in the status bar again: the memory figure is lower than before you tidied, and what's left in the list are workspaces you recognize and are using.
+
+## Stuck?
+
+<Q q="I'm on Windows. Memory keeps shrinking, but Task Manager doesn't show any app using it.">
+<p>The official docs cover this case specifically. When a driver on the system is faulty (the one known example is an AMD integrated graphics driver), processes that exit are never freed, and since Orca happens to start many short-lived processes, it often gets the blame. How to check, which driver versions are affected and how to replace them are in the Windows section of the official <a href="https://orca.dev/docs/troubleshooting">Troubleshooting & FAQ</a>. The docs also note that you need Restart, not Shut down, to get the memory back.</p>
+</Q>
+<Q q="I've tidied everything and it's still slow.">
+<p>Then it's worth telling the developers. The docs say the Help menu has an item that opens the folder holding Orca's logs, and to attach them when you report a problem. You can report with <strong>Help ▸ Send Feedback</strong> in the app, which takes pasted screenshots, or on Orca's <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a>. Before sending, check the screenshots and logs for anything you don't want public.</p>
+</Q>
+<Q q="If I sleep a workspace, do I lose the work in it?">
+<p>The files are all there, and so are the changes. According to the docs, a manual sleep keeps the records of finished and interrupted conversations, so when you reopen the workspace, agents that can resume pick up from the same conversation.</p>
+</Q>
+
+When things slow down, don't rush to reinstall. Put away what's spread out first. For what else Orca looks after while you're away from the computer, see [step 6 of the full guide](/en/guide/6-away/).
