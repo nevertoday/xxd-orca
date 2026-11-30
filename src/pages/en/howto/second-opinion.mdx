@@ -1,0 +1,59 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: second-opinion
+time: 10 minutes
+for: It says it's done and you've read the diff, but there are parts you can't judge yourself
+tldr: Open a different agent in the same workspace, have it only look for problems without changing anything, then hand its findings back to the first agent to fix.
+description: After one agent finishes, open a different agent from the tab bar in the same workspace; have it read only and list each problem, the file, and the reason; hand the findings back to the original agent to fix; why a different agent checks better than the same one checking itself; why two agents saying "fine" still isn't proof.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+After this page, you'll have a list in hand: the places in the first <Term k="智能体" />'s work (an agent is an AI that edits files itself, like Claude Code or Codex) that a second one thinks are wrong, item by item.
+
+A parent planning a family trip has an agent turn a travel budget into a web page: one row per day for lodging, food and transport, with a total at the bottom. It says it's done. She opens the <Term k="改动对比" /> and sees many added rows, and the page looks fine. But is the total right? Was any day counted twice? Forty-odd rows of numbers are more than she can check by eye.
+
+Asking the same agent "are you sure?" doesn't help much. It walks through its own reasoning again and tells you yes.
+
+<mark>Have a different agent check the work: the one that wasn't involved doesn't follow the original line of thought, so it sees mistakes the first one can't.</mark>
+
+Orca co-founder Jinjing Liang works this way all the time. Her reason is that [every model misses problems](https://x.com/JinjingLiang/status/2118798029214175627), so she never relies on a single reviewer. She also has a standing pairing: [one agent only finds faults, another only fixes them](https://x.com/JinjingLiang/status/2081138921791275188), for a few rounds.
+
+## How to do it
+
+You need two different agents installed. If you have only one, see the second item under "Stuck?".
+
+1. Stay in the <Term k="工作区" /> where the first agent worked. Click **+** on the tab bar, type the second agent's name in the search box and pick it. It opens in a new tab and the first one stays as it is. See the official [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open).
+2. Give the second agent this:
+
+<Copy id="second-opinion-ask" code="Another agent just finished changes in this folder and they aren't committed yet. Only check them; don't change any file. Focus on the budget totals: do the three items for each day add up, do all the days add up to the total at the bottom, and is any row counted twice? List each problem you find with the file and line, and why you think it's wrong. If you find nothing, tell me what you checked." />
+
+3. When it has listed its findings, copy the whole answer, go back to the first agent's tab and paste it in, adding: "Verify each item, fix the ones that are real, then tell me what you did about each."
+
+Both agents are in the same workspace and see the same files, so the second one needs nothing else from you. That is also why the prompt says not to change anything.
+
+<Callout type="warn">
+Two agents in one workspace edit the same files, and if both write they overwrite each other. The checker only reads; fixing goes back to the first agent. Also, Orca lets agents act without asking by default, and "don't change any file" is only a sentence you typed. If that worries you, tighten permissions first with [Make an agent ask before it acts](/en/howto/ask-first/).
+</Callout>
+
+## Check that it worked
+
+The first agent has answered every item on the list: fixed, or explained why no fix was needed. Open the diff again, and the new changes should sit only where the list pointed.
+
+Keep one thing in mind. The X user @CopperForgeAI, who wrote a long [Chinese-language Orca guide](https://x.com/CopperForgeAI/status/2108830306014998719), warns that two agents both saying "no problems" may simply have missed the same spot. For the few numbers that matter most, run the calculator yourself.
+
+## Stuck?
+
+<Q q="The second agent started editing files before I finished explaining.">
+<p>Stop it, then look at the diff to see what it touched, and don't keep anything you didn't want. Next time put "only check, don't change any file" in the first sentence, or switch permissions so it asks before acting.</p>
+</Q>
+<Q q="I only have one agent installed.">
+<p>It still works, a little less well. Open another tab with the same agent: it's a fresh conversation that doesn't know how the first one reasoned, which beats asking the original to check itself. When you can, a different vendor's agent finds more.</p>
+</Q>
+<Q q="The second agent listed more than twenty items, and many look like nitpicks.">
+<p>Ask it to rank them: keep only what would make the result wrong, most serious first, and drop the rest. Hand only those to the first agent.</p>
+</Q>
+
+Having several agents each produce their own version from the start is a different move. See [Race three agents on the same task](/en/howto/race-agents/).

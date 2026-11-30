@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: house-rules
+time: 10 minutes
+for: You repeat the same reminder in every new conversation, and the agent still forgets it
+tldr: Put the reminders you keep repeating into a rules file in the project and commit it once, so every agent in every workspace reads it before starting.
+description: Agents read a rules file at the project root before they start (Claude Code reads CLAUDE.md, Codex reads AGENTS.md). Orca leaves it alone and lets you edit it from the file list. Start with three or four rules and add one only when the same mistake repeats. Commit the file or new workspaces won't have it. Don't let the agent write the rules for you.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+After this page, your <Term k="项目" /> has one more file with a few lines in it. Whichever <Term k="工作区" /> you open and whichever <Term k="智能体" /> you start (an AI that edits files itself, like Claude Code or Codex), it reads those lines before it touches anything.
+
+An office worker keeps her weekly reports in one folder, one file a week. Each week she has an agent draft the new one from her notes. But it likes to help a little extra: it polishes last month's reports too, and renames files to something it finds tidier. Every time she adds "leave the old ones alone", and in the next new conversation it has forgotten.
+
+It isn't being stubborn. Every new conversation starts from zero, and what you said last time isn't in front of it.
+
+<mark>Anything it should remember every time belongs in the project, not in the chat: a conversation ends, a file stays.</mark>
+
+## Which file to write
+
+This is a convention of the agents, not an Orca feature. The official docs say one thing about it: Claude Code's `CLAUDE.md` and Codex's `AGENTS.md` belong to the agent, Orca leaves them alone, and it lists them in the file list so you can open and edit them. See [Agent hooks & memory](https://orca.dev/docs/agents/hooks-memory).
+
+So with Claude Code you write `CLAUDE.md`, with Codex `AGENTS.md`, both in the project's top folder. For any other agent, its own docs say which file it reads.
+
+## Start with three or four rules
+
+The easiest way is to have the agent create the file, while <strong>you dictate every rule</strong>:
+
+<Copy id="house-rules-first" code="Create a rules file at the top of this project (the one you read yourself each time you start). Write only these three rules and add nothing of your own: 1. Never edit earlier weekly reports; only create this week's. 2. Never rename any file. 3. When you finish, tell me which files you touched and which parts you're unsure about." />
+
+For what to write, here is how two heavy users do it.
+
+The X user @CopperForgeAI, who wrote a long [Chinese-language Orca guide](https://x.com/CopperForgeAI/status/2108830306014998719), says the rules file that works for them has only a few lines: what must not be changed, which kinds of things to stop and ask about, and a requirement to say what was verified and what wasn't. The guide adds one habit: don't begin with dozens of rules. Add one when the agent keeps making the same mistake.
+
+Orca co-founder Jinjing Liang advises [writing these files yourself](https://x.com/JinjingLiang/status/2119876175258402906) and not letting the agent improvise them, and [keeping them short](https://x.com/JinjingLiang/status/2077296471418998945): the agent reads the file every time it starts, so a long one costs usage and buries the rules that matter.
+
+## Commit it
+
+This is the step people miss. A new workspace is a clean copy taken from a saved version, and only files that <Term k="Git" /> tracks are in it. See the official [Worktrees](https://orca.dev/docs/model/worktrees). If the rules file isn't in a <Term k="提交" />, it exists only in the workspace where you wrote it, and agents in other workspaces never see it.
+
+Ask the agent to commit it, or do it yourself with [Commit, push and open a PR](/en/howto/commit-push/).
+
+To change the rules later, open the file from **Explorer** in the right sidebar, edit it, and commit again.
+
+<Callout type="warn">
+A rules file is a reminder, not a lock. Orca lets agents act without asking by default, and now and then one will step past what you wrote. For anything you can't afford to lose, tighten permissions with [Make an agent ask before it acts](/en/howto/ask-first/), and still read the diff before you keep its work.
+</Callout>
+
+## Check that it worked
+
+Create a new workspace, start an agent, and ask: "Which rules in this project do you have to follow?" If it lists your three, you're set.
+
+## Stuck?
+
+<Q q="The agent in a new workspace says it sees no rules.">
+<p>Most likely the file isn't committed yet, or its name isn't the one this agent looks for. Go back to the workspace where you wrote it and confirm the commit. Then check that the file sits in the project's top folder and has the name your agent reads.</p>
+</Q>
+<Q q="I use two agents. Do I need two files?">
+<p>Each reads its own file. The safe choice is to keep both files with the same content. Some agents can also read the other one's file; check that agent's own docs.</p>
+</Q>
+<Q q="My rules keep growing. I'm past thirty now.">
+<p>Keep the ones it has broken recently and delete the rest. A rule that hasn't been needed for a long time has probably done its job. If you delete the wrong one, Git still has the earlier version.</p>
+</Q>
+
+With the rules in place, you say each reminder once. Whether the agent followed them still shows only in the diff. See [guide step 4](/en/guide/4-review/).

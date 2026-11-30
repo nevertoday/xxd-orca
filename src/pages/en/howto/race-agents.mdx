@@ -47,6 +47,8 @@ When all three have stopped, open each one's <Term k="改动对比" />, which sh
 
 The docs explain why this is worth it in a way that's worth remembering: different agents make different mistakes. Where all three wrote the same thing, it's probably right. Where they went different ways, you've found the hard part of the job, and that part deserves more of your own thought.
 
+This move isn't cheap: three agents use three times the usage, and you read three results. The X user @CopperForgeAI, in a long [Chinese-language Orca guide](https://x.com/CopperForgeAI/status/2108830306014998719), saves it for jobs where a wrong change is costly and gives small edits to a single agent. Another user, Ramón Chancay, [gave the same job to four agents](https://www.ramonchancay.me/blog/orca-parallel-coding-agent-fleet): two touched files they shouldn't have, one stalled halfway, and one did it cleanly. That's the benefit of a workspace per agent. You delete the bad attempts and your original files were never touched.
+
 Pick the one that came closest. If it's nearly there, leave an <Term k="批注" /> on its changes and have it try again, as in [Leave a note on the exact line it changed](/en/howto/annotate-diff/). When you're happy, keep the result in that workspace, as in [Commit, push and open a PR](/en/howto/commit-push/).
 
 The other two workspaces can go. The docs describe deleting as one click that takes the folder and the <Term k="分支" /> together, so if a losing version has a sentence you'd like to keep, <u>copy it out first, then delete</u>.

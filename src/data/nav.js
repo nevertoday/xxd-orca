@@ -92,6 +92,7 @@ export const HOWTO = [
     { slug: "ask-first", title: "让它动手之前先问你", en: { title: "Make an agent ask before it acts" } },
     { slug: "resume-session", title: "找回昨天聊到一半的对话", en: { title: "Pick up yesterday's conversation" } },
     { slug: "usage-limits", title: "看额度还剩多少", en: { title: "See how much of your limit is left" } },
+    { slug: "house-rules", title: "给智能体立几条规矩", en: { title: "Give your agents a few house rules" } },
   ]},
   { id: "workspaces", group: "工作区", en: { group: "Workspaces" }, items: [
     { slug: "race-agents", title: "同一件事让三个智能体各做一遍", en: { title: "Race three agents on the same task" } },
@@ -101,6 +102,7 @@ export const HOWTO = [
     { slug: "clean-up", title: "做完的工作区怎么收拾", en: { title: "Tidy up finished workspaces" } },
   ]},
   { id: "review", group: "看和收", en: { group: "Review and keep" }, items: [
+    { slug: "second-opinion", title: "让另一个智能体挑一遍毛病", en: { title: "Have a second agent check the first one's work" } },
     { slug: "annotate-diff", title: "在它改的那一行上留意见", en: { title: "Leave a note on the exact line it changed" } },
     { slug: "commit-push", title: "提交、推送，开一个 PR", en: { title: "Commit, push and open a PR" } },
     { slug: "design-mode", title: "指着网页上的按钮让它改", en: { title: "Point at a button on the page and have it fixed" } },
