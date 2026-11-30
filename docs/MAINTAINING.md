@@ -161,7 +161,7 @@ Orca 的界面有中文。所以**中文页照中文界面写，英文页照英�
 
 ## 部署
 
-计划的地址：<https://orca.xiaoxiaodong.ai>　仓库：<https://github.com/nevertoday/xxd-orca>（**都还没建，还没部署**）。
+计划的地址：<https://orca.xiaoxiaodong.ai>　仓库：<https://github.com/nevertoday/xxd-orca>（网站 2026-11-30 首次部署，Worker `xxd-orca-site`；**GitHub 仓库还没建**）。
 Cloudflare Workers 静态资源，Worker 叫 `xxd-orca-site`，配置在 `wrangler.jsonc`（只走自定义域名，`workers_dev`、`preview_urls` 都关着）。更新：`npm run release`（构建、跑 `npm run check`、确认没有还空着的页和占位文字，都过了才 `wrangler deploy`；需要先 `npx wrangler login`）。
 
 ## 分享大图和标志
