@@ -46,7 +46,8 @@ v1（2026-11-28）：新手入门三课、完整教程 0–7 步、20 篇 How-to
   - 逻辑都在 `src/layouts/Site.astro` 末尾的脚本里，文字在 `ui.js` 的 `progress`。
 - **可以改的空**：`Copy` 的 `code` 里用 `[[…]]` 括起来的字，页面上带虚线，读者可以点进去换成自己的话，复制到的是换过的整段；括号里写例子的字，不改就照它复制。只给「读者会拿去做自己的事」的那几个字留空（名字、规矩、时间），练习里要和后文对得上的字不要留。中英文同一个 `id` 的空个数要一样，`node scripts/check-slots.mjs` 会查（已经在 `npm run check` 里）。
 - **卡住了，贴给智能体**：每一课、每一步、每篇 How-to 末尾自动带一个折叠块（`src/components/AskAgent.astro`），里面是一段写好的话：页面标题、地址、这一页的 `tldr`，请智能体先看做到了哪一步。文字在 `ui.js` 的 `askAgent`，所以每页的 `tldr` 要写成「这一页做成什么」。
-- **翻页**：`site.css` 里一条 `@view-transition`（浏览器自带的跨页过渡，系统设了减少动态效果就没有），`Site.astro` 里一段 speculation rules（鼠标停在站内链接上就预取），再加一小段脚本让侧栏翻页后停在原来的位置。都不认的浏览器照旧整页切换。
+- **翻页**：`site.css` 里一条 `@view-transition`（浏览器自带的跨页过渡，系统设了减少动态效果就没有），`Site.astro` 里一小段脚本让侧栏翻页后停在原来的位置。不认过渡的浏览器照旧整页切换。**不要加预取**（speculation rules、`rel=prefetch`）：试过，Cloudflare 对 Worker 托管的站一律拒绝预取请求（返回 503，响应头 `cf-speculation-refused: prefetch refused: disabled for worker requests`），只会白发请求。
+- **整站的交互脚本**在 `public/site.js`（搜索、目录抽屉、学习进度、检查点、猜一猜、可以改的空）。它和 `site.css` 一样带内容指纹、缓存一小时，页面上要用的文字从 DOM 的 `data-*` 里读，所以文件里没有任何一种语言的字。
 - **搜索**（⌘K）自动收录新手入门每一课、主线每一步、每篇 How-to、每个 Wiki 条目和每条常见问题，正文按小节做全文搜索。
 - **界面文字**（顶栏、侧栏、首页、页面框架和组件里固定的字）只改 `src/data/ui.js`：中文、英文各一份。改完 `node scripts/l10n.mjs export`。
 - How-to 新加一组，要给它一个 `id`。
