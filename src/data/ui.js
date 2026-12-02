@@ -78,7 +78,9 @@ const zh = {
     summary: "卡住了？让你的智能体帮你查",
     lead: "把下面这段话贴给 Orca 里的智能体。它会先看你做到了哪一步，再告诉你接下来怎么办。",
     title: "贴给智能体",
-    prompt: "我在照着一篇 Orca 教程做，卡住了。教程是《{title}》：{url}\n这一页要做成的事：{tldr}\n先不要改任何文件。请看一下我现在的项目和工作区，然后告诉我：我已经做到了哪一步，哪里和教程说的不一样，接下来我该做什么。判断不了的地方直接问我。",
+    // 这一页有检查点时，它的每一条会接在这句后面（Site.astro 的脚本加的），智能体不用打开网页也知道做完是什么样
+    checks: "做完这一页，下面每一条都应该成立：",
+    prompt: "我在照着一篇 Orca 教程做，卡住了。教程是《{title}》：{url}（打不开这个地址也没关系，按下面的信息判断）\n这一页要做成的事：{tldr}\n先不要改任何文件。请看一下我现在的项目和工作区，然后告诉我：我已经做到了哪一步，哪里和教程说的不一样，接下来我该做什么。判断不了的地方直接问我。",
   },
   cmd: { done: "已复制命令", label: "复制命令：{c}" },
   reply: { title: "示意：Orca 里大概是这样" },
@@ -183,7 +185,8 @@ const en = {
     summary: "Stuck? Have your agent look into it",
     lead: "Paste this to an agent in Orca. It will work out how far you got, then tell you what to do next.",
     title: "Paste to your agent",
-    prompt: "I'm following an Orca tutorial and I'm stuck. The page is \"{title}\": {url}\nWhat this page is meant to get done: {tldr}\nDon't change any files yet. Look at my project and workspace as they are now, then tell me which step I've reached, what differs from the tutorial, and what I should do next. If you can't tell, ask me.",
+    checks: "When this page is done, each of these should be true:",
+    prompt: "I'm following an Orca tutorial and I'm stuck. The page is \"{title}\": {url} (if you can't open it, go by what follows)\nWhat this page is meant to get done: {tldr}\nDon't change any files yet. Look at my project and workspace as they are now, then tell me which step I've reached, what differs from the tutorial, and what I should do next. If you can't tell, ask me.",
   },
   cmd: { done: "Command copied", label: "Copy command: {c}" },
   // 示意的标题：开头那个词（Illustration）scripts/check-site.mjs 用来认出示意，翻译时冒号前放这种语言的同义词

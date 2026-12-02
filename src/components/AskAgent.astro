@@ -11,7 +11,7 @@ const url = (Astro.site ? Astro.site.href.replace(/\/$/, "") : "") + Astro.url.p
 const { title, tldr = "" } = Astro.props;
 const prompt = fmt(T.prompt, { title, url, tldr }).split("\n").filter((l) => tldr || !l.includes("{tldr}")).join("\n");
 ---
-<details class="xxd-collapse askagent">
+<details class="xxd-collapse askagent" data-checks={T.checks}>
   <summary>{T.summary}</summary>
   <p>{T.lead}</p>
   <div class="xxd-code-block copy-block">

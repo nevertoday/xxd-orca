@@ -216,7 +216,8 @@
     "summary": "Stuck? Have your agent look into it",
     "lead": "Paste this to an agent in Orca. It will work out how far you got, then tell you what to do next.",
     "title": "Paste to your agent",
-    "prompt": "I'm following an Orca tutorial and I'm stuck. The page is \"{title}\": {url}\nWhat this page is meant to get done: {tldr}\nDon't change any files yet. Look at my project and workspace as they are now, then tell me which step I've reached, what differs from the tutorial, and what I should do next. If you can't tell, ask me."
+    "checks": "When this page is done, each of these should be true:",
+    "prompt": "I'm following an Orca tutorial and I'm stuck. The page is \"{title}\": {url} (if you can't open it, go by what follows)\nWhat this page is meant to get done: {tldr}\nDon't change any files yet. Look at my project and workspace as they are now, then tell me which step I've reached, what differs from the tutorial, and what I should do next. If you can't tell, ask me."
   },
   "cmd": {
     "done": "Command copied",

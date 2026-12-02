@@ -347,6 +347,16 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           reset.addEventListener("blur", () => { if (armed && !reset.disabled) { armed = false; reset.textContent = reset.dataset.label; } });
         }
 
+        // 卡住了贴给智能体的那段话：这一页有检查点，就把每一条接进去（放在最后一句前面）。
+        // 智能体常常打不开网页，有了这几条它不用看教程也能对照
+        const ask = document.querySelector("#askagent-text code"), cp = document.querySelector("[data-checkpoint]");
+        if (ask && cp) {
+          const lines = ask.textContent.split("\n");
+          const items = [...cp.querySelectorAll("li")].map((li, i) => `${i + 1}. ${li.textContent.trim()}`);
+          lines.splice(lines.length - 1, 0, ask.closest(".askagent").dataset.checks, ...items);
+          ask.textContent = lines.join("\n");
+        }
+
         // 要复制的话里的「空」：读者改成自己的话，记住；清空了就放回例子里的字；回车不换行
         for (const el of document.querySelectorAll(".copy-slot")) {
           const key = "xxd-orca-slot:" + document.documentElement.lang + ":" + el.dataset.slot;
