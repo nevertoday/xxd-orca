@@ -24,7 +24,7 @@ const headings = [["h-pain", C.painH], ["h-lessons", C.lessonsH], ["h-tracks", C
     <h1>{C.h1}</h1>
     <p class="home__lead">{C.lead[0]}<mark>{C.lead[1]}</mark>{C.lead[2]}</p>
     <div class="home__cta">
-      <a class="xxd-btn" data-variant="primary" href={lessonHref(LESSONS[0], lang)}>{C.cta}<i data-xxd-icon="ArrowRight" data-size="16"></i></a>
+      <a class="xxd-btn" data-variant="primary" id="home-cta" href={lessonHref(LESSONS[0], lang)} data-href={lessonHref(LESSONS[0], lang)} data-label={C.cta} data-resume={S.progress.resume} data-next={S.progress.next}><span>{C.cta}</span><i data-xxd-icon="ArrowRight" data-size="16"></i></a>
       <a class="xxd-btn" data-variant="ghost" href={link("/howto/", fl)} hreflang={hl}>{C.ctaHowto}</a>
     </div>
     <p class="home__note">{C.ctaNote}</p>
@@ -49,6 +49,7 @@ const headings = [["h-pain", C.painH], ["h-lessons", C.lessonsH], ["h-tracks", C
         ))}
       </ol>
       <p class="roadmap__all" hidden><i data-xxd-icon="CircleCheck" data-size="18"></i>{C.lessonsAllDone}</p>
+      <button class="progress-reset" id="progress-reset" type="button" hidden data-label={S.progress.reset} data-sure={S.progress.resetSure} data-cleared={S.progress.resetDone}>{S.progress.reset}</button>
     </section>
 
     <section aria-labelledby="h-tracks">

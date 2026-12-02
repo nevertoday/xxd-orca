@@ -13,7 +13,7 @@
     "sync-docs": "node scripts/sync-docs.mjs",
     "sync-xxd": "node scripts/sync-xxd.mjs",
     "release": "npm run build && npm run check && ! grep -rlE '待写|TBD:' src/pages src/views src/l10n && wrangler deploy",
-    "check": "node scripts/l10n.mjs check && node scripts/check-site.mjs && node scripts/check-ui-labels.mjs && node scripts/check-examples.mjs"
+    "check": "node scripts/l10n.mjs check && node scripts/check-site.mjs && node scripts/check-ui-labels.mjs && node scripts/check-examples.mjs && node scripts/check-slots.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "7.0.3",

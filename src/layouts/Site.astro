@@ -45,6 +45,8 @@ const faqGroups = faqFor(fl);
 const { title, description = L.desc, headings = [], og: ogPath } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const cur = (href) => (href.replace(/\/$/, "") || "/") === path;
+// 检查点的存储键：和 Checkpoint.astro 一样，中文不带前缀，其他语言带（各语言的进度互不串）
+const ck = (id) => (lang === "zh" ? id : `${lang}-${id}`);
 const toc = headings.filter((h) => h.depth === 2); // 只列二级标题：标签页里的小标题不进目录
 // 搜索：新手入门每一课、主线每一步、每篇 How-to、每个 Wiki 条目、每条常见问题（xxd 的命令面板，⌘K 打开）
 const searchIndex = JSON.stringify([
@@ -87,6 +89,8 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     <link rel="stylesheet" href={asset("xxd/xxd.css")} />
     <link rel="stylesheet" href={asset("site.css")} />
     <script is:inline src={asset("xxd/icons.js")}></script>
+    <!-- 鼠标在站内链接上停一下，浏览器就先把那一页取回来（不执行它的脚本），点下去更快。不认这个的浏览器当它不存在 -->
+    <script is:inline type="speculationrules" set:html={JSON.stringify({ prefetch: [{ where: { href_matches: `${import.meta.env.BASE_URL}*` }, eagerness: "moderate" }] })} />
     <script is:inline src={asset("xxd/xxd.js")}></script>
   </head>
   <body class="xxd-page">
@@ -130,7 +134,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
     </header>
 
     <div class="site-body">
-      <nav class="xxd-sidebar site-nav" id="site-nav" aria-label={L.navLabel}>
+      <nav class="xxd-sidebar site-nav" id="site-nav" aria-label={L.navLabel} data-done-label={S.progress.done}>
         <div class="xxd-sidebar__body">
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">{L.start}</h2>
@@ -139,7 +143,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">{L.lessons}</h2>
             {LESSONS.map((s) => (
-              <a class="xxd-sidebar__item" href={lessonHref(s, lang)} aria-current={cur(lessonHref(s, lang)) ? "page" : undefined}>
+              <a class="xxd-sidebar__item" href={lessonHref(s, lang)} aria-current={cur(lessonHref(s, lang)) ? "page" : undefined} data-check={ck(`lesson-${s.n}`)}>
                 <span class="site-nav__num">{s.n}</span><span>{t(s, "title", lang)}</span>
               </a>
             ))}
@@ -157,7 +161,7 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           <section class="xxd-sidebar__group">
             <h2 class="xxd-sidebar__label">{L.main}</h2>
             {STEPS.map((s) => s.ready ? (
-              <a class="xxd-sidebar__item" href={stepHref(s, lang)} aria-current={cur(stepHref(s, lang)) ? "page" : undefined}>
+              <a class="xxd-sidebar__item" href={stepHref(s, lang)} aria-current={cur(stepHref(s, lang)) ? "page" : undefined} data-check={ck(`guide-${s.n}`)}>
                 <span class="site-nav__num">{s.n}</span><span>{t(s, "title", lang)}</span>
               </a>
             ) : (
@@ -185,6 +189,18 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           )}
         </div>
       </nav>
+
+      <!-- 翻页以后侧栏停在原来的位置：离开时记下滚到哪，新页面画出来之前放回去；当前这一项不在视野里就滚到它 -->
+      <script is:inline>
+        (() => {
+          const nav = document.getElementById("site-nav");
+          const box = [nav, ...nav.querySelectorAll("*")].find((el) => el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) || nav;
+          try { const y = sessionStorage.getItem("xxd-orca-nav-y"); if (y) box.scrollTop = +y; } catch {}
+          const cur = nav.querySelector('[aria-current="page"]');
+          if (cur) { const a = cur.getBoundingClientRect(), b = box.getBoundingClientRect(); if (a.top < b.top || a.bottom > b.bottom) cur.scrollIntoView({ block: "center" }); }
+          addEventListener("pagehide", () => { try { sessionStorage.setItem("xxd-orca-nav-y", String(box.scrollTop)); } catch {} });
+        })();
+      </script>
 
       <main id="main" class="site-main">
         <slot />
@@ -252,21 +268,95 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
         scrim.addEventListener("click", () => toggle(false));
         nav.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.hasAttribute("data-open")) { e.preventDefault(); toggle(false); } });
 
-        // 检查点：打勾只存在这个浏览器里；存不了（无痕、禁用存储）也照常能勾
+        // 学习进度。只有一份数据：每个检查点勾了哪几条（xxd-orca-check:<id>），只存在这个浏览器里。
+        // 「这一页做完了」是从它算出来的（全勾上），不另存一份。存不了（无痕、禁用存储）也照常能勾。
+        const CK = "xxd-orca-check:", LAST = "xxd-orca-last:" + document.documentElement.lang;
+        const get = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } };
+        const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+        const isDone = (id) => { const s = get(CK + id); return Array.isArray(s) && s.length > 0 && s.every(Boolean); };
+        // 侧栏里的三课和八步，按顺序：{ id, href, title, el }
+        const track = [...nav.querySelectorAll("a[data-check]")].map((el) => ({ id: el.dataset.check, href: el.getAttribute("href"), title: [...el.children].map((c) => c.textContent.trim()).filter(Boolean).join(". "), el }));
+        // 侧栏和首页路线上的「做完了」
+        const markDone = () => {
+          for (const el of document.querySelectorAll("[data-check], [data-lesson-check]")) {
+            const ok = isDone(el.dataset.check || el.dataset.lessonCheck);
+            el.toggleAttribute("data-done", ok);
+            if (el.closest("#site-nav")) {
+              let sr = el.querySelector(".site-nav__done");
+              if (ok && !sr) { sr = document.createElement("span"); sr.className = "xxd-sr-only site-nav__done"; sr.textContent = nav.dataset.doneLabel; el.append(sr); }
+              if (!ok && sr) sr.remove();
+            }
+          }
+          const lessons = [...document.querySelectorAll("[data-lesson-check]")];
+          const all = document.querySelector(".roadmap__all");
+          if (all) all.hidden = !lessons.length || !lessons.every((li) => li.hasAttribute("data-done"));
+        };
+        // 记下最后打开的是哪一课、哪一步（首页的按钮用它）
+        const here = track.find((p) => p.el.getAttribute("aria-current") === "page");
+        if (here) put(LAST, { id: here.id });
+
+        // 检查点：勾选、记住；读者亲手勾完最后一条时，出「去下一步」的按钮，侧栏同时打上勾
         for (const box of document.querySelectorAll("[data-checkpoint]")) {
-          const key = "xxd-orca-check:" + box.dataset.checkpoint;
+          const key = CK + box.dataset.checkpoint;
           const inputs = [...box.querySelectorAll("input[type=checkbox]")];
           const done = box.querySelector(".checkpoint__done");
-          let saved = [];
-          try { saved = JSON.parse(localStorage.getItem(key) || "[]"); } catch {}
+          const saved = get(key) || [];
           inputs.forEach((el, i) => { el.checked = !!saved[i]; });
-          const update = () => {
+          const next = document.querySelector('.prevnext a[data-dir="next"]');
+          if (done && next && !done.querySelector("a")) {
+            const a = document.createElement("a");
+            a.className = "xxd-btn checkpoint__next"; a.dataset.variant = "primary"; a.dataset.size = "sm"; a.href = next.getAttribute("href");
+            a.textContent = [...next.childNodes].map((n) => n.textContent.trim()).filter(Boolean).join(" ");
+            done.append(a);
+          }
+          const update = (byUser) => {
             const all = inputs.every((el) => el.checked);
-            if (done) done.hidden = !all;
-            try { localStorage.setItem(key, JSON.stringify(inputs.map((el) => el.checked))); } catch {}
+            if (done) { done.hidden = !all; done.toggleAttribute("data-fresh", all && byUser === true); }
+            if (byUser === true) { put(key, inputs.map((el) => el.checked)); markDone(); }
           };
-          inputs.forEach((el) => el.addEventListener("change", update));
-          update();
+          inputs.forEach((el) => el.addEventListener("change", () => update(true)));
+          update(false);
+        }
+        markDone();
+
+        // 首页的大按钮：来过的人不再从第 1 课开始。上次那一页没做完就接着它；做完了就给它后面第一个没做完的
+        const cta = document.getElementById("home-cta");
+        const last = get(LAST);
+        if (cta && last) {
+          const i = track.findIndex((p) => p.id === last.id);
+          const to = i < 0 ? null : !isDone(track[i].id) ? track[i] : track.slice(i + 1).find((p) => !isDone(p.id));
+          if (to) {
+            cta.href = to.href;
+            cta.querySelector("span").textContent = (to === track[i] ? cta.dataset.resume : cta.dataset.next).replace("{title}", to.title);
+          }
+        }
+
+        // 首页：清掉学习记录。有记录才显示；点两次才清（不弹对话框）
+        const reset = document.getElementById("progress-reset");
+        if (reset) {
+          const mine = () => { try { return Object.keys(localStorage).filter((k) => /^xxd-orca-(check|last|slot):/.test(k)); } catch { return []; } };
+          reset.hidden = !mine().length;
+          let armed = false;
+          reset.addEventListener("click", () => {
+            if (!armed) { armed = true; reset.textContent = reset.dataset.sure; return; }
+            for (const k of mine()) { try { localStorage.removeItem(k); } catch {} }
+            reset.textContent = reset.dataset.cleared; reset.disabled = true;
+            markDone();
+            if (cta) { cta.href = cta.dataset.href; cta.querySelector("span").textContent = cta.dataset.label; }
+          });
+          reset.addEventListener("blur", () => { if (armed && !reset.disabled) { armed = false; reset.textContent = reset.dataset.label; } });
+        }
+
+        // 要复制的话里的「空」：读者改成自己的话，记住；清空了就放回例子里的字；回车不换行
+        for (const el of document.querySelectorAll(".copy-slot")) {
+          const key = "xxd-orca-slot:" + document.documentElement.lang + ":" + el.dataset.slot;
+          const mine = get(key);
+          if (typeof mine === "string" && mine) el.textContent = mine;
+          const sync = () => { el.toggleAttribute("data-edited", el.textContent !== el.dataset.default); };
+          sync();
+          el.addEventListener("input", () => { const v = el.textContent.replace(/\n/g, " "); if (v.trim() && v !== el.dataset.default) put(key, v); else { try { localStorage.removeItem(key); } catch {} } sync(); });
+          el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+          el.addEventListener("blur", () => { if (!el.textContent.trim()) { el.textContent = el.dataset.default; sync(); } });
         }
 
         // 猜一猜：点对了显示解释，点错的那个划掉，可以接着选
@@ -283,19 +373,6 @@ const GITHUB_MARK = '<svg width="16" height="16" viewBox="0 0 16 16" fill="curre
           }));
         }
 
-        // 首页的三课：某一课末尾的检查点都勾上了，就在课名后面标「做完了」；三课都做完，显示一句祝贺
-        const lessons = [...document.querySelectorAll("[data-lesson-check]")];
-        if (lessons.length) {
-          const done = lessons.filter((li) => {
-            let saved = [];
-            try { saved = JSON.parse(localStorage.getItem("xxd-orca-check:" + li.dataset.lessonCheck) || "[]"); } catch {}
-            const ok = saved.length > 0 && saved.every(Boolean);
-            li.toggleAttribute("data-done", ok);
-            return ok;
-          });
-          const all = document.querySelector(".roadmap__all");
-          if (all) all.hidden = done.length !== lessons.length;
-        }
       })();
     </script>
   </body>

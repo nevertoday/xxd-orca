@@ -69,7 +69,17 @@ const zh = {
   callout: { ok: "你应该看到", warn: "注意", no: "别这样做", tip: "小提示" },
   checkpoint: { title: "做到这里，检查一下", done: "都勾上了，可以去下一步。" },
   quiz: { title: "猜一猜", right: "答对了。", wrong: "再想想，换一个试试。" },
-  copy: { title: "复制下面这段", copy: "复制" },
+  // titleSlots：这段话里有可以改的空时用的标题；slot：读屏软件念到一个空时说的话
+  copy: { title: "复制下面这段", copy: "复制", titleSlots: "带虚线的地方可以先改成你自己的，再复制", slot: "可以改成你自己的话" },
+  // 学习进度（只记在读者自己的浏览器里）：侧栏和首页的「做完了」、首页按钮「接着上次」、清掉记录
+  progress: { done: "做完了", resume: "接着上次：{title}", next: "接着做：{title}", reset: "清掉我的学习记录", resetSure: "再点一次，确认清掉", resetDone: "记录已经清掉。" },
+  // 每页末尾：卡住时复制给智能体的一段话。{title} 页面标题，{url} 页面地址，{tldr} 这一页开头的那句概括
+  askAgent: {
+    summary: "卡住了？让你的智能体帮你查",
+    lead: "把下面这段话贴给 Orca 里的智能体。它会先看你做到了哪一步，再告诉你接下来怎么办。",
+    title: "贴给智能体",
+    prompt: "我在照着一篇 Orca 教程做，卡住了。教程是《{title}》：{url}\n这一页要做成的事：{tldr}\n先不要改任何文件。请看一下我现在的项目和工作区，然后告诉我：我已经做到了哪一步，哪里和教程说的不一样，接下来我该做什么。判断不了的地方直接问我。",
+  },
   cmd: { done: "已复制命令", label: "复制命令：{c}" },
   reply: { title: "示意：Orca 里大概是这样" },
   tabs: { label: "选择" },
@@ -167,7 +177,14 @@ const en = {
   checkpoint: { title: "Before moving on, check", done: "All ticked. On to the next step." },
   // 猜一猜：一道选择题的标题、答对和答错时的一句话（答对的那句后面接着显示解释）
   quiz: { title: "Quick guess", right: "Right. ", wrong: "Not quite. Try another." },
-  copy: { title: "Copy this", copy: "Copy" },
+  copy: { title: "Copy this", copy: "Copy", titleSlots: "Change the dashed parts to your own words, then copy", slot: "Editable: put your own words here" },
+  progress: { done: "Done", resume: "Pick up where you left off: {title}", next: "Up next: {title}", reset: "Clear my progress", resetSure: "Click again to clear it", resetDone: "Progress cleared." },
+  askAgent: {
+    summary: "Stuck? Have your agent look into it",
+    lead: "Paste this to an agent in Orca. It will work out how far you got, then tell you what to do next.",
+    title: "Paste to your agent",
+    prompt: "I'm following an Orca tutorial and I'm stuck. The page is \"{title}\": {url}\nWhat this page is meant to get done: {tldr}\nDon't change any files yet. Look at my project and workspace as they are now, then tell me which step I've reached, what differs from the tutorial, and what I should do next. If you can't tell, ask me.",
+  },
   cmd: { done: "Command copied", label: "Copy command: {c}" },
   // 示意的标题：开头那个词（Illustration）scripts/check-site.mjs 用来认出示意，翻译时冒号前放这种语言的同义词
   reply: { title: "Illustration: roughly what Orca shows" },
