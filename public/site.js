@@ -142,6 +142,11 @@
   // 要复制的话里的「空」：读者改成自己的话，记住；清空了就放回例子里的字；回车不换行
   for (const el of document.querySelectorAll(".copy-slot")) {
     const key = "xxd-orca-slot:" + document.documentElement.lang + ":" + el.dataset.slot;
+    // 不认 contenteditable="plaintext-only" 的浏览器（老版本 Firefox）：退回普通可编辑，粘贴时只留文字
+    if (!el.isContentEditable) {
+      el.contentEditable = "true";
+      el.addEventListener("paste", (e) => { e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData?.getData("text/plain") || "").replace(/\s*\n\s*/g, " ")); });
+    }
     const mine = get(key);
     if (typeof mine === "string" && mine) el.textContent = mine;
     const sync = () => { el.toggleAttribute("data-edited", el.textContent !== el.dataset.default); };
