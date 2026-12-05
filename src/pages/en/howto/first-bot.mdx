@@ -37,7 +37,7 @@ All of this comes from the official <a href="https://orca.dev/docs/bots/security
 
 ## Create one
 
-1. In the sidebar's **Bots** section, click **+**, choose **New bot**, then **Start from scratch**.
+1. In the sidebar's **Bots** section, click **+**, choose **New bot**, then **Start from scratch**. To begin from a ready-made job, choose **Browse templates** instead; see [Create a bot from a template](/en/howto/bot-templates/).
 2. Give it a name and pick a picture.
 3. In the box that says "Who it is and what it does", describe its job in a sentence. You can skip this and tell it in chat in a moment.
 4. Check which computer it runs on and which agent it uses, and change them here if they're wrong. A bot stays on the computer you create it on.
@@ -65,11 +65,17 @@ There's no other page to visit. Say it in chat:
 
 It sets up an automation for you and tells you where it runs and where the results go. The automation shows in the bot's panel, where you can pause it or resume it.
 
+## When it needs to change code
+
+The job on this page only looks. Once you let it change code, the docs say a bot doesn't edit your own copy of the files. It hands the work to a worker: a Claude Code or Codex session in its own new <Term k="工作区" />. Workers show up under the bot in the sidebar; select one and you're in that workspace with the editor, terminal and browser, and its pull requests come back to the bot for you to review like any other.
+
+Also, in any Orca chat you can type `@` to mention a bot and bring it into the conversation.
+
 ## Check that it worked
 
 Its name is under **Bots** in the sidebar; it answered your question by reading the files; and its panel lists the Friday automation with the time of the next run.
 
-To let other people ask it from Slack, GitHub or Linear, you add those from the bot's **Connectors** tab, and they need you to sign in to an Orca account first. That widens its reach another step, so this site stops here; the how is on the official [Connectors](https://orca.dev/docs/bots/connectors) page.
+To let other people ask it from Slack, GitHub or Linear, you add those from the bot's **Connectors** tab, and they need you to sign in to an Orca account first. That widens its reach another step; the three things to do first and each step are in [Let other people ask your bot from Slack](/en/howto/bot-connectors/).
 
 ## Stuck?
 

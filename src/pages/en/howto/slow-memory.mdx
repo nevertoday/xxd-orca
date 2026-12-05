@@ -32,7 +32,7 @@ Go in this order, and try typing after each step. Once it's smooth again you can
 Resource Manager can also end a terminal. The docs warn that ending one removes its saved history too, the same as closing its tab. If you can't tell whose terminal it is, leave it alone here and go look at its own tab first.
 </Callout>
 
-The official explanations are spread across three pages: [Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting), [Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) and [Terminal](https://orca.dev/docs/terminal#resource-manager-terminals).
+The official explanations are spread across three pages: [Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting), [Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) and [Terminal](https://orca.dev/docs/terminal).
 
 ## How to confirm it worked
 
@@ -44,7 +44,7 @@ Go back to where it was stuttering and type a line. The letters should keep up w
 <p>The official docs cover this case specifically. When a driver on the system is faulty (the one known example is an AMD integrated graphics driver), processes that exit are never freed, and since Orca happens to start many short-lived processes, it often gets the blame. How to check, which driver versions are affected and how to replace them are in the Windows section of the official <a href="https://orca.dev/docs/troubleshooting">Troubleshooting & FAQ</a>. The docs also note that you need Restart, not Shut down, to get the memory back.</p>
 </Q>
 <Q q="I've tidied everything and it's still slow.">
-<p>Then it's worth telling the developers. The docs say the Help menu has an item that opens the folder holding Orca's logs, and to attach them when you report a problem. You can report with <strong>Help ▸ Send Feedback</strong> in the app, which takes pasted screenshots, or on Orca's <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a>. Before sending, check the screenshots and logs for anything you don't want public.</p>
+<p>Then it's worth telling the developers. The docs say Orca writes its logs to the <code>logs</code> folder inside its user data folder (<code>~/Library/Application Support/Orca/logs</code> on macOS, <code>%APPDATA%\Orca\logs</code> on Windows, <code>~/.config/Orca/logs</code> on Linux), and to attach them when you report a problem. You can report with <strong>Send Feedback</strong>, which is in the in-app <strong>Help</strong> (question mark) menu at the bottom of the workspace sidebar, not in the desktop menu bar, and takes pasted screenshots, or on Orca's <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a>. Before sending, check the screenshots and logs for anything you don't want public.</p>
 </Q>
 <Q q="If I sleep a workspace, do I lose the work in it?">
 <p>The files are all there, and so are the changes. According to the docs, a manual sleep keeps the records of finished and interrupted conversations, so when you reopen the workspace, agents that can resume pick up from the same conversation.</p>

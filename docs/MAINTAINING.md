@@ -97,6 +97,14 @@ node scripts/check-doc-links.mjs    # 联网查官方文档、官网和 Orca 仓
 - `orca-labels` 以后，`npm run check` 里的界面名字检查会报出改了名的按钮，照新的改。
 - 本站每页链了哪些官方页面：`node scripts/source-map.mjs --write` 重新数一遍，写进 `docs/sources/README.md`。
 
+### 2026-12-05 同步
+
+- 仓库副本更新到 `167e7b067`（`package.json` 仍写 1.4.214；发布渠道是 1.4.290），官方文档 69 页。界面名字全部对得上，没有改名的。
+- Bot：新增两篇 How-to，`bot-templates`（从模板建 Bot）和 `bot-connectors`（接 Slack、GitHub、Linear、Google、Webhook，谁可以提问，怎么收回）。`first-bot`、第 7 步、Wiki 的 Bot 条目都加了指过去的话。内容全部出自官方 Bots 五页，**没有在 App 里实际建过模板 Bot、接过连接器**；Slack 那边的按钮名（Your App Configuration Tokens、Generate Token、Refresh Token、Open this thread in Orca）是官方文档的写法，不是 Orca 界面上的字，所以没加粗。两篇都没有截图。
+- 照 `git diff aa7691f7 167e7b067 -- docs/site/content/docs` 把另外 16 页改动和本站对了一遍，改了三处：用量追踪现在读得到 Antigravity 和 Gemini；日志改成直接给文件夹路径（官方删了 Help → Open Logs）；发送反馈在侧边栏最下面的帮助菜单里，不在菜单栏。
+- 还没写进本站、读者用得上的：Gemini 重新成为受支持的智能体；新的 MCP servers 页（设置里加一次，新会话都有）；内置浏览器在 macOS 和 Linux 上用不了通行密钥；`orca pair revoke` 从命令行收回远程访问。
+- **线上文档和仓库里的文档不一样**：`check-doc-links` 查的是线上。这次线上少了 `model/orca-yaml` 一页（仓库里还有），`mobile` 页没有了 Access and trust、Revoke a phone 两节，`terminal` 页没有了 Resource Manager 一节，另有四个小节改了名。链接都改到了现在还在的地方（orca.yaml 指到 Worktrees 页的 Shared directories 一节，手机那两处指到 Pairing）。本站关于「配对的手机没有只读一档」和「怎么撤销一台手机」的说法还留着，但线上文档眼下找不到对应的小节，下次同步时对着 App 再核一遍。
+
 ## 截图
 
 全站目前只有「设计模式」那篇 How-to 有截图（2026-12-04，Orca 1.4.290，中文界面），图在 `public/img/design-mode/`，用 `Annot.astro` 加编号和箭头（坐标就是图片像素）。拍法：写一张不含任何真实信息的演示网页，本地起一个静态服务，`orca tab create --url … --split right --focus` 在 Orca 浏览器里打开，用 `orca computer click` 点工具栏和页面，`screencapture -l <窗口号>` 截整个窗口，**只裁出浏览器那一格**（侧栏里有真实的项目名，不能进图）。拍完关掉标签页、停掉服务。英文页用的是同一组中文界面的图，标注和说明是英文的，图下面有一句说明。Orca 改了界面以后照这个办法重拍。

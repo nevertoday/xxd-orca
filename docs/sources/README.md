@@ -73,14 +73,16 @@
 | How-to 让它动手之前先问你 | `agents/supported` |
 | How-to 找回昨天聊到一半的对话 | `agents/native-chat`、`agents/session-history`、`model/session-restore` |
 | How-to 看额度还剩多少 | `agents/usage-tracking`、`settings` |
+| How-to 给智能体立几条规矩 | `agents/hooks-memory`、`model/worktrees` |
 | How-to 同一件事让三个智能体各做一遍 | `model/agents-sessions`、`recipes/parallel-agents` |
 | How-to 一个快捷键跳到任何工作区 | `model/quick-open` |
 | How-to 把终端、改动和网页并排放 | `model/session-restore`、`model/tabs-panes-splits` |
-| How-to 新工作区里少了依赖和 .env | `model/orca-yaml`、`model/worktrees` |
+| How-to 新工作区里少了依赖和 .env | `model/worktrees` |
 | How-to 做完的工作区怎么收拾 | `model/worktrees` |
+| How-to 让另一个智能体挑一遍毛病 | `model/quick-open` |
 | How-to 在它改的那一行上留意见 | `recipes/review-ai-diff`、`review/annotate-ai-diff` |
 | How-to 提交、推送，开一个 PR | `github-errors`、`review/commit-push`、`review/github` |
-| How-to 指着网页上的按钮让它改 | `browser/design-mode`、`recipes/design-mode-fix` |
+| How-to 设计模式：指着网页上的按钮让它改 | `browser/design-mode`、`recipes/design-mode-fix` |
 | How-to 把文件和截图拖给智能体 | `editing/file-explorer`、`terminal` |
 | How-to 它做完了叫你一声 | `activity`、`notifications` |
 | How-to 用手机看进度、回一句话 | `android-apk`、`mobile` |
@@ -88,7 +90,9 @@
 | How-to Orca 变卡、吃内存怎么办 | `model/worktrees`、`terminal`、`troubleshooting` |
 | How-to 让智能体在另一台电脑上跑 | `remote-servers`、`ways-to-run` |
 | How-to 给一句话定个时间表 | `cli/automations` |
-| How-to 建你的第一个 Bot | `bots`、`bots/connectors`、`bots/security` |
+| How-to 建你的第一个 Bot | `bots`、`bots/security` |
+| How-to 从模板建 Bot：挑一件现成的差事 | `bots/import`、`bots/security`、`bots/use-cases` |
+| How-to 让别人在 Slack 里叫得动你的 Bot | `bots/connectors`、`bots/security` |
 | Wiki 工作区 | `agents/supported`、`first-session`、`model/worktrees` |
 | Wiki 智能体 | `agents/supported`、`first-session`、`index`、`model/agents-sessions` |
 | Wiki 项目 | `first-session`、`model/worktrees` |
@@ -100,7 +104,7 @@
 | Wiki 权限模式 | `agents/supported`、`model/agents-sessions` |
 | Wiki 标签页和分屏 | `model/tabs-panes-splits` |
 | Wiki 跳转面板 | `model/quick-open`、`model/worktrees`、`recipes/jump-worktrees` |
-| Wiki 共享路径 | `model/orca-yaml`、`model/worktrees` |
+| Wiki 共享路径 | `model/worktrees` |
 | Wiki 改动对比 | `recipes/review-ai-diff`、`review/diff-viewer` |
 | Wiki 批注 | `recipes/review-ai-diff`、`review/annotate-ai-diff` |
 | Wiki 提交和推送 | `review/commit-push` |

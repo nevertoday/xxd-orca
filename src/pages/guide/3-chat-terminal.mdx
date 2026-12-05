@@ -35,7 +35,7 @@ import Checkpoint from "../../components/Checkpoint.astro";
 
 她想核对「十二章都看了吗」的那一刻，不用重新开始。在那个聊天标签页上点右键，选 **在终端中继续**，Orca 另开一个终端里的智能体，把这段对话抄一份带过去。反过来，在支持的终端智能体标签页上点右键，有 **在聊天中继续**。
 
-已经关掉的对话也能这样接。打开右侧栏的 **代理会话历史**，在那条对话的菜单里选 **在新聊天中恢复** 或者 **在新终端中恢复**。两种做法开的都是一个新标签页，里面是对话的一份副本，原来那条不动。官方也说明了，这些操作看智能体、看那段对话、看它跑在哪台机器上，不是每一条都有。见官方的 [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal)，找旧对话的办法见 How-to 的[找回昨天聊到一半的对话](/howto/resume-session/)。
+已经关掉的对话也能这样接。打开右侧栏的 **代理会话历史**，在那条对话的菜单里选 **在新聊天中恢复** 或者 **在新终端中恢复**。两种做法开的都是一个新标签页，里面是对话的一份副本，原来那条不动。官方也说明了，这些操作看智能体、看那段对话、看它跑在哪台机器上，不是每一条都有。见官方的 [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#move-a-conversation-between-chat-and-terminal)，找旧对话的办法见 How-to 的[找回昨天聊到一半的对话](/howto/resume-session/)。
 
 <Quiz q="她想亲眼确认智能体到底读了哪几个文件、跑了什么命令。该看哪一边？" options={["聊天界面，那里最清楚", "终端，它打印的一切都在那里", "两边一样，随便"]} answer={2} why="聊天界面把对话整理好了给你看；<strong>终端</strong>是原样的，智能体打印的每一行都在。想核对细节，在聊天标签页上右键选「在终端中继续」，对话会带过去。" />
 

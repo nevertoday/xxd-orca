@@ -87,7 +87,9 @@
     "slow-memory": "When Orca gets slow or eats memory",
     "remote-machine": "Run agents on another computer",
     "schedule-prompt": "Put a prompt on a schedule",
-    "first-bot": "Create your first bot"
+    "first-bot": "Create your first bot",
+    "bot-templates": "Create a bot from a template",
+    "bot-connectors": "Let other people ask your bot from Slack"
   },
   "glossary": {
     "工作区": {

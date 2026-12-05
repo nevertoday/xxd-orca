@@ -78,7 +78,7 @@ The rules act only at the moment a workspace is <strong>created</strong>. Worksp
 <p>That's what sharing means: <code>sharedDirectories</code> gives each workspace a link, and they all look at the same copy in the main folder. If you want a copy per workspace, use <code>.worktreeinclude</code>. The docs do point out that very large dependency folders are better shared, or reinstalled at creation.</p>
 </Q>
 <Q q="I'd rather not share. Can dependencies be installed automatically for each new workspace?">
-<p>Yes. <code>orca.yaml</code> can also hold a setup script that runs when a workspace is created. The official <a href="https://orca.dev/docs/model/orca-yaml">orca.yaml and .worktreeinclude</a> page has a full example and explains every key. An agent can write that for you from the same page.</p>
+<p>Yes. <code>orca.yaml</code> can also hold a setup script that runs when a workspace is created. The official <a href="https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files">Worktrees</a> page shows an example of the file. An agent can write that for you from the same page.</p>
 </Q>
 
 Set this up once and every new workspace arrives with what it needs. Why a workspace is a "clean copy" in the first place is back in [step 1 of the full guide](/en/guide/1-workspaces/).

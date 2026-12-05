@@ -44,7 +44,7 @@ export const WIKI_B = [
     like: "接着复印讲义的那个画面说：复印机只印得出讲义上印着的字，夹在原件里的那张便利贴、别在封面上的一把钥匙，是印不出来的。共享路径就是你事先交代的一句话：「每发一份复印件，把这几样也带上。」带的办法有两种，一种是大家共用抽屉里的那一份，一种是每人各拿一份自己的。",
     here: [
       "新建的[工作区](/wiki/workspace/)是一份干净的副本。干净的意思是，只有 Git 记着的文件在里面；你特意叫 Git 不要记的那些（装好的依赖、缓存、写着本机密码的 `.env`）都不在，官方的原话是它们会一直缺着，直到你重新弄出来。所以新手常遇到的「新工作区里网页打不开」，多半不是哪里坏了，是这些东西没跟过来。Orca 给了三种互相补充的办法，下面的表里列着（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。第一种在设置里这个[项目](/wiki/project/)自己的那一页，叫 **工作树共享路径**：把路径一条条加进去，以后每个新工作区都会从主文件夹带上它们。",
-      "另外两种是放在项目根目录下的两个文件，官方建议把它们提交进仓库，这样一起做这个项目的人用的是同一套规矩，而密码这类内容仍然留在不进 Git 的文件里。`orca.yaml` 里的 `worktree.sharedDirectories` 列的是文件夹，一律用链接，适合 `node_modules`、`.cache` 这种又大又能重新生成的；`.worktreeinclude` 一行写一个路径，一律复制，适合 `.env` 这种每个工作区该有自己一份的。两者的差别要记住：==链接是大家共用同一份，在一处改了处处都变；复制是各有一份，互不相干==（[orca.yaml & .worktreeinclude](https://orca.dev/docs/model/orca-yaml#sharing-versus-copying-ignored-paths)）。这些规矩读的都是主文件夹（你加进 Orca 的那个）里的版本，而且只在新建工作区的那一刻生效。",
+      "另外两种是放在项目根目录下的两个文件，官方建议把它们提交进仓库，这样一起做这个项目的人用的是同一套规矩，而密码这类内容仍然留在不进 Git 的文件里。`orca.yaml` 里的 `worktree.sharedDirectories` 列的是文件夹，一律用链接，适合 `node_modules`、`.cache` 这种又大又能重新生成的；`.worktreeinclude` 一行写一个路径，一律复制，适合 `.env` 这种每个工作区该有自己一份的。两者的差别要记住：==链接是大家共用同一份，在一处改了处处都变；复制是各有一份，互不相干==（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。这些规矩读的都是主文件夹（你加进 Orca 的那个）里的版本，而且只在新建工作区的那一刻生效。",
     ],
     listTitle: "三种办法",
     listHead: ["写在哪", "带过去的方式"],
@@ -55,7 +55,7 @@ export const WIKI_B = [
     ],
     myths: [
       "「新工作区里少了依赖和 .env，是 Orca 把文件弄丢了。」没有丢，它们还在主文件夹里。新工作区本来就只有 Git 记着的文件，这是官方写明的设计；把缺的路径加进共享路径，之后新建的工作区就会带上（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。",
-      "「带过去的东西是各管各的，在这个工作区里改了不影响别处。」要看是哪一种。复制过去的确实各管各的；用链接的那些指向主文件夹的同一份，在哪个工作区里改，改的都是它（[orca.yaml & .worktreeinclude](https://orca.dev/docs/model/orca-yaml#sharing-versus-copying-ignored-paths)）。",
+      "「带过去的东西是各管各的，在这个工作区里改了不影响别处。」要看是哪一种。复制过去的确实各管各的；用链接的那些指向主文件夹的同一份，在哪个工作区里改，改的都是它（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。",
     ],
     see: ["workspace", "project", "git"],
     step: 1, howto: "missing-files",

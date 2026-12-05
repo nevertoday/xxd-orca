@@ -78,7 +78,7 @@ worktree:
 <p>这就是「共用」的意思：<code>sharedDirectories</code> 给的是一条链接，所有工作区看的是主文件夹里的同一份。想让每个工作区各有一份，就用 <code>.worktreeinclude</code>。不过官方也提醒，很大的依赖文件夹更适合共用，或者干脆在新建时重新装一遍。</p>
 </Q>
 <Q q="我不想共用，能不能每次新建都自动装一遍依赖？">
-<p>可以。<code>orca.yaml</code> 里还能写一段新建时要跑的安装脚本，官方的 <a href="https://orca.dev/docs/model/orca-yaml">orca.yaml & .worktreeinclude</a> 一页有完整的例子和每个键的说明。这个也可以请智能体照那一页替你写。</p>
+<p>可以。<code>orca.yaml</code> 里还能写一段新建时要跑的安装脚本，官方的 <a href="https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files">Worktrees</a> 一页有这个文件的例子。这个也可以请智能体照那一页替你写。</p>
 </Q>
 
 设过这一次，以后每个新工作区都带着该带的东西。工作区为什么是一份「干净的副本」，回头看[完整教程第 1 步](/guide/1-workspaces/)。

@@ -86,7 +86,7 @@
       ],
       [
         "Something in Orca itself is broken. Where do I report it?",
-        "Report it to the Orca team, not to this site. The docs name three places: **Help ▸ Send Feedback** inside the app, where you can attach screenshots; [Issues](https://github.com/stablyai/orca/issues) on GitHub for bugs and feature requests; and the official Discord for real-time help. For a bug that's hard to reproduce they ask you to attach logs, and the Help menu has an entry that opens the log folder. Look over screenshots and logs before sending, so no keys or private project content go along. See [Troubleshooting](https://orca.dev/docs/troubleshooting#reporting-issues)."
+        "Report it to the Orca team, not to this site. The docs name three places: **Send Feedback** inside the app, in the **Help** (question mark) menu at the bottom of the workspace sidebar, not the desktop menu bar, where you can attach screenshots; [Issues](https://github.com/stablyai/orca/issues) on GitHub for bugs and feature requests; and the official Discord for real-time help. For a bug that's hard to reproduce they ask you to attach logs, which Orca writes to the `logs` folder in its user data folder: `~/Library/Application Support/Orca/logs` on macOS, `%APPDATA%\\Orca\\logs` on Windows, `~/.config/Orca/logs` on Linux. Look over screenshots and logs before sending, so no keys or private project content go along. See [Troubleshooting](https://orca.dev/docs/troubleshooting#reporting-issues)."
       ],
       [
         "Do more agents mean faster work?",

@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-templates
+step: 7
+time: 15 minutes
+for: You want a bot but don't know what to have it do, or how to word the first ask
+tldr: Create a bot from one of the 24 ready-made templates, know that a template's schedules start turned off, and learn the four things a good first ask names.
+description: Creating an Orca bot from a built-in template; where templates live, how to pick a first job, what to answer in the first chat, why the schedule doesn't run at first, how templates report before they act, when each of the 24 official templates reports, and the four things to name when you write your own job.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+After this page you'll have a <Term k="Bot" /> created from a template: the job was already written, you turned its schedule on yourself, and every weekday morning it leaves a list in its chat for you.
+
+You opened a <Term k="工作区" /> for each of three or four tasks, let an <Term k="智能体" /> work in each, and two days later you can't remember which ones finished without anyone looking and which are just taking up space. A "go through it every so often" chore like that is exactly a bot's job, and Orca has already written it for you.
+
+<mark>A template is a job description that's already written; its schedules start turned off, and it runs on time only after you tell it where to look and turn them on yourself.</mark>
+
+If you haven't made a bot yet, read [Create your first bot](/en/howto/first-bot/) first. It covers four things to know before you create one.
+
+## Open the templates
+
+1. In the sidebar's **Bots** section click **+**, choose **New bot**, then **Browse templates**.
+2. The docs say Orca ships 24 templates. Start with one that looks at things inside Orca itself: **Unreviewed agent work**, which lists finished agent work that has no review or pull request yet.
+3. Give it a name and a picture, and check which computer and which agent it runs on.
+4. Click **Create**. Nothing is created until you do.
+
+## What to answer in the first chat
+
+The docs say a template comes with a purpose and, for some, abilities and schedules. Its <Term k="自动化" /> and connectors aren't wired up at creation. They're set up in the first chat, once you say which project or channel to use. So when it asks, just answer:
+
+<Copy id="bot-templates-first" code="Look at my [[Business card practice]] project in Orca. Don't delete anything and don't open pull requests for me. Just list what's finished and hasn't been looked at." />
+
+<Reply code={"I looked at the workspaces under Business card practice and changed nothing.\n\nTwo are finished and unreviewed:\n1. \"New colors\": the agent finished yesterday afternoon, 2 files changed, nothing committed.\n2. \"Add QR code\": finished two days ago, committed, no pull request.\n\nWant this list every weekday at 9 am? That schedule is turned off right now."} />
+
+## Turn the schedule on
+
+A template's schedules start turned off. The docs put it this way: turn them on from the bot's panel once you've told it which repo or channel to use. After that, the entry in the panel shows when the next run is, and you pause it in the same place when you no longer want it.
+
+<Callout type="tip" title="Templates report first, then act">
+The docs say most templates report what they found and ask before they change anything. What it asks waits under <strong>Needs you</strong> on the bot's <strong>Home</strong> until you answer. You can widen what it does on its own in chat. To see what Orca enforces and what a bot is only told, read the official <a href="https://orca.dev/docs/bots/security">Bot security</a> page.
+</Callout>
+
+## The 24 templates and when each reports
+
+The times below are the defaults listed in the official [Bot use cases](https://orca.dev/docs/bots/use-cases); you can change them in chat once the bot exists.
+
+**Your own plate**
+
+- **Unreviewed agent work**: finished agent work with no review or pull request yet. Weekdays at 9 am.
+- **Workspace cleanup**: done or abandoned workspaces; removes only the ones you pick. Fridays at 4 pm.
+- **Replies you owe**: questions to you with no reply in Slack and Linear, and things you said you'd do. Daily at 4 pm.
+- **Email digest**: emails that need a reply from you. The docs state that it never sends email. Weekdays at 9 am and 2 pm.
+- **Meeting prep**: the issues, pull requests and docs a meeting is about. 15 minutes before each meeting.
+
+**Watching for a small group**
+
+- **Daily standup notes**: what you and your agents did yesterday and what's next. Weekdays at 9 am.
+- **Project briefing**: what changed, what's blocked and what needs a decision. Fridays at 3 pm.
+- **Feedback digest**: feedback from Slack grouped into themes, with quotes and counts. Mondays at 9 am.
+- **Spec drafting**: turns a Slack thread or a doc into a one-page spec. When you ask.
+
+**Around a code repository**
+
+The official [Bot use cases](https://orca.dev/docs/bots/use-cases) walks through six of them step by step: Bug investigation, CI failures, Pull request review, Release notes, Docs upkeep and Deploy watch. The rest are Bug report intake, GitHub issue triage, Support triage, Backlog cleanup, Dependency updates, Security check, Release readiness, Incident notes and On-call handoff. Most of these need GitHub, Slack or Linear connected first; see [Let other people ask your bot from Slack](/en/howto/bot-connectors/).
+
+## No template fits: write the first ask yourself
+
+Choose **Start from scratch** and say it in the first chat. The docs say a good first ask names four things:
+
+- **When**: a schedule, an event, or just "now".
+- **What to do**: one job, in a sentence.
+- **Where to report**: the bot's chat, a Slack channel, or the issue or pull request it was asked on.
+- **What needs you**: what it should ask about before it acts.
+
+<Copy id="bot-templates-own" code="[[Every Monday at 9 am]], go through the files added to the Client Records folder last week and tell me which ones have no contact person filled in. Telling me in this chat is fine. Don't change any file; ask me before changing anything." />
+
+## Check that it worked
+
+It's listed under **Bots** in the sidebar; its panel shows the schedule turned on, with the time of the next run; and when that time comes with the computer awake, a new list appears in its chat.
+
+## Stuck?
+
+<Q q="The time came and it didn't run.">
+
+First check whether the schedule is still off: schedules that come with a template start turned off until you turn them on. Then check the computer: a bot works only while its computer is awake and online, and so do its schedules. A Mac sleeps when you close the lid.
+
+</Q>
+<Q q="It says something the job needs isn't connected.">
+
+Many templates read things in GitHub, Slack, Linear or Google, and those have to be added from the bot's **Connectors** tab first. The bot can also show you a Connect card in chat, and nothing connects until you finish it. Before you do, read [Let other people ask your bot from Slack](/en/howto/bot-connectors/): that step widens what the bot can reach.
+
+</Q>
+<Q q="The template does almost what I want, but not quite.">
+
+Say so in chat: "only this one project", "make it Mondays and Thursdays", "if you find something, don't touch it, ask me". It keeps what it learns in its memory, so the next run starts from the corrected version.
+
+</Q>
+<Q q="I already have a bot in another bot app.">
+
+In the **Bots** section click **+**, choose **New bot**, then **Import from another app…**. The new bot reads the old one and shows you a plan: what comes over, what changes and what stays behind. Nothing is set up until you approve. The docs say imported automations arrive paused, key and login files are skipped, and you reconnect each service in Orca. Details are on the official [Import a bot](https://orca.dev/docs/bots/import) page.
+
+</Q>
+
+You now know a bot's job doesn't have to be invented from nothing: look through the templates first, adapt one if it fits, and if none does, name those four things yourself. When you want other people to be able to ask it too, go to [Let other people ask your bot from Slack](/en/howto/bot-connectors/).

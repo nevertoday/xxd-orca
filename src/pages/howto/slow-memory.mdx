@@ -32,7 +32,7 @@ import Q from "../../components/Q.astro";
 资源管理器里也能结束一个终端。官方提醒，结束以后它保存的历史会一起清掉，和关掉那个标签页是一回事。认不出是谁的终端，就别在这里动，先回它自己的标签页看一眼。
 </Callout>
 
-官方的说明分在三处：[Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting)、[Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) 和 [Terminal](https://orca.dev/docs/terminal#resource-manager-terminals)。
+官方的说明分在三处：[Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting)、[Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) 和 [Terminal](https://orca.dev/docs/terminal)。
 
 ## 做完怎么确认
 
@@ -44,7 +44,7 @@ import Q from "../../components/Q.astro";
 <p>官方文档专门写了这种情况：系统里某个驱动有问题时（官方已知的一例是 AMD 的集成显卡驱动），退出的进程一直释放不掉，而 Orca 恰好会启动很多很快就结束的小进程，所以常被当成元凶。怎么判断、哪个驱动版本有问题、怎么换，见官方 <a href="https://orca.dev/docs/troubleshooting">Troubleshooting & FAQ</a> 里 Windows 那一节。官方还提醒，这时要用「重启」而不是「关机」才能把内存要回来。</p>
 </Q>
 <Q q="都收拾过了，还是慢。">
-<p>那就值得告诉开发团队了。官方文档说帮助菜单里有一项能打开存放日志的文件夹，报问题时把日志附上。反馈可以用 App 里的 <strong>帮助 ▸ 发送反馈</strong>，能直接贴截图；也可以到 Orca 的 <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a> 提。发之前看一眼截图和日志里有没有不想公开的内容。</p>
+<p>那就值得告诉开发团队了。官方文档说 Orca 的日志写在它用户数据文件夹里的 <code>logs</code> 文件夹（macOS 是 <code>~/Library/Application Support/Orca/logs</code>，Windows 是 <code>%APPDATA%\Orca\logs</code>，Linux 是 <code>~/.config/Orca/logs</code>），报问题时把日志附上。反馈可以用 App 里的 <strong>发送反馈</strong>：它在工作区侧边栏最下面那个 <strong>帮助</strong>（问号）菜单里，不在屏幕顶上的菜单栏里，能直接贴截图；也可以到 Orca 的 <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a> 提。发之前看一眼截图和日志里有没有不想公开的内容。</p>
 </Q>
 <Q q="休眠了工作区，里面的活会丢吗？">
 <p>文件都在，改动也在。按官方的说明，手动休眠会留着做完和被打断的那些对话的记录，重新打开工作区时，能接着聊的智能体可以从同一段对话接上。</p>

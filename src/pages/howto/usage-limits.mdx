@@ -18,7 +18,7 @@ import Q from "../../components/Q.astro";
 
 ## Orca 查的是哪几家
 
-官方的 [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) 列的是 Claude Code、Codex、OpenCode Go、Kimi Code、MiniMax、Grok、Cursor 和 GLM Coding Plan。同一页也说明，Antigravity 的用量 Orca 读不到。
+官方的 [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) 列的是 Claude Code、Codex、Gemini、Antigravity、OpenCode Go、Kimi Code、MiniMax、Grok、Cursor 和 GLM Coding Plan。其中 Antigravity 的用量是 Orca 运行 `agy -p /usage` 读出来的，要求 `agy` 是 1.1.11 或更新的版本；装了 `agy` 就默认显示，不想看可以在状态栏的菜单里关掉。
 
 它是通过网络去问各家的服务器，用的是那个智能体已有的登录，个别的要你在 Orca 的设置里另外填一项凭据。所以多数时候，你在终端里登录过，这里就有数字。各家的额度怎么算、套餐之间差在哪，以各家官网为准，本站不写数字。
 

@@ -22,11 +22,11 @@ export const WIKI_C = [
     like: "像带对讲的婴儿监视器。孩子睡在里屋，你在客厅做别的事，瞄一眼屏幕就知道他醒了没有，按住按钮还能隔着墙说一句「妈妈在呢」。孩子并没有搬到你手里，他还在那间屋里；监视器只是让你不用每隔五分钟推门进去看一次。",
     here: [
       "配对以后，手机上能看到每个工作区里的智能体是在忙、做完了，还是在等你，能读它最近在终端里说了什么、问了什么；它等你的时候，可以回一句「继续」「可以」，也可以打一段字、附一张照片，或者点话筒说。它改了哪些文件也看得到，小的改动能直接在手机上暂存、提交，还能往终端里打字、新建工作区、运行你存好的快捷命令；智能体做完时手机会收到和电脑上一样的[通知](/wiki/notifications/)。官方给它的定位很清楚：它有意不做成完整的编辑器，是你那台正开着的电脑的遥控器（[Mobile companion](https://orca.dev/docs/mobile#what-you-can-do-from-mobile)）。iOS 从 App Store 装，Android 从 Google Play 装；用不了 Google Play 的手机，可以从 Orca 的下载页装安装包（[Install Orca Mobile on Android](https://orca.dev/docs/android-apk)）。",
-      "配对从电脑这边开始：**设置 ▸ 移动端**，在 **配对手机** 下面点 **生成二维码**，再到手机 App 里选 **配对电脑** 去扫。官方文档写的还是旧流程（从账号菜单里拿配对码），以你屏幕上的为准。连接有两种：**Orca Relay** 要登录 Orca 账户；**局域网** 不用登录，但手机得够得着电脑，比如在同一个网络里，或者通过 Tailscale 连着（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。配对之前有一件事要想清楚，官方写得很直白：==配对好的手机能读工作区里的文件、往终端里输入、指挥智能体==，没有「只读」这一档（[Mobile companion](https://orca.dev/docs/mobile#access-and-trust)）。所以二维码和配对码当密码看待，只给你自己的手机，手机要设锁屏。",
+      "配对从电脑这边开始：**设置 ▸ 移动端**，在 **配对手机** 下面点 **生成二维码**，再到手机 App 里选 **配对电脑** 去扫。官方文档写的还是旧流程（从账号菜单里拿配对码），以你屏幕上的为准。连接有两种：**Orca Relay** 要登录 Orca 账户；**局域网** 不用登录，但手机得够得着电脑，比如在同一个网络里，或者通过 Tailscale 连着（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。配对之前有一件事要想清楚，官方写得很直白：==配对好的手机能读工作区里的文件、往终端里输入、指挥智能体==，没有「只读」这一档（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。所以二维码和配对码当密码看待，只给你自己的手机，手机要设锁屏。",
     ],
     myths: [
       "「有了手机 App，电脑就可以关了。」不行。官方说电脑那边才是准的，你在手机上做的事，都是在那台电脑上发生的。电脑上的 Orca 一关，直连的手机就断了，重新打开以后手机会自己连回来（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。想让活一直有地方跑，看[在哪台机器上跑](/wiki/ways-to-run/)。",
-      "「不想让这部手机再连了，在手机上把那台电脑删掉就行。」不算数。官方写明，在手机上删掉保存的电脑，不能代替在电脑这边撤销。要到电脑上 **设置 ▸ 移动端** 的 **配对设备** 里把这部手机移除；而且撤销收不回已经存在手机里的文件和截图（[Mobile companion](https://orca.dev/docs/mobile#revoke-a-phone-or-respond-to-a-lost-device)）。",
+      "「不想让这部手机再连了，在手机上把那台电脑删掉就行。」不算数。官方写明，在手机上删掉保存的电脑，不能代替在电脑这边撤销。要到电脑上 **设置 ▸ 移动端** 的 **配对设备** 里把这部手机移除；而且撤销收不回已经存在手机里的文件和截图（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。",
     ],
     see: ["notifications", "status", "ways-to-run"],
     step: 6, howto: "phone",
@@ -94,7 +94,7 @@ export const WIKI_C = [
       "它和平时让智能体干活只差一点：到点的时候你不在场。Orca 默认又让智能体不问就动手（见[权限模式](/wiki/permission-mode/)），所以起步要稳。官方的建议是，==第一条自动化先建成停用的==，把提示词和目标调好（[Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation)），然后点 **立即运行** 手动跑一次看结果，满意了再启用（[Scheduled automations](https://orca.dev/docs/cli/automations#run-on-demand)）。本站再加一条自己的建议：头几条先写成只读的，让它「列出来」「总结一下」，别一上来就让它改文件。另外，一条自动化存在哪台机器上，就由哪台机器到点去跑（[Scheduled automations](https://orca.dev/docs/cli/automations#manage-automations-across-hosts)）。",
     ],
     myths: [
-      "「定了时间，它就一定会准点跑。」不一定。自动化可以带一个预检命令，条件不满足时这一次会被跳过；它要用的那台 SSH 主机没连上的时候，也会被跳过（[SSH worktrees](https://orca.dev/docs/ssh#advanced-connection-options)）。每一次是成功、失败还是跳过，运行记录里都写着（[Scheduled automations](https://orca.dev/docs/cli/automations#precheck-before-a-scheduled-run)）。",
+      "「定了时间，它就一定会准点跑。」不一定。自动化可以带一个预检命令，条件不满足时这一次会被跳过；它要用的那台 SSH 主机没连上的时候，也会被跳过（[SSH worktrees](https://orca.dev/docs/ssh#advanced-connection-options)）。每一次是成功、失败还是跳过，运行记录里都写着（[Scheduled automations](https://orca.dev/docs/cli/automations#precheck-before-a-run)）。",
       "「想知道提示词写得对不对，只能等到下一个钟点。」不用等，点 **立即运行** 马上跑一次。官方特意说明，手动运行会绕过预检，为的就是让你能随时试（[Scheduled automations](https://orca.dev/docs/cli/automations#run-on-demand)）。",
     ],
     see: ["bot", "orca-cli", "permission-mode"],
@@ -107,6 +107,7 @@ export const WIKI_C = [
     here: [
       "官方的介绍是：每个 Bot 有一个名字、一份职责、一份记忆和它的[自动化](/wiki/automation/)，住在一台电脑的一个文件夹里。它从自己的聊天、Slack、Linear、GitHub 或时间表接活，在你的电脑上干，在你问它的地方回话，需要你拿主意的时候，就在 Orca 里等你（[Bots quickstart](https://orca.dev/docs/bots)）。建一个，是在侧边栏的 **Bots** 一栏点 **+**，选 **新建 bot**。要改代码的活，它会交给一个开在新[工作区](/wiki/workspace/)里的智能体去做，改动以分支和 [PR](/wiki/pull-request/) 的样子回来，不碰你手上的那份文件。官方备了 24 个模板，多数是先汇报看到了什么，动手之前先问你（[Bot use cases](https://orca.dev/docs/bots/use-cases)）。想让它从 Slack、GitHub、Linear 接活，要给它加连接器，这几样都经过 Orca 的云端转接，所以要先登录 Orca 账户（[Bot connectors](https://orca.dev/docs/bots/connectors)）。",
       "它是这个站讲到的东西里够得最远的一样，官方专门写了一页安全说明，开头第一句就是：==Bot 替你办事，用的是你的权限==（[Bot security](https://orca.dev/docs/bots/security)）。这句话落到实处有四条。第一，在它那台电脑上，它碰得到你的文件、命令和账户；接了 GitHub，它是以你的身份评论和推送。第二，除非你改过聊天的权限设置，Bot 的新对话默认是 **完全访问**，不停下来问就跑命令、改文件；要让别人也叫得动它，或者让它读外面来的邮件、消息之前，官方建议先在它的设置里改成 **请求批准**。有的智能体没有这一档，它们的 Bot 只能是完全访问，官方的办法是换一个有的，比如 Claude Code 或 Codex。第三，默认只有你叫得动它，**谁可以提问** 里是 **仅你**；加进去的人用的是你的权限、你的电脑，官方的原话是只加那些你放心让他坐到你键盘前的人。第四，它那台电脑得醒着、连着网，它才干活。",
+      "不知道让它干什么，可以从模板开始：建的时候选 **浏览模板**，官方说 Orca 自带 24 个，比如列出做完了还没人看的智能体工作、每天理一遍等你回复的事。模板自带的时间表一开始是关着的，要你告诉它看哪里、再亲手打开（[Bot use cases](https://orca.dev/docs/bots/use-cases)）。要改代码的活，Bot 不在你自己那份文件里动，而是交给一个工作者：一个在自己新[工作区](/wiki/workspace/)里跑的 Claude Code 或 Codex，列在侧边栏这个 Bot 的下面，改动以分支和 PR 的样子回来。要让别人从 Slack、GitHub、Linear 叫它，在它的 **连接器** 标签里加；Slack、GitHub、Linear 和 Webhook 都经过 Orca Cloud，要先登录 Orca 的账号（[Bot connectors](https://orca.dev/docs/bots/connectors)）。做法见[从模板建 Bot](/howto/bot-templates/)和[让别人在 Slack 里叫得动你的 Bot](/howto/bot-connectors/)。",
     ],
     myths: [
       "「Bot 跑在 Orca 的云上，我合上电脑它也在干活。」不是。Bot 在它住的那台电脑上干活，那台电脑醒着、连着网才行；从 Slack、GitHub、Linear 来的请求最多替你留一天，等电脑回来再办。**防止电脑休眠** 这个设置能让电脑不因为闲置而睡过去，可是 Mac 合上盖子照样会睡。官方的建议是，想让它随叫随到，就把它放在一台和 Orca 配对好、一直开着的服务器上（[Bots quickstart](https://orca.dev/docs/bots)）。",

@@ -118,6 +118,8 @@ export const HOWTO = [
     { slug: "remote-machine", title: "让智能体在另一台电脑上跑", en: { title: "Run agents on another computer" } },
     { slug: "schedule-prompt", title: "给一句话定个时间表", en: { title: "Put a prompt on a schedule" } },
     { slug: "first-bot", title: "建你的第一个 Bot", en: { title: "Create your first bot" } },
+    { slug: "bot-templates", title: "从模板建 Bot：挑一件现成的差事", en: { title: "Create a bot from a template" } },
+    { slug: "bot-connectors", title: "让别人在 Slack 里叫得动你的 Bot", en: { title: "Let other people ask your bot from Slack" } },
   ]},
 ];
 export const howtoHref = (slug, lang = "zh") => href(`/howto/${slug}/`, lang);
