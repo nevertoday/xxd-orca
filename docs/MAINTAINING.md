@@ -97,6 +97,10 @@ node scripts/check-doc-links.mjs    # 联网查官方文档、官网和 Orca 仓
 - `orca-labels` 以后，`npm run check` 里的界面名字检查会报出改了名的按钮，照新的改。
 - 本站每页链了哪些官方页面：`node scripts/source-map.mjs --write` 重新数一遍，写进 `docs/sources/README.md`。
 
+## 截图
+
+全站目前只有「设计模式」那篇 How-to 有截图（2026-12-04，Orca 1.4.290，中文界面），图在 `public/img/design-mode/`，用 `Annot.astro` 加编号和箭头（坐标就是图片像素）。拍法：写一张不含任何真实信息的演示网页，本地起一个静态服务，`orca tab create --url … --split right --focus` 在 Orca 浏览器里打开，用 `orca computer click` 点工具栏和页面，`screencapture -l <窗口号>` 截整个窗口，**只裁出浏览器那一格**（侧栏里有真实的项目名，不能进图）。拍完关掉标签页、停掉服务。英文页用的是同一组中文界面的图，标注和说明是英文的，图下面有一句说明。Orca 改了界面以后照这个办法重拍。
+
 ## 界面名字
 
 Orca 的界面有中文。所以**中文页照中文界面写，英文页照英文界面写**，一律加粗；读者照着屏幕找得到。

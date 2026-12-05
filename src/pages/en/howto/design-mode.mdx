@@ -11,6 +11,7 @@ import Term from "../../../components/Term.astro";
 import Callout from "../../../components/Callout.astro";
 import Copy from "../../../components/Copy.astro";
 import Q from "../../../components/Q.astro";
+import Annot from "../../../components/Annot.astro";
 
 A bakery owner's order page has two green buttons: "Today's bread" in the middle of the page and "Reserve" in the top right corner. Customers say the corner one is too small and they keep missing it on their phones. She tells the agent (an AI that edits files itself, like Claude Code or Codex) to "make the green button in the top right bigger", and it enlarges the one in the middle. She says it again and it enlarges both. By the third try she's counting how many words she has typed. After this page, you click that button once on the page and the agent knows which one you mean.
 
@@ -29,6 +30,14 @@ Orca's <Term k="内置浏览器" /> has a tool for exactly this. The official do
 3. Move the mouse over "Reserve" in the top right. Elements highlight as you pass over them. When the highlight sits exactly around the button, click, write what you want changed in the small card that pops up, then click **Add**.
 4. If other things need changing, keep clicking and writing. The tool strip counts your notes. When you're done, click **Send** and pick the agent working in this workspace.
 
+<Annot src="design-mode/1-open.png" w={1156} h={990} date="2026-12" alt="A bakery order page open in Orca's built-in browser. The toolbar icon in the top right is lit and a tool strip has appeared at the bottom of the page with Grab, Annotate, Draw, Copy and Screenshot." marks={[{ arrow: [960, 96, 1098, 28], n: 1, label: "Click this icon" }, { box: [372, 926, 412, 52], n: 2, label: "The tool strip appears at the bottom" }]} />
+
+<Annot src="design-mode/2-note.png" w={1156} h={400} date="2026-12" alt="With Annotate chosen, the Reserve button in the top right is picked and a small card has opened beside it holding the requested change, with an Add button at its bottom right." marks={[{ box: [1080, 54, 58, 36], n: 1, label: "The picked button", at: [1060, 72], dir: -1 }, { arrow: [880, 352, 1040, 314], n: 2, label: "Write, then click Add" }]} />
+
+<Annot src="design-mode/3-send.png" w={1156} h={990} date="2026-12" alt="After the note is added, the Reserve button carries a number 1, and the tool strip at the bottom shows a count of one note next to a Send button." marks={[{ box: [604, 936, 62, 32], n: 1, label: "How many notes", at: [600, 900], dir: -1 }, { arrow: [800, 836, 716, 932], n: 2, label: "Click Send", at: [806, 836], dir: 1 }]} />
+
+The screenshots show the Chinese interface. The buttons sit in the same places in English: **Grab**, **Annotate** and **Draw** on the tool strip, **Add** on the card, **Send** next to the note count.
+
 <Copy id="h-design-ask" title="With Reserve picked, you could write" code={`This button is too small to hit on a phone. Make it one and a half times as tall, bump the text up one size, keep the color. Don't touch the "Today's bread" button in the middle of the page.`} />
 
 This time she doesn't have to write "top right" at all. The message **Annotate** sends carries more than her sentence: the page's address, which element she clicked (its tag and the text on it) and a selector that finds it on the page. When the page is a development build that carries source mapping, it also says where the element lives in the source file. To add the element's HTML and its computed styles (colors, fonts, spacing), tick **Include page details** in the send menu. The docs describe HTML, styles and a screenshot cropped to the element all going over together. That's the docs' wording, so go by what your screen shows. See the official [Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat).
@@ -39,11 +48,13 @@ What you send includes the text visible on the element, and with <strong>Include
 
 ## A few handy keys, and notes you haven't sent
 
-While the tool strip is open, press `A`, `G` or `D` to switch between **Annotate**, **Grab** and **Draw**. When you're finished, click **Done** or press `Esc`. In **Grab**, click an element or hover over it, then press `C` to copy it or `S` to take its screenshot.
+While the tool strip is open, press `A`, `G` or `D` to switch between **Annotate**, **Grab** and **Draw**. When you're finished, click the × at the right end of the strip or press `Esc`. In **Grab**, click an element or hover over it, then press `C` to copy it or `S` to take its screenshot.
 
 Notes can be changed after you write them. The tool strip shows the count, for example **3 notes**, and opening it lists each one. Fix the one that's wrong and click **Save**. To throw them all away, click **Clear notes**.
 
 Orca keeps the notes you haven't sent. According to the docs, text notes survive a page reload and an app restart, and a note can hold a pasted image. The notes you send are removed from the page, while any you add or edit during sending stay where they are ([Design Mode](https://orca.dev/docs/browser/design-mode)). If you close a tab that still has unsent notes, the app first asks **Discard unsent notes?**, so a slip can be cancelled.
+
+<Annot src="design-mode/4-close.png" w={512} h={174} date="2026-12" alt="The dialog shown when you close a tab that still has unsent notes, in the Chinese interface: Discard unsent notes? with a cancel button and a close button." marks={[]} />
 
 If you use it every day, give it a shortcut: look for **Annotate page element** under <strong>Settings ▸ Shortcuts</strong>.
 
