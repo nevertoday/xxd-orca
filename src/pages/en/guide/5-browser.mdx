@@ -36,11 +36,13 @@ Back to that gray button. The docs call this feature Design Mode, and so does th
 - **Grab**: click an element to copy its context, then paste it to the agent.
 - **Draw**: circle things, draw arrows and write on a screenshot of the page, then paste the marked-up image to the agent.
 
+While the tool strip is open, press `A`, `G` or `D` to switch between the three, and click **Done** or press `Esc` when you're finished.
+
 All the volunteer has to do is choose **Annotate**, move the mouse over "Submit" (elements highlight as you pass over them), click, and write one sentence:
 
 <Copy id="g5-ask" title="With the button picked, you could say" code={`This button is pale gray and people think it can't be clicked. Make it the same blue as the page heading, with white text. Leave the other buttons alone.`} />
 
-No more "at the bottom" or "middle right", because what goes over is the element she picked, not a description of it. The docs' list for Design Mode is the element's own HTML, the styles actually applied to it (colors, fonts, spacing) and a screenshot cropped to that element. The current app splits this into three tools, and what each one carries isn't quite the same, so go by what you see before you send. The agent makes the change, you reload, and you click the same button once more to check. See the official [Design Mode](https://orca.dev/docs/browser/design-mode) and [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). The step-by-step version is the how-to [Point at a button on the page and have it fixed](/en/howto/design-mode/).
+No more "at the bottom" or "middle right", because what goes over is the element she picked, not a description of it. The docs' list for Design Mode is the element's own HTML, the styles actually applied to it (colors, fonts, spacing) and a screenshot cropped to that element. The current app splits this into three tools, and what each one carries isn't quite the same, so go by what you see before you send. The agent makes the change, you reload, and you click the same button once more to check. See the official [Design Mode](https://orca.dev/docs/browser/design-mode) and [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). The step-by-step version is the how-to [Design Mode: point at a button on the page and have it fixed](/en/howto/design-mode/).
 
 <Callout type="warn">
 What you hand over can include text that's visible on the page. If the sign-up page already lists real names and contact details, look at what's about to be sent first. The app reminds you to review it too.

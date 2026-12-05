@@ -37,6 +37,16 @@ This time she doesn't have to write "top right" at all. The message **Annotate**
 What you send includes the text visible on the element, and with <strong>Include page details</strong> ticked, the text next to it as well. If the order page is already showing customers' names and phone numbers, don't click those spots and leave that box unticked.
 </Callout>
 
+## A few handy keys, and notes you haven't sent
+
+While the tool strip is open, press `A`, `G` or `D` to switch between **Annotate**, **Grab** and **Draw**. When you're finished, click **Done** or press `Esc`. In **Grab**, click an element or hover over it, then press `C` to copy it or `S` to take its screenshot.
+
+Notes can be changed after you write them. The tool strip shows the count, for example **3 notes**, and opening it lists each one. Fix the one that's wrong and click **Save**. To throw them all away, click **Clear notes**.
+
+Orca keeps the notes you haven't sent. According to the docs, text notes survive a page reload and an app restart, and a note can hold a pasted image. The notes you send are removed from the page, while any you add or edit during sending stay where they are ([Design Mode](https://orca.dev/docs/browser/design-mode)). If you close a tab that still has unsent notes, the app first asks **Discard unsent notes?**, so a slip can be cancelled.
+
+If you use it every day, give it a shortcut: look for **Annotate page element** under <strong>Settings ▸ Shortcuts</strong>.
+
 ## How to confirm it worked
 
 When the agent says it's done, go back to the browser tab and reload. "Reserve" should be bigger and "Today's bread" should look the way it did. The docs' way to verify is to click the same element again, and leave another note if it's still off. The whole back-and-forth stays on one page with no switching away. See the official [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). To see the page at phone width, look at [step 5 of the full guide](/en/guide/5-browser/).
@@ -51,6 +61,10 @@ When the agent says it's done, go back to the browser tab and reload. "Reserve" 
 </Q>
 <Q q="I only want this element's details, to paste somewhere else.">
 <p>Switch to the <strong>Grab</strong> tool. After you click an element, click <strong>Copy</strong> in the tool strip to copy its context as text, or <strong>Screenshot</strong> to copy a picture of it, then paste it where you need it. To mark up a screenshot of the page, use <strong>Draw</strong>.</p>
+</Q>
+
+<Q q="I've left notes but haven't sent them. Can the agent see them?">
+<p>Yes. The docs say a desktop agent can read unsent notes with the <code>orca tab annotations</code> command. You don't need to remember it. Just tell the agent "look at the notes I left in the browser".</p>
 </Q>
 
 One click is more accurate than saying it three times. The rest of what the built-in browser can do is in [step 5 of the full guide](/en/guide/5-browser/).

@@ -105,7 +105,7 @@ export const HOWTO = [
     { slug: "second-opinion", title: "让另一个智能体挑一遍毛病", en: { title: "Have a second agent check the first one's work" } },
     { slug: "annotate-diff", title: "在它改的那一行上留意见", en: { title: "Leave a note on the exact line it changed" } },
     { slug: "commit-push", title: "提交、推送，开一个 PR", en: { title: "Commit, push and open a PR" } },
-    { slug: "design-mode", title: "指着网页上的按钮让它改", en: { title: "Point at a button on the page and have it fixed" } },
+    { slug: "design-mode", title: "设计模式：指着网页上的按钮让它改", en: { title: "Design Mode: point at a button on the page and have it fixed" } },
     { slug: "drag-files", title: "把文件和截图拖给智能体", en: { title: "Drag files and screenshots to an agent" } },
   ]},
   { id: "away", group: "人不在电脑前", en: { group: "Away from the desk" }, items: [

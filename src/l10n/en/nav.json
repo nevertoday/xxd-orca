@@ -79,7 +79,7 @@
     "second-opinion": "Have a second agent check the first one's work",
     "annotate-diff": "Leave a note on the exact line it changed",
     "commit-push": "Commit, push and open a PR",
-    "design-mode": "Point at a button on the page and have it fixed",
+    "design-mode": "Design Mode: point at a button on the page and have it fixed",
     "drag-files": "Drag files and screenshots to an agent",
     "notify-done": "Get pinged when an agent finishes",
     "phone": "Check progress and reply from your phone",
