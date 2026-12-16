@@ -91,6 +91,8 @@
 | How-to 让智能体在另一台电脑上跑 | `remote-servers`、`ways-to-run` |
 | How-to 给一句话定个时间表 | `cli/automations` |
 | How-to 建你的第一个 Bot | `bots`、`bots/security` |
+| How-to 看懂 Bot 的事项：哪件在等你 | `bots` |
+| How-to 一个 Bot 管好几摊事 | （没有） |
 | How-to 从模板建 Bot：挑一件现成的差事 | `bots/import`、`bots/security`、`bots/use-cases` |
 | How-to 让别人在 Slack 里叫得动你的 Bot | `bots/connectors`、`bots/security` |
 | Wiki 工作区 | `agents/supported`、`first-session`、`model/worktrees` |

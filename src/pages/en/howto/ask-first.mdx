@@ -51,6 +51,18 @@ If it stops to wait for you, an amber question mark appears on the tab and in th
 Being asked first isn't the same as having a wall. A workspace only separates the project's files, and with tighter permissions it still isn't a security sandbox. Keep your own copy of anything you can't lose somewhere else. No setting here replaces that.
 </Callout>
 
+## When to ask one more question before you approve
+
+Once it asks first, you can run into the opposite problem: it asks so often that you click yes to everything. Phil, who wrote a [long Chinese post about Orca](https://x.com/lhfflb/status/2133174616017498620), uses three signals to stop. Any one of them is enough:
+
+- It wants to clean up a large batch of things at once, or change how the whole folder is organized.
+- The change reaches another bot, or something that runs on a schedule.
+- For two rounds in a row you've answered only "ok", "sure" or "go on", and you couldn't say what it's changing.
+
+You don't need any technical knowledge to stop. Three questions are enough, and they take less than a minute:
+
+<Copy id="ask-first-sync" code="Stop for a moment and don't touch any files. Tell me three things in words I can follow: why this change is needed, what you promise to leave alone, and what it will look like when you're done. Carry on once I say yes." />
+
 ## Stuck?
 
 <Q q="I changed it, and one agent still acts without asking.">

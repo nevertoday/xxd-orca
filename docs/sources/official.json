@@ -1,13 +1,13 @@
 {
-  "commit": "167e7b067",
-  "date": "2026-12-05",
+  "commit": "a43c71268",
+  "date": "2026-12-16",
   "version": "1.4.214",
   "pages": {
     "activity": {
       "title": "Agents feed",
       "url": "https://orca.dev/docs/activity",
-      "sha": "1bc42938edb91a17",
-      "chars": 1873
+      "sha": "454795d123490f3c",
+      "chars": 3120
     },
     "agents/antigravity": {
       "title": "Antigravity CLI setup",
@@ -18,32 +18,32 @@
     "agents/antigravity-accounts": {
       "title": "Antigravity accounts",
       "url": "https://orca.dev/docs/agents/antigravity-accounts",
-      "sha": "490bf98f84f4c16a",
-      "chars": 2611
+      "sha": "12b598d5d2c0380d",
+      "chars": 3039
     },
     "agents/claude-code": {
       "title": "Claude Code in Orca",
       "url": "https://orca.dev/docs/agents/claude-code",
-      "sha": "946e89f2caf6bd92",
-      "chars": 1686
+      "sha": "f0e38b172a8f25c3",
+      "chars": 2311
     },
     "agents/codex": {
       "title": "Codex in Orca",
       "url": "https://orca.dev/docs/agents/codex",
-      "sha": "91cda4cf06a5acb1",
-      "chars": 3584
+      "sha": "430180eb93762ded",
+      "chars": 5975
     },
     "agents/codex-hot-swap": {
       "title": "Hot-swap Codex accounts",
       "url": "https://orca.dev/docs/agents/codex-hot-swap",
-      "sha": "70d622f0e3967493",
-      "chars": 2907
+      "sha": "18763273b7fcb6dc",
+      "chars": 3856
     },
     "agents/cursor-cli": {
       "title": "Cursor CLI in Orca",
       "url": "https://orca.dev/docs/agents/cursor-cli",
-      "sha": "2847cb16487d10b8",
-      "chars": 621
+      "sha": "09841c17c2198568",
+      "chars": 1139
     },
     "agents/glm-agent": {
       "title": "How to use GLM-5.2 in Orca ADE",
@@ -54,374 +54,410 @@
     "agents/hermes": {
       "title": "Hermes Agent setup",
       "url": "https://orca.dev/docs/agents/hermes",
-      "sha": "7335e776ee9f35ed",
-      "chars": 4338
+      "sha": "9fdc617f2045df7b",
+      "chars": 4739
     },
     "agents/hibernation": {
       "title": "Agent hibernation",
       "url": "https://orca.dev/docs/agents/hibernation",
-      "sha": "04065ff2d96e4b3d",
-      "chars": 4420
+      "sha": "3da3a6dc3e2dfca6",
+      "chars": 4451
     },
     "agents/hooks-memory": {
       "title": "Agent hooks & memory",
       "url": "https://orca.dev/docs/agents/hooks-memory",
-      "sha": "617cc2397a00c4b5",
-      "chars": 1832
+      "sha": "4a230b16d10e20f1",
+      "chars": 2133
     },
     "agents/mcp-servers": {
       "title": "MCP servers",
       "url": "https://orca.dev/docs/agents/mcp-servers",
-      "sha": "5aa27f0fba6c7ff0",
-      "chars": 5098
+      "sha": "003ad941045ba6bd",
+      "chars": 5216
     },
     "agents/native-chat": {
       "title": "Chat UI (native chat)",
       "url": "https://orca.dev/docs/agents/native-chat",
-      "sha": "5b29f6d16fd40546",
-      "chars": 6613
+      "sha": "5e7cf07dc395bdeb",
+      "chars": 29277
     },
     "agents/session-history": {
       "title": "Agent session history",
       "url": "https://orca.dev/docs/agents/session-history",
-      "sha": "65d0b6df0dc7cfcf",
-      "chars": 4721
+      "sha": "5c5b42627d7c6f47",
+      "chars": 6929
     },
     "agents/supported": {
       "title": "Supported agents",
       "url": "https://orca.dev/docs/agents/supported",
-      "sha": "0b475a7872b68c10",
-      "chars": 15936
+      "sha": "b686ba92370f0097",
+      "chars": 19663
     },
     "agents/usage-tracking": {
       "title": "Usage & rate-limit tracking",
       "url": "https://orca.dev/docs/agents/usage-tracking",
-      "sha": "748ea415cbc2e5f7",
-      "chars": 4503
+      "sha": "dd407525ade2cf14",
+      "chars": 8361
     },
     "android-apk": {
       "title": "Install Orca Mobile on Android",
       "url": "https://orca.dev/docs/android-apk",
-      "sha": "783fb586347c33fc",
-      "chars": 1127
+      "sha": "f332c559c914dc9d",
+      "chars": 1519
     },
     "bots": {
       "title": "Bots quickstart",
       "url": "https://orca.dev/docs/bots",
-      "sha": "8ee2822a2a457d72",
-      "chars": 9039,
+      "sha": "bcd7b9aa752e81ac",
+      "chars": 10072,
       "web": true
     },
     "bots/connectors": {
       "title": "Bot connectors",
       "url": "https://orca.dev/docs/bots/connectors",
-      "sha": "9447c982ce819289",
-      "chars": 9109,
+      "sha": "3dec22348f574b80",
+      "chars": 12744,
       "web": true
     },
     "bots/import": {
       "title": "Import a bot",
       "url": "https://orca.dev/docs/bots/import",
-      "sha": "b5f2a4f0a0c3bd2d",
-      "chars": 3857,
+      "sha": "2794a775a30bac0e",
+      "chars": 3991,
       "web": true
     },
     "bots/security": {
       "title": "Bot security",
       "url": "https://orca.dev/docs/bots/security",
-      "sha": "4a76ef32990569ba",
-      "chars": 10212,
+      "sha": "5d599fbe7252eaa3",
+      "chars": 10454,
       "web": true
     },
     "bots/use-cases": {
       "title": "Bot use cases",
       "url": "https://orca.dev/docs/bots/use-cases",
-      "sha": "74d75931ae501489",
-      "chars": 10592,
+      "sha": "f01760a6fb48d225",
+      "chars": 10850,
       "web": true
     },
     "browser/design-mode": {
       "title": "Design Mode",
       "url": "https://orca.dev/docs/browser/design-mode",
-      "sha": "4e6c8d177cd228a4",
-      "chars": 1158
+      "sha": "af6f40c206602380",
+      "chars": 2511
     },
     "browser/overview": {
       "title": "Per-worktree browser",
       "url": "https://orca.dev/docs/browser/overview",
-      "sha": "a3b5df1ed449ba06",
-      "chars": 5509
+      "sha": "52410034ed85dcff",
+      "chars": 10474
     },
     "browser/profiles": {
       "title": "Browser-use profiles",
       "url": "https://orca.dev/docs/browser/profiles",
-      "sha": "b6d31acf321b59fb",
-      "chars": 3566
+      "sha": "414d59fe06d115d1",
+      "chars": 4636
     },
     "cli/automations": {
       "title": "Scheduled automations",
       "url": "https://orca.dev/docs/cli/automations",
-      "sha": "fe1162ceb1462d5f",
-      "chars": 7841
+      "sha": "dcd60314764bb60a",
+      "chars": 9188
     },
     "cli/computer-use": {
       "title": "Computer use",
       "url": "https://orca.dev/docs/cli/computer-use",
-      "sha": "5b3e5857a5e5699f",
-      "chars": 12175
+      "sha": "16d967205336b0e1",
+      "chars": 12338
     },
     "cli/orchestration": {
       "title": "Orchestration",
       "url": "https://orca.dev/docs/cli/orchestration",
-      "sha": "3025e2a2bd82ae08",
-      "chars": 16352
+      "sha": "e533fd7aab08fbcc",
+      "chars": 17751
     },
     "cli/overview": {
       "title": "Orca CLI overview",
       "url": "https://orca.dev/docs/cli/overview",
-      "sha": "fed32503ccdb106b",
-      "chars": 5416
+      "sha": "30e4736a05fcd1f4",
+      "chars": 5775
     },
     "cli/reference": {
       "title": "Orca CLI reference",
       "url": "https://orca.dev/docs/cli/reference",
-      "sha": "0f0b7596c8ef8fb3",
-      "chars": 33057
+      "sha": "229df6330f422892",
+      "chars": 41925
     },
     "cli/skills": {
       "title": "Orca skills registry & MCP",
       "url": "https://orca.dev/docs/cli/skills",
-      "sha": "402f4d1912e60b24",
-      "chars": 12691
+      "sha": "48e718c01d4b68f8",
+      "chars": 12778
     },
     "cli/worktree-checkpoints": {
       "title": "Worktree checkpoints",
       "url": "https://orca.dev/docs/cli/worktree-checkpoints",
-      "sha": "93676fda09c1c4c7",
-      "chars": 1632
+      "sha": "7e76b8273aeb32b4",
+      "chars": 1780
     },
     "editing/file-explorer": {
       "title": "File explorer & external drag-drop",
       "url": "https://orca.dev/docs/editing/file-explorer",
-      "sha": "0b2ee9b882e3684f",
-      "chars": 2208
+      "sha": "2b37f64626e40c73",
+      "chars": 3815
     },
     "editing/markdown": {
       "title": "Rich markdown editor",
       "url": "https://orca.dev/docs/editing/markdown",
-      "sha": "de82307efcd652d0",
-      "chars": 4152
+      "sha": "86a98c9d4d44d7ec",
+      "chars": 5256
     },
     "editing/monaco": {
       "title": "Monaco editor & autosave",
       "url": "https://orca.dev/docs/editing/monaco",
-      "sha": "efefdd336f9d986f",
-      "chars": 3085
+      "sha": "604239b37d0e0a7e",
+      "chars": 5685
     },
     "editing/viewers": {
       "title": "HTML, Mermaid, PDF & image viewers",
       "url": "https://orca.dev/docs/editing/viewers",
-      "sha": "e7a2cf2a408b576a",
-      "chars": 2652
+      "sha": "6a6d91ec602d34f5",
+      "chars": 5789
     },
     "first-session": {
       "title": "Your first 3-agent session",
       "url": "https://orca.dev/docs/first-session",
-      "sha": "a18fff75449b6abd",
-      "chars": 2971
+      "sha": "1e89c9d2dcb5e358",
+      "chars": 3545
     },
     "github-errors": {
       "title": "Troubleshooting GitHub errors",
       "url": "https://orca.dev/docs/github-errors",
-      "sha": "2a053bddbc8d162a",
-      "chars": 10707
+      "sha": "58ef75b1c7e00f52",
+      "chars": 10731
     },
     "index": {
       "title": "What is Orca?",
       "url": "https://orca.dev/docs",
-      "sha": "eb98ba7e4baba978",
-      "chars": 1969
+      "sha": "a89fe47060999e2c",
+      "chars": 2382
     },
     "install": {
       "title": "Install",
       "url": "https://orca.dev/docs/install",
-      "sha": "94d8992a0a24dbdf",
-      "chars": 9319
+      "sha": "43f65f1b26e7c1ec",
+      "chars": 10730
     },
     "managed-configuration": {
       "title": "Managed Configuration (MDM)",
       "url": "https://orca.dev/docs/managed-configuration",
-      "sha": "050fc559e9d08a12",
-      "chars": 3527
+      "sha": "428fc41fa052b175",
+      "chars": 3657
     },
     "migrate-from-conductor": {
       "title": "Migrate from Conductor",
       "url": "https://orca.dev/docs/migrate-from-conductor",
-      "sha": "e3ba0c290f6dcb96",
-      "chars": 10943,
+      "sha": "5afb137e888c56df",
+      "chars": 11345,
       "web": true
     },
     "mobile": {
       "title": "Mobile companion",
       "url": "https://orca.dev/docs/mobile",
-      "sha": "26a01450711ec2fa",
-      "chars": 16605
+      "sha": "d3be9af15ab53e94",
+      "chars": 24885
     },
     "model/agents-sessions": {
       "title": "Agents & sessions",
       "url": "https://orca.dev/docs/model/agents-sessions",
-      "sha": "23b0c9f8270fa1a4",
-      "chars": 5287
+      "sha": "066069bb33ae553b",
+      "chars": 5663
+    },
+    "model/multi-repo-projects": {
+      "title": "Multi-repo projects & task folders",
+      "url": "https://orca.dev/docs/model/multi-repo-projects",
+      "sha": "a392c19ece24588f",
+      "chars": 5833
     },
     "model/orca-yaml": {
       "title": "orca.yaml & .worktreeinclude",
       "url": "https://orca.dev/docs/model/orca-yaml",
-      "sha": "cbdd61b8422d24dd",
-      "chars": 17189
+      "sha": "781f9f242b959470",
+      "chars": 17650
     },
     "model/quick-open": {
       "title": "Quick Open & Jump Palette",
       "url": "https://orca.dev/docs/model/quick-open",
-      "sha": "1d837363803c5fdd",
-      "chars": 4462
+      "sha": "7e83674cc41cacc3",
+      "chars": 5361
+    },
+    "model/secrets-and-environment": {
+      "title": "Environment variables & secrets",
+      "url": "https://orca.dev/docs/model/secrets-and-environment",
+      "sha": "6f2cba9443ce7f52",
+      "chars": 4920
     },
     "model/session-restore": {
       "title": "Session restore",
       "url": "https://orca.dev/docs/model/session-restore",
-      "sha": "b44778d873c2be3a",
-      "chars": 3725
+      "sha": "c4499e5e57aea991",
+      "chars": 4148
     },
     "model/tabs-panes-splits": {
       "title": "Tabs, panes & split layouts",
       "url": "https://orca.dev/docs/model/tabs-panes-splits",
-      "sha": "54e932cb0fee77c9",
-      "chars": 2435
+      "sha": "ef7ecd3169b09f6b",
+      "chars": 3719
     },
     "model/worktrees": {
       "title": "Worktrees",
       "url": "https://orca.dev/docs/model/worktrees",
-      "sha": "91bba42fcd02f379",
-      "chars": 14841
+      "sha": "4c8343ee6067db4a",
+      "chars": 19999
     },
     "notifications": {
       "title": "Notifications & Inbox",
       "url": "https://orca.dev/docs/notifications",
-      "sha": "2a93a2df3dbfccd2",
-      "chars": 2608
+      "sha": "e7df1238bc699c49",
+      "chars": 4108
+    },
+    "plugins/catalogs": {
+      "title": "Add a custom catalog",
+      "url": "https://orca.dev/docs/plugins/catalogs",
+      "sha": "31308c22c59a96bb",
+      "chars": 4648
+    },
+    "plugins/overview": {
+      "title": "Install and manage plugins",
+      "url": "https://orca.dev/docs/plugins/overview",
+      "sha": "1b3344bf6cd65836",
+      "chars": 4791
+    },
+    "plugins/publish": {
+      "title": "Build a plugin and catalog",
+      "url": "https://orca.dev/docs/plugins/publish",
+      "sha": "b757ad5cee7dfe55",
+      "chars": 7159
     },
     "recipes/design-mode-fix": {
       "title": "Fix a UI bug with Design Mode",
       "url": "https://orca.dev/docs/recipes/design-mode-fix",
-      "sha": "793b6a17d52d2490",
-      "chars": 818
+      "sha": "04135e6813066c10",
+      "chars": 976
     },
     "recipes/jump-worktrees": {
       "title": "Jump between 10 worktrees",
       "url": "https://orca.dev/docs/recipes/jump-worktrees",
-      "sha": "d498881435a3d32b",
-      "chars": 885
+      "sha": "9978852f0a8214c8",
+      "chars": 1044
     },
     "recipes/parallel-agents": {
       "title": "Race three agents on the same task",
       "url": "https://orca.dev/docs/recipes/parallel-agents",
-      "sha": "98df52c97f4a708f",
-      "chars": 1115
+      "sha": "27ff63ba28dbbd11",
+      "chars": 1266
     },
     "recipes/remote-worktrees": {
       "title": "Work on a remote machine over SSH",
       "url": "https://orca.dev/docs/recipes/remote-worktrees",
-      "sha": "d728f33fe9b90186",
-      "chars": 1088
+      "sha": "c58f5137fb593e27",
+      "chars": 1242
     },
     "recipes/review-ai-diff": {
       "title": "Review an AI diff line-by-line",
       "url": "https://orca.dev/docs/recipes/review-ai-diff",
-      "sha": "173e6297657c37c4",
-      "chars": 800
+      "sha": "31069fa4c2a8fdbf",
+      "chars": 967
     },
     "remote-servers": {
       "title": "Remote Orca Servers",
       "url": "https://orca.dev/docs/remote-servers",
-      "sha": "dcdc9dc0a9d8b870",
-      "chars": 22675
+      "sha": "88bc15e356db82c8",
+      "chars": 27496
     },
     "review/annotate-ai-diff": {
       "title": "Annotate AI Diff",
       "url": "https://orca.dev/docs/review/annotate-ai-diff",
-      "sha": "aeb225f5d4582b46",
-      "chars": 1801
+      "sha": "90ce715b17de00f2",
+      "chars": 2205
     },
     "review/attribution": {
       "title": "Attribution",
       "url": "https://orca.dev/docs/review/attribution",
-      "sha": "82651fa554488562",
-      "chars": 828
+      "sha": "2bde2d52ba98fe3b",
+      "chars": 978
     },
     "review/commit-push": {
       "title": "Commit & push from Orca",
       "url": "https://orca.dev/docs/review/commit-push",
-      "sha": "0cc86f9c46680714",
-      "chars": 6721
+      "sha": "c936b15e632f1318",
+      "chars": 8456
     },
     "review/diff-viewer": {
       "title": "Diff viewer",
       "url": "https://orca.dev/docs/review/diff-viewer",
-      "sha": "dfcd9666f7b44239",
-      "chars": 1769
+      "sha": "5170cbce55a1bca4",
+      "chars": 2397
     },
     "review/github": {
       "title": "Hosted reviews, issues & Actions",
       "url": "https://orca.dev/docs/review/github",
-      "sha": "54f3b55275e15cfd",
-      "chars": 6936
+      "sha": "c71c8469014a4743",
+      "chars": 8756
     },
     "review/jira": {
       "title": "Jira items drawer",
       "url": "https://orca.dev/docs/review/jira",
-      "sha": "df62ab8c0b0deb65",
-      "chars": 4956
+      "sha": "756f8193eff32260",
+      "chars": 6338
     },
     "review/linear": {
       "title": "Linear items drawer",
       "url": "https://orca.dev/docs/review/linear",
-      "sha": "3bfabf9516ccf3ab",
-      "chars": 3567
+      "sha": "5826c0febbfbf218",
+      "chars": 3825
     },
     "settings": {
       "title": "Settings reference",
       "url": "https://orca.dev/docs/settings",
-      "sha": "169c71efcf7a4691",
-      "chars": 17746
+      "sha": "efaec119e99d23e1",
+      "chars": 30614
     },
     "ssh": {
       "title": "SSH worktrees",
       "url": "https://orca.dev/docs/ssh",
-      "sha": "182002fb893b46cd",
-      "chars": 18135
+      "sha": "69b680fa025dede1",
+      "chars": 22827
     },
     "telemetry": {
       "title": "Privacy & Telemetry",
       "url": "https://orca.dev/docs/telemetry",
-      "sha": "8541fb595b427f66",
-      "chars": 8065
+      "sha": "7aa821df2674deb3",
+      "chars": 10592
     },
     "terminal": {
       "title": "Terminal",
       "url": "https://orca.dev/docs/terminal",
-      "sha": "9b1b7919f044880a",
-      "chars": 15612
+      "sha": "c181fe3315de296d",
+      "chars": 20086
     },
     "troubleshooting": {
       "title": "Troubleshooting & FAQ",
       "url": "https://orca.dev/docs/troubleshooting",
-      "sha": "10c8e50134ec1fe0",
-      "chars": 5691
+      "sha": "44c0255087990e3e",
+      "chars": 7683
     },
     "ways-to-run": {
       "title": "Ways to run Orca",
       "url": "https://orca.dev/docs/ways-to-run",
-      "sha": "fcd77c2e7b1a2b7e",
-      "chars": 8606
+      "sha": "29972d5f9d361408",
+      "chars": 9194
+    },
+    "wsl-hosts": {
+      "title": "WSL Hosts",
+      "url": "https://orca.dev/docs/wsl-hosts",
+      "sha": "538f7d90da2c5015",
+      "chars": 4174
     }
   }
 }

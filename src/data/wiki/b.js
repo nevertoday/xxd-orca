@@ -18,22 +18,22 @@ export const WIKI_B = [
   },
   {
     slug: "jump-palette", title: "跳转面板", group: "和它一起干活",
-    one: "跳转面板是按 Cmd+J（Windows、Linux 是 Ctrl+Shift+J）弹出来的搜索框，打几个字再回车，人就到了你要的那个工作区或标签页。",
+    one: "跳转面板是按 Cmd+K（Windows、Linux 是 Ctrl+K）弹出来的搜索框，打几个字再回车，人就到了你要的那个工作区或标签页。",
     like: "像在手机通讯录里找人。存了三百个号码，你不会从第一个往下翻，而是在搜索框里打一两个字，名字就出来了。还没打字的时候，最上面排的是最近联系过的几位，多半你要找的就在里面。",
     here: [
-      "官方说得很实在：工作区多到一只手数不过来以后，最慢的那一步就成了「我要的那个在哪」。按 `Cmd+J`（Windows、Linux 是 `Ctrl+Shift+J`），或者点侧边栏顶上的 **搜索**，面板就出来了。什么都不打的时候，最上面是 **最近的聊天和终端**，最多六条，等你回话的排最前，然后是做完的、闲着的，每条带着和标签页上一样的[状态图标](/wiki/status/)，按 `Cmd+1` 到 `Cmd+6`（Windows、Linux 是 `Ctrl+1` 到 `Ctrl+6`）直接过去；再往下是最近用过的工作区。开始打字以后，它会在所有[工作区](/wiki/workspace/)和打开的标签页里一起找，连 PR 的标题和编号（比如 `#123`）也认（[Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)）。",
+      "官方说得很实在：工作区多到一只手数不过来以后，最慢的那一步就成了「我要的那个在哪」。按 `Cmd+K`（Windows、Linux 是 `Ctrl+K`；早些时候装的 Orca 还是 `Cmd+J` 和 `Ctrl+Shift+J`），或者点侧边栏顶上的 **搜索**，面板就出来了。什么都不打的时候，最上面是 **最近的聊天和终端**，最多六条，等你回话的排最前，然后是做完的、闲着的，每条带着和标签页上一样的[状态图标](/wiki/status/)，按 `Cmd+1` 到 `Cmd+6`（Windows、Linux 是 `Ctrl+1` 到 `Ctrl+6`）直接过去；再往下是最近用过的工作区。开始打字以后，它会在所有[工作区](/wiki/workspace/)和打开的标签页里一起找，连 PR 的标题和编号（比如 `#123`）也认（[Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)）。",
       "结果太多的时候，在面板里按 `Tab`，可以只看某一台机器或某几个项目的；这个筛选是临时的，面板一关就还原。要是打的名字哪个工作区都对不上，面板还会多出一行，用你打的这几个字新建一个工作区；有对得上的结果时，回车仍然是跳过去，不会误建。Orca 里另外还有两个搜索框，找的东西不一样，下面的表里放在一起看。几个快捷键都能在 **设置 ▸ 快捷键** 里改。十来个工作区怎么来回走，官方有一篇短的 [Jump between 10 worktrees](https://orca.dev/docs/recipes/jump-worktrees)。",
     ],
     listTitle: "三个搜索框，各找各的",
     listHead: ["怎么打开", "找什么"],
     list: [
-      ["`Cmd+J`（Windows、Linux 是 `Ctrl+Shift+J`）", "跳转面板：所有工作区、打开的标签页、最近的聊天和终端"],
+      ["`Cmd+K`（Windows、Linux 是 `Ctrl+K`）", "跳转面板：所有工作区、打开的标签页、最近的聊天和终端"],
       ["`Cmd+P`（官方文档只写了 macOS 的键）", "Quick Open：当前这个工作区里的文件，选中就在新的编辑器标签页里打开"],
       ["标签栏上的 **+**", "新标签页的输入框：打开的标签页、文件、网址、智能体，一个框里都能找"],
     ],
     myths: [
       "「被侧边栏的筛选藏起来的工作区，跳转面板里也找不到。」打字就找得到。官方写明，只是被侧边栏那几个「隐藏」开关藏起来的工作区，一输入关键词仍然能搜到；它保留的是侧边栏当前选的机器和项目范围，想放宽就按 `Tab` 调（[Worktrees](https://orca.dev/docs/model/worktrees#sidebar-layout)）。",
-      "「Cmd+J 是用来找文件的。」找文件是另一个：`Cmd+P` 的 Quick Open 只在当前工作区里搜文件。跳转面板管的是「去哪个工作区、哪个标签页」（[Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)）。",
+      "「Cmd+K 是用来找文件的。」找文件是另一个：`Cmd+P` 的 Quick Open 只在当前工作区里搜文件。跳转面板管的是「去哪个工作区、哪个标签页」（[Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)）。",
     ],
     see: ["workspace", "tabs-panes", "status"],
     step: 3, howto: "jump-around",

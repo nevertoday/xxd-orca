@@ -5,7 +5,7 @@ step: 3
 time: 3 minutes
 for: With a lot of workspaces open, finding one in the sidebar takes far too long
 tldr: Press one shortcut, type a few letters of the workspace's name and hit Enter. Before you type anything, the sessions most worth a look are already at the top.
-description: The Jump Palette. Open it with Cmd+J (Ctrl+Shift+J on Windows / Linux), type part of a name and press Enter; the recent sessions listed for an empty query and their number keys; what else it finds; narrowing by host and project with Tab; the create row when nothing matches; the Search button in the sidebar; remapping the shortcut.
+description: The Jump Palette. Open it with Cmd+K (Ctrl+K on Windows / Linux), type part of a name and press Enter; the recent sessions listed for an empty query and their number keys; what else it finds; narrowing by host and project with Tab; the create row when nothing matches; the Search button in the sidebar; remapping the shortcut.
 ---
 import Tabs from "../../../components/Tabs.astro";
 import Term from "../../../components/Term.astro";
@@ -21,12 +21,14 @@ An office worker looks after his department's internal help page. This week the 
 
 <Tabs id="jump-os" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
 <div slot="mac">
-<p>Open the palette: <code>Cmd+J</code>. With the palette open and nothing typed, go straight to recent sessions 1 to 6: <code>Cmd+1</code> to <code>Cmd+6</code>.</p>
+<p>Open the palette: <code>Cmd+K</code>. With the palette open and nothing typed, go straight to recent sessions 1 to 6: <code>Cmd+1</code> to <code>Cmd+6</code>.</p>
 </div>
 <div slot="win">
-<p>Open the palette: <code>Ctrl+Shift+J</code>. With the palette open and nothing typed, go straight to recent sessions 1 to 6: <code>Ctrl+1</code> to <code>Ctrl+6</code>.</p>
+<p>Open the palette: <code>Ctrl+K</code>. With the palette open and nothing typed, go straight to recent sessions 1 to 6: <code>Ctrl+1</code> to <code>Ctrl+6</code>.</p>
 </div>
 </Tabs>
+
+Nothing happens? Orca installed a while ago uses another pair of keys, `Cmd+J` on macOS and `Ctrl+Shift+J` on Windows / Linux. Updating doesn't change them, and the docs still list that pair. To see which one yours uses, look at the **Search everything** row in **Settings ▸ Shortcuts**, where you can also change it.
 
 Press the key that opens the palette and a search field appears. Type any part of the workspace's name, such as "footer", and the list shrinks at once to the rows that match. Enter takes you there. The official [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) page says the field understands "project/workspace", and you can type either half, so with many projects the project's name narrows things down too.
 

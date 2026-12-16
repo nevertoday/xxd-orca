@@ -35,7 +35,7 @@ Each lesson has a quick guess you answer with one click. Tick every item in a le
 ## After the three lessons
 
 - **Full guide** (8 steps): what Orca is, workspaces, agents, chat or terminal, reviewing changes, the built-in browser, being away from the desk, going further.
-- **How-tos** (20): one task each. Race three agents on the same task, make an agent ask before it acts, fix a new workspace that's missing dependencies, reply from your phone, what to do when Orca gets slow.
+- **How-tos** (26): one task each. Race three agents on the same task, make an agent ask before it acts, fix a new workspace that's missing dependencies, reply from your phone, what to do when Orca gets slow.
 - **Wiki** (27 entries): every term in the guide in one sentence, with an analogy, what it is in Orca, and common misconceptions.
 - **FAQ**: whether you need to code, what it costs, whether the default full-autonomy mode is safe.
 

@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-items
+step: 7
+time: 10 minutes
+for: You handed over several things, and two days later you can't recall which are done and which are waiting on you
+tldr: Read the items on a bot's Home. Start with Needs you, answer inside the item, and say what counts as done.
+description: A bot keeps an item on its Home for each thing it takes on; what the six statuses mean; showing only the ones that need you and answering with an option or a comment; saying what counts as done when you hand something over; how waiting items get looked at again; snoozing and changing the assignee; and which small jobs don't need an item.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+After this page, you'll open Orca in the morning, look at one small area, and know which few things are waiting for your decision. The rest you can leave alone.
+
+A freelance translator handed all her current work to one <Term k="Bot" />. One manuscript needs its names made consistent, one is waiting for a client's email, and one needs a delivery note. She said all three in the same chat. Two days later she has to scroll up through the whole conversation to remember that the bot asked her something about the names, and that she never answered.
+
+Phil, who wrote a [long Chinese post about Orca](https://x.com/lhfflb/status/2133174616017498620), used to live like that. Before Orca, Phil spent the first twenty minutes of each day going through dozens of conversations, and joked about being a security guard for chat rooms. Now the morning starts with two or three things that need a decision.
+
+<p><mark>Chat is for talking, and items are for keeping track. To see where each thing stands and whose move it is, look at the bot's Home, not back through the chat.</mark></p>
+
+## Where items come from
+
+You don't create them. When a bot takes something on, it records it on its **Home** by itself, and the app calls that an <strong>item</strong>. You can also say several things at once, and it keeps one item for each and follows each to the end:
+
+<Copy id="bot-items-ask" code="I have three things. Keep them separate. One: make the names in [[chapter two]] consistent, and list any you're unsure about for me to decide. Two: the client will email in the next day or so to settle the delivery date. Wait for that before going further. Three: write a delivery note, [[under 200 words, saying which parts changed]], and that one is done. Don't touch the original manuscript yet." />
+
+Don't skip the "that one is done" part. A bot writes down <strong>what done means</strong> for each item. If you don't say, it guesses, and when its guess differs from yours you'll find an item marked Done that isn't what you wanted.
+
+## Six statuses, and one to look at first
+
+Every item carries a status. <strong>Only the first one asks anything of you.</strong> The others are there to glance at:
+
+- **Needs you**: it has stopped for your answer, a sign-in or an approval.
+- **In progress**: the bot, or an agent it started, is working on it.
+- **Waiting**: it depends on something else, such as someone's reply or a check that's still running, and the reason is shown.
+- **Planned**: written down, not started.
+- **Done** and **Canceled**: finished with.
+
+When there are many, choose **Needs you only** in the filter, and what's left is your list for today. The official description is in the [Bots quickstart](https://orca.dev/docs/bots#talk-to-it).
+
+## Answer inside the item
+
+Open an item under **Needs you** and you'll see its question, usually with a few options:
+
+<Reply code={"One name in chapter two is spelled two ways.\n\nChapter one uses \"Eileen\", 14 times. Chapter two has \"Aileen\" in 6 places. Which one should the whole book use?\n\n· Eileen everywhere\n· Aileen everywhere\n· Leave it, I'll ask the client"} />
+
+Pick an option, or write in your own words in the box below, and the item goes back to **In progress** while the bot carries on. If you want to add something before it asks, write a comment in the same place, and it replies under that item.
+
+Answering in the item beats going back to the chat. The question and the answer stay together, so a week later you can still see why you decided it that way.
+
+## Put things off until they matter
+
+- **Not now**: use **Snooze** and pick later today, tomorrow, Monday, in a week, or a time of your own. It comes back then.
+- **Someone else should do this**: change the **Assignee** in the open item, to yourself or to another bot on the same computer. The docs say the links, comments and status go with it. Assigning it to a bot wakes that bot, and assigning it to yourself wakes no one.
+- **What if it waits and forgets?** A bot is told to arrange when it will look again before it marks something **Waiting**. If it didn't, Orca still has it check back after three days.
+
+## What doesn't need an item
+
+Phil goes by size. A small job that's over within ten minutes can be asked and answered in chat, with nothing recorded. Things that run over several days, depend on other people, or need a decision from you along the way are worth an item.
+
+<Callout type="tip">
+The bot marks items Done by itself. Orca does hold it back first: it won't simply close an item that still has an open <Term k="PR" /> or an agent at work. But the bot can close it anyway by giving a reason, so for the few that matter, open the <strong>Links</strong> in the item and look at the result yourself.
+</Callout>
+
+## Check that it worked
+
+The bot's **Home** shows three items. The names are under **Needs you**, the email one says **Waiting** with the reason, and the delivery note is **In progress** or already finished. Once you answer about the names, that item leaves **Needs you**.
+
+## Stuck?
+
+<Q q="I asked for something and no item appeared on Home.">
+
+It may have been small enough to answer on the spot, and those aren't always recorded. If you want it tracked, say so: "keep this as an item".
+
+</Q>
+<Q q="Needs you has piled up and I can't keep up.">
+
+It's probably asking about too many small things. Tell it what it needn't ask, for example "fix punctuation and typos yourself, and only ask me about names and numbers". It keeps a rule like that in its memory and follows it from then on.
+
+</Q>
+<Q q="One bot's work has become a jumble of unrelated things.">
+
+Then the question is how to divide the work, not how to add items. See [Let one bot look after several projects](/en/howto/bot-many-projects/).
+
+</Q>
+
+From now on, open Orca, look at **Needs you**, answer, and get on with your own work. If you don't have a bot yet, begin with [Create your first bot](/en/howto/first-bot/).

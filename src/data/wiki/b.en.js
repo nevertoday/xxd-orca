@@ -15,22 +15,22 @@ export const WIKI_B_EN = {
   },
   "jump-palette": {
     title: "Jump Palette", group: "Working with agents",
-    one: "The Jump Palette is the search box that opens with Cmd+J (Ctrl+Shift+J on Windows and Linux). Type a few letters, press Enter, and you're in the workspace or tab you wanted.",
+    one: "The Jump Palette is the search box that opens with Cmd+K (Ctrl+K on Windows and Linux). Type a few letters, press Enter, and you're in the workspace or tab you wanted.",
     like: "Think of finding someone in your phone's contacts. With three hundred numbers saved, you don't scroll from the top. You type a letter or two and the name appears. And before you type anything, the people you talked to most recently are already listed first, which is often who you were after.",
     here: [
-      "The docs are blunt about it: once you have more than a handful of workspaces, finding your way around becomes the slow part. Press `Cmd+J` (`Ctrl+Shift+J` on Windows and Linux), or click **Search** at the top of the sidebar, and the palette opens. With nothing typed, the top section is **Recent Chats & Terminals**: up to six, with the ones waiting for you first, then finished, then idle. Each row carries the same [status glyph](/en/wiki/status/) as its tab, and `Cmd+1` to `Cmd+6` (`Ctrl+1` to `Ctrl+6` on Windows and Linux) jump straight to them. Recently used workspaces come next. Start typing and it searches every [workspace](/en/wiki/workspace/) and every open tab together, and it even matches a PR's title or number, such as `#123` ([Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)).",
+      "The docs are blunt about it: once you have more than a handful of workspaces, finding your way around becomes the slow part. Press `Cmd+K` (`Ctrl+K` on Windows and Linux; an Orca installed a while ago still uses `Cmd+J` and `Ctrl+Shift+J`), or click **Search** at the top of the sidebar, and the palette opens. With nothing typed, the top section is **Recent Chats & Terminals**: up to six, with the ones waiting for you first, then finished, then idle. Each row carries the same [status glyph](/en/wiki/status/) as its tab, and `Cmd+1` to `Cmd+6` (`Ctrl+1` to `Ctrl+6` on Windows and Linux) jump straight to them. Recently used workspaces come next. Start typing and it searches every [workspace](/en/wiki/workspace/) and every open tab together, and it even matches a PR's title or number, such as `#123` ([Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)).",
       "When there are too many results, press `Tab` inside the palette to narrow them to one machine or a few projects. That filter is temporary and resets when the palette closes. If what you typed matches no workspace, the palette adds a row that creates one with that name. As long as a real match exists, Enter still jumps, so you won't create one by accident. Orca has two more search boxes that look for different things, and the table below puts all three side by side. Every shortcut here can be changed under **Settings ▸ Shortcuts**. For moving around ten or so workspaces, the docs have a short recipe, [Jump between 10 worktrees](https://orca.dev/docs/recipes/jump-worktrees).",
     ],
     listTitle: "Three search boxes, three jobs",
     listHead: ["How to open it", "What it finds"],
     list: [
-      ["`Cmd+J` (`Ctrl+Shift+J` on Windows and Linux)", "Jump Palette: every workspace, open tabs, recent chats and terminals"],
+      ["`Cmd+K` (`Ctrl+K` on Windows and Linux)", "Jump Palette: every workspace, open tabs, recent chats and terminals"],
       ["`Cmd+P` (the docs give only the macOS key)", "Quick Open: files in the current workspace, opened in a new editor tab"],
       ["The **+** on the tab strip", "The new-tab field: open tabs, files, URLs and agents in one place"],
     ],
     myths: [
       "\"A workspace hidden by the sidebar filter can't be found in the Jump Palette either.\" Type and you'll find it. The docs state that workspaces hidden only by the sidebar's hide toggles are still reachable once you type a query. What the palette keeps is the sidebar's current machine and project scope, and `Tab` lets you widen that ([Worktrees](https://orca.dev/docs/model/worktrees#sidebar-layout)).",
-      "\"Cmd+J is for finding files.\" Files are a different tool: Quick Open on `Cmd+P` searches files in the current workspace only. The Jump Palette answers \"which workspace, which tab\" ([Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)).",
+      "\"Cmd+K is for finding files.\" Files are a different tool: Quick Open on `Cmd+P` searches files in the current workspace only. The Jump Palette answers \"which workspace, which tab\" ([Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)).",
     ],
   },
   "shared-paths": {

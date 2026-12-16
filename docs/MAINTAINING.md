@@ -105,6 +105,13 @@ node scripts/check-doc-links.mjs    # 联网查官方文档、官网和 Orca 仓
 - 还没写进本站、读者用得上的：Gemini 重新成为受支持的智能体；新的 MCP servers 页（设置里加一次，新会话都有）；内置浏览器在 macOS 和 Linux 上用不了通行密钥；`orca pair revoke` 从命令行收回远程访问。
 - **线上文档和仓库里的文档不一样**：`check-doc-links` 查的是线上。这次线上少了 `model/orca-yaml` 一页（仓库里还有），`mobile` 页没有了 Access and trust、Revoke a phone 两节，`terminal` 页没有了 Resource Manager 一节，另有四个小节改了名。链接都改到了现在还在的地方（orca.yaml 指到 Worktrees 页的 Shared directories 一节，手机那两处指到 Pairing）。本站关于「配对的手机没有只读一档」和「怎么撤销一台手机」的说法还留着，但线上文档眼下找不到对应的小节，下次同步时对着 App 再核一遍。
 
+### 2026-12-16 同步（只对了和两篇长文有关的部分）
+
+- 仓库副本更新到 `a43c71268`，界面名字全部对得上。起因是把 Phil 和雪踏乌云的两篇长文融进来，记录在 `docs/COMMUNITY.md` 第七节。新增两篇 How-to：`bot-items`（看懂 Bot 的事项）和 `bot-many-projects`（一个 Bot 管好几摊事），依据是官方 Bots 页、App 的界面文字和 `src/main/bots/bot-preamble.ts`，**没有在 App 里实际走过一遍**，也没有截图。
+- 顺着改掉两处过时的：全局搜索新装是 `Cmd+K`（老用户保留 `Cmd+J`，见 `definitions-core-1.ts` 和 `getLegacySearchBindings`，官方文档还没改）；首次安装的引导现在预选聊天界面，不再是终端。
+- **还没做**：正式版 1.4.311 的中文界面把 **设置 ▸ 代理** 改成了 **设置 ▸ 智能体**，**代理睡眠** 改成了 **智能体睡眠**，**选择默认代理** 改成了 **选择默认智能体**。界面名字检查报不出来，因为旧名字在词表的别处还存在。站里「设置 ▸ 代理」还有 19 处。
+- **还没做**：官方文档从 `167e7b067` 到这次改了 77 个文件，除了上面这些，其余没有逐页对。新增的页有 activity、plugins、multi-repo-projects、secrets-and-environment、wsl-hosts；连接器多了 Telegram 和 Discord，`bot-connectors` 还没写。
+
 ## 截图
 
 全站目前只有「设计模式」那篇 How-to 有截图（2026-12-04，Orca 1.4.290，中文界面），图在 `public/img/design-mode/`，用 `Annot.astro` 加编号和箭头（坐标就是图片像素）。拍法：写一张不含任何真实信息的演示网页，本地起一个静态服务，`orca tab create --url … --split right --focus` 在 Orca 浏览器里打开，用 `orca computer click` 点工具栏和页面，`screencapture -l <窗口号>` 截整个窗口，**只裁出浏览器那一格**（侧栏里有真实的项目名，不能进图）。拍完关掉标签页、停掉服务。英文页用的是同一组中文界面的图，标注和说明是英文的，图下面有一句说明。Orca 改了界面以后照这个办法重拍。

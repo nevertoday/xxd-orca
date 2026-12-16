@@ -5,7 +5,7 @@ step: 3
 time: 三分钟
 for: 工作区开多了，在侧边栏里找某一个要翻半天
 tldr: 按一个快捷键，打工作区名字里的几个字，回车就到；不打字时，最该看的几个会话已经排在最前面。
-description: 跳转面板：Cmd+J（Windows / Linux 是 Ctrl+Shift+J）打开，打名字的片段回车就跳；空着不打时列出的最近会话和数字键；能搜到哪些东西；用 Tab 按主机和项目收窄；搜不到时的那一行创建；侧边栏上的搜索按钮；快捷键可以改。
+description: 跳转面板：Cmd+K（Windows / Linux 是 Ctrl+K）打开，打名字的片段回车就跳；空着不打时列出的最近会话和数字键；能搜到哪些东西；用 Tab 按主机和项目收窄；搜不到时的那一行创建；侧边栏上的搜索按钮；快捷键可以改。
 ---
 import Tabs from "../../components/Tabs.astro";
 import Term from "../../components/Term.astro";
@@ -21,12 +21,14 @@ import Q from "../../components/Q.astro";
 
 <Tabs id="jump-os" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
 <div slot="mac">
-<p>打开面板：<code>Cmd+J</code>。面板开着、还没打字时，直接去最近的第 1 到第 6 个会话：<code>Cmd+1</code> 到 <code>Cmd+6</code>。</p>
+<p>打开面板：<code>Cmd+K</code>。面板开着、还没打字时，直接去最近的第 1 到第 6 个会话：<code>Cmd+1</code> 到 <code>Cmd+6</code>。</p>
 </div>
 <div slot="win">
-<p>打开面板：<code>Ctrl+Shift+J</code>。面板开着、还没打字时，直接去最近的第 1 到第 6 个会话：<code>Ctrl+1</code> 到 <code>Ctrl+6</code>。</p>
+<p>打开面板：<code>Ctrl+K</code>。面板开着、还没打字时，直接去最近的第 1 到第 6 个会话：<code>Ctrl+1</code> 到 <code>Ctrl+6</code>。</p>
 </div>
 </Tabs>
+
+按了没反应？早些时候装的 Orca 用的是另一组键：macOS 是 `Cmd+J`，Windows / Linux 是 `Ctrl+Shift+J`，升级以后也不会变，官方文档眼下写的还是这一组。你这台用的是哪个，看 **设置 ▸ 快捷键** 里 **全局搜索** 那一行，也可以在那里改成顺手的。
 
 先按打开面板的那个键，弹出一个搜索框。打工作区名字里的任何一段，比如「页脚」，列表马上缩到只剩对得上的几行，回车就跳过去。官方的 [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) 说，输入框认的是「项目/工作区」这样的写法，你打前半截或后半截都行，项目多的时候打项目名也能把范围缩小。
 

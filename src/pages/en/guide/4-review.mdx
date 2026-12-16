@@ -35,6 +35,14 @@ Orca also keeps track of which lines an agent wrote and puts a subtle marker bes
 
 For each change, the official advice is to ask three questions. Is it necessary? Is it as small as it could be? Does it match the rest of the file? See [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
 
+If it's code and you can't read a line of it, don't skip this step. The author of a [Chinese beginner's tutorial for Orca](https://x.com/Pluvio9yte/status/2128488283781116005), @Pluvio9yte, gives people who don't code three things to look for, and none of them needs any code:
+
+- File names. Was a file touched that has nothing to do with this job?
+- Red lines. Was a big stretch removed that you never asked to remove?
+- Long strings that look like a password or key. If there's one, don't commit yet, and certainly don't push.
+
+When something looks off, ask on that line "why did you change this?" and have the agent explain it in plain words.
+
 <Quiz q={`The agent says "the timetable is updated." Before it goes to parents, what tells you most reliably what it changed?`} options={[`Its reply saying "done"`, "The red and green lines in the diff", `Asking it again, "are you sure?"`]} answer={2} why="A reply is the agent describing itself, and it can leave things out or get them wrong. <strong>The diff is the real difference between the files before and after</strong>, and a line with no color wasn't touched." />
 
 ## Collect what's wrong and send it back in one batch

@@ -91,6 +91,14 @@
       [
         "Do more agents mean faster work?",
         "Not necessarily. It depends on whether you can keep up with the review. Agents write faster than people read, so the more you run, the more changes wait for you. The X user @CopperForgeAI, in a long [Chinese-language Orca guide](https://x.com/CopperForgeAI/status/2108830306014998719), puts it bluntly: the time parallel work saves gets paid back at review, and they've seen no reliable data showing five agents make you several times faster. Usage is counted per agent too, so three agents use three shares. Running more pays off for jobs that split cleanly and don't depend on each other, or jobs where a wrong change is costly and you want several answers to compare. See [Race three agents on the same task](/en/howto/race-agents/). While you're still unsure what you want, talk it through with one agent first."
+      ],
+      [
+        "I only want to ask something quick. Do I need a workspace for that?",
+        "No. Orca has a **Floating Workspace** that belongs to no project. You can open terminals, agents, web pages and notes in it, then tuck it away without disturbing the workspace you're in. `Cmd+Option+A` (`Ctrl+Alt+A` on Windows and Linux) opens and closes it. If nothing happens, check that **Enable floating workspace** is on under **Settings ▸ Floating Workspace**. For anything that changes a project's files, go back to that project's workspace. See the official [Settings](https://orca.dev/docs/settings#floating-workspace) page."
+      ],
+      [
+        "How do I send someone a link to a page or document I made?",
+        "Open the web page or Markdown file and click **Share as artifact**. Orca gives you a link, and the other person doesn't need Orca to view it. You have to be signed in to an Orca account, and the file can be up to 10 MiB. Think about one thing first: the link is public, and anyone who has it can open it. Keep unpublished drafts, client material and other people's personal details out of it. You can delete what you've shared from the **Artifacts** page in the sidebar. Also, **Allow publishing public artifact links** is on by default for new installs, and while it's on, agents can publish for you too. If you'd rather they couldn't, turn it off under **Settings ▸ Artifacts**. Links already shared stay up until you delete them. See the official [Settings](https://orca.dev/docs/settings#artifacts) page."
       ]
     ]
   },

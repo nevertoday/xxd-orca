@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-many-projects
+step: 7
+time: 15 minutes
+for: You made one bot per project, and by the fifth you've forgotten which one does what
+tldr: Start with one bot for several projects of the same kind, have it recite what it looks after, and split one off only when it has truly grown.
+description: Dividing bots by long-running work, not by project; starting combined and splitting when two of four conditions hold; giving the bot a roster and having it read it back; the Home chat for the whole picture and side chats for single jobs; getting one project right yourself before using Hand to bot to pass the workspace on.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+After this page you'll know how many <Term k="Bot" text="bots" /> your work calls for, and you'll have one that can tell you exactly which folders it looks after.
+
+A teacher learned to make bots and gave one to every folder: one for each of two courses' handouts, one for the after-school club's page, another for the end-of-term review. A month later there are two she never talks to, and she has had to explain the handout format she likes to every one of them.
+
+<p><mark>Divide bots by long-running work, not by project. Give similar projects to the same bot first, so that what it learns gets used a second time.</mark></p>
+
+## Combine first, split when it grows
+
+The approach comes from Phil's [long Chinese post about Orca](https://x.com/lhfflb/status/2133174616017498620). Phil runs ten bots and thinks of each as a department manager: one manager for one long-running line of work, with several projects under it. The advice is six to eight, and no more than ten.
+
+When is another one worth it? Phil lists four conditions, and <strong>splits only when two of them hold</strong>:
+
+- The work will go on for half a year or more.
+- It has its own rules about what must not be touched, different from the rest.
+- It has several jobs that run often on a schedule.
+- You need it every day, so it deserves a permanent place in the sidebar.
+
+By that measure the teacher's four folders are one line of work. They're all lesson preparation, in one format, busy at the same times. One bot is enough.
+
+## Have it recite what it looks after
+
+When one bot has several folders, the danger is that it takes one for another. Phil's answer is a roster that the bot can read back to you:
+
+<Copy id="bot-many-roster" code="From now on you look after these four folders: [[Grade 7 handouts, Grade 8 handouts, Club, Final review]]. They're all in my Documents. Take a look at what each one is, without changing any file. Then keep a roster in your memory with three things for each: its name, which folder it's in, and what it's for. When you're done, read it back to me." />
+
+<Reply code={"Done. I only looked at the four folders and changed nothing.\n\n· Grade 7 handouts: Documents/Grade 7 handouts, one a week, 12 so far\n· Grade 8 handouts: Documents/Grade 8 handouts, one a week, 9 so far\n· Club: Documents/Club, an activity page and a member list\n· Final review: Documents/Final review, only an outline for now\n\nGrade 7 and Grade 8 both have a file called \"Week 3\". When you say week 3, I'll ask which grade first."} />
+
+A roster is for things that rarely change. <u>Leave progress out of it.</u> Progress goes stale, and it has its own place: see [Keep track of what a bot is doing](/en/howto/bot-items/).
+
+The memory is an ordinary file in the bot's folder, called `MEMORY.md`, and you can open and edit it yourself. Every so often, ask "what do you look after?" and correct a wrong answer on the spot. That's far cheaper than finding out later that it changed the wrong file.
+
+## The whole picture in Home, single jobs on the side
+
+Each bot has a **Home** chat, where its automations and other people's requests arrive. To talk through one project in detail, click **+** in its tab bar and start a **Side chat**. The docs say what it learns is kept in its memory, so a new chat doesn't need everything explained again.
+
+The teacher decides in Home which course to prepare first this week. To rework the Grade 8 week 3 handout she opens a side chat, and when it's done she never has to look at that chat again.
+
+## Get it right yourself, then hand it over
+
+Don't throw brand-new work at a bot. Phil's order is to make one good result in the project yourself, so you know what good looks like, and then hand it over. If it's already under way in a <Term k="工作区" />, you can hand over the whole thing:
+
+1. Right-click the workspace in the sidebar and choose **Hand to bot…**.
+2. Pick a bot, or choose **New bot…** to give it one of its own.
+3. Under "What should it do with this?", write the goal in a sentence. It's optional, but it saves the bot a guess.
+4. Click **Hand over**.
+
+The workspace moves under that bot. Its <Term k="智能体" text="agents" /> don't stop. They carry on, and now work for the bot. To take the workspace back, move it out from its own menu. Projects opened as a plain folder don't have this option, so put the folder in the roster.
+
+<Callout type="warn">
+Every extra folder is one more place where a bot can change the wrong thing. It works with your access, and its new conversations act without asking by default. Before it looks after several projects, switch it to <strong>Ask for approval</strong> in its settings. The steps are in <a href="/en/howto/first-bot/">Create your first bot</a>.
+</Callout>
+
+## Check that it worked
+
+Start a new side chat and ask only "Which folders do you look after, and what is each one for?" If it gets all four right without your earlier conversation, the roster has stuck. Then do as Phil does: use two of them for real for three days, and add the rest once nothing has been mixed up.
+
+## Stuck?
+
+<Q q="It mixed up two projects.">
+
+Ask it why first. Usually both have a file with the same name. Put the difference in the roster, for example "when I say week 3, ask which grade". If it keeps happening, those two are ready to be split.
+
+</Q>
+<Q q="I already have a pile of bots. How do I bring them back together?">
+
+Choose one to keep and have it add the others' folders to its roster. Then read through **Soul and memory** on the ones you're retiring and copy over any rules worth keeping. Delete the old ones only once the one you kept can recite everything.
+
+</Q>
+<Q q="Its memory keeps growing, and some of it is out of date.">
+
+Tell it which line is wrong and have it fix that. The docs say a bot on Claude Code or Codex by default tidies its memory the night after a day with new chats, and you can see what it changed.
+
+</Q>
+
+Start with one. When it runs smoothly, think about the second. All four ways to go further are in [step 7 of the full guide](/en/guide/7-further/).

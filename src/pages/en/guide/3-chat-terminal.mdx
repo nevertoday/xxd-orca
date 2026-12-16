@@ -23,7 +23,7 @@ Then one day it says "I checked the headings in all twelve chapters", and she he
 
 The <Term k="终端" /> is the agent in its original form: it's a program that runs in a terminal, and Orca puts that terminal in a tab. <Term k="聊天界面" /> is a layer Orca built on top, with the transcript above, a composer below and a few agent controls. The docs keep the difference short. Chat shows the conversation: messages, tool activity, visuals and file links. The terminal shows everything the agent prints, down to every status line. Both are fully supported. See the official [Chat UI](https://orca.dev/docs/agents/native-chat).
 
-Chat UI is available to everyone, but the docs note that a fresh install defaults to the terminal. To change that, go to **Settings ▸ Agents**. **Open agents as** sets the overall default, and in the **Installed** list below, each agent's row has its own choice between **Chat** and **CLI**, so one agent can differ from the rest. CLI means running it in the terminal.
+Chat UI is available to everyone. The docs note that it's the choice already selected when you set Orca up for the first time, and that people who were using Orca before keep what they had. To change it, go to **Settings ▸ Agents**. **Open agents as** sets the overall default, and in the **Installed** list below, each agent's row has its own choice between **Chat** and **CLI**, so one agent can differ from the rest. CLI means running it in the terminal.
 
 Two things are worth knowing up front, so you don't think the change failed. Only some agents support Chat UI, and one that doesn't still opens in the terminal whatever you pick. And the setting only applies to <strong>new</strong> <Term k="会话" text="sessions" />. Ones already open stay as they are.
 
@@ -35,13 +35,21 @@ The writer switches the default to chat, starts a new session and types the way 
 
 When she wants to check that "all twelve chapters" claim, she doesn't have to start over. She right-clicks the chat tab and chooses **Continue in terminal**, and Orca starts a terminal agent with a copy of the conversation. It works the other way too: right-clicking a supported terminal agent tab offers **Continue in chat**.
 
-A conversation you've already closed can be picked up the same way. Open **Agent Session History** in the right sidebar and, from that conversation's menu, choose **Resume in New Chat** or **Resume in New Terminal**. Either way you get a new tab holding a copy of the conversation, and the original is left untouched. The docs also say these actions depend on the agent, the saved conversation and the machine it runs on, so not every session has them. See the official [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#move-a-conversation-between-chat-and-terminal), and for finding old conversations, the how-to [Pick up yesterday's conversation](/en/howto/resume-session/).
+A conversation you've already closed can be picked up the same way. Open **Agent Session History** in the right sidebar and, from that conversation's menu, choose **Resume in New Chat** or **Resume in New Terminal**. Either way you get a new tab holding a copy of the conversation, and the original is left untouched. The docs also say these actions depend on the agent, the saved conversation and the machine it runs on, so not every session has them. See the official [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal), and for finding old conversations, the how-to [Pick up yesterday's conversation](/en/howto/resume-session/).
 
 <Quiz q="She wants to see for herself which files the agent read and which commands it ran. Which view should she look at?" options={["Chat UI, it's the clearest", "The terminal, where everything it prints is shown", "Either, they're the same"]} answer={2} why="Chat UI shows the conversation tidied up. <strong>The terminal</strong> is the raw thing, with every line the agent prints. To check the details, right-click the chat tab and choose Continue in terminal, and the conversation comes along." />
 
 ## A few handy things on each side
 
 In the Chat UI composer, besides typing and sending, the docs list these: you can stop the agent while it's working, attach files and images, type `/` to see slash commands and the skills this agent knows, and use small buttons next to the composer for options such as the model when the agent offers them. When the agent asks you a question, it shows up as a card in the conversation, and you answer right on the card.
+
+After a few days you'll meet three awkward moments, and Chat UI has an answer for each:
+
+- <strong>It's still working and you've thought of something else.</strong> Type and press Enter as usual. The message lines up above the composer and goes out when this turn ends. You can edit queued messages and drag them into another order. If it can't wait, click **Steer** and the agent sees it right away.
+- <strong>You said the wrong thing and it's already acting on it.</strong> Once it has stopped, hover over the message you sent and choose **Rewind to here**. The conversation goes back to that moment, and your message returns to the composer for you to fix. <u>Files don't go back by default.</u> When they can, there's an extra choice, **Also rewind workspace files**, which undoes every change made since then, including ones you made by hand.
+- <strong>You want to try another idea without losing this one.</strong> On its reply, choose **Fork from this response**. A new chat opens beside the first with the conversation up to that point, and the original stays as it is. Note that both chats work on the files of the same workspace, so if the idea changes files, a separate workspace is safer.
+
+If you only want to ask something in passing, start with `/btw` in a chat that supports it, and the answer comes in a **Side chat** next to this one. All of these are in the official [Chat UI](https://orca.dev/docs/agents/native-chat#composer) page.
 
 In the terminal a beginner needs very little. Three things from the official [Terminal](https://orca.dev/docs/terminal) page are worth remembering:
 

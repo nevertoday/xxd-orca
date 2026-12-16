@@ -88,6 +88,8 @@
     "remote-machine": "Run agents on another computer",
     "schedule-prompt": "Put a prompt on a schedule",
     "first-bot": "Create your first bot",
+    "bot-items": "Keep track of what a bot is doing",
+    "bot-many-projects": "Let one bot look after several projects",
     "bot-templates": "Create a bot from a template",
     "bot-connectors": "Let other people ask your bot from Slack"
   },
@@ -142,7 +144,7 @@
     },
     "跳转面板": {
       "label": "Jump Palette",
-      "tip": "The search box that opens with Cmd+J (Ctrl+Shift+J on Windows and Linux). Type a few letters to jump to any workspace or tab."
+      "tip": "The search box that opens with Cmd+K (Ctrl+K on Windows and Linux). Type a few letters to jump to any workspace or tab."
     },
     "改动对比": {
       "label": "diff",

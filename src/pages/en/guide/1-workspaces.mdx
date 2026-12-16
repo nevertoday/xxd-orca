@@ -95,6 +95,9 @@ This step in one line: a workspace is one task's copy of the project, branched f
 <Q q="I don't want to start from the main line. I want to continue from another branch.">
 <p>Change the starting point when you create the workspace: another local branch, a specific commit, or a branch that already exists on the remote. The use the docs mention is building on top of a change that's still waiting for someone's review.</p>
 </Q>
+<Q q="My project is just a plain folder. Can I still open one workspace per job?">
+<p>You can open them, but they won't be separate. A project added with <strong>Open as Folder</strong> isn't managed by Git, and its workspaces all use the same folder, so two agents working at once can still step on each other. To really keep them apart, give the project Git first: make one with <strong>Create new project…</strong> and put your files in it, the way <a href="/en/start/1-first-agent/">beginner lesson 1</a> does.</p>
+</Q>
 <Q q="A workspace is missing from the sidebar.">
 <p>A filter is probably hiding it. If the filter button shows a number, filters are on, and clearing them brings it back. Typing its name in the filter box or the Jump Palette also finds workspaces that are hidden.</p>
 </Q>
