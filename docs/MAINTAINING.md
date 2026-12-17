@@ -88,7 +88,8 @@ Orca 更新很快。每隔一阵、或者读者说哪里对不上了：
 
 ```bash
 node scripts/sync-docs.mjs          # 更新本地的 Orca 仓库副本和线上才有的几页，列出新增、删除、改动的官方文档页，更新 docs/sources/official.json
-node scripts/orca-labels.mjs        # 重新整理界面名字，更新 tools/orca-labels.json
+git -C docs/sources/raw/orca fetch --depth 1 origin tag v1.4.312   # 换成最新正式版的标签（gh release view --repo stablyai/orca）
+node scripts/orca-labels.mjs --ref v1.4.312   # 照正式版重新整理界面名字，更新 tools/orca-labels.json
 npm run build && npm run check      # 多语言检查 + 整站检查（<mark>、站内链接和锚点、示意标题、占位字、分享大图）+ 界面名字 + 例子
 node scripts/check-doc-links.mjs    # 联网查官方文档、官网和 Orca 仓库的链接打得开、文档页的 #锚点在线上页面里真的有
 ```
@@ -109,7 +110,9 @@ node scripts/check-doc-links.mjs    # 联网查官方文档、官网和 Orca 仓
 
 - 仓库副本更新到 `a43c71268`，界面名字全部对得上。起因是把 Phil 和雪踏乌云的两篇长文融进来，记录在 `docs/COMMUNITY.md` 第七节。新增两篇 How-to：`bot-items`（看懂 Bot 的事项）和 `bot-many-projects`（一个 Bot 管好几摊事），依据是官方 Bots 页、App 的界面文字和 `src/main/bots/bot-preamble.ts`，**没有在 App 里实际走过一遍**，也没有截图。
 - 顺着改掉两处过时的：全局搜索新装是 `Cmd+K`（老用户保留 `Cmd+J`，见 `definitions-core-1.ts` 和 `getLegacySearchBindings`，官方文档还没改）；首次安装的引导现在预选聊天界面，不再是终端。
-- **还没做**：正式版 1.4.311 的中文界面把 **设置 ▸ 代理** 改成了 **设置 ▸ 智能体**，**代理睡眠** 改成了 **智能体睡眠**，**选择默认代理** 改成了 **选择默认智能体**。界面名字检查报不出来，因为旧名字在词表的别处还存在。站里「设置 ▸ 代理」还有 19 处。
+- 界面名字改成照**最新正式版**（1.4.312）对：**设置 ▸ 代理** → **设置 ▸ 智能体**、**代理睡眠** → **智能体睡眠**、**新代理** → **新智能体** 等。入口换了位置的也重写了：默认智能体、清理工作区、上级工作区、新项目开在哪台服务器、对比里的网页预览、聊天界面的总默认。依据是正式版的界面字符串和仓库源码，没有在 App 里逐个点过。
+- 界面名字检查以前会放过改了名的按钮：词表里有 `{{name}}` 这种纯占位的格式，什么字都套得上。现在占位只认数字。
+- 源码里已经改、1.4.312 还没发布的名字，等正式版出来再跟：**智能体睡眠** → **让空闲智能体休眠**、**专注时抑制** → **聚焦时静音**、**Claude 用量轮询** → **检查 Claude 用量**、**粘贴和拖放的图片预览** → **窗格标题栏图片预览**。
 - **还没做**：官方文档从 `167e7b067` 到这次改了 77 个文件，除了上面这些，其余没有逐页对。新增的页有 activity、plugins、multi-repo-projects、secrets-and-environment、wsl-hosts；连接器多了 Telegram 和 Discord，`bot-connectors` 还没写。
 
 ## 截图

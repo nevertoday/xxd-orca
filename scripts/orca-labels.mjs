@@ -1,6 +1,8 @@
 // 从 Orca 的源码里整理界面上的字，写进 tools/orca-labels.json（提交）。check-ui-labels.mjs 只读这个文件。
 //
-//   node scripts/orca-labels.mjs
+//   node scripts/orca-labels.mjs --ref v1.4.312        照这个正式版的标签读（平时用这个，读者屏幕上是正式版）
+//   node scripts/orca-labels.mjs                       照 docs/sources/raw/orca 现在检出的源码读（常常比正式版新，名字可能还没发布）
+//   标签要先拉下来：git -C docs/sources/raw/orca fetch --depth 1 origin tag v1.4.312
 //
 // 来源：docs/sources/raw/orca（node scripts/sync-docs.mjs 拉下来的 stablyai/orca 仓库）里
 //   桌面 App  src/renderer/src/i18n/locales/{en,zh}.json
@@ -18,6 +20,9 @@ const SRC = join(ROOT, "docs/sources/raw/orca");
 const OUT = join(ROOT, "tools/orca-labels.json");
 const FILES = ["src/renderer/src/i18n/locales", "mobile/src/i18n/locales"];
 const MAX = 60;
+const REF = process.argv[2] === "--ref" ? process.argv[3] : null;
+const git = (...a) => execFileSync("git", ["-C", SRC, ...a], { encoding: "utf8", maxBuffer: 1 << 28 });
+const readSrc = (path) => (REF ? git("show", `${REF}:${path}`) : readFileSync(join(SRC, path), "utf8"));
 
 const flat = (d, p = "", out = {}) => {
   for (const [k, v] of Object.entries(d)) {
@@ -27,8 +32,8 @@ const flat = (d, p = "", out = {}) => {
   return out;
 };
 const readLocale = (lang) => Object.assign({}, ...FILES.map((dir, i) => {
-  const f = join(SRC, dir, `${lang}.json`);
-  return existsSync(f) ? Object.fromEntries(Object.entries(flat(JSON.parse(readFileSync(f, "utf8")))).map(([k, v]) => [`${i}:${k}`, v])) : {};
+  const map = flat(JSON.parse(readSrc(`${dir}/${lang}.json`)));
+  return Object.fromEntries(Object.entries(map).map(([k, v]) => [`${i}:${k}`, v]));
 }));
 
 if (process.argv[2] === "find") {
@@ -47,12 +52,11 @@ const pick = (map) => {
   return { labels: all.filter((s) => !s.includes("{{")).sort(), formats: all.filter((s) => s.includes("{{")).sort() };
 };
 const pairs = [...new Set(Object.keys(en).filter((k) => zh[k] && en[k].length <= MAX && !en[k].includes("{{")).map((k) => JSON.stringify([tidy(en[k]), tidy(zh[k])])))].map((x) => JSON.parse(x)).sort((a, b) => a[0].localeCompare(b[0]));
-const git = (...a) => execFileSync("git", ["-C", SRC, ...a], { encoding: "utf8" }).trim();
 const out = {
   source: "stablyai/orca",
-  commit: git("rev-parse", "--short", "HEAD"),
-  date: git("log", "-1", "--format=%cs"),
-  version: JSON.parse(readFileSync(join(SRC, "package.json"), "utf8")).version,
+  commit: git("rev-parse", "--short", `${REF ?? "HEAD"}^{commit}`).trim(),
+  date: git("log", "-1", "--format=%cs", REF ?? "HEAD").trim(),
+  version: JSON.parse(readSrc("package.json")).version,
   en: pick(en), zh: pick(zh), pairs,
 };
 writeFileSync(OUT, JSON.stringify(out) + "\n");

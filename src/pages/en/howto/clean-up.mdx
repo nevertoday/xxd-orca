@@ -5,7 +5,7 @@ step: 1
 time: 10 minutes
 for: The job is over and a dozen workspaces you no longer need are still sitting in the sidebar
 tldr: Make sure the changes you want are kept, then select several workspaces and delete them together, and know how to review the branches Git holds back for you.
-description: What deleting a workspace removes, the folder and the branch together, with uncommitted changes going too; reading the confirmation dialog first; multi-selecting with Cmd or Shift and deleting in one go; choosing by size and status in Clean up workspaces under the Resource Manager; what to do with branches Git refuses to delete; filters and sleep for when you only want a quieter sidebar.
+description: What deleting a workspace removes, the folder and the branch together, with uncommitted changes going too; reading the confirmation dialog first; multi-selecting with Cmd or Shift and deleting in one go; choosing by size and status in the Resource Manager's Cleanup tab; what to do with branches Git refuses to delete; filters and sleep for when you only want a quieter sidebar.
 ---
 import Callout from "../../../components/Callout.astro";
 import Term from "../../../components/Term.astro";
@@ -39,7 +39,7 @@ The main workspace of a <Term k="项目" /> (the folder you first added) can't b
 
 ## When there are too many to tell apart
 
-When the names were chosen in a hurry and the sidebar alone won't tell you which is which, use the **Resource Manager** in the status bar and open **Clean up workspaces** inside it. According to the docs, this list puts all your workspaces in one place and shows each one's status, when it was last active, how much space it takes, its Git state and any linked review such as a <Term k="PR" />. You can search, filter and sort, and tick what to remove once you've had a proper look. See [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
+When the names were chosen in a hurry and the sidebar alone won't tell you which is which, use the **Resource Manager** in the status bar, open its **Cleanup** tab, and choose **Clean up** in the **Workspaces** row. According to the docs, this list puts all your workspaces in one place and shows each one's status, when it was last active, how much space it takes, its Git state and any linked review such as a <Term k="PR" />. You can search, filter and sort, and tick what to remove once you've had a proper look. See [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
 
 ## The branches Git keeps for you
 

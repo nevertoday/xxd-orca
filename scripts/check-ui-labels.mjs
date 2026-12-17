@@ -14,7 +14,7 @@
 //   要强调一句话、一个词，用 <strong>，不用 **…**；<strong> 不查。英文页小写开头的加粗（**not**）不算。
 // 怎么算认识：去掉末尾的 …、...、:、：、. 和多余空格，弯引号当直引号，然后
 //   1. 和 orca-labels.json 里这种语言的 labels 某一条一字不差（大小写也算），或者
-//   2. 套得上 formats 里某一条，{{名字}} 换成任意一小段字，或者
+//   2. 套得上 formats 里某一条，{{名字}} 换成数字，或者
 //   3. 在下面的 ALLOW 里。
 // 不认识的逐条报 文件:行。只是大小写不同的，顺带给出 App 里的写法。
 // 写手不要自己往 ALLOW 里加：App 里确实有、这里不认识的名字，写进报告，由维护的人核对后再加，并写明出处。
@@ -41,7 +41,8 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const build = (...sets) => {
   const known = new Set([...sets.flatMap((s) => s.labels), ...ALLOW.map(([l]) => l)].map(norm));
   const byLower = new Map([...known].map((l) => [l.toLowerCase(), l]));
-  const formats = sets.flatMap((s) => s.formats).map((f) => new RegExp(`^${esc(norm(f)).replace(/\\\{\\\{\w+\\\}\\\}/g, "(.{1,40}?)")}$`));
+  // 占位只认数字（**发送 3 条备注**）。认任意字的话，{{name}} 什么都套得上，Clear {{name}} 会放过早就改名的按钮
+  const formats = sets.flatMap((s) => s.formats).filter((f) => /[\p{L}\p{N}]/u.test(f.replace(/\{\{\w+\}\}/g, ""))).map((f) => new RegExp(`^${esc(norm(f)).replace(/\\\{\\\{\w+\\\}\\\}/g, "[\\d.,]+")}$`));
   return { isKnown: (label) => known.has(label) || formats.some((re) => re.test(label)), hint: (label) => byLower.get(label.toLowerCase()) };
 };
 // 英文页只认英文界面；中文页认中文界面，也认英文界面（中文界面里留着英文的那些名字）

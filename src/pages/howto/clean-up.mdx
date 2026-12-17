@@ -5,7 +5,7 @@ step: 1
 time: 十分钟
 for: 事情办完了，侧边栏里还留着十几个用不上的工作区
 tldr: 先确认要留的改动都收好了，再一次选中几个工作区一起删；Git 替你留下的分支，知道怎么过目。
-description: 删工作区删的是什么：文件夹和分支一起走，没提交的改动跟着没了；删之前先看确认框；按住 Cmd 或 Shift 多选后一起删；从资源管理器的清理工作区里按大小、状态挑着删；Git 不肯删的分支怎么处理；不想删只想清静，用筛选和休眠。
+description: 删工作区删的是什么：文件夹和分支一起走，没提交的改动跟着没了；删之前先看确认框；按住 Cmd 或 Shift 多选后一起删；从资源管理器的清理标签页里按大小、状态挑着删；Git 不肯删的分支怎么处理；不想删只想清静，用筛选和休眠。
 ---
 import Callout from "../../components/Callout.astro";
 import Term from "../../components/Term.astro";
@@ -39,7 +39,7 @@ import Q from "../../components/Q.astro";
 
 ## 工作区多到分不清时
 
-名字起得随意，光看侧边栏分不出谁是谁的时候，用状态栏上的 **资源管理器**，点开里面的 **清理工作区**。官方说这张清单把所有工作区列在一起，每一个的状态、最近什么时候动过、占多大地方、Git 那边是什么情况、有没有关联的 <Term k="PR" /> 这类评审，都看得到；可以搜、可以筛、可以排序，看清楚了再勾选要删的。见 [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup)。
+名字起得随意，光看侧边栏分不出谁是谁的时候，用状态栏上的 **资源管理器**，切到里面的 **清理** 标签页，点 **工作区** 那一行的 **清理**。官方说这张清单把所有工作区列在一起，每一个的状态、最近什么时候动过、占多大地方、Git 那边是什么情况、有没有关联的 <Term k="PR" /> 这类评审，都看得到；可以搜、可以筛、可以排序，看清楚了再勾选要删的。见 [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup)。
 
 ## Git 替你留下的分支
 

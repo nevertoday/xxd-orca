@@ -33,10 +33,10 @@ export const WIKI_C = [
   },
   {
     slug: "hibernation", title: "休眠", group: "不守着它",
-    one: "休眠是 Orca 把做完了、你又没在看的智能体终端悄悄停掉，把内存让出来；等你回到它的标签页，再用同一段对话接上。App 的界面里它叫「代理睡眠」。",
+    one: "休眠是 Orca 把做完了、你又没在看的智能体终端悄悄停掉，把内存让出来；等你回到它的标签页，再用同一段对话接上。App 的界面里它叫「智能体睡眠」。",
     like: "像商场里的自动扶梯。没人的时候它慢下来、停住，省着电；有人一脚踏上去，它又转起来，把你送到楼上。你用不着找开关，也不会因为它刚才停过，就被送到别的楼层去。",
     here: [
-      "工作区开得多了，闲着的智能体也会越积越多。每一个都是一个活着的终端，各占着一份内存，官方说休眠就是为这种情况做的（[Agent hibernation](https://orca.dev/docs/agents/hibernation)）。它还在实验阶段，默认是关的。官方文档叫它 Agent hibernation，App 里的名字不一样：到 **设置 ▸ 实验性** 打开 **代理睡眠**，下面的 **睡眠等待时间** 是它闲多久才睡，默认 30 分钟，可以设成 1 分钟到 24 小时（[Agent hibernation](https://orca.dev/docs/agents/hibernation#tuning-the-idle-window)）。Orca 挑谁去睡很小心，官方列的条件要全部成立，其中有：它做完了上一轮、不在等你回话；它的标签页不在屏幕上；做完以后你没再往里面打过字；手机上没人正在操作它；它是一种能接着原来对话恢复的智能体，比如 Claude、Codex。官方的原话是，==一个终端只要有一条不满足，就照常开着==（[Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)）。",
+      "工作区开得多了，闲着的智能体也会越积越多。每一个都是一个活着的终端，各占着一份内存，官方说休眠就是为这种情况做的（[Agent hibernation](https://orca.dev/docs/agents/hibernation)）。它还在实验阶段，默认是关的。官方文档叫它 Agent hibernation，App 里的名字不一样：到 **设置 ▸ 实验性** 打开 **智能体睡眠**，下面的 **睡眠等待时间** 是它闲多久才睡，默认 30 分钟，可以设成 1 分钟到 24 小时（[Agent hibernation](https://orca.dev/docs/agents/hibernation#tuning-the-idle-window)）。Orca 挑谁去睡很小心，官方列的条件要全部成立，其中有：它做完了上一轮、不在等你回话；它的标签页不在屏幕上；做完以后你没再往里面打过字；手机上没人正在操作它；它是一种能接着原来对话恢复的智能体，比如 Claude、Codex。官方的原话是，==一个终端只要有一条不满足，就照常开着==（[Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)）。",
       "醒过来不用你做什么。切回那个标签页，Orca 就用和[会话历史](/wiki/session-history/)里恢复时一样的办法，把智能体重新启动起来，对话、所在的文件夹都接着上次的来（[Agent hibernation](https://orca.dev/docs/agents/hibernation#resuming)）。除了让 Orca 自己判断，你也可以在侧边栏里手动让一整个工作区 **休眠**，这是把那个工作区整个停下，不是一个个终端地挑。还有一条限制：只有能恢复对话的那几种智能体会被休眠，Cursor CLI、Copilot 这些不在其中，会一直开着（[Agent hibernation](https://orca.dev/docs/agents/hibernation#limitations)）。",
     ],
     myths: [
@@ -51,7 +51,7 @@ export const WIKI_C = [
     one: "会话历史是右侧栏里的一个面板，列着各个智能体留在这台电脑上的对话记录；挑一条恢复，就能在原来的文件夹里接着聊。",
     like: "像一个书架，上面每本读到一半的书里都夹着书签。你不用记得上次读到第几页，也不用从第一页重新翻，哪天想起哪本，抽出来，翻到书签那一页接着读就是。书签是你读的时候顺手夹的，书架只是把这些书排在一起，让你找得到。",
     here: [
-      "和智能体聊过的内容，其实一直都在。Claude Code、Codex 这些程序每次对话都会在磁盘上留一份记录，官方说 Orca 做的是把这些记录扫一遍，列进右侧栏的一个面板（[Agent session history](https://orca.dev/docs/agents/session-history)）。也就是说，==对话记录是各个智能体自己存的，Orca 只是把它们读出来排在一处==，不用你事先打开什么。打开右侧栏，切到 **代理** 标签页，面板的标题是 **智能体会话历史**。上面有搜索框，标题、文件夹、分支、模型、对话里的字都能搜；还能选范围，只看当前工作区的、当前项目的，或者这台电脑上找得到的全部。点开一条，能看到它在哪个文件夹、有多少条消息、你当初说的第一句话；点 **恢复**，Orca 会开一个新终端，回到那个文件夹，替你把智能体接回这段对话（[Agent session history](https://orca.dev/docs/agents/session-history#resume-a-session)）。",
+      "和智能体聊过的内容，其实一直都在。Claude Code、Codex 这些程序每次对话都会在磁盘上留一份记录，官方说 Orca 做的是把这些记录扫一遍，列进右侧栏的一个面板（[Agent session history](https://orca.dev/docs/agents/session-history)）。也就是说，==对话记录是各个智能体自己存的，Orca 只是把它们读出来排在一处==，不用你事先打开什么。打开右侧栏，切到 **智能体** 标签页，面板的标题是 **智能体会话历史**。上面有搜索框，标题、文件夹、分支、模型、对话里的字都能搜；还能选范围，只看当前工作区的、当前项目的，或者这台电脑上找得到的全部。点开一条，能看到它在哪个文件夹、有多少条消息、你当初说的第一句话；点 **恢复**，Orca 会开一个新终端，回到那个文件夹，替你把智能体接回这段对话（[Agent session history](https://orca.dev/docs/agents/session-history#resume-a-session)）。",
       "它什么时候派得上用场？正常退出 Orca 再打开，智能体本来就还在跑，用不着它（[Session restore](https://orca.dev/docs/model/session-restore#what-gets-restored)）。可电脑重启以后，工作区和标签页的摆法会回来，智能体的进程却没了；或者几天前的一段对话，标签页早就关了。这两种时候，到会话历史里找到那一条恢复就行。想换一种看法接着聊，菜单里还有 **在新聊天中恢复** 和 **在新终端中恢复**，它们带着这段对话的一份副本开一个新标签页，原来的不动，见[聊天界面和终端](/wiki/chat-terminal/)。有一条限制：连着远程机器的工作区可以翻本机的历史，可是恢复只能在本机的工作区里做（[Agent session history](https://orca.dev/docs/agents/session-history#scope)）。",
     ],
     myths: [

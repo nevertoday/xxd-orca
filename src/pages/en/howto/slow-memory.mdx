@@ -5,7 +5,7 @@ step: 6
 time: Ten minutes
 for: After a day of use, typing and switching in Orca start to stutter
 tldr: Close the workspaces and browser tabs you aren't using, let idle agents sleep, then check Resource Manager to see what's using the most. If it's still slow, send feedback with the logs.
-description: What to do when Orca gets slow or uses a lot of memory, in the order the official docs give. Why unused workspaces and browser tabs cost resources, how to let agents sleep, what Resource Manager in the status bar shows, where Clean up workspaces is, the Windows case where memory vanishes with no app to blame, and where the logs are and where to report.
+description: What to do when Orca gets slow or uses a lot of memory, in the order the official docs give. Why unused workspaces and browser tabs cost resources, how to let agents sleep, what Resource Manager in the status bar shows, where to clean up workspaces, the Windows case where memory vanishes with no app to blame, and where the logs are and where to report.
 ---
 import Term from "../../../components/Term.astro";
 import Callout from "../../../components/Callout.astro";
@@ -26,7 +26,7 @@ Go in this order, and try typing after each step. Once it's smooth again you can
 1. <strong>Close the workspaces you aren't using right now.</strong> This is the first item in the docs, and the reason given is that every workspace keeps something watching its files for changes. Remove the finished ones as described in [Tidy up finished workspaces](/en/howto/clean-up/). For ones you want to keep, right-click the workspace in the sidebar and choose **Sleep**. Its open panels close, freeing memory and CPU.
 2. <strong>Close browser tabs you don't need.</strong> The docs say split layouts with many browser tabs use the most memory. Of those three previews, she's only looking at one, so the other two can close and be opened again when needed.
 3. <strong>Let idle agents sleep.</strong> An agent (an AI that edits files itself, like Claude Code or Codex) that has finished but stays open still holds its session in memory. Turn on **Agent sleep** under **Settings ▸ Experimental**. The details are in [Let idle agents sleep](/en/howto/sleep-agents/).
-4. <strong>See what's using the most.</strong> The status bar at the bottom of the window has **Resource Manager**, which shows CPU, memory and open sessions. If it isn't in the status bar, turn it on under **Settings ▸ Appearance**. Inside there's also **Clean up workspaces**, which lists every workspace in one table with its recent activity, its size and whether it has uncommitted changes, so you can see clearly before choosing what to remove.
+4. <strong>See what's using the most.</strong> The status bar at the bottom of the window has **Resource Manager**, which shows CPU, memory and open sessions. If it isn't in the status bar, turn it on under **Settings ▸ Appearance**. It also has a **Cleanup** tab, where **Clean up** in the **Workspaces** row lists every workspace in one table with its recent activity, its size and whether it has uncommitted changes, so you can see clearly before choosing what to remove.
 
 <Callout type="warn">
 Resource Manager can also end a terminal. The docs warn that ending one removes its saved history too, the same as closing its tab. If you can't tell whose terminal it is, leave it alone here and go look at its own tab first.
