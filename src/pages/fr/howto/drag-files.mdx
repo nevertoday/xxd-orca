@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: drag-files
+step: 3
+time: Cinq minutes
+for: Vous avez des photos, des captures d'écran ou d'autres fichiers et vous voulez qu'un agent travaille à partir de ces éléments
+tldr: Faites glisser des fichiers dans l'arborescence des fichiers de l'espace de travail, puis dans le terminal ou le chat de l'agent. L'agent reçoit le chemin du fichier et le lit lui-même.
+description: Donner des photos, des captures d'écran et des fichiers à un agent dans Orca. Les déposer dans l'arborescence des fichiers les copie dans l'espace de travail, les déposer dans un terminal colle le chemin là où vous tapez, les déposer dans l'interface de chat les joint à votre message ; ce que sont les petites vignettes d'image en haut d'un volet après avoir collé une capture d'écran ; comment vérifier que cela a fonctionné ; et les questions courantes.
+---
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+
+Un parent veut ajouter les recettes manuscrites de grand-mère au dossier des recettes familiales. Il a pris trois photos du carnet et elles se trouvent sur le bureau, mais il ne sait pas comment « donner » une photo à un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex). Quand il discute avec une IA, il clique sur un trombone pour envoyer un fichier. Ici, il y a un <Term k="终端" text="terminal" />, et aucun trombone en vue. Après cette page, vous saurez faire glisser des photos, des captures d'écran et d'autres fichiers vers un agent pour qu'il travaille à partir de ces éléments.
+
+<p><mark>Ce que vous faites glisser n'est pas le fichier lui-même, mais son chemin : vous indiquez à l'agent où se trouve le fichier, et il l'ouvre pour le consulter.</mark></p>
+
+## Quand vous en aurez besoin
+
+Vous voulez que l'agent travaille à partir de quelque chose, et ce quelque chose est un fichier : une photo de notes manuscrites, une capture d'écran d'une erreur, un tableur que quelqu'un vous a envoyé. Le décrire avec des mots est lent et des détails se perdent ; donnez-lui plutôt l'original.
+
+## Comment faire
+
+Commencez par placer les fichiers dans l'<Term k="工作区" text="espace de travail" />, afin que l'agent puisse toujours les retrouver ensuite. Faites glisser les trois photos depuis votre bureau (Finder sous macOS, Explorateur de fichiers sous Windows) vers l'arborescence des fichiers dans l'**Explorateur** de la barre latérale droite. Selon la documentation, elles y sont alors copiées. Cliquez sur une photo copiée : elle s'ouvre dans la visionneuse d'images propre à Orca, ce qui vous permet de vérifier que vous avez fait glisser les bonnes.
+
+Transmettez-les ensuite à l'agent. Qu'il tourne dans un terminal ou dans l'<Term k="聊天界面" text="interface de chat" />, le glisser-déposer est presque identique et le résultat diffère légèrement :
+
+- <strong>Dans un terminal</strong> : déposez les fichiers sur le terminal de l'agent, et Orca colle leurs chemins là où vous tapez. Ajoutez ce que vous voulez dire et appuyez sur Entrée.
+- <strong>Dans l'interface de chat</strong> : déposez les fichiers sur le chat, et ils sont joints au message que vous êtes sur le point d'envoyer. Il y a aussi un bouton **Joindre un fichier** à côté de la zone de saisie. Selon la description de l'application elle-même, les fichiers sont ajoutés à votre message sous forme de chemins que l'agent peut lire.
+
+<Copy id="h-drag-ask" title="Une fois les chemins collés, vous pouvez continuer ainsi" code={`À partir de ces trois photos, saisis les recettes dans ce dossier, un fichier par plat, dans le même format que ceux déjà présents. Ne devine pas les mots que tu n'arrives pas à lire. Marque-les « illisible » et dis-moi à la fin de quelle photo et de quelle ligne il s'agit.`} />
+
+Une capture d'écran n'a pas besoin d'être enregistrée d'abord dans un fichier. Copiez-en une et collez-la directement dans le terminal. Selon la documentation, les images locales que vous collez ou déposez apparaissent en haut de ce volet : au survol, une miniature et le chemin s'affichent, un clic ouvre l'image dans Orca, et chaque volet conserve les quatre plus récentes. Consultez les pages officielles [Terminal](https://orca.dev/docs/terminal#dropping-files-and-screenshots) et [File explorer & external drag-drop](https://orca.dev/docs/editing/file-explorer#external-drag-drop).
+
+Un point à surveiller : lorsque vous transmettez une capture d'écran ou une photo, l'agent peut voir chaque mot qui s'y trouve. Si l'image montre un mot de passe, une clé ou des informations personnelles de quelqu'un, rognez d'abord cette partie.
+
+## Comment vérifier que cela a fonctionné
+
+Après un dépôt dans le terminal, un chemin se terminant par le nom du fichier doit apparaître là où vous tapez, et de petites vignettes d'image doivent s'afficher en haut du volet. Après un dépôt dans le chat, le message doit comporter les pièces jointes. Quand l'agent a terminé, ouvrez le [diff](/fr/guide/4-review/). Les nouveaux fichiers de recettes y figurent, et vous pouvez les comparer aux photos pour voir s'il a mal recopié quelque chose.
+
+## Un blocage ?
+
+<Q q="Après le dépôt, je n'ai eu qu'une ligne de texte, aucune image.">
+<p>C'est normal. Déposer un fichier sur un terminal colle son chemin, et non l'image elle-même. L'agent suit ce chemin et lit le fichier.</p>
+</Q>
+<Q q="L'espace de travail se trouve sur un autre ordinateur (SSH). L'agent peut-il lire un fichier que je dépose ?">
+<p>Oui. La documentation explique que, dans ce cas, Orca transfère le fichier sur cet ordinateur avant de terminer le dépôt, de sorte que l'agent voit un vrai chemin sur le disque de cette machine.</p>
+</Q>
+<Q q="Je ne veux pas de la rangée de vignettes d'image en haut du volet.">
+<p>Désactivez <strong>Aperçus d'images collées et déposées</strong> dans <strong>Paramètres ▸ Terminal</strong>.</p>
+</Q>
+
+Les fichiers vont dans l'arborescence des fichiers, les chemins vont à l'agent, et c'est lui qui les lit. Pour voir en quoi le terminal et l'interface de chat diffèrent, consultez l'[étape 3 du guide complet](/fr/guide/3-chat-terminal/).

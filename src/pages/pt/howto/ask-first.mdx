@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: ask-first
+step: 2
+time: 5 minutos
+for: A pasta tem coisas que você não pode perder, e você não quer um agente agindo sem avisar
+tldr: Troque o padrão Acesso total do Orca por uma configuração que pergunta antes, para que os agentes recém-iniciados parem e esperem o seu ok antes de agir.
+description: Nas configurações de permissões em Configurações ▸ Agentes, mude Acesso total para Pedir aprovação, Aprovar por mim ou Configurações próprias de cada agente; como o próprio app descreve cada opção; a mudança vale só para novas inicializações; agentes com argumentos próprios de inicialização não seguem a regra; um espaço de trabalho não é um sandbox de segurança.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Depois desta página, um <Term k="智能体" text="agente" /> recém-iniciado (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) para e pergunta antes de editar arquivos ou rodar comandos, em vez de avisar só depois.
+
+Uma mãe transformou mais de dez anos de fotos da família em uma lista: em que ano, onde e quem está na foto, uma linha por foto. Levou vários fins de semana. Agora ela gostaria que um agente dividisse a lista por ano. Aí ela ouve falar que o Orca deixa os agentes “agirem sem perguntar” por padrão e fica preocupada. E se ele achar que algumas linhas são duplicadas e apagar?
+
+<p><mark>Se um agente pergunta antes ou não é uma configuração que você pode mudar. O padrão do Orca é não perguntar, então, se isso preocupa você, mude antes de o agente começar a trabalhar.</mark></p>
+
+## Qual é o padrão e por que mudar
+
+A documentação vai direto ao ponto: quando o Orca inicia qualquer agente compatível, ele adiciona por você o parâmetro daquele agente para pular permissões, para que o agente não pare pedindo confirmação a cada comando. Veja [Permissions default](https://orca.dev/docs/agents/supported#permissions-default).
+
+O topo da mesma página traz um aviso: um <Term k="工作区" text="espaço de trabalho" /> é uma cópia isolada, não um sandbox de segurança, e o agente ainda consegue alcançar os arquivos e a rede que o processo dele puder acessar. Por isso, a recomendação oficial é pular a opção totalmente automática, a menos que você realmente confie tanto no agente quanto na tarefa.
+
+## Como mudar
+
+1. Abra **Configurações ▸ Agentes**.
+2. Encontre **Permissões**. Algumas versões chamam de **Permissões do Agente**, e é a mesma configuração. O menu ao lado mostra **Acesso total** no momento.
+3. Abra o menu e escolha outra opção.
+
+Siga as opções que aparecem na sua tela. A descrição depois de cada uma abaixo usa as próprias palavras do app:
+
+- **Pedir aprovação**: pergunta antes de edições ou comandos que ele ainda não tem permissão para fazer. Só o painel mais novo tem esta opção.
+- **Aprovar por mim**: analisa os pedidos de aprovação por você, e os agentes compatíveis aprovam ações seguras por conta própria. Nem todo agente oferece suporte a isso.
+- **Acesso total**: nunca pergunta antes de editar ou rodar comandos. Este é o padrão, e a documentação o chama de Yolo.
+- **Configurações próprias de cada agente**: o Orca não adiciona parâmetro algum, e quem decide se o agente pergunta ou não é a própria configuração dele. A documentação o chama de Manual.
+
+Para que ele pergunte antes, escolha **Pedir aprovação** se você tiver essa opção. Se não tiver, escolha **Configurações próprias de cada agente**, que também é a opção recomendada pela documentação. <u>A documentação diz que esses parâmetros são aplicados a novas inicializações, então um agente que já está rodando não muda</u>: depois de alterar a configuração, abra uma nova aba de agente ou crie um novo espaço de trabalho e entregue a tarefa a ele.
+
+## Confira se funcionou
+
+Inicie um novo agente em um lugar que você não se importe de estragar e dê a ele uma tarefa pequena que mexa em um arquivo:
+
+<Copy id="ask-first-test" code="Crie um arquivo chamado test.txt nesta pasta com uma linha dizendo olá. Não mexa em nenhum outro arquivo." />
+
+Se ele parar para esperar por você, um ponto de interrogação âmbar aparece na aba e na barra lateral, o que a documentação define como “esperando por você”. Clique ali, aprove ou recuse, e só então ele continua. Quais ações exatamente fazem o agente perguntar é algo decidido pelas regras do próprio agente, então siga a documentação oficial dele.
+
+<Callout type="warn">
+Perguntar antes não é o mesmo que ter uma barreira. Um espaço de trabalho separa apenas os arquivos do projeto e, mesmo com permissões mais rígidas, continua não sendo um sandbox de segurança. Guarde em outro lugar uma cópia sua de tudo o que você não pode perder. Nenhuma configuração aqui substitui isso.
+</Callout>
+
+## Quando fazer mais uma pergunta antes de aprovar
+
+Depois que ele passa a perguntar antes, pode acontecer o problema oposto: ele pergunta tantas vezes que você sai clicando sim para tudo. Phil, que escreveu um [longo post em chinês sobre o Orca](https://x.com/lhfflb/status/2133174616017498620), usa três sinais para parar. Basta aparecer um deles:
+
+- Ele quer limpar um lote grande de coisas de uma vez ou mudar como a pasta inteira está organizada.
+- A alteração atinge outro bot ou algo que roda em horários agendados.
+- Por duas rodadas seguidas você respondeu só “ok”, “claro” ou “continua”, e não saberia dizer o que ele está mudando.
+
+Você não precisa de conhecimento técnico para parar. Três perguntas bastam, e levam menos de um minuto:
+
+<Copy id="ask-first-sync" code="Pare um momento e não mexa em nenhum arquivo. Me diga três coisas em palavras que eu consiga acompanhar: por que essa mudança é necessária, o que você promete deixar como está e como tudo vai ficar quando você terminar. Só continue depois que eu disser sim." />
+
+## Travou?
+
+<Q q="Mudei a configuração, e um agente continua agindo sem perguntar.">
+<p>Primeiro confira se ele já estava rodando antes da mudança: a configuração só vale para novas inicializações. Se um agente recém-iniciado também não perguntar, você provavelmente definiu argumentos próprios de inicialização para ele. A documentação diz que um agente cujos argumentos ou ambiente você personalizou fica de fora da opção geral, para que o seu próprio ajuste não seja apagado. Expanda a linha dele em <strong>Configurações ▸ Agentes</strong> e olhe os argumentos.</p>
+</Q>
+<Q q="Meu menu não tem “Pedir aprovação”.">
+<p>Esse é o painel mais antigo, com três opções. Escolha <strong>Configurações próprias de cada agente</strong>: o Orca para de adicionar o parâmetro para pular permissões, e se o agente pergunta ou não volta a depender da configuração dele. Como configurar cada agente está na documentação dele.</p>
+</Q>
+<Q q="Quero que só um agente pergunte antes e os outros continuem como estão.">
+<p>Você pode configurar um único agente de forma diferente logo abaixo da opção geral. Como diz a documentação: expanda a linha desse agente em <strong>Configurações ▸ Agentes</strong> e edite os argumentos padrão dele. O Orca lembra essa exceção e a usa em todas as próximas inicializações.</p>
+</Q>
+
+Com as permissões mais rígidas, você vê cada etapa conforme acontece. Como ler linha por linha o que ele mudou depois está no [passo 4 do guia completo](/pt/guide/4-review/).

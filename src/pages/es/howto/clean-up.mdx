@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: clean-up
+step: 1
+time: 10 minutos
+for: El trabajo terminó y en la barra lateral todavía quedan una docena de espacios de trabajo que ya no necesitas
+tldr: Asegúrate de conservar los cambios que quieres, luego selecciona varios espacios de trabajo y elimínalos juntos, y aprende a revisar las ramas que Git retiene por ti.
+description: Qué borra eliminar un espacio de trabajo, la carpeta y la rama juntas, llevándose también los cambios sin commit; leer primero el diálogo de confirmación; seleccionar varios con Cmd o Shift y eliminarlos de una vez; elegir por tamaño y estado en la pestaña Limpieza del Administrador de recursos; qué hacer con las ramas que Git se niega a eliminar; filtros y suspensión para cuando solo quieres una barra lateral con menos ruido.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Después de esta página, la barra lateral solo guarda aquello en lo que sigues trabajando, y sabes que ningún <Term k="工作区" text="espacio de trabajo" /> eliminado se llevó algo que todavía querías.
+
+El evento de bienvenida del club fue la semana pasada. La persona voluntaria encargada de la página de inscripción abrió una docena o más de espacios de trabajo por el camino: cambiar la hora, reemplazar el cartel, añadir un campo para necesidades alimentarias y probar tres combinaciones de colores. El evento ya terminó y las inscripciones están cerradas, pero todos esos espacios de trabajo siguen en la barra lateral, con el trabajo del nuevo período repartido entre ellos.
+
+<p><mark>Ordenar lleva dos pasos: conserva primero los cambios que quieres y luego elimina. Al eliminar un espacio de trabajo se borran su carpeta y su <Term k="分支" text="rama" /> juntas, y los cambios que no hayas conservado no van a esperarte.</mark></p>
+
+## Antes de eliminar, sepáralos en tres tipos
+
+La documentación dice que eliminar un espacio de trabajo borra tanto su carpeta como su rama, después de pedirte confirmación. Consulta [Worktrees](https://orca.dev/docs/model/worktrees). Así que primero separa esa docena en tres grupos:
+
+- <strong>Ya conservados</strong>: los cambios entraron en un <Term k="提交" text="commit" /> y se fusionaron con la línea principal. Elimínalos sin miedo. El trabajo ya está en la línea principal.
+- <strong>Probados y descartados</strong>: por ejemplo, las dos combinaciones de colores que no quedaron. En cuanto tengas claro que no los quieres, elimínalos.
+- <strong>Todavía sin conservar</strong>: ahí dentro hay cambios que quieres, aún sin commit, o ya con commit pero todavía sin fusionar en la línea principal. No los elimines todavía. Consérvalos primero con [Hacer commit, hacer push y abrir un PR](/es/howto/commit-push/) y luego vuelve.
+
+<Callout type="warn">
+Los cambios sin commit existen únicamente en la carpeta de ese espacio de trabajo. Cuando la carpeta desaparece, se van con ella y no se pueden recuperar. Si el diálogo de confirmación dice que se perderán cambios sin commit, detente, cancela y ve a mirar qué son.
+</Callout>
+
+## De uno en uno, o varios a la vez
+
+Para eliminar uno, haz clic derecho sobre el espacio de trabajo en la barra lateral y elige **Eliminar**. O pasa el cursor por encima y presiona `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` en Windows / Linux). De cualquiera de las dos formas aparece primero el diálogo de confirmación.
+
+Para eliminar varios, mantén pulsada `Cmd` (`Ctrl` en Windows / Linux) y haz clic en cada uno, o mantén `Shift` y haz clic en el primero y el último de una serie. Luego haz clic derecho en cualquiera de los seleccionados y la acción se aplica a todos. La documentación explica todo esto en [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout).
+
+El espacio de trabajo principal de un <Term k="项目" text="proyecto" /> (la carpeta que agregaste al principio) no se puede eliminar. El menú lo indica, y puedes dejarlo tranquilo.
+
+## Cuando hay demasiados para distinguirlos
+
+Cuando los nombres se eligieron con prisa y la barra lateral por sí sola no te deja saber cuál es cuál, usa el **Administrador de recursos** en la barra de estado, abre su pestaña **Limpieza** y elige **Limpiar** en la fila **Espacios de trabajo**. Según la documentación, esta lista reúne todos tus espacios de trabajo en un solo lugar y muestra el estado de cada uno, cuándo estuvo activo por última vez, cuánto espacio ocupa, su estado en Git y cualquier revisión vinculada, como un <Term k="PR" text="PR" />. Puedes buscar, filtrar y ordenar, y marcar lo que quieras quitar una vez que lo hayas mirado bien. Consulta [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
+
+## Las ramas que Git conserva por ti
+
+Después de eliminar varios a la vez, a veces aparece un aviso diciendo que se conservaron algunas ramas locales. Es Git reteniendo algo por precaución: puede que una rama todavía tenga commits que nunca llegaron a la línea principal, Git se niega a borrarla y Orca conserva esa rama. Haz clic en el botón para revisar en el aviso, marca las que de verdad no quieras y fuerza su eliminación. Deja sin marcar las que te generen dudas y seguirán en el proyecto. Lo que hay que recordar: <u>lo que se conserva es solo la rama y sus commits, y la carpeta del espacio de trabajo no vuelve</u>. Consulta la página oficial [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches).
+
+## Cuando solo quieres menos ruido
+
+Algunos espacios de trabajo deben quedarse, y simplemente prefieres no verlos ahora. El menú de filtro en la parte superior de la barra lateral tiene algunos interruptores, como **Ocultar en reposo**, que ocultan de la vista todo un tipo. Los espacios de trabajo ocultos no se eliminan, y si escribes su nombre sigues encontrándolos. Para suspender los que están inactivos, consulta [Dejar que los agentes inactivos se suspendan](/es/howto/sleep-agents/).
+
+## Comprueba que funcionó
+
+Lo que queda en la barra lateral es lo que sigues haciendo, y la página de inscripción en el espacio de trabajo principal tiene todos los cambios que debería. La documentación añade una nota sobre hábitos: elimina pronto los espacios de trabajo ya fusionados, porque dejar decenas por ahí solo hace más lenta la <Term k="跳转面板" text="paleta de salto" />.
+
+## ¿Te atascaste?
+
+<Q q="Después de eliminar, recordé algo ahí dentro que todavía quería.">
+<p>Depende de qué tipo era. Con commit y fusionado en la línea principal: está en la línea principal y no se perdió nada. Con commit pero sin fusionar: si Git conservó la rama, los commits siguen en ella, así que abre el aviso, échale un vistazo y no la marques para forzar su eliminación. Sin commit: se fue con la carpeta.</p>
+</Q>
+<Q q="Un espacio de trabajo desapareció de la barra lateral, y no lo eliminé.">
+<p>Lo más probable es que un filtro lo esté ocultando. Un número en el botón de filtro indica que hay filtros activos, y <strong>Limpiar</strong> lo trae todo de vuelta.</p>
+</Q>
+<Q q="Además de Eliminar, el menú de clic derecho tiene Suspender, y la documentación también menciona archivar. ¿Cuál uso?">
+<p>Depende de lo que busques. <strong>Eliminar</strong> significa que ya terminaste con él, y se van tanto la carpeta como la rama. <strong>Suspender</strong> cierra lo que está abierto en ese espacio de trabajo para liberar memoria y procesador, y todo se queda ahí. En cuanto a archivar, guíate por el menú de tu propia pantalla: si el menú de clic derecho de esta versión no lo trae, usas los dos anteriores.</p>
+</Q>
+
+Una vez que hayas ordenado todo, la barra lateral vuelve a mostrar solo el trabajo que tienes entre manos. Toda la vida de un espacio de trabajo, desde que se crea hasta que se elimina, está en el [paso 1 de la guía completa](/es/guide/1-workspaces/).

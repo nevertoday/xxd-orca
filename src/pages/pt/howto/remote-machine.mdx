@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: remote-machine
+step: 7
+time: 20 minutos
+for: Você precisa fechar o notebook e sair, mas a tarefa que deu a um agente ainda não terminou
+tldr: Deixe um computador que fica sempre ligado guardar os projetos e os agentes enquanto o seu notebook só acompanha e orienta, para que fechar a tampa não interrompa o trabalho.
+description: O caminho recomendado oficialmente, o app para computador com o Tailscale, para transformar um computador que fica sempre ligado em um Servidor Orca Remoto; o que cada computador faz; como criar um link de acesso no servidor; como adicionar o servidor no notebook; como conferir se está conectado; e as regras para o link de acesso e para a porta.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Depois desta página, o seu <Term k="智能体" text="agente" /> (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) trabalha em outro computador que fica ligado, para que você possa fechar o notebook e sair sem interromper a tarefa.
+
+Uma freelancer está transformando o manual de treinamento de quarenta páginas de um cliente em páginas web, um capítulo por vez, e o agente chegou ao capítulo quinze. Às três, ela precisa levar o notebook para outro cliente. A tampa fecha, o agente para junto e, hoje à noite, ela vai ficar esperando de novo. Enquanto isso, o computador de mesa no estúdio dela fica ligado o dia inteiro sem fazer nada.
+
+<p><mark>Rode o trabalho no computador que fica ligado e trate o notebook como uma janela para acompanhar e orientar tudo: feche a janela e as pessoas na sala continuam trabalhando.</mark></p>
+
+## O que cada computador faz
+
+Esse recurso se chama <Term k="远程 Orca 服务器" text="Servidor Orca Remoto" />, e a documentação deixa claro o que cada um faz. O computador que fica lá (o “servidor” abaixo, embora seja um computador comum) guarda os projetos, os <Term k="工作区" text="espaços de trabalho" />, os terminais e os agentes. O notebook que você leva só mostra a interface e envia o que você digita. Veja a página oficial [Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where).
+
+Por isso, três coisas precisam estar prontas antes. A primeira é o Orca, instalado e atualizado nos dois computadores. A segunda são o seu agente e o Git, instalados e com login feito no servidor; a documentação lembra que um login feito no notebook não é levado para lá. A terceira é um caminho de rede que só você consiga usar. A documentação recomenda o [Tailscale](https://tailscale.com/): instale nos dois computadores, faça login nos dois na mesma rede privada (ele chama isso de tailnet) e eles conseguem se encontrar. Para instalar, siga o próprio site dele.
+
+O que vem a seguir é o caminho que a documentação recomenda, feito inteiro no app para computador e sem nenhum comando. Se a outra máquina já roda um servidor <Term k="SSH" text="SSH" /> (um servidor Linux alugado, por exemplo), outro caminho combina melhor com ela, e a comparação oficial está em [Ways to run Orca](https://orca.dev/docs/ways-to-run).
+
+## Crie um link de acesso no servidor
+
+Sente-se na frente do computador que fica lá:
+
+1. Abra **Configurações ▸ Servidores Orca Remotos**.
+2. Encontre a linha **Compartilhar este computador** e clique em **Compartilhar** ao lado dela. Se já existirem links, o botão mostra **Gerenciar**.
+3. Em **Quem abrirá o link**, escolha **Outro dispositivo**.
+4. Em **Endereço**, escolha o do Tailscale. Ele geralmente começa com `100.`.
+5. Clique em **Criar link** e copie o **Link de acesso** que ele gerar.
+
+<Callout type="warn" title="Este link é a chave daquele computador">
+<ul>
+<li>A documentação diz para tratá-lo como uma senha e entregá-lo apenas ao dispositivo que você quer parear. O próprio app diz isso nessa janela: qualquer pessoa com o link pode executar comandos como você neste computador até que você o revogue.</li>
+<li>Cada dispositivo pareado recebe a própria autorização, e você pode retirar uma separadamente: em <strong>Links ativos</strong>, dentro de <strong>Compartilhar este computador</strong>, clique em <strong>Revogar</strong>, e o dispositivo que estiver usando esse link é desconectado na hora.</li>
+<li>Não encaminhe a porta do Orca direto para a internet pública. Mantenha os dois computadores em uma rede privada, como o Tailscale, ou em uma rede local em que você confie. E não escolha <code>127.0.0.1</code> como endereço, porque ele só funciona no próprio servidor.</li>
+<li>Os agentes no servidor se comportam como de costume: por padrão eles agem sem perguntar, e um espaço de trabalho é uma cópia isolada, não um sandbox de segurança. Desta vez você não está diante daquele computador, então, se quiser que eles perguntem antes, veja <a href="/pt/howto/ask-first/">Fazer o agente perguntar antes de agir</a>.</li>
+<li>Os Servidores Orca Remotos ainda estão em beta.</li>
+</ul>
+</Callout>
+
+## Adicione o servidor no seu notebook
+
+De volta ao computador que você leva com você:
+
+1. Abra **Configurações ▸ Servidores Orca Remotos** aqui também e clique em **Adicionar servidor**.
+2. Cole o link em **Link de acesso**. **Nome** é opcional; use algo fácil de reconhecer, como “Computador do estúdio”.
+3. Clique em **Adicionar servidor**. Se aparecer **Desconectado**, clique em **Conectar**.
+
+## Confira se funcionou
+
+Quando a linha do servidor mostrar **Conectado**, está tudo pronto. Daí em diante, selecione o servidor, ou um dos projetos dele, e use o Orca como você sempre faz: terminais, agentes, arquivos e espaços de trabalho ficam todos naquele computador. O projeto também precisa estar naquele computador, e o jeito mais fácil é sentar na frente dele e adicionar o projeto primeiro no Orca de lá.
+
+A documentação acrescenta mais um ponto: adicionar um servidor não move seus projetos futuros para lá. Se você quiser que novos projetos abram no servidor por padrão, abra o menu na linha do servidor nessa mesma página e escolha **Abrir novos projetos aqui**.
+
+O teste de verdade é fechar a tampa uma vez. Em um projeto no servidor, dê ao agente uma tarefa que leve alguns minutos, feche o notebook e abra de novo um pouco depois. Segundo a documentação, assim que você reconectar, você volta para o mesmo espaço de trabalho e a mesma aba, e o agente não parou em nenhum momento nesse intervalo. Isso vale enquanto o servidor estiver ativo e online, com o Orca ainda rodando.
+
+## Travou?
+
+<Q q="Não aparece nenhuma opção do Tailscale na lista “Endereço”.">
+
+Primeiro confira se o Tailscale está conectado no servidor e depois clique no botão de atualizar ao lado de **Endereço**. Os dois computadores precisam estar conectados à mesma tailnet, e um endereço do Tailscale geralmente começa com `100.`. Veja a seção oficial [Troubleshooting](https://orca.dev/docs/remote-servers#troubleshooting).
+
+</Q>
+<Q q="No notebook, o servidor continua “Desconectado”.">
+
+A documentação pede para confirmar três coisas, uma por uma: se o computador do servidor está ativo, se o Orca ainda está rodando nele e se o Tailscale mostra os dois dispositivos online. Se a linha avisar que as versões são incompatíveis, atualize o Orca nos dois computadores.
+
+</Q>
+<Q q="Conectou, mas o servidor diz que não encontra o agente.">
+
+O agente precisa estar instalado no servidor e com login feito lá também. A documentação explica que as sessões remotas usam o próprio ambiente e os logins do servidor, não os do notebook. Sente-se na frente daquele computador, instale o agente como a documentação dele descreve, faça login uma vez e tente de novo.
+
+</Q>
+
+Agora o trabalho roda no computador que fica ligado, e o notebook é só a sua janela para ele. Como esse caminho e os outros três ampliam o alcance de um agente, e com o que ter cuidado em cada um, está no [passo 7 do guia completo](/pt/guide/7-further/).

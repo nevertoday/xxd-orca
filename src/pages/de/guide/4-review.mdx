@@ -1,0 +1,96 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 4
+need: Die drei Einsteiger-Lektionen abgeschlossen und ein Arbeitsbereich, in dem ein Agent etwas geändert hat
+tldr: Öffne den Diff, um genau zu sehen, welche Zeilen er angefasst hat, schick deine Notizen gesammelt zurück, und wenn alles passt, committe, pushe und öffne einen PR.
+description: Änderungen eines Agenten prüfen. Wo der Diff liegt und wie du ihn liest (Rot und Grün, wogegen er vergleicht, die Seitenvorschau), Notizen an einer Zeile hinterlassen und gesammelt an den Agenten schicken, was Vormerken, Commit, Push und PR jeweils bedeuten und die typischen Stolperstellen.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Eine Lehrerin pflegt eine Stundenplan-Seite, die jedes Halbjahr an alle Eltern der Klasse geht. Diese Woche wechselt am Mittwoch die zweite Stunde von Musik auf Kunst, also bittet sie einen Agenten (eine KI, die Dateien selbst bearbeitet, etwa Claude Code oder Codex), das zu aktualisieren. Zwei Minuten später antwortet er: erledigt.
+
+Aber diese Seite geht an mehr als dreißig Familien. Hat er nur diese eine Zelle geändert, oder hat er bei der Gelegenheit auch gleich die AG am Freitagnachmittag „aufgeräumt“? Seine Antwort verrät es ihr nicht. Und die ganze Tabelle mit den Augen von oben bis unten durchzugehen hieße, die Arbeit selbst noch einmal zu machen.
+
+<p><mark><strong>Wenn ein Agent „erledigt“ sagt, ist das nur seine Sicht der Dinge. Der Diff zeigt, was er tatsächlich getan hat. Lies ihn zuerst Zeile für Zeile durch und entscheide dann, was du behältst.</strong></mark></p>
+
+## Wo der Diff liegt und wie du ihn liest
+
+Jeder <Term k="工作区" text="Arbeitsbereich" /> bringt seinen eigenen <Term k="改动对比" text="Diff" /> mit, also die Ansicht, die Vorher und Nachher nebeneinanderstellt. Öffne in der rechten Seitenleiste **Quellcodeverwaltung**. Unter **Änderungen** siehst du jede Datei, die der Agent angefasst hat. Klick auf einen Dateinamen, um den Diff dieser Datei zu öffnen, oder klick auf **Alle anzeigen**, um die Änderungen aller Dateien auf einer Seite zu bekommen, die du von oben nach unten durchliest.
+
+<Reply code={`- <td>Mi, 2. Stunde: Musik</td>
++ <td>Mi, 2. Stunde: Kunst</td>`} />
+
+Das Lesen ist ganz einfach. Rote Zeilen mit einem Minus wurden entfernt, grüne Zeilen mit einem Plus kamen hinzu, und Zeilen ohne Farbe wurden nicht angefasst. Eine rote Zeile direkt über einer grünen wie hier bedeutet: „Diese Zeile wurde durch jene ersetzt.“ Das ist die Antwort für die Lehrerin: Auf der ganzen Seite gibt es nur diese eine rote und grüne Stelle, und die Zeile für Freitag hat keine Farbe, der Agent hat sie also in Ruhe gelassen.
+
+Standardmäßig vergleicht der Diff mit dem Punkt, an dem dieser Arbeitsbereich gestartet ist, sodass du alles siehst, was diese Aufgabe bisher geändert hat. Die offizielle Erklärung steht unter [Diff viewer](https://orca.dev/docs/review/diff-viewer#scoping). Ein geändertes Bild zeigt beide Versionen nebeneinander. Eine HTML-Datei hat ein Augensymbol (**Im Orca-Browser seitlich öffnen**), das die fertige Seite direkt neben dem Diff anzeigt. Wenn Zeilen zu lang sind und du seitlich scrollen musst, schalte oben rechts im Diff im Menü <strong>⋯</strong> den **Zeilenumbruch** ein. Mit `F7` und `Shift+F7` springst du zur nächsten und zur vorherigen Änderung.
+
+Orca merkt sich außerdem, welche Zeilen ein Agent geschrieben hat, und setzt eine dezente Markierung neben die Zeilennummer. Zeilen, die du danach von Hand bearbeitest, zählen wieder als deine. Diese Markierung bleibt innerhalb von Orca und landet nie in Git. Siehe [Attribution](https://orca.dev/docs/review/attribution).
+
+Die offizielle Empfehlung lautet, sich bei jeder Änderung drei Fragen zu stellen: Ist sie nötig? Ist sie so klein wie möglich? Passt sie zum Rest der Datei? Siehe [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+
+Wenn es Code ist und du keine einzige Zeile davon lesen kannst, überspring diesen Schritt trotzdem nicht. In einer [chinesischen Einstiegsanleitung für Orca](https://x.com/Pluvio9yte/status/2128488283781116005) gibt @Pluvio9yte Menschen, die nicht programmieren, drei Anhaltspunkte mit, für die man keinen Code verstehen muss:
+
+- Dateinamen. Wurde eine Datei angefasst, die mit dieser Aufgabe nichts zu tun hat?
+- Rote Zeilen. Wurde ein ganzer Abschnitt gelöscht, um dessen Entfernung du gar nicht gebeten hast?
+- Lange Zeichenfolgen, die wie ein Passwort oder Schlüssel aussehen. Wenn so etwas auftaucht, committe noch nicht und pushe auf keinen Fall.
+
+Wenn dir etwas seltsam vorkommt, frag direkt an dieser Zeile „Warum hast du das geändert?“ und lass es dir vom Agenten in einfachen Worten erklären.
+
+<Quiz q="Der Agent sagt: „Der Stundenplan ist aktualisiert.“ Was verrät dir am zuverlässigsten, was er geändert hat, bevor die Seite an die Eltern geht?" options={["Seine Antwort „erledigt“", "Die roten und grünen Zeilen im Diff", "Noch einmal nachfragen: „Bist du sicher?“"]} answer={2} why="Eine Antwort ist nur die eigene Beschreibung des Agenten, und dabei kann er etwas weglassen oder sich irren. <strong>Der Diff zeigt den tatsächlichen Unterschied der Dateien zwischen Vorher und Nachher</strong>, und eine Zeile ohne Farbe wurde nicht angefasst." />
+
+## Was nicht passt, gesammelt zurückschicken
+
+Angenommen, du entdeckst eine Änderung zu viel. Du musst nicht zurückwechseln und eintippen, welche Zeile und welches Wort du meinst. Fahr im Diff mit der Maus über diese Zeile, dann erscheint neben der Zeilennummer ein **+**. Klick darauf, schreib deinen Hinweis hinein und klick dann auf **Notiz hinzufügen**. Das ist eine <Term k="批注" text="Anmerkung" />, und sie heftet direkt an dieser Zeile.
+
+<Copy id="g4-note" title="So kann eine Notiz aussehen" code={`Lass diese Zeile in Ruhe. Die AG am Freitagnachmittag hat sich nicht geändert. Nur Mittwoch, 2. Stunde.`} />
+
+Schick Notizen nicht einzeln ab. Geh den ganzen Diff durch, hinterlass alle nötigen Notizen und klick dann oben über dem Diff auf den Senden-Button: Bei drei Notizen steht dort **3 Notizen senden**, und wenn der Platz knapp ist, schrumpft er zu einem Papierflieger-Symbol mit einer Zahl. Im Menü, das sich öffnet, wählst du unter **Notizen senden an** einen der Agenten dieses Arbeitsbereichs, oder du nimmst einen aus der Gruppe **Neuer Agent**, um einen weiteren zu starten. Orca fasst alle deine Notizen samt ihrer jeweiligen Zeilennummer in einer einzigen Nachricht zusammen. Die offizielle Doku erklärt, warum Bündeln wichtig ist: Einzeln verschickte Notizen lassen den Agenten hin und her pendeln, während ein gesammeltes Paket genau eine Denkrunde und einen Überarbeitungsdurchgang auslöst und eine deutlich höhere Trefferquote erzielt. Siehe [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+Wenn er überarbeitet hat, öffne den Diff erneut. Abgesendete Notizen stehen nicht mehr an ihren Zeilen, schau dir also die Zeilen selbst an: Hat er umgesetzt, worum du gebeten hast? Hinterlass bei allem, was er übersehen hat, neue Notizen und schick das nächste Paket, bis der Diff sauber ist. Für den Fall, dass du nur eine einzelne Zeile geändert haben möchtest, lies die Kurzanleitung [Eine Notiz genau an der geänderten Zeile hinterlassen](/de/howto/annotate-diff/).
+
+<Fig id="l3-review" />
+
+## Zufrieden: committen, pushen, PR öffnen
+
+Sobald alles stimmt, geht es im nächsten Schritt darum, es zu behalten. Dabei tauchen drei Git-Begriffe auf, die jeweils ein Stück weiter gehen als der vorherige.
+
+Ein <Term k="提交" text="Commit" /> speichert dieses Paket aus Änderungen mit einer kurzen Nachricht als eine Version. Einmal committet, bleibt diese Version im Verlauf erhalten und du kannst jederzeit zu ihr zurückkehren. Das passiert im selben Bereich **Quellcodeverwaltung**. Zuerst „merkst“ du die Dateien vor, die du behalten willst, was einfach bedeutet, dass du ankreuzt, welche diesmal mitgespeichert werden (**Vormerken** neben einer Datei oder **Alle vormerken** unten). Dann schreibst du eine Nachricht oder klickst neben dem Feld auf **Commit-Nachricht mit KI generieren**, falls du nicht selbst tippen möchtest. Anschließend klickst du auf **Committen**. Der Hauptbutton unten ändert sich je nach Lage: Gibt es etwas vorzumerken, bietet er das Vormerken an, gibt es etwas zu committen, das Committen, und danach das Pushen.
+
+Ein <Term k="推送" text="Push" /> lädt deine lokalen Commits in das Repository auf einer Website wie GitHub hoch, sodass andere Menschen sie sehen können. Klick auf **Pushen**. Wenn dieser <Term k="分支" text="Branch" /> (eine parallele Verlaufslinie des Projekts, und jeder Arbeitsbereich hat seinen eigenen) zum ersten Mal hochgeladen wird, steht auf dem Button **Branch veröffentlichen**. Ein <Term k="PR" text="PR" /> geht noch einen Schritt weiter: Das ist ein Vorschlag auf GitHub, diesen Branch in die Hauptlinie zu übernehmen, den man vorher lesen und besprechen kann. Klick nach dem Pushen auf **PR erstellen**, bestätige, in welchen Branch zusammengeführt werden soll, sowie den Titel und die Beschreibung und sende ab.
+
+Du brauchst nicht jedes Mal alle drei Schritte. Die Lehrerin kümmert sich allein um ihren Stundenplan, da reicht ein Commit. Pushe, wenn es für andere online sein muss, und öffne einen PR, wenn jemand vorher drüberschauen soll. Für Push und PR muss das Projekt ein Repository auf einer Seite wie GitHub haben und Orca damit verbunden sein. Schritt für Schritt steht das in der Kurzanleitung [Committen, pushen und einen PR öffnen](/de/howto/commit-push/), und die offiziellen Seiten dazu sind [Commit & push from Orca](https://orca.dev/docs/review/commit-push) und [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github).
+
+<Callout type="tip">
+Vor dem Committen können sich die Änderungen beliebig weiter verändern, und ein Commit fügt nur eine weitere Version hinzu, du musst also keine Angst vor einem falschen Klick haben. Der Schritt, bei dem man kurz nachdenken sollte, ist das Pushen: Sobald es hochgeladen ist, können andere es sehen.
+</Callout>
+
+Dieser Schritt läuft auf eine einzige Gewohnheit hinaus: erst hinschauen, dann behalten. Als Nächstes folgt der [integrierte Browser](/de/guide/5-browser/), mit dem der Agent dieselbe Seite sieht wie du.
+
+<Fig id="g4-ladder" />
+
+## Kommst du nicht weiter?
+
+<Q q="Die Quellcodeverwaltung ist leer. Keine einzige Datei.">
+<p>Prüf zuerst, ob links der Arbeitsbereich ausgewählt ist, in dem der Agent gearbeitet hat, denn jeder Arbeitsbereich hat seine eigenen Änderungen. Ist es der richtige und er ist trotzdem leer, gibt es dort keine nicht committeten Änderungen: Entweder hat der Agent noch nichts geändert, oder die Änderungen sind bereits committet.</p>
+</Q>
+<Q q="Ich fahre mit der Maus über eine Zeile, aber es erscheint kein +.">
+<p>Das <strong>+</strong> erscheint nur in einem Diff. Falls du stattdessen die Datei selbst geöffnet hast, geh zurück zu <strong>Quellcodeverwaltung</strong> und klick unter <strong>Änderungen</strong> auf die Datei.</p>
+</Q>
+<Q q="Der Button zum Senden von Notizen ist ausgegraut.">
+<p>Solange es keine ungesendeten Notizen gibt, lässt er sich nicht anklicken. Hinterlass zuerst eine Notiz an einer Zeile.</p>
+</Q>
+<Q q="Ich habe auf Committen geklickt und es ist fehlgeschlagen.">
+<p>Manche Projekte führen vor jedem Commit automatisch Checks aus und lehnen den Commit ab, wenn einer fehlschlägt. Orca zeigt dir die Ausgabe des Checks direkt dort an. Du kannst das Problem selbst beheben oder in den Fehlerdetails auf <strong>Mit KI beheben</strong> klicken, um diese Ausgabe an einen Agenten zu übergeben. Laut Doku soll der Agent dabei nur das Problem beheben; er wird nicht gebeten, die Checks zu umgehen oder für dich zu committen oder zu pushen.</p>
+</Q>
+<Q q="Der Push wurde abgelehnt, weil das entfernte Repository neuere Inhalte hat.">
+<p>Orca überschreibt den Stand dort nicht stillschweigend, und das ist Absicht. Wahrscheinlich hat jemand anderes (oder du selbst auf einem anderen Computer) auf diesen Branch gepusht. Hol dir zuerst diese Änderungen herunter und pushe dann. Wenn du dir nicht sicher bist, lass es erst einmal und folge der <a href="/de/howto/commit-push/">Kurzanleitung</a> Schritt für Schritt.</p>
+</Q>
+
+<Checkpoint id="guide-4" items={["Ich kann den Diff eines Arbeitsbereichs öffnen und weiß, was Rot und Grün bedeuten", "Ich habe eine Notiz an einer Zeile hinterlassen und meine Notizen gesammelt in einem Schwung an den Agenten geschickt", "Ich kann sagen, wie weit Commit, Push und PR jeweils gehen"]} />

@@ -1,0 +1,105 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 1
+need: Haber terminado las tres lecciones para principiantes y tener ya un proyecto en Orca
+tldr: Sabes qué es un espacio de trabajo (una copia por tarea, con su propia carpeta y rama), puedes elegir desde dónde se ramifica, entiendes qué estás esperando mientras se crea y sabes cómo eliminarlo al terminar y qué se borra con él.
+description: Espacios de trabajo. Detrás de cada uno hay un worktree de Git, una copia por tarea con su propia carpeta y rama; la referencia base y el punto de partida de un espacio de trabajo; creación en segundo plano; cómo toman nombre las ramas; cómo se agrupa y filtra la barra lateral; eliminar borra la carpeta y la rama, y cuándo Git conserva una rama; sigue siendo Git normal.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+El dueño de una pequeña tienda de barrio lleva la lista de precios en una página web. Este mes necesita hacerle dos cambios. Unos cuantos precios subieron y tienen que quedar publicados hoy mismo. Además, hace tiempo que no le convence lo apretada que se ve la lista y quiere reordenarla en columnas, algo que le llevará varias pruebas, quizá unos tres días.
+
+Si hace las dos cosas en la misma carpeta, los problemas empiezan de inmediato. A mitad del nuevo diseño la página es un desastre, pero los precios nuevos tienen que salir hoy. ¿Esperar a terminar el diseño? No puede. ¿Descartar lo que ya avanzó en el diseño? Es trabajo perdido.
+
+<p><mark><strong>Abre un espacio de trabajo por tarea: cada espacio de trabajo es una copia completa del proyecto con su propia carpeta y su propia rama, así que los precios y el diseño pueden trabajarse al mismo tiempo, y lo que esté listo primero se conserva mientras lo otro sigue adelante.</strong></mark></p>
+
+## Qué es un espacio de trabajo
+
+Detrás de un <Term k="工作区" text="espacio de trabajo" /> hay un worktree de <Term k="Git" text="Git" /> (una carpeta de trabajo adicional del mismo repositorio Git), y la documentación oficial casi siempre dice simplemente worktree. Git es una herramienta que guarda el historial de una carpeta y tiene un truco que importa aquí: puede colocar en el disco varias copias del mismo <Term k="项目" text="proyecto" /> a la vez, cada una en su propia <Term k="分支" text="rama" />. Una rama es una línea paralela de historial dentro del mismo proyecto, y cualquier cambio que hagas en ella deja intacta la línea principal.
+
+La documentación resume el modelo en cuatro ideas en [Worktrees](https://orca.dev/docs/model/worktrees):
+
+- Cada proyecto tiene una <Term k="基准分支" text="referencia base" />, que es el punto desde el que parte por defecto un nuevo espacio de trabajo, normalmente `origin/main`, es decir, la línea principal del proyecto.
+- Cada espacio de trabajo tiene un punto de partida, y la nueva copia se crea tal como estaban las cosas ahí.
+- Cada espacio de trabajo tiene su propia rama, sus propios archivos en el disco y sus propios terminales de agente.
+- Eliminar un espacio de trabajo borra la carpeta y la rama juntas (después de preguntarte).
+
+Como los archivos están separados, dos <Term k="智能体" text="agentes" /> (un agente es una IA que edita archivos por sí sola, como Claude Code o Codex) pueden trabajar al mismo tiempo sin pisarse entre sí. Así que el dueño de la tienda abre dos espacios de trabajo, uno llamado «precios» y otro llamado «diseño», y le da una frase a cada uno:
+
+<Copy id="g1-price" title="Para el agente del espacio de trabajo «precios»" code="Cambiaron tres precios de la lista: el café filtrado sube 2, el latte sube 3 y los scones bajan 1. Cambia esos tres números y nada más, ni una sola palabra, y luego léeme las tres líneas." />
+
+<Copy id="g1-layout" title="Para el agente del espacio de trabajo «diseño»" code="Esta lista de precios está muy apretada. ¿Puedes dividirla en tres columnas: bebidas, pastelería y artículos de la tienda, y apilarlas en una sola columna en un teléfono? Deja los precios como están por ahora. Dime cómo abrirla cuando termines." />
+
+Un recordatorio ya que estamos aquí: por defecto Orca deja que los agentes actúen sin preguntar, y un espacio de trabajo solo separa los archivos del proyecto. No es una barrera de seguridad. Cuánto puede hacer un agente y cómo lograr que pregunte antes está en [el paso 2](/es/guide/2-agents/).
+
+<Fig id="g1-tree" />
+
+<Quiz q="El dueño de la tienda quiere tener listos los precios hoy mientras trabaja sin prisa en el diseño. ¿Cuál es la configuración más segura?" options={["Un espacio de trabajo, un agente haciendo las dos cosas", "Dos espacios de trabajo, uno por tarea", "Un espacio de trabajo con dos agentes, cada uno en una tarea"]} answer={2} why="Las dos tareas avanzan a distinto ritmo. En los mismos archivos, un diseño a medio terminar frena unos precios que hacen falta hoy. Con <strong>un espacio de trabajo por tarea</strong> los archivos y las ramas están separados, así que los precios se pueden conservar en cuanto estén bien, sin que el diseño se vea afectado." />
+
+## Qué pasa cuando creas uno
+
+Haz clic en **+** junto al nombre del proyecto en la barra lateral y se abrirá el diálogo para crear un espacio de trabajo. Puedes dejar el nombre vacío y Orca le pondrá el de una criatura marina. Si no cambias el punto de partida, se ramifica desde la referencia base. Haz clic en **Crear** y el diálogo se cierra enseguida, para que puedas seguir con otra cosa.
+
+El trabajo real continúa en segundo plano: Orca obtiene el estado más reciente del proyecto y luego prepara la copia. Mientras tanto, la barra lateral muestra una nueva fila con el progreso, y la pestaña del espacio de trabajo indica en qué etapa de preparación va y luego cambia al terminal cuando la copia está lista. Puedes pasar a otro espacio de trabajo mientras esperas o cancelar desde esa pestaña. Si falla, el error aparece ahí mismo con una opción para reintentar. Consulta la página oficial [Creation runs in the background](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background).
+
+El punto de partida no tiene que ser la línea principal. La documentación enumera cuatro opciones: la referencia base del proyecto (el camino rápido), otra rama local, un commit concreto o una rama que ya exista en el remoto. Si el dueño de la tienda quiere probar una segunda paleta de colores sobre el diseño a medio hacer, puede ramificar otro espacio de trabajo desde esa rama y probar las dos combinaciones por separado.
+
+<Callout type="warn">
+Un espacio de trabajo nuevo es una copia <strong>limpia</strong> que contiene solo los archivos que Git rastrea. Lo que nunca se entregó a Git, como dependencias instaladas, cachés o un `.env` con la configuración de esta computadora, no se copia solo, así que algunos proyectos no funcionan al principio en un espacio de trabajo recién creado. Orca tiene varias formas de traerlos. Consulta el how-to [A un espacio de trabajo nuevo le faltan dependencias y .env](/es/howto/missing-files/).
+</Callout>
+
+## El nombre y el nombre de la rama
+
+Orca genera el nombre de la rama a partir del nombre que le des al espacio de trabajo, y normalmente no hace falta tocarlo. Si quieres elegir tú el nombre de la rama, despliega **Avanzado** en el diálogo y rellena **Nombre de la rama**. Ahí mismo aparece **Anidar bajo**, que coloca el nuevo espacio de trabajo debajo de otro del mismo proyecto. La documentación aclara expresamente que esto solo cambia cómo se organiza la barra lateral, sin modificar el historial ni las ramas de Git.
+
+También puedes cambiar el nombre después: haz doble clic en el título del espacio de trabajo en la barra lateral y escribe.
+
+## La barra lateral cuando se acumulan espacios de trabajo
+
+Por defecto, la barra lateral agrupa los espacios de trabajo por proyecto. Cuando ya tienes varios, hay algunas funciones que ayudan, todas descritas en la página oficial [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout):
+
+- Un cuadro de filtro en la parte superior acorta la lista mientras escribes, y el menú de filtro que está al lado permite ocultar por el momento algunos tipos, como los espacios de trabajo suspendidos o el que está en la línea principal.
+- Un espacio de trabajo que usas mucho se puede fijar arriba del todo dentro de su proyecto.
+- Haz clic derecho en un espacio de trabajo para archivarlo, suspenderlo o eliminarlo. Mantén pulsada `Cmd` (`Ctrl` en Windows y Linux) y haz clic para seleccionar varios, o mantén `Shift` para elegir un rango; la acción del clic derecho se aplicará a todo lo seleccionado.
+
+Para moverte más rápido de un lado a otro, consulta el how-to [Saltar a cualquier espacio de trabajo con un atajo](/es/howto/jump-around/).
+
+## Cuando termines, elimínalo
+
+La documentación describe la vida de un espacio de trabajo en cinco etapas: crear, trabajar, revisar, entregar y luego archivar o eliminar. No te saltes la última o la barra lateral se llenará enseguida.
+
+Al eliminar se borran juntos la carpeta y la rama, tras un diálogo de confirmación. Además del menú de clic derecho, puedes pasar el cursor sobre un espacio de trabajo y presionar `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` en Windows y Linux), y la confirmación seguirá apareciendo. <u>Por eso, conserva los cambios que quieras antes de eliminar</u>: cómo hacer commit y volver a fusionar con la línea principal se explica en [el paso 4](/es/guide/4-review/).
+
+Hay un caso en el que Git retiene algo por si acaso. Cuando eliminas varios espacios de trabajo a la vez y una rama todavía podría tener commits que nunca llegaron a la línea principal, Git se niega a borrar esa rama; entonces Orca la conserva y muestra un aviso para que la revises: marca las que de verdad no quieras y fuerza su eliminación, y el resto seguirá en el proyecto. Las carpetas no vuelven. Lo que se conserva es la rama y sus commits. Consulta la página oficial [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches), y para limpiar varios a la vez, el how-to [Limpiar los espacios de trabajo terminados](/es/howto/clean-up/).
+
+## Sigue siendo Git normal
+
+Un espacio de trabajo no es un formato inventado por Orca. Cada uno es un worktree real de Git. Puedes abrir un terminal ahí y escribir `git status` para ver en qué estado está todo, y quien sepa Git también puede usar cualquier otro comando allí. Orca se pone al día la próxima vez que se actualiza. Y al revés, un worktree que crees con Git fuera de Orca no se incorpora por sí solo: aparece en la barra lateral únicamente después de que elijas mostrarlo. Consulta la página oficial [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git).
+
+Este paso en una frase: un espacio de trabajo es la copia del proyecto para una tarea, ramificada desde el punto de partida que elijas y eliminada junto con su rama cuando termines. Lo siguiente es quien trabaja dentro de él: el agente.
+
+## ¿Te atascaste?
+
+<Q q="La página no se abre en un espacio de trabajo nuevo, o avisa que falta algo.">
+<p>Un espacio de trabajo nuevo solo tiene los archivos que Git rastrea. Las dependencias, las cachés y archivos como <code>.env</code> que nunca se entregaron a Git no llegan solos. Configúralo una vez con <a href="/es/howto/missing-files/">A un espacio de trabajo nuevo le faltan dependencias y .env</a> y cada nuevo espacio de trabajo los tendrá.</p>
+</Q>
+<Q q="Eliminé un espacio de trabajo. ¿Puedo recuperar sus cambios?">
+<p>Al eliminar se borran la carpeta y la rama juntas, y por eso aparece un diálogo de confirmación. Los cambios de los que hiciste commit y que fusionaste con la línea principal no se ven afectados. Los cambios de los que nunca hiciste commit desaparecen junto con la carpeta. Si Git conservó la rama porque todavía tenía commits sin fusionar, Orca te pide que la revises; en ese momento la rama y sus commits siguen ahí, pero la carpeta ya no.</p>
+</Q>
+<Q q="No quiero empezar desde la línea principal. Quiero seguir desde otra rama.">
+<p>Cambia el punto de partida cuando crees el espacio de trabajo: otra rama local, un commit concreto o una rama que ya exista en el remoto. El uso que menciona la documentación es seguir trabajando sobre un cambio que todavía espera revisión de alguien.</p>
+</Q>
+<Q q="Mi proyecto es solo una carpeta normal. ¿Puedo abrir igual un espacio de trabajo por tarea?">
+<p>Puedes abrirlos, pero no estarán separados. Un proyecto agregado con <strong>Abrir como carpeta</strong> no está gestionado por Git y todos sus espacios de trabajo usan la misma carpeta, así que dos agentes trabajando a la vez pueden seguir pisándose entre sí. Para mantenerlos separados de verdad, dale primero Git al proyecto: crea uno con <strong>Crear proyecto nuevo…</strong> y mete ahí tus archivos, como hace <a href="/es/start/1-first-agent/">la lección 1 para principiantes</a>.</p>
+</Q>
+<Q q="Falta un espacio de trabajo en la barra lateral.">
+<p>Lo más probable es que un filtro lo esté ocultando. Si el botón de filtro muestra un número, hay filtros activos, y al quitarlos vuelve a aparecer. Escribir su nombre en el cuadro de filtro o en la paleta de salto también encuentra los espacios de trabajo ocultos.</p>
+</Q>
+
+<Checkpoint id="guide-1" items={["Puedo explicar qué es un espacio de trabajo: la copia del proyecto para una tarea, con su propia carpeta y rama", "Sé que un espacio de trabajo nuevo se ramifica por defecto desde la referencia base y que puedo elegir otro punto de partida", "Sé que un espacio de trabajo nuevo es una copia limpia, así que los archivos que Git no rastrea no se copian", "Sé que eliminar un espacio de trabajo también borra su rama, así que primero conservo lo que quiero"]} />

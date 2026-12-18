@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: jump-around
+step: 3
+time: 3 Minuten
+for: Viele Arbeitsbereiche sind offen, und einen davon in der Seitenleiste zu finden, dauert viel zu lange
+tldr: Drück ein Tastenkürzel, tipp ein paar Buchstaben aus dem Namen des Arbeitsbereichs ein und drück Enter. Schon bevor du etwas eintippst, stehen die Sitzungen ganz oben, die am ehesten einen Blick wert sind.
+description: Die Jump Palette. Mit Cmd+K (Ctrl+K unter Windows / Linux) öffnen, einen Teil des Namens eintippen und Enter drücken; die zuletzt verwendeten Sitzungen bei leerer Eingabe und ihre Zifferntasten; was sie sonst noch findet; mit Tab nach Computer und Projekt eingrenzen; die Zeile zum Erstellen, wenn nichts passt; der Button „Suchen“ in der Seitenleiste; das Tastenkürzel neu belegen.
+---
+import Tabs from "../../../components/Tabs.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Nach dieser Seite bist du, egal wie viele <Term k="工作区" text="Arbeitsbereiche" /> du offen hast, mit zwei oder drei Tastendrücken genau in dem, den du brauchst.
+
+Ein Mitarbeiter im Büro pflegt die interne Hilfeseite seiner Abteilung. Diese Woche haben die Kolleginnen und Kollegen mehr Wünsche als sonst geschickt, und getreu seiner Gewohnheit „ein Arbeitsbereich pro Aufgabe“ hat er acht Stück hintereinander geöffnet: Fußzeile reparieren, Bilder austauschen, FAQ ergänzen, Schriftgröße anpassen und so weiter. Am Nachmittag schaut jemand vorbei und fragt, wie es mit der Fußzeile aussieht. Er geht die Seitenleiste von oben Zeile für Zeile durch, und bis er die Zeile findet, ist die andere Person längst wieder zurück am eigenen Schreibtisch.
+
+<p><mark>An den Namen erinnerst du dich, also such nicht mit den Augen, sondern mit der Tastatur: Öffne die <Term k="跳转面板" text="Jump Palette" /> (das Suchfeld zum schnellen Wechseln), tipp „Fußzeile“ ein und drück Enter.</mark></p>
+
+## So geht es
+
+<Tabs id="jump-os" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Palette öffnen: <code>Cmd+K</code>. Wenn die Palette offen ist und du noch nichts eingetippt hast, springst du direkt zu den letzten Sitzungen 1 bis 6: <code>Cmd+1</code> bis <code>Cmd+6</code>.</p>
+</div>
+<div slot="win">
+<p>Palette öffnen: <code>Ctrl+K</code>. Wenn die Palette offen ist und du noch nichts eingetippt hast, springst du direkt zu den letzten Sitzungen 1 bis 6: <code>Ctrl+1</code> bis <code>Ctrl+6</code>.</p>
+</div>
+</Tabs>
+
+Es passiert nichts? Eine schon länger installierte Orca-Version nutzt eine andere Tastenkombination: `Cmd+J` unter macOS und `Ctrl+Shift+J` unter Windows / Linux. Ein Update ändert daran nichts, und in der Doku steht noch diese Kombination. Welche bei dir gilt, siehst du in der Zeile **Alles durchsuchen** unter **Einstellungen ▸ Tastenkürzel**, wo du sie auch ändern kannst.
+
+Drück das Tastenkürzel zum Öffnen der Palette, dann erscheint ein Suchfeld. Tipp irgendeinen Teil vom Namen des Arbeitsbereichs ein, zum Beispiel „Fußzeile“, und die Liste schrumpft sofort auf die passenden Zeilen zusammen. Mit Enter springst du dorthin. Die offizielle Seite [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) erklärt, dass das Feld „Projekt/Arbeitsbereich“ versteht, und du kannst beide Hälften eintippen; bei vielen Projekten grenzt also auch der Projektname die Auswahl ein.
+
+Wenn du dir lieber kein Tastenkürzel merkst, öffnet der Button **Suchen** ganz oben in der Seitenleiste dieselbe Palette.
+
+## Schon vor dem Tippen nützlich
+
+Wenn die Palette gerade erst geöffnet wurde und das Feld noch leer ist, beginnt sie mit **Zuletzt verwendete Chats & Terminals**: bis zu sechs der letzten Sitzungen, zuerst die, die auf deine Antwort warten, dann die fertigen und schließlich die im Leerlauf. Der Tab, den du dir gerade ansiehst, bleibt außen vor, wenn er im Leerlauf ist; laut Dokumentation hält das die Liste bei den Dingen, bei denen etwas zu tun ist.
+
+Zu diesen Zeilen gehören die oben gezeigten Zifferntasten. Damit wird „schau nach dem, der auf mich wartet“ zu zwei Tastendrücken: erst die Palette öffnen und dann die Kombination für die 1 drücken.
+
+Der Abschnitt darunter heißt **Zuletzt verwendete Arbeitsbereiche**, in der Reihenfolge, in der du sie zuletzt besucht hast.
+
+## Was sie sonst noch findet
+
+Sobald du anfängst zu tippen, findet sie mehr als nur Arbeitsbereiche. Die Dokumentation zählt auf:
+
+- Jeden Arbeitsbereich, nach <Term k="项目" text="Projekt" /> gruppiert.
+- Projekte selbst, sodass dich ein Projektname direkt zu seinem Abschnitt in der Seitenleiste bringt.
+- Jeden offenen Tab, zuerst die im aktuellen Arbeitsbereich, danach die übrigen.
+- Arbeitsbereiche, die mit einem <Term k="PR" text="PR" /> verknüpft sind, über den Titel oder die Nummer des PRs (zum Beispiel `#123`).
+
+Wenn es zu viele Ergebnisse sind, öffnet `Tab` ein Menü zum Filtern nach Computer und Projekt. Jede Auswahl wird zu einem kleinen Chip, den du einzeln wieder entfernen kannst. Dieser Filter gilt nur vorübergehend und verschwindet, sobald sich die Palette schließt. Wenn ein Abschnitt mehr Treffer hat, als angezeigt werden, klick in dieser Zeile auf **Mehr anzeigen**, um jeweils 20 weitere zu sehen.
+
+Arbeitsbereiche, die durch die Filter der Seitenleiste ausgeblendet sind, findest du hier trotzdem über ihren Namen, und das eigene Filterfeld der Seitenleiste verhält sich genauso.
+
+## Prüfen, ob es funktioniert hat
+
+Drück das Tastenkürzel, tipp „Fußzeile“ ein und drück Enter. Das ganze Fenster wechselt zum Arbeitsbereich für die Fußzeile, mit seinen Tabs und <Term k="分屏" text="geteilten Bereichen" /> genau so, wie du sie verlassen hast. Drück das Tastenkürzel noch einmal, ohne etwas einzutippen, dann sollte die Stelle, an der du gerade warst, in einer der beiden Listen für zuletzt verwendete Einträge stehen.
+
+## Kommst du nicht weiter?
+
+<Q q="Bei dem Tastenkürzel passiert nichts, oder es öffnet sich etwas anderes.">
+<p>Das Tastenkürzel wurde vielleicht geändert, oder eine andere App nutzt dieselben Tasten. Laut Dokumentation lässt sich jede Belegung unter <strong>Einstellungen ▸ Tastenkürzel</strong> neu zuweisen; diese hier heißt <strong>Alles durchsuchen</strong>. Bis dahin hilft der Button <strong>Suchen</strong> ganz oben in der Seitenleiste weiter.</p>
+</Q>
+<Q q="Der Arbeitsbereich ist da, aber beim Eintippen seines Namens wird nichts gefunden.">
+<p>Die Palette öffnet sich mit dem aktuellen Computer- und Projektfilter der Seitenleiste. Zeigt die Seitenleiste nur ein einziges Projekt an, durchsucht die Palette auch nur dieses Projekt. Drück <code>Tab</code>, schau, ob dort ein Filter-Chip ist, der da nicht hingehört, entfern ihn und such noch einmal. Außerdem erwähnt die Dokumentation, dass beim Tippen nur Arbeitsbereiche gefunden werden, die nicht archiviert sind.</p>
+</Q>
+<Q q="Ich habe mich beim Namen vertippt, und es erschien eine Zeile, die einen Worktree erstellen will.">
+<p>Wenn deine Eingabe zu keinem Arbeitsbereich passt, bietet die Palette eine Zeile an, die einen neuen mit diesem Text als Namen anlegt. Solange es mindestens einen echten Treffer gibt, bleibt der vorhandene zuerst ausgewählt, sodass Enter dorthin springt und nicht versehentlich etwas Neues anlegt. Wenn du keinen neuen willst, drück <code>Esc</code> oder korrigier die Schreibweise.</p>
+</Q>
+
+Ab jetzt findest du jeden Arbeitsbereich einfach durch Tippen. Sobald du dort bist, geht es unter [Terminal, Diff und Browser nebeneinander legen](/de/howto/split-panes/) darum, wie du das Terminal, die Änderungen und die Webseite im Fenster anordnest.

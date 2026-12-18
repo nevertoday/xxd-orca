@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 2
+tldr: Abra mais dois espaços de trabalho e coloque dois agentes para acrescentar coisas ao seu cartão ao mesmo tempo. Entenda o círculo girando, o ponto de interrogação e o ponto verde, e pule entre eles com um atalho
+description: "Lição 2 para iniciantes: abra dois espaços de trabalho no projeto do cartão; um agente adiciona um modo escuro enquanto o outro cria uma pequena seção “três coisas que estou fazendo ultimamente”, os dois ao mesmo tempo e sem se atrapalhar. Conheça os ícones de status, as notificações e o atalho para pular entre eles."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+O cartão já existe, e você já quer mais duas coisas: um modo escuro e uma seção curta chamada “três coisas que estou fazendo ultimamente”. Com um único agente, você pediria a primeira, esperaria ele terminar e só depois pediria a segunda. Durante aqueles minutos em que ele trabalha, tudo o que dá para fazer é esperar.
+
+E se você iniciasse um segundo agente na mesma pasta e deixasse os dois trabalharem ao mesmo tempo? É aí que o problema começa. As duas tarefas editam o `index.html`. Um agente mal acabou de escrever algumas linhas quando o outro salva o arquivo do jeito que o viu pela última vez, e no fim você não sabe dizer de quem é a versão que sobrou nem o que sumiu.
+
+<Fig id="l2-collide" />
+
+## Uma tarefa, uma cópia
+
+A resposta do Orca é simples: <mark><strong>uma tarefa, um espaço de trabalho. Cada agente altera a sua própria cópia, e nenhum consegue mexer na do outro.</strong></mark>
+
+Um <Term k="工作区" text="espaço de trabalho" /> é uma cópia separada do seu projeto criada para uma tarefa, com pasta própria. Por trás dele há um worktree do Git (uma cópia de trabalho ligada ao mesmo repositório Git). Cada espaço de trabalho também tem a sua própria <Term k="分支" text="branch" />, uma linha paralela de histórico no mesmo projeto, então nada do que você muda ali afeta a linha principal ([página oficial](https://orca.dev/docs/model/worktrees)). A cópia parte da versão salva, e é por isso que a lição anterior terminou com um commit. Sem ele, um novo espaço de trabalho ficaria vazio.
+
+<Quiz q="Dois agentes, cada um no seu próprio espaço de trabalho, editam o index.html. O que acontece?" options={["Quem salvar por último sobrescreve o outro", "Cada um altera a sua própria cópia e um não afeta o outro", "O Orca bloqueia o segundo e faz ele esperar"]} answer={2} why="Cada espaço de trabalho é uma cópia separada, então os dois index.html são arquivos diferentes. Na próxima lição, você decide se vai guardar as alterações e quais delas ficam." />
+
+## Abra o primeiro espaço de trabalho: modo escuro
+
+1. No topo da barra lateral há um sinal de mais. Passe o cursor sobre ele e aparece **Novo espaço de trabalho**. Clique nele. A janela que se abre tem o título **Criar worktree**. Na interface do Orca, “worktree” e “espaço de trabalho” significam a mesma coisa.
+2. Em **Projeto**, já deve aparecer `my-card`. Se não aparecer, selecione-o.
+3. No campo abaixo de **Criar A Partir De**, digite um nome para este espaço de trabalho: `dark-mode`.
+4. Em **Agente [Opcional]** aparece o agente padrão que você escolheu na lição anterior. Deixe como está.
+5. Clique em **Criar**.
+
+A janela fecha na hora e a cópia acontece em segundo plano. Uma nova linha, `dark-mode`, aparece abaixo de `my-card` na barra lateral e, assim que fica pronta, o agente já está esperando por você lá dentro ([página oficial](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Diga a ele:
+
+<Copy id="l2-dark" code={"Adicione um modo escuro a este cartão. Coloque um botão pequeno no canto superior direito que alterne entre claro e escuro e lembre da minha escolha na próxima vez que a página abrir. Altere apenas o index.html."} />
+
+## Não espere. Abra o segundo
+
+Ele já está ocupado agora. Você não precisa ficar olhando. Repita os mesmos cinco passos com uma diferença: desta vez, deixe o nome vazio. Quando você não dá nome a um espaço de trabalho, o Orca dá a ele o nome de uma criatura marinha ([página oficial](https://orca.dev/docs/first-session)). Veja qual aparece para você. Depois, nesse novo espaço de trabalho, peça a segunda coisa:
+
+<Copy id="l2-three" code={"Abaixo do cartão, eu gostaria de mais uma seção curta com o título “Três coisas que estou fazendo ultimamente”. Liste três itens, com uma frase cada. Pode inventar o conteúdo por enquanto e manter o visual consistente com a parte de cima."} />
+
+Agora dois agentes estão trabalhando ao mesmo tempo, cada um na sua própria cópia.
+
+## Leia as pequenas marcas na barra lateral
+
+Não dá para vigiar os dois ao mesmo tempo, e você nem precisa. Cada linha de espaço de trabalho na barra lateral tem um <Term k="状态图标" text="ícone de status" /> na frente. É isto o que a documentação diz que cada um significa ([página oficial](https://orca.dev/docs/model/agents-sessions#state-indicators)):
+
+- Um círculo girando: ele está trabalhando.
+- Um ponto de interrogação âmbar: ele está esperando por você, seja para aprovar algo ou com uma pergunta.
+- Um ponto verde: terminou.
+- Um ponto vermelho: travou, foi interrompido ou falhou.
+- Um ponto cinza: está ocioso.
+
+Então só há dois em que você precisa agir. Um ponto de interrogação quer a sua resposta, e um ponto verde mostra que há um resultado para ver. No resto do tempo, deixe-os continuar trabalhando.
+
+No instante em que um agente passa de ocupado para ocioso, o Orca também avisa você: uma notificação do sistema, um som e uma marca nesse espaço de trabalho. O sino no topo da janela guarda todas as notificações que você ainda não leu, e clicar em uma leva direto ao espaço de trabalho correspondente ([página oficial](https://orca.dev/docs/notifications)). Dá mesmo para ir fazer outra coisa e esperar ele chamar você.
+
+<Fig id="l2-status" />
+
+## Um atalho para ir e voltar
+
+Clicar na barra lateral funciona, claro, mas quando você tiver mais espaços de trabalho o teclado é mais rápido. Aperte `Cmd+K` no macOS ou `Ctrl+K` no Windows e no Linux. (Se você usa o Orca há mais tempo, pode ser que ainda seja `Cmd+J` e `Ctrl+Shift+J`.) A caixa de busca rápida que se abre é a <Term k="跳转面板" text="Jump Palette" />. Digite `dark`, aperte Enter e você já está no espaço de trabalho dark-mode. Aperte o atalho de novo, digite as primeiras letras do outro nome e você volta ([página oficial](https://orca.dev/docs/model/quick-open)).
+
+Cada espaço de trabalho guarda suas próprias abas e a organização da janela, então ao trocar para ele tudo aparece do jeito que você deixou ([página oficial](https://orca.dev/docs/model/tabs-panes-splits)). Quando as duas linhas mostrarem um ponto verde, veja cada resultado como fez na lição anterior: no **Explorador** da barra lateral direita, clique com o botão direito em `index.html` e escolha **Abrir no Navegador do Orca**.
+
+<Callout type="ok">
+Três lugares, três cartões diferentes. O que está em `dark-mode` tem um botão para alternar para o modo escuro. O do espaço de trabalho com nome de criatura marinha traz “Três coisas que estou fazendo ultimamente”. E na linha que já estava abaixo de `my-card`, a cópia que você usou na lição anterior, o cartão continua exatamente igual. Não mudou uma única palavra.
+</Callout>
+
+É assim que “cada um fazendo a sua parte” se parece quando dá para ver na prática. Por enquanto, os dois conjuntos de alterações são apenas propostas. Nenhum dos dois vale ainda.
+
+<strong>Só por diversão (opcional)</strong>: aproveitando que você pegou o ritmo, abra um terceiro espaço de trabalho, deixe o nome vazio também e peça para o agente refazer o cartão com as cores de que você gosta. Veja qual criatura marinha aparece desta vez e depois pule entre os três com a Jump Palette. Pular esta parte não afeta a próxima lição.
+
+<Checkpoint id="lesson-2" items={["Há dois novos espaços de trabalho abaixo de my-card na barra lateral, cada um com um agente", "Sei dizer o que significam o círculo girando, o ponto de interrogação âmbar e o ponto verde", "Pulei entre os dois espaços de trabalho usando o atalho", "Vi um cartão diferente em cada um dos dois espaços de trabalho, e o original não mudou"]} />
+
+Nesta lição, dois agentes fizeram duas tarefas ao mesmo tempo, nenhum passou por cima do outro e você não precisou ficar vigiando nenhum dos dois. Mas, quando eles dizem “pronto”, em quais linhas realmente mexeram, e será que mudaram mais alguma coisa pelo caminho? Na próxima lição você vai abrir o diff (a comparação do antes e depois do que foi alterado) para ler linha por linha, guardar o que gostar e excluir o que não precisar.
+
+## Se algo der errado
+
+<Q q="O novo espaço de trabalho foi criado, mas não há nenhum cartão dentro dele.">
+
+A cópia parte da versão salva, então o mais provável é que o commit do final da lição anterior não tenha acontecido. Volte para a linha que já estava abaixo de `my-card`, peça novamente ao agente para “fazer commit desta versão no Git”, espere até ele confirmar que o commit foi feito e crie um novo espaço de trabalho. Deixe o vazio lá por enquanto. A próxima lição mostra como excluí-lo.
+
+</Q>
+<Q q="Cliquei em Criar e a linha fica parada preparando, ou mostra um erro.">
+
+A aba do novo espaço de trabalho mostra até onde a preparação chegou. Se falhar, ela explica o motivo e oferece a opção de tentar de novo ([página oficial](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Uma causa que a página oficial de solução de problemas menciona é um nome que bate com outro já existente, então tente de novo com um nome diferente ([página oficial de solução de problemas](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="Uma linha da barra lateral não tem nenhuma marca.">
+
+Não ter marca significa que aquela aba não está rodando um agente reconhecido pelo Orca. É só um terminal comum. A documentação sugere iniciar o agente pelo seletor de agentes do Orca, e não digitando o comando dele direto em um terminal por conta própria ([página oficial](https://orca.dev/docs/model/agents-sessions)).
+
+</Q>
+<Q q="Ele claramente terminou, mas não recebi nenhuma notificação.">
+
+Confira se o seu sistema permite que o Orca envie notificações e depois veja se alguma categoria foi desativada nas configurações de notificação do próprio Orca. Para ver o passo a passo, consulte [Receber um aviso quando o agente terminar](/pt/howto/notify-done/).
+
+</Q>
+<Q q="Apertei o atalho e nenhuma caixa de busca apareceu.">
+
+O atalho pode ter sido alterado, ou outro app pode estar usando essa combinação. Há um botão **Buscar** no topo da barra lateral que abre a mesma Jump Palette. Para escolher outras teclas, veja [Pular para qualquer espaço de trabalho com um atalho](/pt/howto/jump-around/).
+
+</Q>
+<Q q="Rodar dois ao mesmo tempo consome o meu limite mais rápido?">
+
+Cada agente usa o limite da sua própria assinatura, então rodar dois ao mesmo tempo naturalmente gasta mais rápido. Para saber quanto ainda resta, leia [Ver quanto ainda resta do seu limite](/pt/howto/usage-limits/). Para ver as regras exatas, consulte o site de cada fornecedor.
+
+</Q>

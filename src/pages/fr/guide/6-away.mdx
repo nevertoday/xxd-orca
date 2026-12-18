@@ -1,0 +1,79 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 6
+need: Les trois leçons pour débutants terminées, et vous savez mettre un agent au travail dans un espace de travail
+tldr: Orca vous prévient quand un agent a terminé ou a besoin de vous, et votre téléphone permet de suivre l'avancement et de répondre. Les agents inactifs se mettent en veille, et tout est encore là quand vous quittez et rouvrez Orca.
+description: Utiliser Orca quand vous n'êtes pas devant l'ordinateur. Les notifications et le flux des agents qui terminent ou vous attendent ; ce que sait faire l'application mobile, comment fonctionne le jumelage et ce qu'il confie au téléphone ; la mise en veille des agents inactifs ; ce qui survit à une fermeture ou à un redémarrage et ce qui est perdu ; retrouver d'anciennes conversations ; et les blocages courants.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Quelqu'un s'occupe de sa mère malade, et la plupart des jours cela veut dire l'accompagner à l'hôpital. À la maison se trouve un dossier avec une quarantaine de recettes qu'elle a rassemblées au fil des ans. Certaines indiquent les quantités, d'autres disent simplement « un peu de sel », et il n'y en a pas deux présentées de la même façon. Avant de partir aujourd'hui, il demande à un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) de les mettre en ordre :
+
+<Copy id="g6-ask" title="Ce qu'il a demandé avant de partir" code={`Mets chaque recette de ce dossier au même format : nom, nombre de parts, ingrédients avec quantités, étapes. Là où l'original n'indique aucune quantité, n'en invente pas. Note « à confirmer » et donne-moi à la fin la liste de ce qui reste à confirmer.`} />
+
+Puis il referme la porte derrière lui. Dans la salle d'attente, il ne peut s'empêcher de se demander : est-ce terminé ? Ou bien l'agent s'est-il arrêté cinq minutes après son départ pour poser une question, et attend-il depuis ?
+
+<p><mark><strong>Vous n'avez pas besoin de le surveiller. Orca sait distinguer un agent qui a terminé d'un agent qui vous attend, et il vous prévient quand cela arrive. Où que vous soyez, vous répondez de là.</strong></mark></p>
+
+## Il vous prévient quand il a fini ou vous attend
+
+Orca ne fait pas que lancer une fenêtre de terminal. Il sait si l'agent à l'intérieur est en train de travailler ou s'il est devenu inactif. Dès qu'un agent passe de l'état actif à inactif, Orca envoie une <Term k="通知" text="notification" /> : une notification système s'affiche, un son retentit et l'<Term k="工作区" text="espace de travail" /> reçoit un repère. Une cloche en haut de la fenêtre rassemble aussi les notifications non lues de tous les espaces de travail, et un clic sur l'une d'elles vous emmène au bon espace de travail et au bon volet. Sur macOS, le nombre de non-lues s'affiche aussi sur l'icône d'Orca dans le Dock. Consultez la page officielle [Notifications & Inbox](https://orca.dev/docs/notifications).
+
+Les interrupteurs se trouvent sous **Paramètres ▸ Notifications**. **Tâche d'agent terminée** couvre « il a fini ». **L'agent attend une saisie** couvre « il demande votre approbation ou a une question », ce qui est exactement le cas que l'homme dans la salle d'attente craint de rater. La fiche pratique [Recevoir une notification quand un agent a terminé](/fr/howto/notify-done/) détaille ces réglages.
+
+Après une longue absence, vous risquez de retrouver une pile de notifications à votre retour. La barre latérale d'Orca comporte aussi un endroit qui rassemble ce que chaque agent a fait, que la documentation appelle le flux Agents (« Agents feed ») : qui a fini, qui attend une réponse et ce que chacun a dit en dernier, par ordre chronologique, avec ceux qui travaillent encore tout en haut. Y jeter un œil vaut mieux que d'ouvrir les espaces de travail un par un. Consultez la page officielle [Agents feed](https://orca.dev/docs/activity).
+
+## Suivre et répondre depuis votre téléphone
+
+Les notifications sonnent sur l'ordinateur, ce qui n'aide pas vraiment à l'hôpital. Orca propose une <Term k="手机 App" text="application mobile" /> (iOS et Android, en bêta). Une fois qu'elle est jumelée avec votre ordinateur, vous pouvez :
+
+- voir si l'agent dans chaque espace de travail travaille, a terminé ou vous attend, et recevoir les mêmes alertes de fin que sur l'ordinateur ;
+- lire ce qu'il a dit ou demandé en dernier ;
+- répondre quand il attend, avec un rapide « continue » ou « oui », un message plus long, une photo, ou en dictant ;
+- voir quels fichiers il a modifiés, et commiter de petites modifications directement depuis le téléphone.
+
+La documentation dit clairement ce que c'est : non pas un éditeur complet, mais une télécommande pour l'ordinateur qui tourne déjà chez vous. Le travail continue de se faire sur l'ordinateur. Le téléphone sert surtout à consulter et à répondre.
+
+Le jumelage commence sur l'ordinateur. Ouvrez **Paramètres ▸ Mobile**, cliquez sur **Générer le QR code** sous **Jumeler un téléphone**, puis choisissez **Appairer un ordinateur** dans l'application mobile et scannez le code. Il existe deux façons de se connecter. **Orca Relay** joint l'ordinateur depuis n'importe quel réseau et demande de vous connecter à un compte Orca. **LAN** ne demande aucun compte, mais le téléphone doit être sur le même Wi-Fi que l'ordinateur ou connecté via Tailscale. La version étape par étape est la fiche pratique [Suivre l'avancement et répondre depuis votre téléphone](/fr/howto/phone/), et la page officielle est [Mobile companion](https://orca.dev/docs/mobile).
+
+<Callout type="warn">
+Le jumelage remet les clés à ce téléphone. La documentation précise qu'un téléphone jumelé peut lire les fichiers des espaces de travail, taper dans les terminaux et piloter les agents, et qu'il n'existe aucun niveau en lecture seule. Traitez donc le QR code et le code de jumelage comme un mot de passe, ne les utilisez que sur votre propre téléphone et gardez-y un verrouillage d'écran activé. Si le téléphone est perdu ou remplacé, révoquez-le sur l'ordinateur sous <strong>Appareils appairés</strong> dans <strong>Paramètres ▸ Mobile</strong>. Supprimer l'ordinateur de la liste sur le téléphone ne compte pas.
+</Callout>
+
+## Les agents inactifs se mettent en veille, et tout est encore là après un redémarrage
+
+Pendant votre absence, Orca s'occupe de deux autres choses sur l'ordinateur.
+
+La première est la mémoire. Chaque agent ouvert occupe un peu de mémoire même lorsqu'il est inactif, et avec assez d'espaces de travail, l'ordinateur ralentit. L'<Term k="休眠" text="hibernation" /> permet à Orca d'arrêter discrètement les agents qui ont terminé et que vous ne regardez pas. Quand vous cliquez de nouveau sur cet onglet, Orca reprend la même conversation sans que vous ayez à appuyer sur aucun bouton. La fonction est expérimentale et désactivée par défaut. Activez **Mise en veille des agents** (c'est le nom de l'hibernation dans l'interface) sous **Paramètres ▸ Expérimental**. **Mise en veille après** règle combien de temps un agent reste inactif avant de se mettre en veille, soit 30 minutes par défaut. Les agents qui attendent votre réponse, que vous êtes en train de regarder ou qu'un téléphone pilote ne sont jamais arrêtés. Vous pouvez aussi le faire à la main et choisir **Mettre en veille** pour tout un espace de travail depuis la barre latérale. Consultez la page officielle [Agent hibernation](https://orca.dev/docs/agents/hibernation) et la fiche pratique [Mettre en veille les agents inactifs](/fr/howto/sleep-agents/).
+
+La seconde est « vais-je tout perdre si je ferme l'application ? ». Quittez Orca normalement (`Cmd+Q` sur macOS) et les agents ne s'arrêtent pas. Ils continuent de tourner en arrière-plan, et quand vous rouvrez Orca, vos espaces de travail, vos onglets, l'agencement des volets scindés et ce qui a défilé dans le terminal reviennent tous, y compris ce que les agents ont affiché pendant qu'Orca était fermé. Il en va de même si Orca redémarre pour se mettre à jour, ou même s'il plante. Consultez la page officielle [Session restore](https://orca.dev/docs/model/session-restore).
+
+<u>Mais dès que l'ordinateur s'éteint ou redémarre, les agents en cours s'arrêtent vraiment.</u> Une fois qu'il a redémarré, les espaces de travail et la disposition de la fenêtre sont de retour, mais les agents doivent être relancés. Donc si vous voulez que le travail continue pendant votre absence, l'ordinateur doit rester allumé. Le réglage **Empêcher la mise en veille de l'ordinateur** évite que l'ordinateur ne se mette en veille par inactivité pendant que les agents travaillent, même si la documentation prévient dans les [pages Bots](https://orca.dev/docs/bots) qu'un Mac se met tout de même en veille quand vous rabattez l'écran. Pour arrêter les agents en arrière-plan en même temps que l'application, utilisez **Quitter complètement** dans le menu.
+
+<Quiz q="Vous quittez Orca normalement alors qu'un agent est au milieu d'une tâche. Que lui arrive-t-il ?" options={["Il s'arrête tout de suite et son travail jusque-là est perdu", "Il continue de travailler en arrière-plan et se rattache quand vous rouvrez Orca", "Il se fige et repart de zéro quand vous rouvrez Orca"]} answer={2} why="Quitter normalement ne ferme que la fenêtre. <strong>Un processus en arrière-plan maintient les agents en fonctionnement</strong>, et même leur sortie pendant qu'Orca était fermé est conservée. Ce qui les arrête, c'est l'extinction ou le redémarrage de l'ordinateur, ou le fait de choisir Quitter complètement." />
+
+Même en cas de coupure, vous pouvez toujours retrouver ce que vous vous êtes dit. L'onglet **Agents** dans la barre latérale droite contient votre <Term k="会话历史" text="historique des sessions" /> : choisissez une conversation et cliquez sur **Reprendre** pour continuer. Consultez la fiche pratique [Reprendre la conversation d'hier](/fr/howto/resume-session/).
+
+Voilà donc pour cette étape : une fois le travail confié, vous pouvez vous éloigner. Orca vous prévient, et votre téléphone vous permet de répondre. Viennent ensuite les pistes pour [aller plus loin](/fr/guide/7-further/).
+
+## Un blocage ?
+
+<Q q="Il a fini depuis longtemps et je n'ai reçu aucune notification.">
+<p>Ouvrez <strong>Paramètres ▸ Notifications</strong>, vérifiez que l'interrupteur correspondant est activé, puis cliquez sur <strong>Envoyer une notification de test</strong>. Si le test n'apparaît pas non plus, votre système n'autorise probablement pas les notifications d'Orca. Activez-les pour Orca dans les réglages de notifications du système.</p>
+</Q>
+<Q q="Mon téléphone n'arrive pas à joindre l'ordinateur.">
+<p>Vérifiez que l'ordinateur est allumé et qu'Orca est ouvert. Fermer Orca sur l'ordinateur coupe un téléphone connecté directement, et le rouvrir rétablit la connexion tout seul. Si vous avez effectué le jumelage via <strong>LAN</strong>, le téléphone et l'ordinateur doivent être sur le même réseau. Les QR codes et les codes de jumelage expirent au bout d'un moment, générez-en donc un nouveau si le vôtre est ancien.</p>
+</Q>
+<Q q="Je reviens sur un onglet et il affiche « En veille ».">
+<p>Il a été mis en veille. Cliquez dessus et il reprend la conversation là où elle s'était arrêtée. S'il ne parvient pas à retrouver l'ancienne conversation, le terminal repart à zéro et la transcription précédente reste dans l'historique des sessions.</p>
+</Q>
+<Q q="Après avoir redémarré l'ordinateur, les agents ont disparu.">
+<p>Les espaces de travail, les onglets et l'agencement reviennent, mais les processus des agents se sont arrêtés avec le redémarrage. Relancez l'agent dans son onglet, ou retrouvez la conversation précédente dans l'onglet <strong>Agents</strong> de la barre latérale droite et cliquez sur <strong>Reprendre</strong>.</p>
+</Q>
+
+<Checkpoint id="guide-6" items={["Je sais comment Orca m'indique qu'un agent a terminé ou qu'il attend, et où se trouvent les réglages", "Je sais ce qu'un téléphone jumelé peut faire et comment révoquer un téléphone depuis l'ordinateur", "Je sais expliquer la différence entre une fermeture normale et un redémarrage de l'ordinateur pour les agents en cours"]} />

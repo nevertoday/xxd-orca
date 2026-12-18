@@ -1,0 +1,126 @@
+{
+  "before": {
+    "title": "Antes de instalar",
+    "items": [
+      [
+        "No sé programar. ¿Puedo usar Orca?",
+        "Sí, pero primero conviene saber para quién se pensó. La documentación lo dice sin rodeos: Orca está diseñado para personas que ya escriben código en su trabajo y quieren usar la IA como apoyo, y da por hecho que lees diffs y te preocupas por los commits; si buscas una herramienta que nunca toque código, no es esta. El enfoque de este sitio es que no hace falta saber escribir código, pero sí tener disposición para mirar lo que cambió un agente antes de quedártelo y no tenerle miedo a las carpetas ni a un terminal. Empezar en un proyecto de práctica vacío es la entrada más segura, y así es como lo hace [la lección 1](/es/start/1-first-agent/). Lo que dice la documentación oficial está en [What is Orca?](https://orca.dev/docs)."
+      ],
+      [
+        "¿Orca es gratis? ¿Qué es lo que voy a pagar en realidad?",
+        "Orca en sí no cuesta nada. El repositorio oficial dice que es gratuito y de código abierto bajo la licencia MIT. Lo que cuesta dinero son los agentes que hacen el trabajo: Claude Code, Codex y los demás requieren tus propias suscripciones, y Orca solo los inicia, así que para precios y límites consulta el sitio de cada proveedor; este sitio no da cifras. Y si quieres que los agentes se ejecuten en otras máquinas, esas serán tus propias computadoras o cuentas en la nube, porque la documentación dice claramente que Orca no vende alojamiento. Consulta [What is Orca?](https://orca.dev/docs) y [Ways to run Orca](https://orca.dev/docs/ways-to-run)."
+      ],
+      [
+        "¿Orca viene con una IA? ¿Qué agentes funcionan con él?",
+        "No. ==Orca no es una IA en sí; inicia los agentes que ya tienes instalados y con sesión iniciada== (IA que editan archivos por su cuenta, como Claude Code o Codex). La documentación indica que puede ejecutar cualquier agente de línea de comandos, y varios ya vienen preconfigurados para lanzarlos con un clic en el selector de agentes; la lista, con enlaces a las instrucciones de instalación de cada proveedor, está en [Supported agents](https://orca.dev/docs/agents/supported). La lista cambia rápido, así que confía en esa página; para elegir uno y fijarlo como predeterminado, consulta [el paso 2 de la guía completa](/es/guide/2-agents/)."
+      ],
+      [
+        "¿En qué sistemas funciona? ¿Puedo usarlo en mi teléfono?",
+        "En computadora funciona en macOS, Windows y Linux, con versiones de macOS tanto para Apple Silicon como para Intel; las descargas están en la página oficial [Install](https://orca.dev/docs/install). Hay apps móviles para iOS y Android, pero funcionan como complemento de la app de escritorio: emparejas el teléfono con Orca en tu computadora para ver cómo van los agentes y responderles, mientras la computadora sigue haciendo el trabajo. La documentación marca la app móvil como beta. Consulta [Mobile](https://orca.dev/docs/mobile) y la guía de este sitio [Ver el progreso y responder desde el teléfono](/es/howto/phone/)."
+      ],
+      [
+        "Ya uso Claude Code o Codex en un terminal. ¿Qué aporta Orca?",
+        "El agente es el mismo; lo que Orca añade es poder ejecutar varios a la vez sin que choquen. En un terminal, una carpeta sirve para un solo agente cada vez. Orca le da a cada tarea su propia copia del proyecto (en este sitio la llamamos espacio de trabajo; por debajo es un worktree de Git) con su propio agente dentro, te muestra en la barra lateral quién está trabajando, quién te espera y quién terminó, y te deja leer línea por línea los cambios de una tarea terminada antes de decidir si te los quedas. Si nunca necesitas más de uno a la vez, quedarte en el terminal está perfectamente bien. Consulta [el paso 0 de la guía completa](/es/guide/0-what/) y la página oficial [What is Orca?](https://orca.dev/docs)."
+      ],
+      [
+        "¿Orca recopila mi código o mis conversaciones?",
+        "Según la documentación, no. Lo que Orca recopila son datos de uso anónimos: eventos asociados a un identificador aleatorio guardado en tu computadora, como cuándo se abre la app, cómo agregaste un proyecto o creaste un espacio de trabajo, qué agentes usas junto con el total diario de sus tokens y categorías generales de errores, además de datos como la versión y el sistema operativo. La documentación detalla lo que nunca se envía: contenido de archivos, prompts, salida de los agentes y del terminal, nombres de repositorios, nombres de ramas, URL, rutas y mensajes de commit, y tampoco se recopila ninguna cuenta, correo electrónico ni dirección IP. Para desactivarlo, apaga **Compartir datos de uso anónimos** en **Ajustes ▸ Privacidad y telemetría**, o define la variable de entorno `DO_NOT_TRACK=1`. Ten presente una diferencia: lo que le envías a un agente va al proveedor de ese agente, lo cual queda entre tú y ese proveedor y no forma parte de la telemetría de Orca. El texto completo está en [Privacy & Telemetry](https://orca.dev/docs/telemetry)."
+      ],
+      [
+        "¿Para quién no es Orca?",
+        "Hay tres tipos de personas a las que les aporta poco. @CopperForgeAI, quien usa Orca intensivamente, las enumera en una extensa [guía de Orca en chino](https://x.com/CopperForgeAI/status/2108830306014998719): quienes usan el agente de un solo proveedor para una tarea a la vez, ya que la app propia de ese proveedor les basta; quienes tienen una computadora con poca memoria, porque cada agente en ejecución consume su parte; y los equipos que necesitan fijar una herramienta en una sola versión y no pueden seguir las actualizaciones, ya que Orca lanza cambios con frecuencia y los nombres de los botones cambian. La documentación oficial dice algo parecido: está hecho para personas que ya trabajan con agentes y quieren usar varios a la vez. Consulta [What is Orca?](https://orca.dev/docs). Si tienes dudas, recorre primero [la lección 1](/es/start/1-first-agent/) con un solo agente y luego decide si quieres ejecutar más."
+      ]
+    ]
+  },
+  "start": {
+    "title": "Primeros pasos",
+    "items": [
+      [
+        "Elegí un agente y no arranca. ¿Qué hago ahora?",
+        "No busques primero la causa dentro de Orca. Abre un terminal normal y ejecuta directamente el comando de ese agente. La regla de la documentación es que, si ahí también falla, se trata de un problema de instalación o de inicio de sesión del propio agente y no de Orca; instálalo como indica su propia documentación e inicia sesión una vez. Si en el terminal funciona, comprueba si Orca logra encontrarlo: mira en **Ajustes ▸ Agentes** para ver si fue detectado. Cuando un agente se cierra, su pestaña muestra un pequeño botón para reiniciarlo, y también vale la pena probarlo. Consulta [Troubleshooting](https://orca.dev/docs/troubleshooting)."
+      ],
+      [
+        "¿Tengo que aprender Git primero?",
+        "No. Ve aprendiendo cada palabra cuando te la encuentres. Git es una herramienta que guarda el historial de una carpeta, y los espacios de trabajo de Orca están construidos sobre ella, así que Git tiene que estar instalado en tu computadora, pero no tienes que escribir sus comandos: cuando creas un proyecto, Orca prepara la carpeta con Git por ti, y guardar una versión es algo que le puedes pedir al agente. La documentación también dice que Orca no reemplaza a Git; cada espacio de trabajo es un worktree de Git real, así que el día que quieras ejecutar comandos de Git por tu cuenta, podrás hacerlo. Las tres lecciones para principiantes explican cada palabra de Git a medida que aparece, así que empieza con [la lección 1](/es/start/1-first-agent/)."
+      ],
+      [
+        "Mi carpeta no es un repositorio Git. ¿Puedo agregarla a Orca?",
+        "Sí, de dos formas. Una es empezar desde cero: elige **Crear proyecto nuevo…** en el menú **Agregar proyecto** y Orca crea una carpeta nueva bajo el control de Git; mete ahí tus archivos y deja que un agente se encargue, que es el camino que sigue [la lección 1](/es/start/1-first-agent/). La otra es abrirla tal como está: cuando eliges una carpeta que no es un repositorio Git con **Buscar carpeta…**, Orca te avisa y te ofrece el botón **Abrir como carpeta**. La propia app explica el límite en ese mensaje: tendrás el editor, el terminal y la búsqueda, pero las funciones basadas en Git no estarán disponibles. Por debajo, un espacio de trabajo es un worktree de Git, así que si quieres tener varios agentes trabajando cada uno en su propia copia, toma el primer camino."
+      ],
+      [
+        "Por defecto los agentes actúan sin preguntar. ¿Es seguro y cómo lo cambio?",
+        "Viene así por defecto por comodidad, y que sea seguro depende de dónde dejes trabajar al agente. Orca inicia cada agente con su opción para omitir confirmaciones ya activada; la documentación también advierte que un espacio de trabajo es una copia aparte, no un sandbox de seguridad, y que el agente sigue pudiendo llegar a los archivos y la red que alcance su proceso. Así que practica en un proyecto vacío y, en cualquier carpeta con cosas que no te puedas permitir perder, cambia primero el ajuste: en **Ajustes ▸ Agentes**, busca **Permisos** y cambia de **Acceso total** a **Pedir aprobación** (si tu pantalla no ofrece esa opción, elige la que indica el how-to). El cambio solo se aplica a los agentes que se inicien después. Los pasos están en [Hacer que un agente pregunte antes de actuar](/es/howto/ask-first/), y la nota oficial está en [Supported agents](https://orca.dev/docs/agents/supported)."
+      ],
+      [
+        "¿Por qué faltan mis dependencias y .env en un espacio de trabajo nuevo?",
+        "No se perdieron; nunca iban a copiarse solos. La documentación lo explica así: un espacio de trabajo nuevo es una copia limpia que solo contiene los archivos que Git rastrea, así que las dependencias, las cachés y cosas como `.env` que se dejan fuera de Git a propósito tienen que traerse aparte. Orca ofrece tres formas: indicar en Ajustes las rutas a compartir para ese proyecto, listar las carpetas a compartir en el archivo `orca.yaml` del proyecto o colocar un archivo `.worktreeinclude` en la raíz del proyecto con los archivos que se copiarán a cada espacio de trabajo. Cuál encaja mejor y cómo escribirlo está en [A un espacio de trabajo nuevo le faltan dependencias y .env](/es/howto/missing-files/) y en la página oficial [Worktrees](https://orca.dev/docs/model/worktrees)."
+      ],
+      [
+        "La interfaz no está en mi idioma. ¿Cómo la cambio?",
+        "Abre **Ajustes ▸ Apariencia ▸ Idioma** y elige tu idioma en la lista. Si ahora mismo la interfaz está en un idioma que no sabes leer, busca en los ajustes la sección dedicada al tema y al zoom; la propia lista de idiomas muestra cada idioma en su propia escritura. Las páginas en español de este sitio usan los nombres de los botones de la interfaz en español, así que los nombres de la página coincidirán con tu pantalla en cuanto pongas Orca en español."
+      ]
+    ]
+  },
+  "daily": {
+    "title": "Día a día",
+    "items": [
+      [
+        "Si salgo de Orca, ¿mis agentes siguen ejecutándose?",
+        "Si sales de forma normal, sí. La documentación dice que un servicio en segundo plano mantiene los procesos de los agentes, así que cerrar la ventana o salir normalmente no interrumpe lo que están haciendo Claude Code, Codex y los demás; la próxima vez que abras Orca se vuelve a conectar a los mismos procesos, incluida toda la salida del terminal que se generó mientras estaba cerrado. Lo mismo pasa cuando se reinicia después de una actualización automática, e incluso si la propia app falla y se cierra. Para detener también a los agentes, usa **Salir por completo** en el menú, que primero te pedirá confirmación. Hay un caso que no se puede salvar: cuando toda la computadora se reinicia o se queda sin energía, los procesos desaparecen; aun así vuelven los espacios de trabajo, las pestañas y la última salida del terminal, y vuelves a iniciar los agentes. Consulta [Session restore](https://orca.dev/docs/model/session-restore#when-restore-runs)."
+      ],
+      [
+        "¿Qué pasa con los agentes cuando la computadora entra en reposo?",
+        "No cuentes con que el trabajo siga en una computadora en reposo. Lo que sí puede hacer Orca es evitar que la computadora entre en reposo: en **Ajustes ▸ Agentes** tienes **Mantener la computadora activa**, que permite mantenerla despierta todo el tiempo, solo mientras trabaja un agente, o desactivarlo (consulta la página oficial [Settings](https://orca.dev/docs/settings)). La propia app aclara debajo de ese ajuste que un Mac entra en reposo de todos modos al cerrar la tapa. Si hay que cerrar el portátil y el trabajo no puede parar, la solución que da la documentación es ejecutar los agentes en otra computadora que permanezca encendida; consulta [Ejecutar agentes en otra computadora](/es/howto/remote-machine/)."
+      ],
+      [
+        "Orca va cada vez más lento y consume mucha memoria. ¿Qué puedo hacer?",
+        "Cierra lo que no estés usando. La página oficial de solución de problemas da dos recomendaciones: cierra los espacios de trabajo en los que no estés trabajando, porque cada uno mantiene activos procesos que vigilan archivos, y cierra las pestañas del navegador que no necesites, ya que los diseños divididos con muchas pestañas son los que más memoria consumen. Si sueles tener muchos espacios de trabajo abiertos, también puedes activar **Suspensión de agentes** en **Ajustes ▸ Experimental**, que detiene a los agentes que ya terminaron y quedaron inactivos y los reanuda cuando vuelves a su pestaña (es experimental y está desactivada por defecto). Los pasos están en [Cuando Orca va lento o consume mucha memoria](/es/howto/slow-memory/) y [Dejar que los agentes inactivos se suspendan](/es/howto/sleep-agents/); las páginas oficiales son [Troubleshooting](https://orca.dev/docs/troubleshooting) y [Agent hibernation](https://orca.dev/docs/agents/hibernation)."
+      ],
+      [
+        "¿Cuántos agentes puedo ejecutar a la vez?",
+        "La documentación no marca un máximo; los límites reales están de tu lado. Uno es la computadora: la documentación señala que cada agente abierto es un terminal activo que mantiene en memoria una sesión de un modelo, y con docenas de espacios de trabajo hasta los inactivos suman. El otro es tu suscripción: los agentes usan tus propias cuentas, así que cuantos más ejecutes a la vez, más rápido consumes lo que te da cada proveedor. Orca no puede cambiar ese número, solo te lo muestra; consulta [Ver cuánto te queda de tu límite](/es/howto/usage-limits/). Empieza con dos o tres. Lo más importante es poder seguirles la pista."
+      ],
+      [
+        "¿Cómo actualizo? ¿Puedo volver atrás si no me gusta una versión nueva?",
+        "Por defecto no tienes que hacer nada: Orca se actualiza solo y sigue el canal estable. Para comprobarlo a mano, haz clic en **Buscar actualizaciones** en la sección de actualizaciones de **Ajustes ▸ General** o en el menú Ayuda. Y sí, puedes volver atrás: la documentación dice que las versiones anteriores siguen disponibles en la página [Releases](https://github.com/stablyai/orca/releases) de GitHub, y Orca no bajará de versión a la fuerza los datos de tus espacios de trabajo cuando lo hagas. Linux tiene una diferencia: una instalación con `.deb` o `.rpm` no se actualiza sola, así que Orca te da el comando de instalación para que lo ejecutes. Consulta [Install](https://orca.dev/docs/install#updates)."
+      ],
+      [
+        "Algo en el propio Orca no funciona bien. ¿Dónde lo reporto?",
+        "Repórtalo al equipo de Orca, no a este sitio. La documentación menciona tres lugares: **Enviar comentarios** dentro de la app, en el menú **Ayuda** (el signo de interrogación) al final de la barra lateral de espacios de trabajo, no en la barra de menús del escritorio, donde puedes adjuntar capturas de pantalla; [Issues](https://github.com/stablyai/orca/issues) en GitHub para fallos y sugerencias de funciones; y el Discord oficial para ayuda en tiempo real. Cuando un fallo es difícil de reproducir, te piden que adjuntes los registros, que Orca guarda en la carpeta `logs` dentro de su carpeta de datos de usuario: `~/Library/Application Support/Orca/logs` en macOS, `%APPDATA%\\Orca\\logs` en Windows y `~/.config/Orca/logs` en Linux. Revisa las capturas y los registros antes de enviarlos, para que no vayan claves ni contenido privado de tus proyectos. Consulta [Troubleshooting](https://orca.dev/docs/troubleshooting#reporting-issues)."
+      ],
+      [
+        "¿Más agentes significa trabajar más rápido?",
+        "No necesariamente. Depende de si puedes seguir el ritmo de las revisiones. Los agentes escriben más rápido de lo que las personas leen, así que cuantos más pongas en marcha, más cambios se te acumulan esperando. En una extensa [guía de Orca en chino](https://x.com/CopperForgeAI/status/2108830306014998719), @CopperForgeAI en X lo dice sin rodeos: el tiempo que ahorra el trabajo en paralelo se paga después al revisar, y no ha visto datos fiables que demuestren que cinco agentes te hagan varias veces más rápido. El consumo también se cuenta por agente, así que tres agentes gastan por tres. Ejecutar más compensa en tareas que se dividen de forma limpia y no dependen entre sí, o en tareas donde equivocarse sale caro y quieres comparar varias respuestas. Consulta [Poner a competir a tres agentes en la misma tarea](/es/howto/race-agents/). Mientras todavía no tengas claro qué quieres, acláralo primero hablando con un solo agente."
+      ],
+      [
+        "Solo quiero hacer una pregunta rápida. ¿Necesito un espacio de trabajo para eso?",
+        "No. Orca tiene un **Espacio de trabajo flotante** que no pertenece a ningún proyecto. Ahí puedes abrir terminales, agentes, páginas web y notas, y luego guardarlo sin estorbar al espacio de trabajo en el que estás. Se abre y se cierra con `Cmd+Option+A` (`Ctrl+Alt+A` en Windows y Linux). Si no pasa nada, comprueba que **Activar espacio de trabajo flotante** esté activado en **Ajustes ▸ Espacio de trabajo flotante**. Para cualquier cosa que modifique los archivos de un proyecto, vuelve al espacio de trabajo de ese proyecto. Consulta la página oficial [Settings](https://orca.dev/docs/settings#floating-workspace)."
+      ],
+      [
+        "¿Cómo le envío a alguien un enlace a una página o un documento que hice?",
+        "Abre la página web o el archivo Markdown y haz clic en **Compartir como artefacto**. Orca te da un enlace, y la otra persona no necesita tener Orca para verlo. Tienes que haber iniciado sesión en una cuenta de Orca, y el archivo puede pesar hasta 10 MiB. Piensa en algo antes: el enlace es público y cualquiera que lo tenga puede abrirlo. No pongas ahí borradores sin publicar, material de clientes ni datos personales de otras personas. Puedes borrar lo que compartiste desde la página **Artefactos** en la barra lateral. Además, en instalaciones nuevas la opción **Permitir la publicación de enlaces de artefactos públicos** viene activada por defecto, y mientras lo esté, los agentes también pueden publicar por ti. Si prefieres que no puedan, desactívala en **Ajustes ▸ Artefactos**. Los enlaces que ya compartiste siguen disponibles hasta que los borres. Consulta la página oficial [Settings](https://orca.dev/docs/settings#artifacts)."
+      ]
+    ]
+  },
+  "site": {
+    "title": "Sobre este sitio",
+    "items": [
+      [
+        "¿Este sitio es oficial?",
+        "No. Es un sitio de aprendizaje de código abierto y no oficial, sin relación con el equipo que desarrolla Orca, y no habla en su nombre. Orca es software de código abierto creado por stablyai bajo la licencia MIT; el [sitio web](https://orca.dev), la [documentación oficial](https://orca.dev/docs) y el [repositorio de código](https://github.com/stablyai/orca) son suyos. Siempre que haya alguna diferencia entre este sitio y las fuentes oficiales sobre funciones, límites o uso, prevalecen las oficiales."
+      ],
+      [
+        "¿Puedo confiar en lo que está escrito aquí? ¿Con qué versión se comprobó?",
+        "Cada afirmación sobre Orca tiene que tener respaldo en la documentación oficial; la reescribimos con nuestras propias palabras y enlazamos la página, y lo que la documentación no dice, este sitio no lo dice. Los nombres de botones y menús no se copian de la documentación. Se recogen de los textos de la interfaz en el código fuente de Orca y se comprueban página por página con un script, porque la documentación va por detrás de la app en algunos puntos. El contenido actual se verificó con el repositorio de Orca tal como estaba el 2026-11-28 (la versión anotada en el repositorio es la 1.4.214) y con la documentación oficial de ese día. Es posible que la versión que muestra tu app no coincida con ese número, porque los canales de lanzamiento tienen numeración propia."
+      ],
+      [
+        "Algo de aquí no coincide con mi Orca. ¿Qué hago?",
+        "Lo más probable es que Orca haya seguido avanzando. Publica versiones muy a menudo, los botones cambian de nombre y los ajustes cambian de sitio, y este sitio solo puede ponerse al día de vez en cuando. Guíate primero por lo que ves en pantalla: si un nombre cambió, busca el control por lo que hace; si una función ya no está, revisa la [documentación oficial](https://orca.dev/docs). Luego, por favor, cuéntanoslo: todas las páginas terminan con un enlace para dejar comentarios que te lleva a la [página de issues](https://github.com/nevertoday/xxd-orca/issues) del repositorio de este sitio. Indica qué página es, qué versión de Orca tienes y qué muestra realmente tu pantalla, y así podremos corregirlo."
+      ],
+      [
+        "¿Orca está disponible en mi idioma? ¿Este sitio está en otros idiomas?",
+        "La interfaz de Orca está en once idiomas: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português, Français, Deutsch, Русский y Türkçe; se cambia en **Ajustes ▸ Apariencia ▸ Idioma**, y la app del teléfono tiene los mismos. Por ahora, la documentación oficial solo está en inglés. Este sitio está en diez idiomas: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español, Português y Русский, y se cambia desde el menú de idioma de la barra superior. Todas las versiones cubren el mismo contenido, y los nombres de los botones siguen la interfaz de Orca en ese idioma. Las páginas en chino y en inglés son las originales; las otras ocho se tradujeron a partir de ellas, así que, si algo suena raro, la referencia es la página en inglés."
+      ]
+    ]
+  }
+}

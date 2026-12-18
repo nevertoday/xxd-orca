@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: remote-machine
+step: 7
+time: 20 minutos
+for: Tienes que cerrar el portátil e irte, pero el trabajo que le encargaste a un agente aún no termina
+tldr: Deja que una computadora siempre encendida guarde los proyectos y los agentes mientras tu portátil solo observa y dirige, para que cerrar la tapa no detenga el trabajo.
+description: El camino recomendado oficialmente, la app de escritorio más Tailscale, para convertir una computadora siempre encendida en un servidor remoto de Orca; qué hace cada computadora; crear un enlace de acceso en el servidor; añadir el servidor en tu portátil; comprobar que quedó conectado; y las reglas para el enlace de acceso y el puerto.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Al terminar esta página, tu <Term k="智能体" text="agente" /> (una IA que edita archivos por sí sola, como Claude Code o Codex) trabaja en otra computadora que permanece encendida, así que puedes cerrar el portátil e irte sin detener el trabajo.
+
+Una profesional independiente está convirtiendo en páginas web el manual de capacitación de cuarenta páginas de un cliente, capítulo a capítulo, y el agente ha llegado al capítulo quince. A las tres tiene que llevarse el portátil para visitar a otro cliente. Cierra la tapa, el agente se detiene con ella y esta noche le tocará volver a esperar. Mientras tanto, la computadora de escritorio de su estudio pasa encendida todo el día sin nada que hacer.
+
+<p><mark>Ejecuta el trabajo en la computadora que permanece encendida y usa el portátil solo como una ventana para observarlo y dirigirlo: cierras la ventana y quienes están en la habitación siguen trabajando.</mark></p>
+
+## Qué hace cada computadora
+
+La función se llama <Term k="远程 Orca 服务器" text="servidor remoto de Orca" />, y la documentación deja claro qué hace cada una. La computadora que se queda en su sitio (el «servidor» en adelante, aunque es una computadora común) guarda los proyectos, <Term k="工作区" text="espacios de trabajo" />, terminales y agentes. El portátil que llevas contigo solo muestra la interfaz y envía tu entrada. Consulta la página oficial [Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where).
+
+Así que primero tienen que estar listas tres cosas. La primera es Orca, instalado y actualizado en ambas computadoras. La segunda son tu agente y Git, instalados y con la sesión iniciada en el servidor; la documentación señala que la sesión iniciada en tu portátil no se traslada al servidor. La tercera es una ruta de red que solo tú puedas usar. La documentación recomienda [Tailscale](https://tailscale.com/): instálalo en ambas computadoras, inicia sesión con las dos en la misma red privada (Tailscale la llama tailnet) y podrán encontrarse entre sí. Para instalarlo, sigue las instrucciones de su propio sitio.
+
+Lo que sigue es el camino que recomienda la documentación, hecho por completo desde la app de escritorio y sin comandos. Si la otra máquina ya ejecuta un servidor <Term k="SSH" text="SSH" />, por ejemplo un servidor Linux alquilado, le conviene otro camino; la comparativa oficial está en [Ways to run Orca](https://orca.dev/docs/ways-to-run).
+
+## Crea un enlace de acceso en el servidor
+
+Siéntate frente a la computadora que se queda en su sitio:
+
+1. Abre **Ajustes ▸ Servidores remotos de Orca**.
+2. Busca la fila **Compartir este equipo** y haz clic en **Compartir** a su lado. Si ya existen enlaces, el botón dice **Gestionar**.
+3. En **Quién abrirá el enlace**, elige **Otro dispositivo**.
+4. En **Dirección**, elige la de Tailscale. Suele empezar por `100.`.
+5. Haz clic en **Crear enlace** y copia el **Enlace de acceso** que te da.
+
+<Callout type="warn" title="Este enlace es la llave de esa computadora">
+<ul>
+<li>La documentación dice que lo trates como una contraseña y se lo des únicamente al dispositivo que quieres emparejar. La propia app lo advierte en este diálogo: cualquier persona con el enlace puede ejecutar comandos como tú en esta computadora hasta que lo revoques.</li>
+<li>Cada dispositivo emparejado recibe su propia autorización, y puedes retirar una por separado: debajo de <strong>Enlaces activos</strong> en <strong>Compartir este equipo</strong>, haz clic en <strong>Revocar</strong>, y el dispositivo que la esté usando se desconecta de inmediato.</li>
+<li>No reenvíes el puerto de Orca directamente a internet público. Mantén ambas computadoras en una red privada como Tailscale, o en una red local de tu confianza. Y no elijas <code>127.0.0.1</code> como dirección, porque solo funciona en el propio servidor.</li>
+<li>Los agentes en el servidor se comportan como de costumbre: por defecto actúan sin preguntar, y un espacio de trabajo es una copia aislada, no un sandbox de seguridad. Esta vez no estás frente a esa computadora, así que si quieres que pregunten primero, consulta <a href="/es/howto/ask-first/">Hacer que un agente pregunte antes de actuar</a>.</li>
+<li>Los servidores remotos de Orca todavía están en beta.</li>
+</ul>
+</Callout>
+
+## Añade el servidor en tu portátil
+
+De vuelta en la computadora que llevas contigo:
+
+1. Abre también aquí **Ajustes ▸ Servidores remotos de Orca** y haz clic en **Añadir servidor**.
+2. Pega el enlace en **Enlace de acceso**. **Nombre** es opcional; usa algo que reconozcas fácilmente, como «Escritorio del estudio».
+3. Haz clic en **Añadir servidor**. Si aparece **Desconectado**, haz clic en **Conectar**.
+
+## Comprueba que funcionó
+
+Cuando la fila del servidor muestre **Conectado**, ya está listo. A partir de ahí, selecciónalo, o elige uno de sus proyectos, y usa Orca como siempre: los terminales, agentes, archivos y espacios de trabajo están todos en esa computadora. El proyecto también tiene que estar en esa computadora, y lo más sencillo es sentarte frente a ella y agregar primero el proyecto en su Orca.
+
+La documentación añade un punto más: añadir un servidor no traslada allí tus futuros proyectos. Si quieres que los proyectos nuevos se abran en el servidor de forma predeterminada, abre el menú de la fila del servidor en esa misma página y elige **Abrir proyectos nuevos aquí**.
+
+La verdadera prueba es cerrar la tapa una vez. En un proyecto del servidor, encárgale a un agente algo que tarde unos minutos, cierra el portátil y vuelve a abrirlo un rato después. Según la documentación, en cuanto te vuelves a conectar estás de regreso en el mismo espacio de trabajo y en la misma pestaña, y el agente no se detuvo en ningún momento. Esto se cumple siempre que el servidor esté despierto y conectado, con Orca todavía en ejecución.
+
+## ¿Te atascaste?
+
+<Q q="No aparece ninguna entrada de Tailscale en la lista de «Dirección».">
+
+Primero comprueba que Tailscale esté conectado en el servidor y luego haz clic en el botón de actualizar junto a **Dirección**. Ambas computadoras tienen que haber iniciado sesión en la misma tailnet, y una dirección de Tailscale suele empezar por `100.`. Consulta la sección oficial [Troubleshooting](https://orca.dev/docs/remote-servers#troubleshooting).
+
+</Q>
+<Q q="En el portátil, el servidor se queda en «Desconectado».">
+
+La documentación te pide confirmar tres cosas en orden: la computadora del servidor está despierta, Orca sigue ejecutándose en ella y Tailscale muestra ambos dispositivos en línea. Si la fila indica versiones incompatibles, actualiza Orca en ambas computadoras.
+
+</Q>
+<Q q="Ya está conectado, pero el servidor dice que no encuentra el agente.">
+
+El agente también tiene que estar instalado en el servidor y con la sesión iniciada allí. La documentación explica que las sesiones remotas usan el entorno y los inicios de sesión propios del servidor, no los del portátil. Siéntate frente a esa computadora, instala el agente tal como indica su propia documentación, inicia sesión una vez y vuelve a intentarlo.
+
+</Q>
+
+El trabajo ahora se ejecuta en la computadora que permanece encendida, y el portátil es solo tu ventana hacia ella. Cómo este camino y los otros tres amplían el alcance de un agente, y con qué conviene tener cuidado en cada uno, está en [el paso 7 de la guía completa](/es/guide/7-further/).

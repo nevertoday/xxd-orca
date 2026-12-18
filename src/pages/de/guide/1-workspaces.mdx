@@ -1,0 +1,105 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 1
+need: Die drei Einsteiger-Lektionen abgeschlossen und bereits ein Projekt in Orca
+tldr: Du weißt, was ein Arbeitsbereich ist (eine Kopie pro Aufgabe, mit eigenem Ordner und eigenem Branch), kannst wählen, wovon er abzweigt, verstehst, worauf du beim Erstellen wartest, und weißt, wie du ihn löschst und was dabei mitgelöscht wird.
+description: Arbeitsbereiche. Dahinter steckt jeweils ein Git-Worktree, eine Kopie pro Aufgabe mit eigenem Ordner und eigenem Branch; die Basis-Ref und wovon ein Arbeitsbereich ausgeht; Erstellen im Hintergrund; wie Branches zu ihren Namen kommen; wie die Seitenleiste gruppiert und gefiltert wird; beim Löschen verschwinden Ordner und Branch zusammen, und wann Git einen Branch behält; im Kern bleibt es ganz normales Git.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Der Besitzer eines kleinen Ladens an der Ecke führt seine Preisliste als Webseite. Diesen Monat stehen zwei Änderungen an. Ein paar Preise sind gestiegen, und die müssen noch heute auf die Seite. Außerdem stört ihn schon länger, wie gequetscht die Liste aussieht, und er möchte sie in Spalten neu anordnen. Dafür muss er ein wenig ausprobieren, vielleicht drei Tage lang.
+
+Macht er beides im selben Ordner, fängt der Ärger sofort an. Mitten im neuen Layout ist die Seite völlig durcheinander, aber die neuen Preise müssen noch heute auf die Seite. Warten, bis das Layout fertig ist? Geht nicht. Die bisherigen Änderungen am Layout wegwerfen? Dann war die Arbeit umsonst.
+
+<p><mark><strong>Öffne pro Aufgabe einen Arbeitsbereich: Jeder Arbeitsbereich ist eine vollständige Kopie des Projekts mit eigenem Ordner und eigenem Branch. So kann an den Preisen und am Layout gleichzeitig gearbeitet werden, und was zuerst fertig ist, wird direkt übernommen, während das andere weiterläuft.</strong></mark></p>
+
+## Was ein Arbeitsbereich ist
+
+Hinter einem <Term k="工作区" text="Arbeitsbereich" /> steckt ein <Term k="Git" text="Git" />-Worktree (ein zusätzlicher Arbeitsordner für dasselbe Git-Repository), und in der offiziellen Doku steht meistens einfach Worktree. Git ist ein Werkzeug, das den Verlauf eines Ordners speichert, und es hat einen Trick, auf den es hier ankommt: Es kann mehrere Kopien desselben <Term k="项目" text="Projekts" /> gleichzeitig auf der Festplatte ablegen, jede auf ihrem eigenen <Term k="分支" text="Branch" />. Ein Branch ist eine parallele Verlaufslinie im selben Projekt, und alles, was du darauf änderst, lässt die Hauptlinie unberührt.
+
+Die Doku fasst das Modell auf [Worktrees](https://orca.dev/docs/model/worktrees) in vier Sätzen zusammen:
+
+- Jedes Projekt hat eine <Term k="基准分支" text="Basis-Ref" />, meistens `origin/main`, also die Hauptlinie des Projekts.
+- Jeder Arbeitsbereich hat einen Ausgangspunkt, und die neue Kopie entsteht nach dem Stand an genau dieser Stelle.
+- Jeder Arbeitsbereich hat seinen eigenen Branch, seine eigenen Dateien auf der Festplatte und seine eigenen Agenten-Terminals.
+- Wenn du einen Arbeitsbereich löschst, werden der Ordner und der Branch zusammen entfernt (nach einer Rückfrage).
+
+Weil die Dateien getrennt sind, können zwei <Term k="智能体" text="Agenten" /> (ein Agent ist eine KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex) gleichzeitig arbeiten, ohne sich in die Quere zu kommen. Also öffnet der Ladenbesitzer zwei Arbeitsbereiche, einen namens „Preise“ und einen namens „Layout“, und gibt jedem einen Satz mit:
+
+<Copy id="g1-price" title="Für den Agenten im Arbeitsbereich „Preise“" code="Drei Preise auf der Liste haben sich geändert: Filterkaffee kostet 2 mehr, Latte 3 mehr, Scones 1 weniger. Ändere nur diese drei Zahlen und sonst nichts, kein einziges Wort, und lies mir danach die drei Zeilen vor." />
+
+<Copy id="g1-layout" title="Für den Agenten im Arbeitsbereich „Layout“" code="Diese Preisliste ist viel zu gequetscht. Kannst du sie in drei Spalten aufteilen, Getränke, Gebäck und Merchandise, und auf dem Smartphone untereinander in einer Spalte stapeln? Lass die Preise vorerst, wie sie sind. Sag mir Bescheid, wie ich die Seite öffnen kann, wenn du fertig bist." />
+
+Noch ein Hinweis an dieser Stelle: Standardmäßig lässt Orca Agenten handeln, ohne nachzufragen, und ein Arbeitsbereich trennt nur die Projektdateien voneinander. Er ist keine Sicherheitsmauer. Wie viel ein Agent darf und wie du ihn vorher fragen lässt, steht in [Schritt 2](/de/guide/2-agents/).
+
+<Fig id="g1-tree" />
+
+<Quiz q="Der Ladenbesitzer will die Preise heute fertig haben und sich beim Layout Zeit lassen. Was ist am sichersten?" options={["Ein Arbeitsbereich, ein Agent macht beides", "Zwei Arbeitsbereiche, einer pro Aufgabe", "Ein Arbeitsbereich mit zwei Agenten, je eine Aufgabe"]} answer={2} why="Die beiden Aufgaben laufen unterschiedlich schnell. In denselben Dateien hält ein halb fertiges Layout die Preise auf, die heute noch fällig sind. Mit <strong>einem Arbeitsbereich pro Aufgabe</strong> sind die Dateien und Branches getrennt, sodass die Preise übernommen werden können, sobald sie stimmen, und das Layout davon unberührt bleibt." />
+
+## Was beim Erstellen passiert
+
+Klick in der Seitenleiste auf **+** neben dem Projektnamen, dann öffnet sich der Dialog für einen neuen Arbeitsbereich. Du kannst das Namensfeld leer lassen, dann benennt Orca ihn nach einem Meerestier. Wenn du den Ausgangspunkt nicht änderst, zweigt er von der Basis-Ref ab. Klick auf **Erstellen**, und der Dialog schließt sich sofort, sodass du gleich mit etwas anderem weitermachen kannst.
+
+Die eigentliche Arbeit läuft im Hintergrund weiter: Orca holt den neuesten Stand des Projekts ab und legt dann die Kopie an. Währenddessen zeigt die Seitenleiste eine neue Zeile mit dem Fortschritt an, und im Tab des Arbeitsbereichs siehst du, in welchem Einrichtungsschritt er gerade steckt; sobald die Kopie bereit ist, wechselt er zum Terminal. Während du wartest, kannst du in einen anderen Arbeitsbereich wechseln oder den Vorgang direkt in diesem Tab abbrechen. Falls etwas fehlschlägt, erscheint dort die Fehlermeldung zusammen mit einer Möglichkeit zum erneuten Versuch. Siehe in der offiziellen Doku [Creation runs in the background](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background).
+
+Der Ausgangspunkt muss nicht die Hauptlinie sein. Die Doku nennt vier Möglichkeiten: die Basis-Ref des Projekts (der schnelle Weg), ein anderer lokaler Branch, ein bestimmter Commit (eine gespeicherte Version) oder ein Branch, der bereits auf dem Remote-Repository existiert. Wenn der Ladenbesitzer auf Basis des halb fertigen Layouts noch eine zweite Farbgebung testen will, kann er von diesem Branch einen weiteren Arbeitsbereich abzweigen und beide Varianten getrennt ausprobieren.
+
+<Callout type="warn">
+Ein neuer Arbeitsbereich ist eine <strong>saubere</strong> Kopie und enthält nur die Dateien, die Git verfolgt. Dinge, die Git nie bekommen hat, etwa installierte Abhängigkeiten, Caches oder eine `.env` mit Einstellungen für diesen Computer, wandern nicht mit. Deshalb laufen manche Projekte in einem frischen Arbeitsbereich zunächst nicht. Orca bietet ein paar Wege, sie mitzunehmen. Siehe die Kurzanleitung [In einem neuen Arbeitsbereich fehlen Abhängigkeiten und .env](/de/howto/missing-files/).
+</Callout>
+
+## Der Name und der Branch-Name
+
+Orca leitet den Branch-Namen aus dem Namen ab, den du dem Arbeitsbereich gibst; im Alltag musst du dich darum nicht kümmern. Willst du den Branch-Namen selbst wählen, klapp im Dialog **Erweitert** auf und trag ihn unter **Branch-Name** ein. An derselben Stelle gibt es **Verschachteln unter**, womit du den neuen Arbeitsbereich unter einen anderen Arbeitsbereich desselben Projekts hängst. Die Doku weist ausdrücklich darauf hin, dass das nur die Anordnung in der Seitenleiste beeinflusst und weder den Git-Verlauf noch die Branches verändert.
+
+Umbenennen geht auch später noch: Mach in der Seitenleiste einen Doppelklick auf den Titel des Arbeitsbereichs und tipp los.
+
+## Die Seitenleiste bei vielen Arbeitsbereichen
+
+Standardmäßig gruppiert die Seitenleiste Arbeitsbereiche nach Projekt. Wenn es viele werden, helfen ein paar Dinge, alle aus dem Abschnitt [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout) der offiziellen Doku:
+
+- Ein Filterfeld ganz oben schränkt die Liste schon beim Tippen ein, und das Filtermenü daneben kann bestimmte Einträge vorübergehend ausblenden, etwa ruhende Arbeitsbereiche oder den auf der Hauptlinie.
+- Einen Arbeitsbereich, den du oft nutzt, kannst du ganz oben in seinem Projekt anpinnen.
+- Mit einem Rechtsklick auf einen Arbeitsbereich kannst du ihn archivieren, in den Ruhezustand versetzen oder löschen. Halte `Cmd` (unter Windows / Linux `Ctrl`) gedrückt und klicke mehrere an, oder halte `Shift` gedrückt, um eine ganze Reihe auszuwählen; die Rechtsklick-Aktion gilt dann für alle markierten Arbeitsbereiche.
+
+Wenn du schneller hin- und herspringen willst, schau in die Kurzanleitung [Mit einem Tastenkürzel zu jedem Arbeitsbereich springen](/de/howto/jump-around/).
+
+## Wenn du fertig bist, löschen
+
+Die Doku teilt das Leben eines Arbeitsbereichs in fünf Phasen: erstellen, arbeiten, prüfen, ausliefern und dann archivieren oder löschen. Überspring den letzten Schritt nicht, sonst wird die Seitenleiste schnell voll.
+
+Beim Löschen werden der Ordner und der Branch zusammen entfernt, nach einem Bestätigungsdialog. Statt über das Rechtsklick-Menü kannst du auch mit dem Mauszeiger über einen Arbeitsbereich fahren und `Cmd+Shift+Backspace` (unter Windows / Linux `Ctrl+Shift+Backspace`) drücken; die Rückfrage erscheint trotzdem. <u>Sichere also vor dem Löschen die Änderungen, die du behalten willst</u>: Wie du committest und zurück in die Hauptlinie zusammenführst, steht in [Schritt 4](/de/guide/4-review/).
+
+In einem Fall hält Git etwas für dich zurück. Wenn du mehrere Arbeitsbereiche auf einmal löschst und auf einem Branch noch Commits liegen könnten, die es nie in die Hauptlinie geschafft haben, weigert sich Git, diesen Branch zu entfernen. Orca behält ihn dann und bittet dich in einem Hinweis, sie zu prüfen: Hake die Branches an, die du wirklich nicht mehr brauchst, und erzwinge das Löschen, während der Rest im Projekt bleibt. Die Ordner kommen nicht zurück; behalten werden nur der Branch und seine Commits. Siehe in der offiziellen Doku [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches), und fürs Aufräumen mehrerer Arbeitsbereiche die Kurzanleitung [Fertige Arbeitsbereiche aufräumen](/de/howto/clean-up/).
+
+## Es bleibt ganz normales Git
+
+Ein Arbeitsbereich ist kein von Orca erfundenes Format, sondern jeweils ein echter Git-Worktree. Du kannst darin ein Terminal öffnen und `git status` eintippen, um den aktuellen Stand zu sehen, und wer sich mit Git auskennt, kann dort genauso jeden anderen Befehl nutzen. Orca zieht bei der nächsten Aktualisierung nach. Umgekehrt wird ein Worktree, den du außerhalb von Orca mit Git anlegst, nicht von selbst hineingezogen: Er taucht in der Seitenleiste erst auf, wenn du ihn gezielt einblendest. Siehe in der offiziellen Doku [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git).
+
+Dieser Schritt in einem Satz: Ein Arbeitsbereich ist die Kopie eines Projekts für genau eine Aufgabe, abgezweigt von deinem gewählten Ausgangspunkt und am Ende zusammen mit seinem Branch gelöscht. Als Nächstes geht es um den, der darin arbeitet: den Agenten.
+
+## Kommst du nicht weiter?
+
+<Q q="Die Seite lässt sich in einem neuen Arbeitsbereich nicht öffnen oder meldet, dass etwas fehlt.">
+<p>Ein neuer Arbeitsbereich enthält nur die Dateien, die Git verfolgt. Abhängigkeiten, Caches und Dateien wie <code>.env</code>, die Git nie bekommen hat, kommen nicht von selbst mit. Richte das einmal nach <a href="/de/howto/missing-files/">In einem neuen Arbeitsbereich fehlen Abhängigkeiten und .env</a> ein, dann bringt sie jeder neue Arbeitsbereich mit.</p>
+</Q>
+<Q q="Ich habe einen Arbeitsbereich gelöscht. Bekomme ich seine Änderungen zurück?">
+<p>Beim Löschen verschwinden Ordner und Branch zusammen, deshalb gibt es vorher einen Bestätigungsdialog. Änderungen, die du committet und in die Hauptlinie zusammengeführt hast, bleiben davon unberührt. Änderungen, die du nie committet hast, sind zusammen mit dem Ordner weg. Hat Git den Branch behalten, weil noch nicht zusammengeführte Commits darauf lagen, bittet Orca dich, ihn zu prüfen; in diesem Fall sind Branch und Commits noch da, der Ordner aber nicht mehr.</p>
+</Q>
+<Q q="Ich möchte nicht von der Hauptlinie starten, sondern von einem anderen Branch aus weitermachen.">
+<p>Ändere beim Erstellen des Arbeitsbereichs einfach den Ausgangspunkt: einen anderen lokalen Branch, einen bestimmten Commit oder einen Branch, der bereits auf dem Remote-Repository existiert. Als Beispiel nennt die Doku das Weiterbauen auf einer Änderung, die noch auf ein Review wartet.</p>
+</Q>
+<Q q="Mein Projekt ist nur ein normaler Ordner. Kann ich trotzdem einen Arbeitsbereich pro Aufgabe öffnen?">
+<p>Öffnen kannst du sie schon, aber sie sind dann nicht voneinander getrennt. Ein Projekt, das über <strong>Als Ordner öffnen</strong> hinzugefügt wurde, wird nicht von Git verwaltet, und alle seine Arbeitsbereiche nutzen denselben Ordner. Zwei gleichzeitig arbeitende Agenten können sich also weiterhin in die Quere kommen. Um sie wirklich zu trennen, richte für das Projekt zuerst Git ein: Erstell ein neues mit <strong>Neues Projekt erstellen…</strong> und leg deine Dateien dort hinein, so wie in <a href="/de/start/1-first-agent/">Einsteiger-Lektion 1</a>.</p>
+</Q>
+<Q q="Ein Arbeitsbereich fehlt in der Seitenleiste.">
+<p>Wahrscheinlich blendet ein Filter ihn aus. Zeigt die Filter-Schaltfläche eine Zahl an, sind Filter aktiv, und wenn du sie zurücksetzt, erscheint er wieder. Wenn du seinen Namen ins Filterfeld oder in die Jump Palette (das Suchfeld zum schnellen Wechseln per <code>Cmd+K</code>) eintippst, werden auch ausgeblendete Arbeitsbereiche gefunden.</p>
+</Q>
+
+<Checkpoint id="guide-1" items={["Ich kann erklären, was ein Arbeitsbereich ist: die Kopie eines Projekts für eine Aufgabe, mit eigenem Ordner und eigenem Branch", "Ich weiß, dass ein neuer Arbeitsbereich standardmäßig von der Basis-Ref abzweigt und ich auch einen anderen Ausgangspunkt wählen kann", "Ich weiß, dass ein neuer Arbeitsbereich eine saubere Kopie ist und Dateien, die Git nicht verfolgt, nicht mitkommen", "Ich weiß, dass beim Löschen eines Arbeitsbereichs auch sein Branch gelöscht wird, und sichere vorher alles, was ich behalten will"]} />

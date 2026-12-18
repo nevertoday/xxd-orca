@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: missing-files
+step: 1
+time: 10 Minuten
+for: Im ursprünglichen Ordner klappt alles, aber in einem neuen Arbeitsbereich geht die Seite nicht auf und Befehle melden, dass etwas fehlt
+tldr: Leg zwei kleine Dateien im Projekt an, die Orca sagen, was in jeden neuen Arbeitsbereich mitgenommen werden soll, dann fehlen in neuen Arbeitsbereichen keine Abhängigkeiten und keine .env mehr.
+description: "Warum in einem neuen Arbeitsbereich Dinge fehlen, nämlich Abhängigkeiten und .env, die Git nie bekommen hat; drei Wege, sie mitzunehmen: die Einstellung „Gemeinsam genutzte Worktree-Pfade“, sharedDirectories in orca.yaml (eine gemeinsam genutzte Kopie) und .worktreeinclude (eine eigene Kopie pro Arbeitsbereich); die kleinste Fassung jeder Datei; das Einrichten durch einen Agenten; Regeln werden aus dem Hauptordner gelesen und gelten nur für neu erstellte Arbeitsbereiche."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Nach dieser Seite läuft jeder <Term k="工作区" text="Arbeitsbereich" />, den du erstellst, sofort nach dem Öffnen, und du starrst nicht mehr auf ein rotes „module not found“.
+
+Der Besitzer eines kleinen Ladens an der Ecke hat eine Seite mit seiner Preisliste, die ihm ein Freund eingerichtet hat. Im ursprünglichen Ordner zeigt ein einziger Befehl eine Vorschau. Heute hat er einen neuen Arbeitsbereich geöffnet, um den Desserts probeweise eine eigene Spalte zu geben, und der Agent meldete Folgendes zurück:
+
+<Reply code={"Die Vorschau startet nicht: Es heißt, dass Abhängigkeiten fehlen.\nAußerdem finde ich in diesem Ordner keine .env-Datei. Wie war das vorher eingerichtet?"} />
+
+Er hat nichts angerührt. Wie kann etwas fehlen, nur weil der Arbeitsbereich neu ist?
+
+<p><mark>Ein neuer Arbeitsbereich kopiert nur die Dateien, die <Term k="Git" text="Git" /> verfolgt. Abhängigkeiten und `.env` werden absichtlich aus Git herausgehalten, kommen also nicht von selbst mit, und du sagst Orca einmal, dass es sie ebenfalls mitnehmen soll.</mark></p>
+
+## Was fehlt
+
+Zuerst kurz zu den beiden Dingen. <strong>Abhängigkeiten</strong> sind fertige Bausteine von anderen, die das Projekt zum Laufen braucht. Einmal installiert, liegen sie meist in einem Ordner mit einem Namen wie `node_modules`, der groß ist und jederzeit neu installiert werden kann, sodass es sich nicht lohnt, ihn von Git verfolgen zu lassen. <strong>`.env`</strong> ist eine kleine Datei mit Einstellungen für diesen Computer, oft samt Passwörtern und Schlüsseln, die nicht öffentlich werden dürfen, weshalb sie ebenfalls bewusst aus Git herausgehalten wird.
+
+Auf der offiziellen Seite [Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files) steht es deutlich: Ein brandneuer Arbeitsbereich ist eine saubere Kopie (Checkout), und Abhängigkeiten, Caches und lokale Zugangsdaten, die in von Git ignorierten Pfaden liegen, fehlen, bis du sie neu anlegst.
+
+## Drei Wege, sie mitzunehmen
+
+Die Dokumentation bietet drei Wege an, und sie lassen sich kombinieren:
+
+1. <strong>In den Projekteinstellungen eintragen.</strong> Öffne die Einstellungen, such dieses <Term k="项目" text="Projekt" /> und füg jeden Pfad unter **Gemeinsam genutzte Worktree-Pfade** hinzu. Das ist eine persönliche Einstellung und wandert nicht mit dem Projekt mit.
+2. <strong>Gemeinsam genutzte Ordner in `orca.yaml` auflisten.</strong> In einem neuen Arbeitsbereich ist dieser Ordner eine Verknüpfung zurück in den Hauptordner, sodass alle dieselbe Kopie nutzen. Das eignet sich für Abhängigkeiten, die groß sind und sich neu installieren lassen.
+3. <strong>Dinge zum Kopieren in `.worktreeinclude` auflisten.</strong> Jeder neue Arbeitsbereich bekommt eine eigene Kopie, und Änderungen daran betreffen niemand anderen. Das eignet sich für `.env`, die klein und wichtig ist.
+
+Die letzten beiden sind Textdateien auf der obersten Ebene des Projektordners. Die Dokumentation empfiehlt, beide in Git zu committen, damit die Regeln mit dem Projekt mitwandern. Die Zugangsdaten selbst bleiben weiterhin nur in den ignorierten Dateien und gehen nicht mit hinein.
+
+Die kleinste Fassung, nach dem Beispiel aus der Dokumentation:
+
+```yaml
+# orca.yaml
+worktree:
+  sharedDirectories:
+    - node_modules
+```
+
+```text
+# .worktreeinclude
+.env
+```
+
+Der Abhängigkeitsordner deines Projekts heißt vielleicht nicht `node_modules`, trag also seinen tatsächlichen Namen ein. In `.worktreeinclude` steht ein Pfad pro Zeile, vollständig ausgeschrieben. Laut Dokumentation werden Platzhaltermuster mit `*` noch nicht unterstützt.
+
+## Vom Agenten einrichten lassen
+
+Du musst sie nicht selbst schreiben. Das ist genau die Art Aufgabe für einen <Term k="智能体" text="Agenten" /> (eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex). Geh zurück in den <strong>ursprünglichen Ordner</strong> des Projekts (in der Seitenleiste ist das der Hauptarbeitsbereich des Projekts) und sag:
+
+<Copy id="missing-setup" code="In neuen Orca-Arbeitsbereichen für dieses Projekt fehlen Abhängigkeiten und .env. Schau bitte nach, welche Ordner und Dateien hier von Git ignoriert, aber zur Laufzeit gebraucht werden, und schreib dann worktree.sharedDirectories in orca.yaml sowie eine .worktreeinclude auf der obersten Ebene des Projekts. Nutze die großen Abhängigkeitsordner gemeinsam und kopiere Dinge wie .env. Lies nicht aus, was in .env steht, und schreib es nirgendwo anders hin, sondern verwende nur den Dateinamen. Sag mir, welche Zeilen du hinzugefügt hast, wenn du fertig bist." />
+
+<Callout type="warn">
+Füg die Passwörter und Schlüssel aus `.env` nicht in deine Nachrichten an einen Agenten ein und schick niemandem Screenshots davon. Für diese Einrichtung wird nur der Dateiname gebraucht, niemals der Inhalt.
+</Callout>
+
+## Prüfen, ob es geklappt hat
+
+Die Regeln greifen nur in dem Moment, in dem ein Arbeitsbereich <strong>erstellt</strong> wird. Bereits geöffnete Arbeitsbereiche werden nicht nachträglich ergänzt. Erstell also einen neuen und probier es aus: Starte dort die Vorschau erneut, und wenn die Seite aufgeht, sind die Dateien mitgekommen. Du kannst den Agenten im neuen Arbeitsbereich auch einfach fragen, ob in diesem Ordner eine `.env` und der Abhängigkeitsordner liegen.
+
+## Kommst du nicht weiter?
+
+<Q q="Die Dateien sind geschrieben, aber ein neuer Arbeitsbereich enthält trotzdem nichts.">
+<p>Die Dokumentation nennt ein paar Dinge, die zusammenpassen müssen. Die Regeln und die mitzunehmenden Dinge werden aus dem <strong>Hauptordner</strong> gelesen, also dem, den du ursprünglich zu Orca hinzugefügt hast; die Regeln in einem anderen Arbeitsbereich zu bearbeiten, zählt nicht. Jeder Pfad muss im Hauptordner vorhanden sein und wirklich von Git ignoriert werden. <code>sharedDirectories</code> nimmt nur Ordner an. Um zu prüfen, ob ein Pfad ignoriert wird, nennt die Dokumentation den Befehl <code>git check-ignore -- path</code>, und jede Ausgabe bedeutet Ja.</p>
+</Q>
+<Q q="Ich habe in einem Arbeitsbereich Abhängigkeiten neu installiert, und die anderen haben sich mitgeändert.">
+<p>Genau das bedeutet gemeinsame Nutzung: <code>sharedDirectories</code> gibt jedem Arbeitsbereich eine Verknüpfung, und alle greifen auf dieselbe Kopie im Hauptordner zu. Wenn du pro Arbeitsbereich eine eigene Kopie willst, nutz <code>.worktreeinclude</code>. Die Dokumentation weist allerdings darauf hin, dass sehr große Abhängigkeitsordner besser gemeinsam genutzt oder beim Erstellen neu installiert werden.</p>
+</Q>
+<Q q="Ich möchte lieber nichts gemeinsam nutzen. Lassen sich Abhängigkeiten für jeden neuen Arbeitsbereich automatisch installieren?">
+<p>Ja. In <code>orca.yaml</code> kann auch ein Einrichtungsskript stehen, das beim Erstellen eines Arbeitsbereichs läuft. Die offizielle Seite <a href="https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files">Worktrees</a> zeigt ein Beispiel für die Datei. Ein Agent kann dir das anhand derselben Seite schreiben.</p>
+</Q>
+
+Richte das einmal ein, dann bringt jeder neue Arbeitsbereich alles mit, was er braucht. Warum ein Arbeitsbereich überhaupt eine „saubere Kopie“ ist, steht in Schritt 1 der vollständigen Anleitung: [Arbeitsbereiche: eine Kopie pro Aufgabe](/de/guide/1-workspaces/).

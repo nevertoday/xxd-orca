@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: remote-machine
+step: 7
+time: 20 minutes
+for: Vous devez refermer votre ordinateur portable et partir, mais la tâche confiée à un agent n'est pas terminée
+tldr: Laissez un ordinateur toujours allumé conserver les projets et les agents pendant que votre portable se contente de suivre et de piloter, afin que refermer l'écran n'interrompe pas le travail.
+description: La méthode officiellement recommandée, avec l'application de bureau et Tailscale, pour transformer un ordinateur toujours allumé en serveur Orca distant ; le rôle de chaque ordinateur ; créer un lien d'accès sur le serveur ; ajouter le serveur sur votre ordinateur portable ; vérifier qu'il est connecté ; et les règles à respecter pour le lien d'accès et le port.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Après cette page, votre <Term k="智能体" text="agent" /> (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) travaille sur un autre ordinateur qui reste allumé : vous pouvez refermer votre portable et partir sans interrompre la tâche.
+
+Une travailleuse indépendante transforme le manuel de formation de quarante pages d'un client en pages web, un chapitre à la fois, et l'agent en est au quinzième chapitre. À quinze heures, elle doit emporter son portable chez un autre client. L'écran se referme, l'agent s'arrête avec lui, et ce soir elle devra encore attendre. Pendant ce temps, l'ordinateur de bureau dans son atelier reste allumé toute la journée à ne rien faire.
+
+<p><mark>Faites tourner le travail sur l'ordinateur qui reste allumé, et servez-vous du portable comme d'une fenêtre pour l'observer et le piloter : fermez la fenêtre, et les personnes dans la pièce continuent de travailler.</mark></p>
+
+## Ce que fait chaque ordinateur
+
+Cette fonctionnalité s'appelle un <Term k="远程 Orca 服务器" text="serveur Orca distant" />, et la documentation précise clairement qui fait quoi. L'ordinateur qui reste sur place (appelé « serveur » ci-dessous, même s'il s'agit d'un ordinateur ordinaire) conserve les projets, les <Term k="工作区" text="espaces de travail" />, les terminaux et les agents. Le portable que vous emportez se contente d'afficher l'interface et d'envoyer vos saisies. Consultez la page officielle [Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where).
+
+Il faut donc d'abord mettre trois éléments en place. Premièrement, Orca doit être installé et à jour sur les deux ordinateurs. Deuxièmement, votre agent et Git doivent être installés et connectés sur le serveur ; la documentation rappelle qu'une connexion sur votre portable ne se transfère pas. Troisièmement, il faut un accès réseau utilisable uniquement par vous. La documentation recommande [Tailscale](https://tailscale.com/) : installez-le sur les deux ordinateurs, connectez-les tous les deux au même réseau privé (qu'il appelle un tailnet), et ils pourront se trouver. Pour l'installation, suivez les instructions de son site.
+
+Voici la méthode recommandée par la documentation, entièrement réalisée dans l'application de bureau sans taper de commande. Si l'autre machine fait déjà tourner un serveur <Term k="SSH" text="SSH" />, comme un hôte Linux loué par exemple, une autre approche lui convient mieux ; le comparatif officiel se trouve sur [Ways to run Orca](https://orca.dev/docs/ways-to-run).
+
+## Créer un lien d'accès sur le serveur
+
+Asseyez-vous devant l'ordinateur qui reste sur place :
+
+1. Ouvrez **Paramètres ▸ Serveurs Orca distants**.
+2. Repérez la ligne **Partager cet ordinateur** et cliquez sur **Partager** à côté. Si des liens existent déjà, le bouton indique **Gérer**.
+3. Sous **Qui ouvrira le lien**, choisissez **Autre appareil**.
+4. Pour **Adresse**, sélectionnez celle de Tailscale. Elle commence généralement par `100.`.
+5. Cliquez sur **Créer un lien** et copiez le **Lien d’accès** qui s'affiche.
+
+<Callout type="warn" title="Ce lien est la clé de cet ordinateur">
+<ul>
+<li>La documentation conseille de le traiter comme un mot de passe et de ne le donner qu'à l'appareil que vous voulez appairer. L'application le précise elle-même dans cette fenêtre : toute personne disposant du lien peut exécuter des commandes en votre nom sur cet ordinateur jusqu'à ce que vous le révoquiez.</li>
+<li>Chaque appareil appairé reçoit sa propre autorisation, que vous pouvez retirer individuellement : sous <strong>Liens actifs</strong> dans <strong>Partager cet ordinateur</strong>, cliquez sur <strong>Révoquer</strong>, et l'appareil qui l'utilise est immédiatement déconnecté.</li>
+<li>Ne redirigez pas le port d'Orca directement vers l'Internet public. Gardez les deux ordinateurs sur un réseau privé comme Tailscale, ou sur un réseau local de confiance. Et ne choisissez pas <code>127.0.0.1</code> comme adresse, car elle ne fonctionne que sur le serveur lui-même.</li>
+<li>Les agents sur le serveur se comportent comme d'habitude : par défaut, ils agissent sans demander, et un espace de travail est une copie isolée, pas un bac à sable de sécurité. Cette fois, vous n'êtes pas devant cet ordinateur ; si vous voulez qu'ils demandent d'abord votre accord, consultez <a href="/fr/howto/ask-first/">Demander votre accord avant qu'un agent agisse</a>.</li>
+<li>Les serveurs Orca distants sont encore en bêta.</li>
+</ul>
+</Callout>
+
+## Ajouter le serveur sur votre portable
+
+De retour sur l'ordinateur que vous emportez :
+
+1. Ouvrez également **Paramètres ▸ Serveurs Orca distants** ici, puis cliquez sur **Ajouter un serveur**.
+2. Collez le lien dans **Lien d'accès**. **Nom** est facultatif ; utilisez quelque chose de reconnaissable, comme « Ordinateur de l'atelier ».
+3. Cliquez sur **Ajouter un serveur**. S'il affiche **Déconnecté**, cliquez sur **Se connecter**.
+
+## Vérifier que cela a fonctionné
+
+Quand la ligne du serveur affiche **Connecté**, c'est bon. À partir de là, sélectionnez-le, ou sélectionnez l'un de ses projets, et utilisez Orca comme d'habitude : les terminaux, les agents, les fichiers et les espaces de travail se trouvent tous sur cet ordinateur. Le projet doit lui aussi se trouver sur cet ordinateur, et le plus simple est de vous asseoir devant pour ajouter d'abord le projet dans son Orca.
+
+La documentation ajoute une précision : ajouter un serveur n'y déplace pas vos futurs projets. Si vous voulez que les nouveaux projets s'ouvrent par défaut sur le serveur, ouvrez le menu sur la ligne du serveur sur cette même page et choisissez **Ouvrir les nouveaux projets ici**.
+
+Le vrai test consiste à refermer l'écran une fois. Dans un projet sur le serveur, confiez à un agent une tâche qui prend quelques minutes, refermez le portable, puis rouvrez-le un peu plus tard. D'après la documentation, une fois la reconnexion effectuée, vous retrouvez le même espace de travail et le même onglet, et l'agent ne s'est jamais arrêté entre-temps. Cela fonctionne tant que le serveur reste éveillé et en ligne, avec Orca toujours ouvert.
+
+## Un blocage ?
+
+<Q q="Il n'y a pas d'entrée Tailscale dans la liste Adresse.">
+
+Vérifiez d'abord que Tailscale est connecté sur le serveur, puis cliquez sur le bouton d'actualisation à côté d'**Adresse**. Les deux ordinateurs doivent être connectés au même tailnet, et une adresse Tailscale commence généralement par `100.`. Consultez la section officielle [Troubleshooting](https://orca.dev/docs/remote-servers#troubleshooting).
+
+</Q>
+<Q q="Sur le portable, le serveur reste sur « Déconnecté ».">
+
+La documentation vous invite à vérifier trois points dans l'ordre : l'ordinateur serveur est éveillé, Orca y est toujours ouvert, et Tailscale affiche les deux appareils en ligne. Si la ligne signale des versions incompatibles, mettez Orca à jour sur les deux ordinateurs.
+
+</Q>
+<Q q="La connexion est établie, mais le serveur indique qu'il ne trouve pas l'agent.">
+
+L'agent doit aussi être installé et connecté sur le serveur. La documentation explique que les sessions distantes utilisent l'environnement et les connexions propres au serveur, pas ceux du portable. Asseyez-vous devant cet ordinateur, installez l'agent selon sa propre documentation, connectez-vous une fois, puis réessayez.
+
+</Q>
+
+Le travail tourne désormais sur l'ordinateur qui reste allumé, et le portable n'est plus que votre fenêtre sur lui. La façon dont cette approche et les trois autres élargissent la portée d'un agent, ainsi que les points de vigilance pour chacune, se trouvent à [l'étape 7 du guide complet](/fr/guide/7-further/).

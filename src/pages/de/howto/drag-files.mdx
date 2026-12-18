@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: drag-files
+step: 3
+time: Fünf Minuten
+for: Du hast Fotos, Screenshots oder andere Dateien und willst, dass ein Agent auf deren Grundlage arbeitet
+tldr: Zieh Dateien in den Dateibaum des Arbeitsbereichs und dann ins Terminal oder in den Chat des Agenten. Der Agent bekommt den Dateipfad und liest die Datei selbst.
+description: Fotos, Screenshots und Dateien in Orca an einen Agenten übergeben. Das Ablegen im Dateibaum kopiert sie in den Arbeitsbereich, das Ablegen in einem Terminal fügt den Pfad an der Eingabeaufforderung ein, das Ablegen in der Chat-Oberfläche hängt sie an deine Nachricht an; was die kleinen Bildsymbole oben in einem Bereich sind, nachdem du einen Screenshot eingefügt hast; wie du bestätigst, dass es geklappt hat; und häufige Fragen.
+---
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+
+Ein Vater möchte Omas handgeschriebene Rezepte in den Familien-Rezeptordner aufnehmen. Er hat drei Fotos vom Notizbuch gemacht, die auf dem Desktop liegen, weiß aber nicht, wie er einem Agenten (einer KI, die selbst Dateien bearbeitet, wie Claude Code oder Codex) ein Foto „geben“ soll. Wenn er mit einer KI chattet, klickt er zum Hochladen auf eine Büroklammer. Hier gibt es ein <Term k="终端" text="Terminal" />, und weit und breit keine Büroklammer. Nach dieser Seite kannst du Fotos, Screenshots und andere Dateien zu einem Agenten ziehen und ihn auf dieser Grundlage arbeiten lassen.
+
+<p><mark>Was du hinüberziehst, ist nicht die Datei selbst, sondern ihr Pfad: Du sagst dem Agenten, wo die Datei liegt, und er öffnet sie selbst, um nachzusehen.</mark></p>
+
+## Wann du das brauchst
+
+Du möchtest, dass der Agent auf Grundlage von etwas arbeitet, und dieses Etwas ist eine Datei: ein Foto handgeschriebener Notizen, ein Screenshot einer Fehlermeldung, eine Tabelle, die dir jemand geschickt hat. Es mit eigenen Worten nachzuerzählen dauert lange und es geht etwas verloren, also gib ihm gleich das Original.
+
+## So geht es
+
+Bring die Dateien zuerst in den <Term k="工作区" text="Arbeitsbereich" />, damit der Agent sie später jederzeit wiederfindet. Zieh die drei Fotos vom Desktop (Finder unter macOS, Datei-Explorer unter Windows) auf den Dateibaum unter **Dateiübersicht** in der rechten Seitenleiste. Laut Dokumentation werden sie dabei hineinkopiert. Klick auf ein kopiertes Foto, dann öffnet es sich in Orcas eigenem Bildbetrachter, und du kannst prüfen, ob du die richtigen gezogen hast.
+
+Danach übergibst du sie dem Agenten. Ob er in einem Terminal oder in der <Term k="聊天界面" text="Chat-Oberfläche" /> läuft: Das Ziehen läuft fast gleich ab, das Ergebnis unterscheidet sich ein wenig:
+
+- <strong>In einem Terminal</strong>: Leg die Dateien im Terminal des Agenten ab, dann fügt Orca ihre Pfade dort ein, wo du tippst. Schreib noch dazu, was du sagen willst, und drück Enter.
+- <strong>In der Chat-Oberfläche</strong>: Leg die Dateien im Chat ab, dann hängen sie an der Nachricht, die du abschicken willst. Neben dem Eingabefeld gibt es auch den Button **Datei anhängen**. Laut eigener Beschreibung der App werden Dateien deiner Nachricht als Pfade hinzugefügt, die der Agent lesen kann.
+
+<Copy id="h-drag-ask" title="Mit den eingefügten Pfaden könntest du so weitermachen" code={`Tipp anhand dieser drei Fotos die Rezepte in diesen Ordner ab, eine Datei pro Gericht, im selben Format wie die bereits vorhandenen. Rate nicht bei Wörtern, die du nicht lesen kannst. Markiere sie als „unleserlich“ und sag mir am Ende, welches Foto und welche Zeile es ist.`} />
+
+Einen Screenshot musst du nicht erst als Datei speichern. Kopier einfach einen und füg ihn direkt ins Terminal ein. Laut Dokumentation erscheinen lokale Bilder, die du einfügst oder dort ablegst, oben in diesem Bereich: Wenn du mit der Maus darüberfährst, siehst du ein Vorschaubild und den Pfad, ein Klick öffnet das Bild in Orca, und jeder Bereich behält die vier neuesten. Siehe die offiziellen Seiten [Terminal](https://orca.dev/docs/terminal#dropping-files-and-screenshots) und [File explorer & external drag-drop](https://orca.dev/docs/editing/file-explorer#external-drag-drop).
+
+Eines solltest du beachten: Wenn du einen Screenshot oder ein Foto weitergibst, sieht der Agent jedes Wort darauf. Wenn auf dem Bild ein Passwort, ein Schlüssel oder private Daten von jemandem zu sehen sind, schneid diesen Teil vorher weg.
+
+## So prüfst du, ob es geklappt hat
+
+Nachdem du etwas im Terminal abgelegt hast, sollte dort, wo du tippst, ein Pfad erscheinen, der auf den Dateinamen endet, und oben im Bereich sollten kleine Bildsymbole angezeigt werden. Nachdem du etwas im Chat abgelegt hast, sollte deine Nachricht die Anhänge enthalten. Wenn der Agent fertig ist, öffne den [Diff](/de/guide/4-review/). Dort stehen die neuen Rezeptdateien in der Liste, und du kannst sie mit den Fotos vergleichen, um zu sehen, ob er etwas falsch abgeschrieben hat.
+
+## Kommst du nicht weiter?
+
+<Q q="Nach dem Ablegen habe ich nur eine Textzeile bekommen, kein Bild.">
+<p>Das stimmt so. Beim Ablegen in einem Terminal wird der Pfad der Datei eingefügt, nicht das Bild selbst. Der Agent folgt dem Pfad und liest die Datei.</p>
+</Q>
+<Q q="Der Arbeitsbereich liegt auf einem anderen Computer (SSH). Kann der Agent eine abgelegte Datei lesen?">
+<p>Ja. In der Dokumentation steht, dass Orca die Datei in diesem Fall erst auf den anderen Computer hochlädt, bevor das Ablegen abgeschlossen wird, sodass der Agent einen echten Pfad auf der Festplatte dieses Rechners sieht.</p>
+</Q>
+<Q q="Ich möchte die Reihe mit den Bildsymbolen oben im Bereich nicht haben.">
+<p>Schalte unter <strong>Einstellungen ▸ Terminal</strong> die Option <strong>Vorschauen eingefügter und abgelegter Bilder</strong> aus.</p>
+</Q>
+
+Die Dateien wandern in den Dateibaum, die Pfade gehen an den Agenten, und das Lesen übernimmt er selbst. Worin sich Terminal und Chat-Oberfläche unterscheiden, erfährst du in [Schritt 3 der vollständigen Anleitung](/de/guide/3-chat-terminal/).

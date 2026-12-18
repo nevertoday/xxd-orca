@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: phone
+step: 6
+time: Zehn Minuten
+for: Du bist nicht am Computer, und ein Agent hat angehalten und wartet auf einen Satz von dir
+tldr: Kopple die mobile App mit deinem Computer, um auf dem Smartphone zu sehen, ob Agenten arbeiten oder warten, und zu antworten. Geht das Smartphone verloren, widerrufe seinen Zugriff auf dem Computer.
+description: Stand prüfen und mit Orcas mobiler App antworten. Welche App du installierst, wie du auf dem Computer den QR-Code generierst, wie du zwischen den beiden Verbindungsarten wählst, wie du auf dem Smartphone koppelst und antwortest; was du beim Koppeln übergibst und wie du den Zugriff eines Smartphones widerrufst; und was zu tun ist, wenn keine Verbindung zustande kommt, die Kopplung fehlschlägt oder ein Update verlangt wird.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Jemand begleitet in letzter Zeit oft seinen Vater ins Krankenhaus. Bevor er aus dem Haus geht, bittet er einen Agenten (eine KI, die selbst Dateien bearbeitet, wie Claude Code oder Codex), die Strom-, Wasser- und Gasrechnungen des Haushalts aus einem ganzen Jahr in einer einzigen Tabelle zusammenzustellen. Als er auf dem Flur sitzt und darauf wartet, aufgerufen zu werden, wird er unruhig: Wie weit ist der Agent wohl gekommen? Tatsächlich hat der Agent schon in der dritten Minute angehalten und gefragt: „Für März gibt es zwei identische Rechnungen. Welche soll ich behalten?“, und der Computer steht zu Hause, wo er selbst erst am Abend wieder sein wird. Nach dieser Seite kannst du eine solche Frage direkt vom Smartphone aus beantworten.
+
+<p><mark>Das Smartphone ist kein zweites Orca. Es ist eine Fernbedienung für den Computer zu Hause: Die Arbeit läuft weiterhin dort, und du schaust vom Smartphone aus nach und antwortest.</mark></p>
+
+## Wann du das brauchst
+
+Die Aufgabe läuft lange, und du kannst nicht am Computer sitzen bleiben. Orcas <Term k="手机 App" text="mobile App" /> gibt es für iOS und Android, und die Dokumentation führt sie als Beta. Einmal gekoppelt, zeigt sie an, ob der Agent in jedem <Term k="工作区" text="Arbeitsbereich" /> gerade arbeitet, fertig ist oder auf dich wartet. Du kannst nachlesen, was er zuletzt gesagt hat, ihm antworten, wenn er wartet, und bekommst dieselben „Fertig“-Benachrichtigungen wie auf dem Desktop. Der Computer muss eingeschaltet bleiben, und Orca muss laufen.
+
+## So geht es
+
+1. Installiere die App auf deinem Smartphone. Für iOS gibt es sie im App Store und für Android bei Google Play; beide Links stehen auf der offiziellen Seite [Mobile companion](https://orca.dev/docs/mobile). Für Android-Smartphones ohne Google Play hat die Dokumentation eine eigene Seite zur [Installation der APK](https://orca.dev/docs/android-apk).
+2. Öffne auf dem Computer **Einstellungen ▸ Mobil**, such nach **Smartphone koppeln** und wähl die Verbindungsart. **Orca Relay** erreicht den Computer aus jedem Netzwerk, setzt aber voraus, dass du bei einem Orca-Konto angemeldet bist. **LAN** braucht kein Konto, dafür muss sich das Smartphone im selben WLAN wie der Computer befinden oder über Tailscale verbunden sein. Wenn du auf dem Weg ins Krankenhaus bist, nimm die erste Option.
+3. Klick auf **QR-Code generieren**.
+4. Wähl in der mobilen App **Computer koppeln** und scann den Bildschirm. Wenn das Scannen nicht klappt, kopier den Kopplungscode vom Computer und wähl auf dem Smartphone **Code einfügen**.
+
+Sobald die Verbindung steht, listet das Smartphone deine Arbeitsbereiche samt Status auf. Öffne den Arbeitsbereich, der auf dich wartet, lies nach, was der Agent gefragt hat, und antworte. Die Beispiele in der Dokumentation sind kurze Antworten wie `continue` und `yes`; du kannst aber auch eine längere Nachricht tippen, ein Foto anhängen oder auf das Mikrofon tippen und diktieren. Unterstützte Agenten lassen sich auf dem Smartphone auch in einer Chat-Ansicht öffnen, was sich leichter liest als ein Terminal.
+
+<Callout type="warn">
+Mit der Kopplung übergibst du diesem Smartphone die Schlüssel. Laut Dokumentation kann ein gekoppeltes Smartphone Arbeitsbereichsdateien lesen, in Terminals tippen und Agenten auf diesem Computer sowie auf darüber verbundenen entfernten Rechnern steuern. Es gibt keine Stufe „nur lesen“ und keine Möglichkeit, nur ein einzelnes Projekt freizugeben. Behandle QR-Code und Kopplungscode deshalb wie ein Passwort: Nutze sie ausschließlich auf deinem eigenen Smartphone, schick niemandem einen Screenshot davon und lass die Bildschirmsperre auf dem Smartphone aktiviert. Die Dokumentation warnt außerdem, dass ans Smartphone gesendete Benachrichtigungen Text aus Projekten und von Agenten enthalten können.
+</Callout>
+
+## Prüfen, ob es funktioniert hat
+
+Zurück am Computer sollte dein Smartphone unter **Einstellungen ▸ Mobil** im Bereich **Gekoppelte Geräte** aufgeführt sein. Mach dann einen echten Test: Gib einem Agenten eine Aufgabe, bei der er anhält und nachfragt, geh vom Computer weg und nimm das Smartphone in die Hand. Wenn du seine Frage siehst und beantworten kannst, bist du startklar.
+
+## Wenn das Smartphone verloren geht oder ersetzt wird
+
+Geh auf dem Computer unter **Einstellungen ▸ Mobil** zu **Gekoppelte Geräte**, widerrufe den Zugriff für dieses Smartphone (der Button heißt **Gerätezugriff widerrufen**) und stell sicher, dass der Vorgang erfolgreich war. War das Smartphone mit mehreren Computern gekoppelt, mach das auf jedem einzelnen. Durch den Widerruf verliert das Smartphone seine Berechtigung auf diesem Computer, und bestehende Verbindungen werden geschlossen. Die Dokumentation weist ausdrücklich auf drei Punkte hin. Den Computer aus der Liste auf dem Smartphone zu entfernen ist noch kein Widerruf; das muss auf dem Computer passieren. Ist ein Computer offline oder seine Bereinigung noch nicht abgeschlossen, greift der Widerruf nicht garantiert sofort; die Dokumentation rät in diesem Fall, den Netzwerkzugriff dieses Computers einzuschränken, bis der Widerruf bestätigt ist. Und der Widerruf löscht keine Dateien oder Screenshots, die bereits auf dem Smartphone gespeichert wurden; ein verlorenes Smartphone muss also trotzdem mit den Mitteln des Betriebssystems gesperrt oder gelöscht werden. Wenn du vermutest, dass jemand einen Kopplungscode gesehen hat, generiere einen neuen und schau die Liste der gekoppelten Geräte durch. Siehe die offizielle Seite [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#pairing).
+
+## Kommst du nicht weiter?
+
+<Q q="Mein Smartphone erreicht den Computer nicht.">
+<p>Vergewissere dich, dass der Computer eingeschaltet ist und Orca läuft. Wenn du Orca auf dem Computer schließt, verliert ein direkt verbundenes Smartphone die Verbindung; öffnest du Orca wieder, verbindet sich das Smartphone von selbst neu. Wenn du über <strong>LAN</strong> gekoppelt hast, müssen sich Smartphone und Computer im selben Netzwerk befinden.</p>
+</Q>
+<Q q="Die Kopplung schlägt fehl.">
+<p>Die Dokumentation nennt drei Ursachen. Bei <strong>Orca Relay</strong> muss der Computer zuerst angemeldet sein. Bei <strong>LAN</strong> muss das Smartphone die Adresse des Computers erreichen können. Und wenn der QR-Code abgelaufen ist, generiere einen neuen. Ein auf dem Computer für ein Smartphone generierter Kopplungscode ist zehn Minuten lang gültig.</p>
+</Q>
+<Q q="Das Smartphone zeigt an, dass die mobile App oder Orca auf dem Computer aktualisiert werden muss.">
+<p>Smartphone und Computer sprechen ein versioniertes Protokoll, und wenn eine Seite zu alt ist, verbindet sich das Smartphone nicht mit diesem Computer. Aktualisiere die jeweils genannte Seite und erneuere dann die Verbindung. Hilft das nicht, entferne den Computer auf dem Smartphone und kopple noch einmal neu.</p>
+</Q>
+
+„Behalte die mit dem höheren Betrag“, vom Flur aus gesendet. Was du sonst noch über den Computer wissen solltest, während du unterwegs bist, steht in [Schritt 6 der vollständigen Anleitung](/de/guide/6-away/).

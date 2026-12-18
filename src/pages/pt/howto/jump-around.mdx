@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: jump-around
+step: 3
+time: 3 minutos
+for: Com muitos espaços de trabalho abertos, encontrar um na barra lateral demora demais
+tldr: Aperte um atalho, digite algumas letras do nome do espaço de trabalho e pressione Enter. Antes de você digitar qualquer coisa, as sessões que mais vale a pena conferir já estão no topo.
+description: A Jump Palette. Abra com Cmd+K (Ctrl+K no Windows / Linux), digite parte de um nome e aperte Enter; as sessões recentes listadas quando a busca está vazia e suas teclas numéricas; o que mais ela encontra; como filtrar por máquina e projeto com Tab; a linha de criação quando nada corresponde; o botão Buscar na barra lateral; como alterar o atalho.
+---
+import Tabs from "../../../components/Tabs.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Depois desta página, não importa quantos <Term k="工作区" text="espaços de trabalho" /> você tenha abertos, em dois ou três toques no teclado você já está naquele que quer.
+
+Um funcionário de escritório cuida da página interna de ajuda do departamento dele. Esta semana os colegas mandaram mais pedidos do que o normal e, seguindo o hábito de um espaço de trabalho por tarefa, ele abriu oito em sequência: corrigir o rodapé, trocar as imagens, acrescentar itens ao FAQ, ajustar o tamanho da fonte e por aí vai. À tarde, alguém passa por lá para perguntar como anda o rodapé. Ele vai olhando a barra lateral de cima a baixo, linha por linha, e quando finalmente encontra, quem perguntou já voltou para a própria mesa.
+
+<p><mark>Você lembra o nome, então não procure com os olhos. Procure pelo teclado: abra a <Term k="跳转面板" text="Jump Palette" />, digite “rodapé” e aperte Enter.</mark></p>
+
+## Como fazer
+
+<Tabs id="jump-os" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Abra a paleta: <code>Cmd+K</code>. Com a paleta aberta e sem nada digitado, vá direto para as sessões recentes de 1 a 6: <code>Cmd+1</code> a <code>Cmd+6</code>.</p>
+</div>
+<div slot="win">
+<p>Abra a paleta: <code>Ctrl+K</code>. Com a paleta aberta e sem nada digitado, vá direto para as sessões recentes de 1 a 6: <code>Ctrl+1</code> a <code>Ctrl+6</code>.</p>
+</div>
+</Tabs>
+
+Não aconteceu nada? Um Orca instalado há mais tempo usa outro par de teclas: `Cmd+J` no macOS e `Ctrl+Shift+J` no Windows / Linux. Atualizar não muda essas teclas, e a documentação ainda lista esse par. Para ver qual o seu usa, confira a linha **Buscar tudo** em **Configurações ▸ Atalhos**, onde você também pode alterá-lo.
+
+Aperte o atalho que abre a paleta e um campo de busca aparece. Digite qualquer parte do nome do espaço de trabalho, como “rodapé”, e a lista encolhe na hora para mostrar só as linhas que correspondem. Enter leva você até lá. A página oficial [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) diz que o campo entende “projeto/espaço de trabalho”, e você pode digitar qualquer uma das metades, então, com muitos projetos, o nome do projeto também ajuda a restringir a busca.
+
+Se você preferir não decorar um atalho, o botão **Buscar** no topo da barra lateral abre a mesma paleta.
+
+## Também é útil antes de digitar
+
+Quando a paleta acaba de abrir e o campo está vazio, ela começa com **Chats e Terminais Recentes**: até seis sessões recentes, com as que estão esperando a sua resposta primeiro, depois as concluídas e por último as ociosas. A aba que você já está vendo fica de fora se estiver ociosa, o que a documentação explica como uma forma de deixar na lista apenas aquilo em que vale a pena agir.
+
+Essas linhas têm as teclas numéricas mostradas acima. Assim, “ir ver aquela que está esperando por mim” vira dois toques no teclado: abra a paleta e depois aperte a combinação do número 1.
+
+A seção abaixo é **Worktrees Recentes**, na ordem em que você os visitou pela última vez.
+
+## O que mais ela encontra
+
+Quando você começa a digitar, ela encontra mais do que espaços de trabalho. A documentação lista:
+
+- Cada espaço de trabalho, agrupado por <Term k="项目" text="projeto" />.
+- Os próprios projetos, então o nome de um projeto leva você à seção dele na barra lateral.
+- Cada aba aberta, primeiro as do espaço de trabalho atual e depois o restante.
+- Espaços de trabalho vinculados a um <Term k="PR" text="PR" />, pelo título ou pelo número do PR (por exemplo, `#123`).
+
+Quando há resultados demais, `Tab` abre um menu para filtrar por máquina e projeto. Cada escolha vira uma pequena etiqueta que você pode remover uma a uma. O filtro é temporário e some quando a paleta fecha. Quando uma seção tem mais resultados do que mostra, clique em **Ver mais** nessa linha para mostrar mais 20 por vez.
+
+Espaços de trabalho ocultos pelos filtros da barra lateral continuam sendo encontrados aqui quando você digita o nome deles, e a própria caixa de filtro da barra lateral se comporta do mesmo jeito.
+
+## Confira se funcionou
+
+Aperte o atalho, digite “rodapé” e aperte Enter. A janela inteira muda para o espaço de trabalho do rodapé, com as abas e os <Term k="分屏" text="painéis divididos" /> do jeito que você deixou. Aperte o atalho de novo sem digitar nada, e o lugar de onde você acabou de sair deve aparecer em uma das duas listas de recentes.
+
+## Travou?
+
+<Q q="O atalho não faz nada, ou abre outra coisa.">
+<p>O atalho pode ter sido alterado, ou outro app está usando as mesmas teclas. A documentação diz que todo atalho pode ser redefinido em <strong>Configurações ▸ Atalhos</strong>, onde este se chama <strong>Buscar tudo</strong>. Até lá, o botão <strong>Buscar</strong> no topo da barra lateral resolve.</p>
+</Q>
+<Q q="O espaço de trabalho existe, mas digitar o nome dele não encontra nada.">
+<p>A paleta abre com o escopo atual de máquina e projeto da barra lateral. Se a barra lateral estiver mostrando apenas um projeto, a paleta busca só dentro desse projeto. Aperte <code>Tab</code>, veja se há alguma etiqueta de filtro que não deveria estar lá, remova-a e busque de novo. Além disso, a documentação diz que digitar encontra espaços de trabalho que não estão arquivados.</p>
+</Q>
+<Q q="Digitei o nome errado e apareceu uma linha oferecendo criar um worktree.">
+<p>Quando o que você digitou não corresponde a nenhum espaço de trabalho, a paleta oferece uma linha que cria um com esse texto como nome. Enquanto existir alguma correspondência real, o item existente continua selecionado primeiro, então Enter pula para ele e não cria nada por acidente. Se você não quiser um novo, aperte <code>Esc</code> ou corrija o nome.</p>
+</Q>
+
+A partir de agora, encontrar um espaço de trabalho é só questão de digitar. Quando chegar lá, como organizar o terminal, as alterações e a página web na janela está explicado em [Deixar terminal, diff e navegador lado a lado](/pt/howto/split-panes/).

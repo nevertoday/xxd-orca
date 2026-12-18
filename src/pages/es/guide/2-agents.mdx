@@ -1,0 +1,110 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 2
+need: Haber terminado las tres lecciones para principiantes y tener al menos un agente instalado y con sesión iniciada en tu computadora
+tldr: Sabes qué agentes reconoce Orca y cómo hacer que vea el tuyo, distingues de un vistazo si uno está trabajando, esperándote o en problemas, entiendes qué implica que actúe sin preguntar por defecto y dónde cambiarlo, y puedes traer de vuelta a un agente que se cerró.
+description: Agentes. Orca no incluye ninguno e inicia el que tú instalaste y donde iniciaste sesión; qué necesita cada uno (Claude Code, Codex y Cursor CLI); los seis iconos de estado y las cuatro etapas de una sesión; los agentes se inician con autonomía total por defecto, un espacio de trabajo no es un sandbox de seguridad y dónde cambiar eso en Ajustes; reiniciar tras cerrarse; dónde ver el uso.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Dos semanas antes de los exámenes finales, una estudiante abre su carpeta de Estadística. Contiene los apuntes de todo el semestre repartidos en una docena de archivos: algunos escritos a toda prisa en clase y otros añadidos al repasar, con la misma fórmula escrita de tres formas distintas en tres sitios. Quiere convertirlos en un único esquema de repaso, capítulo por capítulo. Tiene dos <Term k="智能体" text="agentes" /> en su computadora (un agente es una IA que edita archivos por sí sola, como Claude Code o Codex) y suele abrir el primero que se le viene a la mente. Esta vez quiere hacer una comparación en serio: darle la misma petición a ambos y ver qué esquema queda más claro.
+
+Abrir dos <Term k="工作区" text="espacios de trabajo" /> con un agente en cada uno fue el paso anterior. Pero en cuanto los pone en marcha, le surgen tres preguntas. Hay tantos nombres en el selector, ¿cuáles puedo usar? Lleva un buen rato en silencio, ¿está pensando o se atascó? ¿Y podría borrar mis apuntes originales sin decir nada?
+
+<p><mark><strong>El agente es tuyo, y Orca hace tres cosas con él: lo inicia, vigila su estado por ti y lo deja actuar dentro del permiso que tú fijes. Y ese permiso, por defecto, es «actuar sin preguntar».</strong></mark></p>
+
+## Cuál elegir
+
+Orca no viene con un agente propio, como decía [el paso 0](/es/guide/0-what/). La documentación lo explica así: funciona con cualquier agente que se ejecute en un terminal, porque lo único que hace el selector es iniciar un programa en un terminal. Hay decenas que ya vienen configurados en el selector. Consulta [Supported agents](https://orca.dev/docs/agents/supported).
+
+«Ya configurado» no significa «listo para usar». Un nombre en el selector solo arranca si el agente está realmente instalado y con sesión iniciada en tu computadora. Para los tres más habituales, la documentación dedica una página a cada uno para explicar qué preparar:
+
+- [Claude Code](https://orca.dev/docs/agents/claude-code): instálalo desde su propio sitio e inicia sesión una vez desde cualquier terminal. Orca lo detecta solo, sin nada más que configurar.
+- [Codex](https://orca.dev/docs/agents/codex): instálalo siguiendo la documentación de OpenAI e inicia sesión desde un terminal.
+- [Cursor CLI](https://orca.dev/docs/agents/cursor-cli): instálalo siguiendo la documentación de Cursor e inicia sesión una vez. Qué modelo usa lo deciden sus propios ajustes, y Orca no toca eso.
+
+Los tres necesitan su propia suscripción. Para precios y límites, consulta el sitio de cada proveedor.
+
+La estudiante tiene dos de ellos instalados, así que elige uno en cada espacio de trabajo y pega la misma petición:
+
+<Copy id="g2-notes" code="Esta carpeta contiene mis apuntes de estadística de todo el semestre. Son un desastre y la misma idea está repartida entre varios archivos. Por favor, conviértelos en un único esquema de repaso organizado por capítulos, en un archivo nuevo, sin cambiar ni borrar ninguno de los apuntes originales. Cuando termines, dime en qué partes tuviste dudas." />
+
+Darle a varios agentes la misma petición y elegir el mejor resultado es justo lo que enseña la página oficial de primeros pasos. Los detalles están en el how-to [Poner a competir a tres agentes en la misma tarea](/es/howto/race-agents/). También puedes cambiar de agente a mitad de camino: en el menú de clic derecho del terminal de un agente elige **Delegar a agente**, y Orca abre una nueva <Term k="会话" text="sesión" /> que se lleva lo esencial de la conversación hasta ese momento, dejando intacta la original.
+
+Si te cansa elegir siempre el mismo agente, fíjalo como predeterminado. Consulta [Cambiar de agente o fijar uno predeterminado](/es/howto/pick-agent/).
+
+## Qué está haciendo
+
+Con dos agentes en marcha, no tiene que ir haciendo clic en uno y otro para mirar. Las pestañas y las filas de los espacios de trabajo en la barra lateral comparten un mismo conjunto de <Term k="状态图标" text="iconos de estado" />. La documentación enumera seis, en [State indicators](https://orca.dev/docs/model/agents-sessions#state-indicators):
+
+- Un círculo giratorio: está trabajando.
+- Un signo de interrogación ámbar: está esperándote, ya sea para que apruebes algo o para que respondas una pregunta.
+- Una marca de verificación verde o un punto verde: terminó.
+- Un punto rojo: bloqueado, interrumpido o falló.
+- Un punto gris: inactivo.
+- Nada en absoluto: un terminal normal, sin ningún agente que Orca reconozca dentro.
+
+La documentación divide una sesión en cuatro etapas: inicio, trabajo, inactividad y salida. En el instante en que un agente pasa de estar trabajando a quedar inactivo, Orca envía una <Term k="通知" text="notificación" />, así que puedes ponerte a hacer otra cosa sin problema. Cómo configurarlo está en [Recibir un aviso cuando termine un agente](/es/howto/notify-done/).
+
+Un rato después ve una marca de verificación y un signo de interrogación. Hace clic en el del signo de interrogación:
+
+<Reply code={"El esquema está en revision-outline.md, en 9 capítulos siguiendo el libro de texto.\nDos cosas en las que tuve dudas:\n1. La clase 4 y la clase 7 escriben de distinta forma la fórmula del intervalo de confianza. Usé la versión de la clase 7. Por favor, confírmamelo.\n2. midterm-review.md tiene una sección sin título. Supuse que es prueba de hipótesis y la puse al final del capítulo 6.\nAdemás, la carpeta drafts parece estar vacía. ¿Quieres que la borre?"} />
+
+De esa última línea salió el signo de interrogación ámbar. Esta vez preguntó. No tenía por qué hacerlo.
+
+<Fig id="l2-status" />
+
+## Hasta dónde puede llegar
+
+En lo que sigue, la documentación habla sin rodeos, y este sitio también lo hará.
+
+Cuando Orca inicia cualquiera de los agentes que admite, añade por defecto el parámetro de inicio con autonomía total de ese agente. La razón que da la documentación es que el espacio de trabajo es el lugar donde opera el agente, así que no debería tener que detenerse a esperar tu visto bueno en cada paso. Consulta la página oficial [Launch defaults](https://orca.dev/docs/model/agents-sessions#launch-defaults).
+
+En otra página, la misma documentación añade una advertencia: un espacio de trabajo es una copia aislada, no un sandbox de seguridad, y el agente sigue pudiendo acceder a los archivos y recursos de red disponibles para su proceso. Consulta [Permissions default](https://orca.dev/docs/agents/supported#permissions-default). En palabras sencillas, lo único que está separado son los archivos del proyecto. Lo que está fuera del espacio de trabajo sigue estando técnicamente a su alcance para leerlo o modificarlo.
+
+<Callout type="warn">
+Por defecto, un agente edita archivos y ejecuta comandos <strong>sin preguntarte antes</strong>. En un proyecto de práctica eso ahorra muchos clics. Pero si la carpeta guarda cosas que no te puedes permitir perder, o todavía no le confías esta tarea, restringe primero el permiso. La documentación aconseja lo mismo: no uses la autonomía total a menos que confíes de verdad en el agente y en la tarea.
+
+El lugar para cambiarlo es **Permisos**, dentro de **Ajustes ▸ Agentes** (algunas versiones lo titulan **Permisos de Agents**, y la documentación nombra las opciones de manera distinta a la app actual, así que guíate por lo que ves en pantalla). Empieza en **Acceso total**. Elige **Configuración propia de cada agente** y Orca no añadirá ningún parámetro, dejándolo en manos de la configuración del propio agente. Si el menú tiene **Pedir aprobación**, elige esa opción y el agente preguntará antes de hacer ediciones o ejecutar comandos que todavía no tenga permitidos. El paso a paso está en el how-to [Hacer que un agente pregunte antes de actuar](/es/howto/ask-first/).
+</Callout>
+
+Ese menú abarca a todos los agentes que no hayas configurado por separado. Si cambiaste por tu cuenta los parámetros de inicio de un agente, Orca lo toma como algo deliberado y el ajuste principal no lo toca.
+
+<Quiz q="Un espacio de trabajo es una copia aparte. ¿Eso significa que el agente no puede tocar archivos fuera de él?" options={["Sí, el espacio de trabajo es un muro", "No, lo único separado son los archivos del proyecto, y puede llegar a todo lo que alcance su proceso", "Depende de qué proveedor creó el agente"]} answer={2} why="Con las propias palabras de la documentación: un espacio de trabajo es una copia aislada, <strong>no un sandbox de seguridad</strong>. Evita que los cambios de varios agentes choquen, pero no impide que un agente que actúa sin preguntar lea o escriba en otro lugar. Hasta dónde puede llegar se fija en los permisos." />
+
+## Cuando se cierra
+
+Un agente es un programa. Puede terminar con normalidad o cerrarse de forma inesperada, y en cualquiera de los dos casos la pestaña muestra **Reiniciar**. Con un clic vuelves a traer al mismo agente al mismo espacio de trabajo. Consulta la página oficial [Restart chip](https://orca.dev/docs/model/agents-sessions#restart-chip). Para seguir con la conversación anterior, consulta [Retomar la conversación de ayer](/es/howto/resume-session/).
+
+## Cuánto queda de tu límite
+
+A veces un agente se detiene a mitad de camino y no hay nada roto. Simplemente se agotó el límite de tu suscripción. Orca consulta el uso de Claude Code, Codex y varios más y lo muestra en la barra de estado, con un aviso cuando pasas del 80 %. Consulta la página oficial [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) y, para saber cómo interpretarlo, el how-to [Ver cuánto te queda de tu límite](/es/howto/usage-limits/).
+
+En resumen, este paso va de esto: el agente es tuyo, el icono te indica su estado y el permiso empieza abierto de par en par y se puede restringir. El siguiente paso trata las dos formas de hablar con él, chat y terminal, y cómo organizar la ventana.
+
+## ¿Te atascaste?
+
+<Q q="Elegí un agente y el terminal dice que no se encontró el comando.">
+<p>Que su nombre aparezca en el selector no significa que el agente esté instalado. Instálalo siguiendo el sitio propio de ese agente, inicia sesión una vez desde cualquier terminal y luego vuelve a elegirlo aquí. Si está instalado en una ruta poco habitual, la solución que da la documentación es desplegar su fila en <strong>Ajustes ▸ Agentes</strong> y escribir la ruta completa al ejecutable.</p>
+</Q>
+<Q q="El agente está claramente en marcha, pero la pestaña no tiene ningún icono de estado.">
+<p>Si no hay icono, significa que Orca no reconoció qué agente hay ahí dentro. El consejo de la documentación es iniciarlo desde el selector en lugar de escribir su comando en un terminal por tu cuenta.</p>
+</Q>
+<Q q="Se quedó quieto con un signo de interrogación ámbar.">
+<p>Te está esperando, ya sea para que apruebes algo o para que respondas una pregunta que hizo. Haz clic en esa pestaña, respóndele y seguirá trabajando.</p>
+</Q>
+<Q q="El icono se volvió un punto rojo.">
+<p>Un punto rojo indica que quedó bloqueado, fue interrumpido o falló. Entra y lee lo último que dijo, donde suele aparecer el motivo. Si se cerró, la pestaña muestra <strong>Reiniciar</strong>.</p>
+</Q>
+<Q q="Cambié el permiso, pero el agente que ya estaba abierto sigue actuando sin preguntar.">
+<p>Según la documentación, estos parámetros se añaden en los <strong>inicios nuevos</strong>. El que ya está en ejecución no va a cambiar. Abre una pestaña de agente nueva o un espacio de trabajo nuevo, y ahí sí se aplicará el nuevo ajuste.</p>
+</Q>
+
+<Checkpoint id="guide-2" items={["Sé que un agente del selector tiene que estar instalado y con la sesión iniciada por mí antes de funcionar", "Distingo entre el círculo giratorio, el signo de interrogación ámbar, el verde, el punto rojo y el punto gris", "Sé que actúa sin preguntar por defecto, que un espacio de trabajo no es un sandbox de seguridad y dónde cambiarlo", "Sé dónde hacer clic para traer de vuelta a un agente que se cerró"]} />

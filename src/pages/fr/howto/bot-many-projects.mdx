@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-many-projects
+step: 7
+time: 15 minutes
+for: Vous avez créé un bot par projet et, au cinquième, vous avez oublié lequel fait quoi
+tldr: Commencez avec un seul bot pour plusieurs projets du même genre, faites-lui réciter ce dont il s'occupe, et n'en séparez un que lorsqu'il a vraiment grandi.
+description: "Répartir les bots par activité durable, pas par projet ; commencer regroupé et séparer quand deux des quatre conditions sont réunies ; donner une liste au bot et la lui faire réciter ; le chat Home pour la vue d'ensemble et les chats annexes pour les tâches ponctuelles ; réussir d'abord un projet soi-même avant de lui passer l'espace de travail avec Transmettre à un bot."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Après cette page, vous saurez combien de <Term k="Bot" text="bots" /> demande votre travail, et vous en aurez un capable de vous dire exactement de quels dossiers il s'occupe.
+
+Une enseignante a appris à créer des bots et en a attribué un à chaque dossier : un pour les fiches de chacun de ses deux cours, un pour la page du club périscolaire, et un autre pour les révisions de fin de trimestre. Un mois plus tard, il y en a deux à qui elle ne parle jamais, et elle a dû expliquer à chacun d'eux le format de fiche qu'elle préfère.
+
+<p><mark>Répartissez les bots par activité durable, pas par projet. Confiez d'abord les projets semblables au même bot, pour que ce qu'il apprend serve une deuxième fois.</mark></p>
+
+## Regrouper d'abord, séparer quand ça grandit
+
+Cette méthode vient du [long billet en chinois sur Orca](https://x.com/lhfflb/status/2133174616017498620) de Phil, qui fait tourner dix bots et voit chacun comme un responsable de service : un responsable pour une activité durable, avec plusieurs projets en dessous. Le conseil est d'en garder six à huit, et jamais plus de dix.
+
+Quand cela vaut-il la peine d'en ajouter un ? Phil cite quatre conditions, et <strong>n'en sépare un que si deux d'entre elles sont remplies</strong> :
+
+- L'activité va durer six mois ou plus.
+- Elle a ses propres règles sur ce qu'il ne faut pas toucher, différentes du reste.
+- Elle comporte plusieurs tâches qui tournent souvent à heures fixes.
+- Vous en avez besoin tous les jours, donc elle mérite une place permanente dans la barre latérale.
+
+À ce compte, les quatre dossiers de l'enseignante relèvent d'une seule activité. Ce sont tous des préparations de cours, dans un même format, avec les mêmes périodes chargées. Un seul bot suffit.
+
+## Lui faire réciter ce dont il s'occupe
+
+Quand un seul bot gère plusieurs dossiers, le risque est qu'il confonde l'un avec l'autre. La solution de Phil est une liste que le bot peut vous réciter :
+
+<Copy id="bot-many-roster" code="À partir de maintenant, tu t'occupes de ces quatre dossiers : [[Fiches de 7e année, Fiches de 8e année, Club, Révisions finales]]. Ils sont tous dans mon dossier Documents. Regarde ce que contient chacun, sans modifier aucun fichier. Garde ensuite dans ta mémoire une liste avec trois informations pour chacun : son nom, dans quel dossier il se trouve et à quoi il sert. Quand tu as fini, récite-la-moi." />
+
+<Reply code={"C'est fait. J'ai seulement regardé les quatre dossiers et je n'ai rien modifié.\n\n· Fiches de 7e année : Documents/Fiches de 7e année, une par semaine, 12 jusqu'ici\n· Fiches de 8e année : Documents/Fiches de 8e année, une par semaine, 9 jusqu'ici\n· Club : Documents/Club, une page d'activités et une liste des membres\n· Révisions finales : Documents/Révisions finales, seulement un plan pour l'instant\n\nLa 7e année et la 8e année ont toutes les deux un fichier appelé « Semaine 3 ». Quand vous direz semaine 3, je vous demanderai d'abord de quel niveau il s'agit."} />
+
+Cette liste sert pour ce qui change rarement. <u>N'y mettez pas l'avancement.</u> L'avancement se périme vite, et il a son propre emplacement : voir [Suivre ce que fait un bot](/fr/howto/bot-items/).
+
+La mémoire est un simple fichier dans le dossier du bot, appelé `MEMORY.md`, que vous pouvez ouvrir et modifier vous-même. De temps en temps, demandez-lui « de quoi t'occupes-tu ? » et corrigez sur-le-champ toute réponse inexacte. C'est bien moins coûteux que de découvrir plus tard qu'il a modifié le mauvais fichier.
+
+## Vue d'ensemble dans Home, tâches ponctuelles à côté
+
+Chaque bot dispose d'un chat **Home**, où arrivent ses automatisations et les demandes d'autres personnes. Pour discuter d'un projet en détail, cliquez sur **+** dans sa barre d'onglets et ouvrez un **Chat annexe**. D'après la documentation, ce qu'il apprend reste enregistré dans sa mémoire, si bien qu'un nouveau chat n'oblige pas à tout réexpliquer.
+
+Dans Home, l'enseignante décide quel cours préparer en premier cette semaine. Pour retravailler la fiche de la semaine 3 de 8e année, elle ouvre un chat annexe et, une fois le travail terminé, elle n'a plus besoin d'y revenir.
+
+## Réussir d'abord soi-même, puis passer la main
+
+Ne confiez pas un travail tout neuf à un bot. L'ordre suivi par Phil consiste à obtenir d'abord un bon résultat vous-même dans le projet, pour savoir à quoi ressemble du travail bien fait, puis à passer la main. S'il est déjà en cours dans un <Term k="工作区" text="espace de travail" />, vous pouvez tout lui transmettre :
+
+1. Faites un clic droit sur l'espace de travail dans la barre latérale et choisissez **Transmettre à un bot…**.
+2. Choisissez un bot, ou sélectionnez **Nouveau bot…** pour lui donner un bot dédié.
+3. Sous « Que doit-il en faire ? », écrivez l'objectif en une phrase. C'est facultatif, mais cela évite au bot de devoir deviner.
+4. Cliquez sur **Transmettre**.
+
+L'espace de travail passe alors sous ce bot. Ses <Term k="智能体" text="agents" /> ne s'arrêtent pas : ils continuent leur travail, simplement pour le compte du bot. Pour reprendre l'espace de travail, sortez-le depuis son propre menu. Les projets ouverts comme un simple dossier n'ont pas cette option ; ajoutez donc ce dossier dans la liste.
+
+<Callout type="warn">
+Chaque dossier supplémentaire est un endroit de plus où un bot peut modifier ce qu'il ne faut pas. Il travaille avec vos accès, et par défaut ses nouvelles conversations agissent sans demander. Avant de lui confier plusieurs projets, passez-le sur <strong>Demander l’approbation</strong> dans ses paramètres. Les étapes sont expliquées dans <a href="/fr/howto/first-bot/">Créer votre premier bot</a>.
+</Callout>
+
+## Vérifier que cela a fonctionné
+
+Ouvrez un nouveau chat annexe et demandez-lui seulement : « De quels dossiers t'occupes-tu, et à quoi sert chacun ? » S'il cite les quatre correctement sans votre conversation précédente, la liste est bien enregistrée. Faites ensuite comme Phil : utilisez-en deux pour de vrai pendant trois jours, puis ajoutez les autres une fois que rien n'a été mélangé.
+
+## Un blocage ?
+
+<Q q="Il a confondu deux projets.">
+
+Demandez-lui d'abord pourquoi. La plupart du temps, les deux ont un fichier du même nom. Ajoutez la distinction dans sa liste, par exemple « quand je dis semaine 3, demande quel niveau ». Si cela continue, il est temps de les séparer.
+
+</Q>
+<Q q="J'ai déjà une pile de bots. Comment les regrouper ?">
+
+Choisissez-en un à garder et demandez-lui d'ajouter les dossiers des autres à sa liste. Parcourez ensuite **Âme et mémoire** sur ceux que vous retirez et recopiez les règles qui valent la peine d'être conservées. Ne supprimez les anciens qu'une fois que celui que vous gardez sait tout réciter.
+
+</Q>
+<Q q="Sa mémoire ne cesse de grossir, et une partie n'est plus à jour.">
+
+Indiquez-lui quelle ligne est fausse et demandez-lui de la corriger. D'après la documentation, un bot utilisant Claude Code ou Codex nettoie par défaut sa mémoire la nuit suivant une journée avec de nouveaux chats, et vous pouvez voir ce qu'il a modifié.
+
+</Q>
+
+Commencez par un seul. Quand il tourne bien, pensez au deuxième. Les quatre pistes pour aller plus loin se trouvent à [l'étape 7 du guide complet](/fr/guide/7-further/).

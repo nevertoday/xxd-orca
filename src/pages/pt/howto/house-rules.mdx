@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: house-rules
+time: 10 minutos
+for: Você repete o mesmo lembrete em toda nova conversa, e o agente mesmo assim esquece
+tldr: Coloque os lembretes que você sempre repete em um arquivo de regras no projeto e faça commit dele uma vez, para que todo agente em qualquer espaço de trabalho leia esse arquivo antes de começar.
+description: Os agentes leem um arquivo de regras na raiz do projeto antes de começar (o Claude Code lê CLAUDE.md, e o Codex lê AGENTS.md). O Orca não mexe nele e deixa você editá-lo pela lista de arquivos. Comece com três ou quatro regras e só adicione uma nova quando o mesmo erro se repetir. Faça commit do arquivo, senão os novos espaços de trabalho não vão tê-lo. Não deixe o agente escrever as regras por você.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Depois desta página, o seu <Term k="项目" text="projeto" /> passa a ter mais um arquivo com algumas linhas. Não importa qual <Term k="工作区" text="espaço de trabalho" /> você abra nem qual <Term k="智能体" text="agente" /> você inicie (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex), ele lê essas linhas antes de mexer em qualquer coisa.
+
+Uma funcionária de escritório guarda seus relatórios semanais em uma mesma pasta, um arquivo por semana. Toda semana, ela pede para um agente rascunhar o relatório novo a partir das anotações dela. Só que ele gosta de ajudar um pouco além da conta: dá uma polida nos relatórios do mês passado também e renomeia arquivos para algo que acha mais organizado. Toda vez ela acrescenta “não mexa nos antigos”, e na conversa nova seguinte ele já esqueceu.
+
+Ele não está sendo teimoso. Toda nova conversa começa do zero, e o que você disse da última vez não está na frente dele.
+
+<p><mark>Tudo o que ele precisa lembrar toda vez deve ficar no projeto, não no chat: a conversa acaba, o arquivo fica.</mark></p>
+
+## Em qual arquivo escrever
+
+Essa é uma convenção dos agentes, não um recurso do Orca. A documentação oficial diz uma coisa sobre isso: o `CLAUDE.md` do Claude Code e o `AGENTS.md` do Codex pertencem ao agente, o Orca não mexe neles e os exibe na lista de arquivos para que você possa abri-los e editá-los. Veja [Agent hooks & memory](https://orca.dev/docs/agents/hooks-memory).
+
+Então, com o Claude Code você escreve `CLAUDE.md` e, com o Codex, `AGENTS.md`, ambos na pasta raiz do projeto. Para qualquer outro agente, a própria documentação dele diz qual arquivo ele lê.
+
+## Comece com três ou quatro regras
+
+O jeito mais fácil é pedir para o agente criar o arquivo, enquanto <strong>você dita cada regra</strong>:
+
+<Copy id="house-rules-first" code="Crie um arquivo de regras na raiz deste projeto (aquele que você mesmo lê toda vez que começa). Escreva apenas estas três regras e não acrescente nada por conta própria: 1. [[Nunca edite relatórios semanais anteriores; crie só o desta semana.]] 2. [[Nunca renomeie nenhum arquivo.]] 3. [[Quando terminar, me diga em quais arquivos você mexeu e de quais partes você não tem certeza.]]" />
+
+Sobre o que escrever, veja como fazem duas pessoas que usam bastante o Orca.
+
+No X, @CopperForgeAI, que escreveu um longo [guia do Orca em chinês](https://x.com/CopperForgeAI/status/2108830306014998719), conta que o arquivo de regras que funciona no dia a dia tem só algumas linhas: o que não deve ser alterado, em que tipos de situação parar para perguntar e a exigência de dizer o que foi verificado e o que não foi. O guia acrescenta um hábito: não comece com dezenas de regras. Adicione uma quando o agente continuar repetindo o mesmo erro.
+
+Jinjing Liang, que cofundou o Orca, recomenda [escrever esses arquivos por conta própria](https://x.com/JinjingLiang/status/2119876175258402906) sem deixar o agente improvisar, além de [mantê-los curtos](https://x.com/JinjingLiang/status/2077296471418998945): o agente lê o arquivo toda vez que começa, então um arquivo longo consome seu limite de uso e enterra as regras que importam.
+
+## Faça commit
+
+Esse é o passo que as pessoas deixam passar. Um novo espaço de trabalho é uma cópia limpa tirada de uma versão salva, e só entram nele os arquivos que o <Term k="Git" text="Git" /> acompanha. Veja a página oficial [Worktrees](https://orca.dev/docs/model/worktrees). Se o arquivo de regras não estiver em um <Term k="提交" text="commit" />, ele existe só no espaço de trabalho em que você o escreveu, e os agentes em outros espaços de trabalho nunca o veem.
+
+Peça para o agente fazer o commit, ou faça por conta própria seguindo [Fazer commit, push e abrir um PR](/pt/howto/commit-push/).
+
+Para alterar as regras depois, abra o arquivo em **Explorador** na barra lateral direita, edite-o e faça commit de novo.
+
+<Callout type="warn">
+Um arquivo de regras é um lembrete, não uma trava. Por padrão, o Orca deixa os agentes agirem sem perguntar, e de vez em quando algum agente passa por cima do que você escreveu. Para qualquer coisa que você não possa perder, aperte as permissões seguindo [Fazer o agente perguntar antes de agir](/pt/howto/ask-first/), e ainda assim leia o diff antes de manter o trabalho dele.
+</Callout>
+
+## Confira se funcionou
+
+Crie um novo espaço de trabalho, inicie um agente e pergunte: “Quais regras deste projeto você precisa seguir?” Se ele listar as suas três regras, está tudo certo.
+
+## Travou?
+
+<Q q="O agente em um novo espaço de trabalho diz que não vê nenhuma regra.">
+<p>O mais provável é que você ainda não tenha feito commit do arquivo, ou que o nome dele não seja o que esse agente procura. Volte para o espaço de trabalho em que você escreveu o arquivo e confirme o commit. Depois, confira se o arquivo está na pasta raiz do projeto e se tem o nome que o seu agente lê.</p>
+</Q>
+<Q q="Eu uso dois agentes. Preciso de dois arquivos?">
+<p>Cada um lê o seu próprio arquivo. A escolha mais segura é manter os dois arquivos com o mesmo conteúdo. Alguns agentes também conseguem ler o arquivo do outro; confira na documentação do próprio agente.</p>
+</Q>
+<Q q="Minhas regras não param de crescer. Já passei de trinta.">
+<p>Mantenha as que ele quebrou recentemente e exclua o resto. Uma regra que não é necessária há muito tempo provavelmente já cumpriu seu papel. Se você excluir a errada, o Git ainda guarda a versão anterior.</p>
+</Q>
+
+Com as regras no lugar, você diz cada lembrete uma só vez. Se o agente seguiu as regras ou não ainda só aparece no diff. Veja o [passo 4 do guia completo](/pt/guide/4-review/).

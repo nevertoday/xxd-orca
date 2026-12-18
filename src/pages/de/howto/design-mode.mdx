@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: design-mode
+step: 5
+time: Fünf Minuten
+for: Etwas auf der Seite stimmt nicht, du hast es schon mehrmals beschrieben, und der Agent ändert trotzdem immer wieder die falsche Stelle
+tldr: Klick im integrierten Browser mit dem Werkzeug „Anmerken“ auf den Button, schreib, was geändert werden soll, und schick es ab. Der Agent bekommt genau diesen Button.
+description: Ein Element einer Seite mit dem Werkzeug „Anmerken, Erfassen oder Zeichnen“ in Orcas integriertem Browser an einen Agenten übergeben (in der Doku heißt das Design Mode). Wie du die Seite öffnest, das Element auswählst, deine Notiz schreibst und absendest, was übergeben wird, wie du die Korrektur prüfst und was hilft, wenn du den Button nicht findest oder sich die Seite nicht ändert.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import Annot from "../../../components/Annot.astro";
+
+Die Bestellseite einer Bäckereibesitzerin hat zwei grüne Buttons: „Brot des Tages“ in der Mitte der Seite und „Reservieren“ oben rechts. Kundinnen und Kunden sagen, der in der Ecke sei zu klein und sie würden auf dem Smartphone ständig danebentippen. Die Besitzerin bittet den Agenten (eine KI, die selbst Dateien bearbeitet, wie Claude Code oder Codex), „den grünen Button oben rechts größer zu machen“, und er vergrößert den in der Mitte. Sie sagt es noch einmal, und er vergrößert beide. Beim dritten Versuch zählt sie schon mit, wie viele Wörter sie getippt hat. Nach dieser Seite klickst du einmal auf diesen Button auf der Seite, und der Agent weiß, welchen du meinst.
+
+<p><mark>Beschreib nicht, wo es liegt. Zeig darauf: Genau das Element, das du anklickst, bekommt der Agent.</mark></p>
+
+## Wann du das brauchst
+
+Auf der Seite gibt es mehrere Dinge, die ähnlich aussehen, oder die Stelle lässt sich schwer in Worte fassen: der dritte Button in einer Reihe, der Abstand zwischen zwei Karten, die kleine Zeile unter einer Überschrift. So genau du es auch beschreibst, der Agent rät immer noch.
+
+In Orcas <Term k="内置浏览器" text="integriertem Browser" /> gibt es genau dafür ein Werkzeug. Die offizielle Dokumentation nennt es <Term k="设计模式" text="Design Mode" />. In der App gibt es allerdings keinen Button mit diesem Namen. Es ist ein Symbol in der Browser-Symbolleiste, dessen Kurzinfo **Anmerken, Erfassen oder Zeichnen** lautet.
+
+## So geht es
+
+1. Klick in der rechten Seitenleiste in der **Dateiübersicht** mit der rechten Maustaste auf die Datei der Bestellseite und wähl **Im Orca-Browser öffnen**. Die Seite öffnet sich in einem Browser-Tab, der zu diesem <Term k="工作区" text="Arbeitsbereich" /> gehört.
+2. Klick in der Symbolleiste auf **Anmerken, Erfassen oder Zeichnen** und wähl in der erscheinenden Werkzeugleiste **Anmerken** aus.
+3. Fahr mit der Maus über „Reservieren“ oben rechts. Elemente werden hervorgehoben, sobald du darüberfährst. Wenn die Markierung genau um den Button liegt, klick darauf, schreib in die kleine Karte, die sich öffnet, was geändert werden soll, und klick dann auf **Hinzufügen**.
+4. Wenn noch andere Dinge geändert werden müssen, klick weiter und schreib dazu. Die Werkzeugleiste zählt deine Notizen mit. Wenn du fertig bist, klick auf **Senden** und wähl den Agenten aus, der in diesem Arbeitsbereich arbeitet.
+
+<Annot src="design-mode/1-open.png" w={1156} h={990} date="2026-12" alt="Eine Bäckerei-Bestellseite, geöffnet in Orcas integriertem Browser. Das Symbol in der Symbolleiste oben rechts leuchtet, und unten auf der Seite ist eine Werkzeugleiste mit Erfassen, Anmerken, Zeichnen, Kopieren und Screenshot erschienen." marks={[{ arrow: [960, 96, 1098, 28], n: 1, label: "Dieses Symbol anklicken" }, { box: [372, 926, 412, 52], n: 2, label: "Die Werkzeugleiste erscheint unten" }]} />
+
+<Annot src="design-mode/2-note.png" w={1156} h={400} date="2026-12" alt="Bei ausgewähltem Anmerken ist der Button „Reservieren“ oben rechts markiert, und daneben hat sich eine kleine Karte mit der gewünschten Änderung geöffnet, unten rechts mit dem Button „Hinzufügen“." marks={[{ box: [1080, 54, 58, 36], n: 1, label: "Der ausgewählte Button", at: [1060, 72], dir: -1 }, { arrow: [880, 352, 1040, 314], n: 2, label: "Schreiben, dann Hinzufügen klicken" }]} />
+
+<Annot src="design-mode/3-send.png" w={1156} h={990} date="2026-12" alt="Nachdem die Notiz hinzugefügt wurde, trägt der Button „Reservieren“ eine 1, und die Werkzeugleiste unten zeigt eine Notiz neben einem Button „Senden“." marks={[{ box: [604, 936, 62, 32], n: 1, label: "Wie viele Notizen", at: [600, 900], dir: -1 }, { arrow: [800, 836, 716, 932], n: 2, label: "Auf Senden klicken", at: [806, 836], dir: 1 }]} />
+
+Die Screenshots zeigen die chinesische Oberfläche. Auf Deutsch sitzen die Buttons an denselben Stellen: **Erfassen**, **Anmerken** und **Zeichnen** in der Werkzeugleiste, **Hinzufügen** auf der Karte, **Senden** neben der Anzahl der Notizen.
+
+<Copy id="h-design-ask" title="Wenn „Reservieren“ ausgewählt ist, könntest du schreiben" code={`Dieser Button ist auf dem Smartphone zu klein zum Antippen. Mach ihn eineinhalbmal so hoch, vergrößere die Schrift um eine Stufe und behalte die Farbe bei. Fass den Button „Brot des Tages“ in der Mitte der Seite nicht an.`} />
+
+Diesmal muss sie gar nicht „oben rechts“ schreiben. Die Nachricht, die **Anmerken** abschickt, enthält mehr als nur ihren Satz: die Adresse der Seite, welches Element sie angeklickt hat (sein Tag und den Text darauf) und einen Selektor, der es auf der Seite wiederfindet. Handelt es sich um eine Entwicklungsversion der Seite mit Source Mapping, steht dort außerdem, wo das Element in der Quelldatei liegt. Um das HTML des Elements und seine berechneten Stile (Farben, Schriften, Abstände) hinzuzufügen, setz im Senden-Menü das Häkchen bei **Seitendetails einbeziehen**. Laut Dokumentation werden HTML, Stile und ein auf das Element zugeschnittener Screenshot zusammen übergeben. Das ist der Wortlaut der Doku, richte dich also nach dem, was auf deinem Bildschirm steht. Siehe die offizielle Seite [Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat).
+
+<Callout type="warn">
+Was du sendest, enthält den auf dem Element sichtbaren Text, und wenn <strong>Seitendetails einbeziehen</strong> angehakt ist, auch den Text daneben. Zeigt die Bestellseite bereits Namen und Telefonnummern von Kundinnen und Kunden, klick diese Stellen nicht an und setz dort kein Häkchen.
+</Callout>
+
+## Ein paar praktische Tasten und ungesendete Notizen
+
+Solange die Werkzeugleiste geöffnet ist, drück `A`, `G` oder `D`, um zwischen **Anmerken**, **Erfassen** und **Zeichnen** zu wechseln. Wenn du fertig bist, klick rechts in der Leiste auf das × oder drück `Esc`. In **Erfassen** klickst du auf ein Element oder fährst mit der Maus darüber und drückst dann `C`, um es zu kopieren, oder `S`, um einen Screenshot davon zu machen.
+
+Notizen lassen sich nachträglich ändern. Die Werkzeugleiste zeigt die Anzahl, zum Beispiel **3 Notizen**, und beim Öffnen listet sie jede einzelne auf. Korrigier die falsche und klick auf **Speichern**. Um alle zu verwerfen, klick auf **Notizen löschen**.
+
+Orca bewahrt die Notizen auf, die du noch nicht gesendet hast. Laut Dokumentation überdauern Textnotizen ein Neuladen der Seite und einen Neustart der App, und eine Notiz kann ein eingefügtes Bild enthalten. Die gesendeten Notizen verschwinden von der Seite, während alle, die du während des Sendens hinzufügst oder bearbeitest, an Ort und Stelle bleiben ([Design Mode](https://orca.dev/docs/browser/design-mode)). Schließt du einen Tab, der noch ungesendete Notizen enthält, fragt die App zuerst **Nicht gesendete Notizen verwerfen?**, sodass ein Versehen sich noch abbrechen lässt.
+
+<Annot src="design-mode/4-close.png" w={512} h={174} date="2026-12" alt="Der Dialog beim Schließen eines Tabs mit noch ungesendeten Notizen in der chinesischen Oberfläche: Nicht gesendete Notizen verwerfen? mit einem Button zum Abbrechen und einem zum Schließen." marks={[]} />
+
+Wenn du es jeden Tag nutzt, gib ihm ein Tastenkürzel: Such unter <strong>Einstellungen ▸ Tastenkürzel</strong> nach **Seitenelement mit Anmerkung versehen**.
+
+## Prüfen, ob es funktioniert hat
+
+Wenn der Agent sagt, er ist fertig, geh zurück in den Browser-Tab und lade neu. „Reservieren“ sollte größer sein und „Brot des Tages“ noch genauso aussehen wie vorher. Laut Dokumentation prüfst du das, indem du dasselbe Element erneut anklickst und noch eine Notiz hinterlässt, falls etwas noch nicht passt. Das ganze Hin und Her bleibt auf einer einzigen Seite, ohne dass du irgendwohin wechseln musst. Siehe die offizielle Seite [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). Wie du die Seite in Smartphone-Breite ansiehst, steht in [Schritt 5 der vollständigen Anleitung](/de/guide/5-browser/).
+
+## Kommst du nicht weiter?
+
+<Q q="Ich finde keinen Button namens Design Mode.">
+<p>Die App verwendet diesen Namen nicht. So nennt die offizielle Dokumentation die Funktion. Such in der Browser-Symbolleiste nach dem Symbol, dessen Kurzinfo <strong>Anmerken, Erfassen oder Zeichnen</strong> lautet.</p>
+</Q>
+<Q q="Er sagt, er sei fertig, aber die Seite sieht genauso aus wie vorher.">
+<p>Lade zuerst neu. Wenn sich nichts ändert, klick mit der rechten Maustaste auf den Button zum Neuladen und wähl <strong>Ohne Cache neu laden</strong>, dabei wird der Cache übersprungen und alles noch einmal eingelesen. Prüf dann, ob du dir die Seite wirklich in dem Arbeitsbereich ansiehst, in dem der Agent gearbeitet hat. Jeder Arbeitsbereich ist eine eigene Kopie.</p>
+</Q>
+<Q q="Ich möchte nur die Details dieses Elements, um sie woanders einzufügen.">
+<p>Wechsle zum Werkzeug <strong>Erfassen</strong>. Nachdem du ein Element angeklickt hast, klick in der Werkzeugleiste auf <strong>Kopieren</strong>, um seinen Kontext als Text zu kopieren, oder auf <strong>Screenshot</strong>, um ein Bild davon zu kopieren, und füg es ein, wo du es brauchst. Um auf einem Screenshot der Seite etwas zu markieren, nutz <strong>Zeichnen</strong>.</p>
+</Q>
+
+<Q q="Ich habe Notizen hinterlassen, aber noch nicht abgeschickt. Kann der Agent sie sehen?">
+<p>Ja. Laut Dokumentation kann ein Agent auf dem Desktop ungesendete Notizen mit dem Befehl <code>orca tab annotations</code> auslesen. Den musst du dir nicht merken. Sag dem Agenten einfach „Schau dir die Notizen an, die ich im Browser hinterlassen habe“.</p>
+</Q>
+
+Ein Klick ist genauer, als es dreimal zu erklären. Was der integrierte Browser sonst noch kann, steht in [Schritt 5 der vollständigen Anleitung](/de/guide/5-browser/).

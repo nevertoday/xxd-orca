@@ -1,0 +1,59 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: sleep-agents
+step: 6
+time: Cinq minutes
+for: Votre ordinateur a peu de mémoire et devient lent dès que plusieurs agents sont ouverts
+tldr: Activez Mise en veille des agents dans les paramètres expérimentaux. Les agents qui ont fini et que vous ne regardez pas s'arrêtent au bout d'un moment pour libérer de la mémoire, et reprennent la conversation quand vous revenez.
+description: Laisser Orca arrêter les agents inactifs pour économiser de la mémoire. Où activer Mise en veille des agents, comment régler Mise en veille après, les cas où un agent n'est jamais arrêté, comment mettre tout un espace de travail en veille à la main, comment fonctionne la reprise, quels agents ne sont pas pris en charge et ce qui se passe quand la reprise échoue.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Avant les examens, un étudiant ouvre un <Term k="工作区" text="espace de travail" /> pour chacun de ses cinq cours, avec dans chaque espace un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) qui prépare un plan de révision. Quatre ont fini depuis longtemps, et il s'occupe de retoucher le cinquième. Mais l'ordinateur portable qu'il a depuis des années devient de plus en plus lent. Le ventilateur ne s'arrête plus et même changer de fenêtre prend un moment. Après cette page, les agents qui ont terminé et que vous ne regardez pas s'arrêtent d'eux-mêmes et laissent leur mémoire à celui que vous utilisez.
+
+<p><mark>Un agent qui a terminé occupe toujours de la mémoire tant qu'il reste ouvert. Le laisser se mettre en veille, ce n'est pas le fermer : la conversation est conservée, et il reprend quand vous revenez.</mark></p>
+
+## Quand vous en aurez besoin
+
+Les problèmes commencent quand les espaces de travail s'accumulent. La documentation explique que chaque agent inactif est un terminal encore ouvert qui garde sa session en mémoire, et quand il y en a beaucoup, cela finit par s'additionner. L'<Term k="休眠" text="hibernation" /> permet à Orca d'arrêter discrètement ces terminaux et de reprendre la même conversation quand vous revenez sur l'onglet. La documentation officielle l'appelle Agent hibernation, et l'interface de l'application indique « Mise en veille des agents ».
+
+## Comment faire
+
+Cette fonctionnalité est expérimentale et désactivée par défaut.
+
+1. Ouvrez **Paramètres ▸ Expérimental** et activez **Mise en veille des agents**.
+2. Juste en dessous, **Mise en veille après** indique combien de minutes un agent qui a terminé doit rester inactif avant d'être arrêté. La valeur par défaut est de 30 minutes, avec un réglage possible de 1 minute à 24 heures. Choisissez un délai plus court si vous manquez de mémoire : les agents s'arrêtent plus tôt, et vous attendez un instant la reprise à chaque fois que vous revenez dessus. Choisissez un délai plus long pour avoir moins d'interruptions et économiser moins de mémoire.
+
+Si vous ne voulez pas attendre, faites-le à la main : faites un clic droit sur un espace de travail dans la barre latérale et choisissez **Mettre en veille**. Tous les panneaux ouverts dans cet espace de travail se ferment alors, ce qui libère de la mémoire et du processeur.
+
+Orca fait attention aux agents qu'il arrête. D'après la documentation, aucun de ces agents n'est arrêté automatiquement :
+
+- un agent qui attend encore votre réponse, car seul un agent qui a vraiment terminé compte ;
+- un agent dont l'onglet est affiché à l'écran ;
+- un agent dans lequel vous avez tapé quelque chose depuis qu'il a terminé ;
+- un agent qu'un téléphone est en train de piloter ;
+- les types d'agents qui ne peuvent pas reprendre une conversation passée. La documentation cite Cursor CLI, Hermes, Copilot et Trae. La liste des agents qui peuvent se mettre en veille figure sur la page officielle [Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated).
+
+<Callout type="tip">
+Pour voir tout de suite comment cela fonctionne, réglez <strong>Mise en veille après</strong> sur 1 minute, laissez un agent qui a terminé en arrière-plan et revenez un peu plus tard. Une fois que vous aurez vu le résultat, pensez à remettre une valeur qui vous convient.
+</Callout>
+
+## Comment vérifier que cela a fonctionné
+
+Une fois le délai choisi écoulé, revenez sur l'onglet de l'agent qui a terminé. S'il a été arrêté, l'onglet affiche **En veille**. D'après la documentation, dès votre retour, Orca le relance avec la même conversation et il n'y a rien à cliquer. S'il ne reprend pas tout seul, cliquez dessus. Tout ce que vous avez dit avant est toujours là, et vous n'avez qu'à continuer. Un espace de travail que vous mettez en veille à la main porte aussi la mention **En veille** dans la barre latérale. Si ces espaces vous gênent, le menu de filtre de la barre latérale propose **Masquer les espaces en veille**.
+
+## Un blocage ?
+
+<Q q="Je ne trouve pas Mise en veille des agents dans Paramètres.">
+<p>Elle ne se trouve pas sous <strong>Paramètres ▸ Agents</strong>. Elle est sous <strong>Paramètres ▸ Expérimental</strong>. La documentation officielle l'appelle Agent hibernation, et l'application l'appelle <strong>Mise en veille des agents</strong>.</p>
+</Q>
+<Q q="Le délai est écoulé et cet agent ne s'est toujours pas mis en veille.">
+<p>Relisez la liste ci-dessus. Les causes les plus courantes sont qu'il attend en fait une réponse de votre part, ou que son onglet est resté affiché à l'écran tout ce temps, par exemple dans un volet scindé juste à côté de ce sur quoi vous travaillez.</p>
+</Q>
+<Q q="À mon retour, il ne se souvenait plus de ce dont nous avions parlé.">
+<p>La documentation explique que lorsque l'agent ne peut pas reprendre l'ancienne conversation, le terminal repart à zéro, et la transcription précédente reste dans l'historique des sessions. Vous pouvez la retrouver dans l'onglet <strong>Agents</strong> de la barre latérale droite. Consultez <a href="/fr/howto/resume-session/">Reprendre la conversation d'hier</a>.</p>
+</Q>
+
+Un agent en veille libère sa mémoire, et le réveiller ne demande aucun effort. Si l'ordinateur reste lent, poursuivez avec [Quand Orca ralentit ou consomme trop de mémoire](/fr/howto/slow-memory/).

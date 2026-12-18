@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 5
+need: Die drei Einsteiger-Lektionen erledigt und ein Arbeitsbereich mit einer Webseite, die du öffnen kannst
+tldr: Öffne die Seite direkt neben dem Arbeitsbereich und klick auf das Element, das nicht stimmt, um es dem Agenten zu übergeben, statt „diesen Button rechts“ zu beschreiben.
+description: Orcas integrierter Browser. Jeder Arbeitsbereich hat seine eigenen Browser-Tabs; wie du einen öffnest, neu lädst und in Smartphone-Breite ansiehst, ein Element auf der Seite anklickst, um es dem Agenten zu übergeben (in der Doku heißt das Design Mode), Browserprofile und Anmeldungen sowie typische Stellen, an denen man hängen bleibt.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Eine Ehrenamtliche kümmert sich um die Anmeldeseite ihres Vereins. Es haben sich Leute beschwert: Der Button „Absenden“ ganz unten ist blassgrau und sieht aus, als ließe er sich nicht anklicken, und ein paar von ihnen dachten, die Anmeldung sei schon geschlossen. Sie bittet einen Agenten (eine KI, die selbst Dateien bearbeitet, wie Claude Code oder Codex), den Button auffälliger zu machen, und er sagt, er sei fertig.
+
+Sie wechselt zu ihrem normalen Browser, sucht die Datei heraus und lädt neu. Der Button ist immer noch grau. Blau geworden ist stattdessen „Veranstaltungsdetails ansehen“ ganz oben auf der Seite. Kein Wunder: Auf der Seite gibt es drei Buttons, und um zu sagen, welcher mit „dieser Button“ gemeint ist, müsste sie einen ganzen Absatz über seine Position, seine Beschriftung und seine Farbe schreiben. Und der Agent müsste trotzdem noch raten.
+
+<p><mark><strong>Lass den Agenten dieselbe Seite sehen wie du: Öffne die Seite direkt neben dem Arbeitsbereich, und wenn etwas nicht stimmt, klick es an.</strong></mark></p>
+
+## Jeder Arbeitsbereich hat seinen eigenen Browser
+
+Orca hat einen <Term k="内置浏览器" text="integrierten Browser" />. Das ist ein echter Browser mit Adressleiste, Zurück und Vorwärts sowie Verlauf, direkt in einem Orca-Tab. Es gibt zwei Wege, ihn zu öffnen. Klick in der Tab-Leiste auf **+**, wähl **Neuen Browser-Tab öffnen** und tipp eine Adresse ein. Oder klick in der rechten Seitenleiste in der **Dateiübersicht** mit der rechten Maustaste auf die Datei der Seite und wähl **Im Orca-Browser öffnen**.
+
+Der große Unterschied zu einem normalen Browser ist, dass Tabs zum <Term k="工作区" text="Arbeitsbereich" /> gehören. Die Ehrenamtliche hat die Anmeldeseite in ihrem Arbeitsbereich „Button reparieren“ geöffnet. Wechselt sie in den Arbeitsbereich „Veranstaltungstext umschreiben“, sieht sie die eigenen Tabs dieses Arbeitsbereichs, und wenn sie wieder zurückwechselt, ist die Anmeldeseite immer noch da, genau bis zur selben Stelle gescrollt. Zwei Arbeitsbereiche, zwei verschiedene Änderungsstände, zwei Ansichten der Seite, und nichts gerät durcheinander. Siehe die offizielle Seite [Per-worktree browser](https://orca.dev/docs/browser/overview).
+
+Zieh den Browser-Tab an eine Kante des Fensters, dann liegt er neben dem Gespräch mit dem Agenten. Das ist der <Term k="分屏" text="geteilte Bereich" /> aus [Schritt 3](/de/guide/3-chat-terminal/). Der Agent ändert etwas, du klickst auf Neuladen und siehst das Ergebnis. Ein Rechtsklick auf den Button zum Neuladen bietet **Neu laden** und **Ohne Cache neu laden**. Der zweite überspringt den Cache, was hilft, wenn du ein Styling geändert hast und keinen Unterschied siehst.
+
+Die meisten Leute werden eine Anmeldeseite auf dem Smartphone öffnen. Im Menü des Browsers gibt es **Größe des Anzeigebereichs**, womit genau dieser eine Tab in einer von dir gewählten Breite und Höhe dargestellt wird, sodass du das Smartphone-Layout siehst, ohne das ganze Fenster schmaler zu ziehen.
+
+## Zeigen statt beschreiben
+
+Zurück zu dem grauen Button. Die Doku nennt diese Funktion Design Mode, und diese Website tut das auch: <Term k="设计模式" text="Design Mode" />. In der App findest du keinen Button mit diesem Namen. Es ist ein Symbol in der Browser-Symbolleiste, dessen Kurzinfo **Anmerken, Erfassen oder Zeichnen** lautet. Es öffnet drei Werkzeuge:
+
+- **Anmerken**: Klick ein Element auf der Seite an und schreib, was geändert werden soll. Du kannst mehrere anklicken; deine Notizen sammeln sich und gehen gemeinsam an den Agenten.
+- **Erfassen**: Klick ein Element an, um seinen Kontext zu kopieren, und füg ihn dann beim Agenten ein.
+- **Zeichnen**: Umkreise Dinge, zeichne Pfeile und schreib auf einen Screenshot der Seite, und füg das markierte Bild dann beim Agenten ein.
+
+Solange die Werkzeugleiste geöffnet ist, drückst du `A`, `G` oder `D`, um zwischen den dreien zu wechseln, und klickst rechts auf das × oder drückst `Esc`, wenn du fertig bist.
+
+Die Ehrenamtliche muss nur **Anmerken** auswählen, die Maus über „Absenden“ bewegen (Elemente werden hervorgehoben, sobald du darüberfährst), klicken und einen Satz schreiben:
+
+<Copy id="g5-ask" title="Wenn der Button ausgewählt ist, kannst du das sagen" code={`Dieser Button ist blassgrau und die Leute denken, man kann ihn nicht anklicken. Mach ihn genauso blau wie die Seitenüberschrift, mit weißem Text. Lass die anderen Buttons, wie sie sind.`} />
+
+Kein „ganz unten“ oder „Mitte rechts“ mehr, denn übergeben wird das Element, das sie angeklickt hat, keine Beschreibung davon. In der Doku stehen beim Design Mode das eigene HTML des Elements, die tatsächlich darauf angewendeten Stile (Farben, Schriften, Abstände) und ein auf dieses Element zugeschnittener Screenshot. Die aktuelle App teilt das auf drei Werkzeuge auf, und was jedes davon mitgibt, ist nicht ganz gleich; richte dich also nach dem, was du vor dem Absenden siehst. Der Agent macht die Änderung, du lädst neu und klickst denselben Button noch einmal zur Kontrolle an. Siehe die offiziellen Seiten [Design Mode](https://orca.dev/docs/browser/design-mode) und [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). Die Schritt-für-Schritt-Fassung ist die Kurzanleitung [Design Mode: Auf einen Button auf der Seite zeigen und ihn beheben lassen](/de/howto/design-mode/).
+
+<Callout type="warn">
+Was du übergibst, kann Text enthalten, der auf der Seite sichtbar ist. Wenn auf der Anmeldeseite schon echte Namen und Kontaktdaten stehen, schau dir zuerst an, was gleich gesendet wird. Die App erinnert dich auch daran, es vorher zu prüfen.
+</Callout>
+
+<Quiz q="Auf einer Seite gibt es drei Buttons und du willst, dass der Agent nur den mittleren ändert. Bei welchem Weg liegt er am seltensten falsch?" options={["Beschreiben, wo der Button liegt und wie er aussieht", "Den Button im integrierten Browser anklicken und dann sagen, was sich ändern soll", "Die Beschriftungen aller drei Buttons für ihn abschreiben"]} answer={2} why="So genau du ihn auch beschreibst, der Agent rät nur, welchen du meinst. <strong>Wenn du ein Element anklickst, bekommt er genau dieses Element</strong> und muss nicht mehr raten, welches gemeint ist." />
+
+Noch etwas: Agenten können diesen Browser ebenfalls steuern. Über die <Term k="Orca CLI" text="Orca CLI" /> kann ein Agent eine Adresse öffnen, Buttons anklicken, Formulare ausfüllen und Screenshots machen, und zwar genau in den Tabs, die du vor dir siehst.
+
+## Anmeldungen und Profile
+
+Manche Seiten erscheinen erst, nachdem du dich angemeldet hast. Der integrierte Browser kann mehrere Profile haben, jedes mit eigenen Anmeldungen und eigenem Cache, getrennt von den anderen. Klick unter **Einstellungen ▸ Browser** auf **Profil hinzufügen**, um eines anzulegen, und wechsle dann über die Browser-Symbolleiste zwischen den Profilen. Du kannst auch die Anmeldungen importieren, die du schon in Chrome oder Edge hast. Google-Anmeldungen werden nicht importiert, bei Google meldest du dich in Orca also neu an. Siehe die offizielle Seite [Browser-use profiles](https://orca.dev/docs/browser/profiles).
+
+Eines solltest du dabei bedenken: Wenn ein Agent den Browser steuert, nutzt er die Anmeldungen des jeweils aktiven Profils. Behalte in dem Profil, mit dem ein Agent arbeitet, also nur die Anmeldungen, die seine Aufgabe braucht.
+
+Das ist dieser Schritt: Beschreib eine Webseite nicht mit Worten, sondern leg dem Agenten die Seite selbst vor. Als Nächstes geht es darum, was du tust, [wenn du nicht am Schreibtisch sitzt](/de/guide/6-away/).
+
+## Kommst du nicht weiter?
+
+<Q q="Er sagt, er sei fertig, aber die Seite sieht genauso aus wie vorher.">
+<p>Lade zuerst neu. Wenn sich nichts ändert, klick mit der rechten Maustaste auf den Button zum Neuladen und wähl <strong>Ohne Cache neu laden</strong>; dabei wird der Cache übersprungen und alles noch einmal eingelesen. Prüf danach, ob du in dem Arbeitsbereich bist, in dem der Agent gearbeitet hat: Jeder Arbeitsbereich ist eine eigene Kopie, deshalb ändert sich dieselbe Seite in einem anderen Arbeitsbereich nicht.</p>
+</Q>
+<Q q="Ich finde keinen Button namens Design Mode.">
+<p>Die App verwendet diesen Namen nicht; so nennt die Dokumentation die Funktion. Such in der Browser-Symbolleiste nach dem Symbol, dessen Kurzinfo <strong>Anmerken, Erfassen oder Zeichnen</strong> lautet.</p>
+</Q>
+<Q q="Ich klicke im Terminal auf einen Link und er öffnet sich in meinem normalen Browser.">
+<p>Ob Links in Orca oder im Systembrowser aufgehen, wählst du unter <strong>Einstellungen ▸ Browser</strong>. Siehe die offizielle Seite <a href="https://orca.dev/docs/browser/overview#link-routing">Link routing</a>.</p>
+</Q>
+<Q q="Ich habe den Arbeitsbereich gewechselt und die geöffnete Seite ist weg.">
+<p>Sie ist nicht verloren. Browser-Tabs gehören zum Arbeitsbereich; wechsle also zurück in den ersten Arbeitsbereich, dann ist sie genau dort, wo du sie gelassen hast.</p>
+</Q>
+
+<Checkpoint id="guide-5" items={["Ich habe den integrierten Browser in einem Arbeitsbereich geöffnet und weiß, dass seine Tabs nur zu diesem Arbeitsbereich gehören", "Ich habe ein Element auf einer Seite angeklickt und es dem Agenten mit einem Satz übergeben", "Ich weiß, dass ein Agent, der den Browser steuert, die Anmeldungen im aktiven Profil nutzt"]} />

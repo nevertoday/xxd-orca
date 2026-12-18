@@ -1,0 +1,226 @@
+{
+  "lessons": {
+    "1-first-agent": {
+      "title": "Orca installieren und den ersten Agenten an die Arbeit schicken",
+      "minutes": "20 Minuten",
+      "sum": "Herunterladen, öffnen, ein Übungsprojekt anlegen, einen Agenten auswählen, ihm sagen, was er tun soll, und die gebaute Karte direkt in Orca ansehen"
+    },
+    "2-two-at-once": {
+      "title": "Zwei gleichzeitig laufen lassen, ohne dass sie sich in die Quere kommen",
+      "minutes": "15 Minuten",
+      "sum": "Einen zweiten Arbeitsbereich öffnen und einem anderen Agenten eine andere Aufgabe geben, Ladesymbol, Fragezeichen und Häkchen in der Seitenleiste verstehen und mit einem Tastenkürzel zwischen ihnen wechseln"
+    },
+    "3-check-and-keep": {
+      "title": "Sehen, was geändert wurde, und nur behalten, was dir gefällt",
+      "minutes": "15 Minuten",
+      "sum": "Den Diff öffnen und genau sehen, was der Agent angefasst hat. Eine Notiz an einer Zeile hinterlassen und zurückschicken, committen, wenn du zufrieden bist, und nicht mehr gebrauchte Arbeitsbereiche löschen"
+    }
+  },
+  "steps": {
+    "0-what": {
+      "title": "Was Orca ist und für wen es gedacht ist",
+      "minutes": "5 Minuten Lesezeit",
+      "sum": "Eine Desktop-App, die mehrere KI-Agenten nebeneinander ausführt, jede Aufgabe in ihrer eigenen Kopie des Projekts. Sie ist kein KI-Modell: Die Agenten und Abos gehören dir"
+    },
+    "1-workspaces": {
+      "title": "Arbeitsbereiche: eine Kopie pro Aufgabe",
+      "minutes": "15 Minuten",
+      "sum": "Hinter einem Arbeitsbereich steckt ein Git-Worktree mit eigenem Ordner und eigenem Branch. Wovon er abzweigt, was beim Erstellen passiert und wie du ihn am Ende wieder löschst"
+    },
+    "2-agents": {
+      "title": "Agenten: welcher es ist, was er tut und wie viel er darf",
+      "minutes": "15 Minuten",
+      "sum": "Welche Agenten Orca kennt, was jedes Statussymbol bedeutet, was der standardmäßige Start mit voller Autonomie bedeutet und wie du einen beendeten Agenten neu startest"
+    },
+    "3-chat-terminal": {
+      "title": "Chat oder Terminal und wie du das Fenster anordnest",
+      "minutes": "10 Minuten",
+      "sum": "Derselbe Agent kann in der Chat-Oberfläche oder direkt im Terminal laufen, und ein Gespräch lässt sich in beiden fortsetzen. Zieh einen Tab an den Rand, um den Bereich zu teilen"
+    },
+    "4-review": {
+      "title": "Änderungen prüfen und dann committen",
+      "minutes": "20 Minuten",
+      "sum": "Wie du den Diff liest, deine Notizen sammelst und zurückschickst, dann committest, pusht und einen PR öffnest, ohne Orca zu verlassen"
+    },
+    "5-browser": {
+      "title": "Der integrierte Browser: Lass ihn die Seite sehen",
+      "minutes": "10 Minuten",
+      "sum": "Jeder Arbeitsbereich hat seine eigenen Browser-Tabs, und du kannst ein Element auf der Seite anklicken, um es dem Agenten zu übergeben"
+    },
+    "6-away": {
+      "title": "Wenn du nicht am Schreibtisch sitzt",
+      "minutes": "15 Minuten",
+      "sum": "Lass dich benachrichtigen, wenn die Arbeit fertig ist, prüfe den Stand und antworte vom Smartphone. Untätige Agenten gehen von selbst in den Ruhezustand, und beim erneuten Öffnen von Orca ist alles noch da"
+    },
+    "7-further": {
+      "title": "Weiterführendes: entfernte Rechner, Orchestrierung, Automatisierungen und Bots",
+      "minutes": "10 Minuten Lesezeit",
+      "sum": "Agenten auf einem anderen Rechner laufen lassen, einen Agenten mehrere anleiten lassen, einen Prompt nach Zeitplan starten oder einen Bot erstellen, den du von anderswo ansprechen kannst"
+    }
+  },
+  "howtoGroups": {
+    "agents": "Agenten",
+    "workspaces": "Arbeitsbereiche",
+    "review": "Prüfen und behalten",
+    "away": "Nicht am Schreibtisch",
+    "further": "Weiterführendes"
+  },
+  "howto": {
+    "pick-agent": "Agenten wechseln oder einen Standard festlegen",
+    "ask-first": "Einen Agenten vorher fragen lassen",
+    "resume-session": "Ein Gespräch von gestern fortsetzen",
+    "usage-limits": "Sehen, wie viel von deinem Limit übrig ist",
+    "house-rules": "Deinen Agenten ein paar Hausregeln geben",
+    "race-agents": "Drei Agenten an derselben Aufgabe gegeneinander antreten lassen",
+    "jump-around": "Mit einem Tastenkürzel zu jedem Arbeitsbereich springen",
+    "split-panes": "Terminal, Diff und Browser nebeneinander legen",
+    "missing-files": "In einem neuen Arbeitsbereich fehlen Abhängigkeiten und .env",
+    "clean-up": "Fertige Arbeitsbereiche aufräumen",
+    "second-opinion": "Einen zweiten Agenten die Arbeit des ersten prüfen lassen",
+    "annotate-diff": "Eine Notiz genau an der geänderten Zeile hinterlassen",
+    "commit-push": "Committen, pushen und einen PR öffnen",
+    "design-mode": "Design Mode: Auf einen Button auf der Seite zeigen und ihn beheben lassen",
+    "drag-files": "Dateien und Screenshots zu einem Agenten ziehen",
+    "notify-done": "Benachrichtigt werden, wenn ein Agent fertig ist",
+    "phone": "Stand prüfen und vom Smartphone antworten",
+    "sleep-agents": "Untätige Agenten in den Ruhezustand versetzen",
+    "slow-memory": "Wenn Orca langsam wird oder viel Arbeitsspeicher braucht",
+    "remote-machine": "Agenten auf einem anderen Computer laufen lassen",
+    "schedule-prompt": "Einen Prompt nach Zeitplan ausführen",
+    "first-bot": "Deinen ersten Bot erstellen",
+    "bot-items": "Den Überblick behalten, was ein Bot gerade tut",
+    "bot-many-projects": "Einen Bot mehrere Projekte betreuen lassen",
+    "bot-templates": "Einen Bot aus einer Vorlage erstellen",
+    "bot-connectors": "Andere Personen deinen Bot über Slack fragen lassen"
+  },
+  "glossary": {
+    "工作区": {
+      "label": "Arbeitsbereich",
+      "tip": "Eine eigene Kopie deines Projekts für eine Aufgabe, mit eigenem Ordner und eigenem Branch. Änderungen in einem Arbeitsbereich tauchen in keinem anderen auf."
+    },
+    "智能体": {
+      "label": "Agent",
+      "tip": "Ein KI-Helfer wie Claude Code oder Codex, der selbstständig Dateien liest, bearbeitet und Befehle ausführt. Orca bringt keinen eigenen mit, sondern startet den, den du installiert und bei dem du dich angemeldet hast."
+    },
+    "项目": {
+      "label": "Projekt",
+      "tip": "Der Ordner, den du zu Orca hinzufügst, meistens ein Git-Repository. Jeder neue Arbeitsbereich zweigt davon ab."
+    },
+    "Git": {
+      "label": "Git",
+      "tip": "Ein Werkzeug, das den Verlauf eines Ordners speichert: Jeder Commit sichert eine Version, zu der du zurückkehren kannst. Orcas Arbeitsbereiche bauen darauf auf."
+    },
+    "分支": {
+      "label": "Branch",
+      "tip": "Eine parallele Verlaufslinie im selben Projekt. Änderungen auf einem Branch lassen die Hauptlinie unberührt, bis du sie wieder zusammenführst."
+    },
+    "基准分支": {
+      "label": "Basis-Ref",
+      "tip": "Wo ein neuer Arbeitsbereich standardmäßig abzweigt, meistens origin/main, die Hauptlinie des Projekts."
+    },
+    "会话": {
+      "label": "Sitzung",
+      "tip": "Ein einzelnes Gespräch mit einem Agenten in einem Arbeitsbereich. Orca verfolgt mit, ob er arbeitet, auf dich wartet oder fertig ist."
+    },
+    "状态图标": {
+      "label": "Statussymbol",
+      "tip": "Das kleine Zeichen an einem Tab oder einer Zeile in der Seitenleiste: Ein Ladesymbol heißt, er arbeitet, ein bernsteinfarbenes Fragezeichen heißt, er wartet auf dich, Grün heißt fertig, Rot heißt, dass etwas schiefgelaufen ist."
+    },
+    "聊天界面": {
+      "label": "Chat-Oberfläche",
+      "tip": "Eine Chat-Ansicht für einen Agenten: oben der Gesprächsverlauf, unten ein Eingabefeld. Die andere Möglichkeit ist das reine Terminal."
+    },
+    "终端": {
+      "label": "Terminal",
+      "tip": "Das Textfenster, in das du Befehle tippst. Agenten sind Programme, die im Terminal laufen, und Orca legt dieses Terminal in einen Tab."
+    },
+    "权限模式": {
+      "label": "Berechtigungsmodus",
+      "tip": "Legt fest, ob ein Agent vor einer Aktion nachfragt. Standardmäßig darf er ohne Rückfrage handeln, das kannst du aber ändern."
+    },
+    "分屏": {
+      "label": "geteilter Bereich",
+      "tip": "Das Fenster in Bereiche teilen, damit Terminal, Diff und eine Webseite gleichzeitig sichtbar sind. Zieh einen Tab an einen Rand, um zu teilen."
+    },
+    "跳转面板": {
+      "label": "Jump Palette",
+      "tip": "Das Suchfeld, das sich mit Cmd+K (Ctrl+K unter Windows und Linux) öffnet. Tipp ein paar Buchstaben ein, um zu jedem Arbeitsbereich oder Tab zu springen."
+    },
+    "改动对比": {
+      "label": "Diff",
+      "tip": "Vorher und Nachher zusammen dargestellt: Rot zeigt, was entfernt wurde, Grün zeigt, was hinzugekommen ist."
+    },
+    "批注": {
+      "label": "Anmerkung",
+      "tip": "Eine Notiz, die du an einer einzelnen Zeile eines Diffs hinterlässt. Sammle mehrere und schick sie in einem Schwung an den Agenten zurück."
+    },
+    "暂存": {
+      "label": "Vormerken",
+      "tip": "Auswählen vor dem Commit: Du legst die Änderungen, die du diesmal behalten willst, in einen Korb für den nächsten Commit. Alles andere wird diesmal nicht committet."
+    },
+    "提交": {
+      "label": "Commit",
+      "tip": "Eine Reihe von Änderungen mit einer kurzen Nachricht als eine Version speichern. Einmal committet bleibt sie erhalten, und du kannst jederzeit dorthin zurückkehren."
+    },
+    "推送": {
+      "label": "Push",
+      "tip": "Deine lokalen Commits in das Repository auf einer Seite wie GitHub hochladen, damit andere sie sehen und du sie auf einem anderen Computer abrufen kannst."
+    },
+    "PR": {
+      "label": "PR",
+      "tip": "Ein Pull Request: ein Vorschlag auf GitHub, die Änderungen eines Branches in die Hauptlinie zu übernehmen, den man vorher prüfen und besprechen kann."
+    },
+    "通知": {
+      "label": "Benachrichtigung",
+      "tip": "Sobald ein Agent vom Arbeiten in den Leerlauf wechselt, zeigt Orca eine Systembenachrichtigung, spielt einen Ton ab und markiert den Arbeitsbereich."
+    },
+    "手机 App": {
+      "label": "mobile App",
+      "tip": "Orcas Begleit-App für iOS und Android. Kopple sie mit deinem Computer, um Agenten vom Smartphone aus zu verfolgen und ihnen zu antworten."
+    },
+    "休眠": {
+      "label": "Ruhezustand",
+      "tip": "Orca pausiert untätige Agenten-Terminals im Hintergrund, um Arbeitsspeicher freizugeben, und setzt sie fort, sobald du zurückkommst. In der App heißt das „Agenten-Ruhezustand“."
+    },
+    "会话历史": {
+      "label": "Sitzungsverlauf",
+      "tip": "Ein Bereich in der rechten Seitenleiste, der frühere Gespräche mit deinen Agenten auflistet. Wähl eines aus, um es fortzusetzen."
+    },
+    "内置浏览器": {
+      "label": "integrierter Browser",
+      "tip": "Ein Browser-Tab in Orca, der zum Arbeitsbereich gehört, damit die vom Agenten gebaute Seite direkt daneben aufgeht."
+    },
+    "设计模式": {
+      "label": "Design Mode",
+      "tip": "Der Name in der offiziellen Dokumentation dafür, ein Element im integrierten Browser anzuklicken und es dem Agenten zu übergeben, sodass du nur sagst, was geändert werden soll. In der Symbolleiste der App heißt das Werkzeug „Anmerken, Erfassen oder Zeichnen“."
+    },
+    "共享路径": {
+      "label": "gemeinsam genutzte Pfade",
+      "tip": "Ordner und Dateien, die Git ignoriert, wie Abhängigkeiten, Caches und .env, die Orca aus dem Hauptordner in jeden neuen Arbeitsbereich mitnimmt, damit du sie nicht neu einrichten musst."
+    },
+    "SSH": {
+      "label": "SSH",
+      "tip": "Der übliche Weg, sich von diesem Computer auf einem anderen anzumelden. Orca kann darüber Arbeitsbereiche auf jenem Rechner erstellen."
+    },
+    "远程 Orca 服务器": {
+      "label": "entfernter Orca-Server",
+      "tip": "Orca, das auf einem anderen Computer weiterläuft, sodass die Agenten dort weiterarbeiten, auch wenn dein Laptop im Ruhezustand ist."
+    },
+    "自动化": {
+      "label": "Automatisierung",
+      "tip": "Ein Prompt nach Zeitplan: Wenn es so weit ist, startet Orca einen Agenten, der ihn ausführt."
+    },
+    "Bot": {
+      "label": "Bot",
+      "tip": "Ein Agent mit eigenem Namen, Gedächtnis und fester Aufgabe. Frag ihn im Chat, über Slack, GitHub oder Linear oder nach Zeitplan."
+    },
+    "编排": {
+      "label": "Orchestrierung",
+      "tip": "Ein Agent übernimmt die Koordination: Er teilt eine große Aufgabe auf, gibt die Teile an Agenten in eigenen Arbeitsbereichen weiter und sammelt die Ergebnisse ein."
+    },
+    "Orca CLI": {
+      "label": "Orca CLI",
+      "tip": "Der Befehl orca. Alles, was du in Orca anklicken kannst, erledigt damit auch ein Agent: Arbeitsbereiche anlegen, Terminals öffnen, den Browser steuern."
+    }
+  }
+}

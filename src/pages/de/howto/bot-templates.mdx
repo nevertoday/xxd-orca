@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-templates
+step: 7
+time: 15 Minuten
+for: Du möchtest einen Bot, weißt aber nicht, was er tun soll oder wie du den ersten Auftrag formulierst
+tldr: Erstell einen Bot aus einer der 24 fertigen Vorlagen, denk daran, dass die Zeitpläne einer Vorlage anfangs ausgeschaltet sind, und lern die vier Dinge kennen, die ein guter erster Auftrag nennt.
+description: Einen Orca-Bot aus einer integrierten Vorlage erstellen; wo die Vorlagen liegen, wie du die erste Aufgabe auswählst, was du im ersten Chat antwortest, warum der Zeitplan anfangs nicht läuft, wie Vorlagen zuerst berichten und erst dann handeln, wann jede der 24 offiziellen Vorlagen berichtet und welche vier Dinge du nennst, wenn du eine eigene Aufgabe schreibst.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Nach dieser Seite hast du einen <Term k="Bot" text="Bot" />, der aus einer Vorlage erstellt wurde: Die Aufgabe war schon fertig geschrieben, du hast seinen Zeitplan selbst eingeschaltet, und jeden Werktagmorgen hinterlässt er dir eine Liste in seinem Chat.
+
+Du hast für drei oder vier Aufgaben jeweils einen <Term k="工作区" text="Arbeitsbereich" /> geöffnet, in jedem einen <Term k="智能体" text="Agenten" /> arbeiten lassen, und zwei Tage später weißt du nicht mehr, welche davon fertig sind, ohne dass jemand nachgesehen hat, und welche einfach nur Platz wegnehmen. So eine „Alle paar Tage mal durchgehen“-Aufgabe ist genau das Richtige für einen Bot, und Orca hat sie schon für dich aufgeschrieben.
+
+<p><mark>Eine Vorlage ist eine bereits geschriebene Aufgabenbeschreibung; ihre Zeitpläne sind anfangs ausgeschaltet, und sie läuft erst dann pünktlich, wenn du ihr sagst, wo sie nachsehen soll, und die Zeitpläne selbst einschaltest.</mark></p>
+
+Wenn du noch keinen Bot erstellt hast, lies zuerst [Deinen ersten Bot erstellen](/de/howto/first-bot/). Dort stehen vier Dinge, die du vor dem Erstellen wissen solltest.
+
+## Vorlagen öffnen
+
+1. Klick in der Seitenleiste im Bereich **Bots** auf **+**, wähl **Neuer Bot** und dann **Vorlagen durchsuchen**.
+2. Laut Dokumentation bringt Orca 24 Vorlagen mit. Fang mit einer an, die sich Dinge direkt in Orca ansieht: **Agentenarbeit ohne Review**. Sie listet fertige Agentenarbeit auf, für die es noch kein Review und keinen Pull Request gibt.
+3. Gib ihm einen Namen und ein Bild und prüf, auf welchem Computer und mit welchem Agenten er läuft.
+4. Klick auf **Erstellen**. Vorher wird nichts erstellt.
+
+## Was du im ersten Chat antwortest
+
+Laut Dokumentation bringt eine Vorlage einen Zweck mit und bei manchen auch Fähigkeiten und Zeitpläne. Ihre <Term k="自动化" text="Automatisierungen" /> und Konnektoren sind beim Erstellen noch nicht verbunden. Sie werden erst im ersten Chat eingerichtet, sobald du sagst, welches Projekt oder welcher Kanal genutzt werden soll. Wenn der Bot dich also fragt, antworte einfach:
+
+<Copy id="bot-templates-first" code="Schau dir mein Projekt [[Visitenkarten-Übung]] in Orca an. Lösch nichts und öffne keine Pull Requests für mich. Liste einfach auf, was fertig ist und noch nicht angesehen wurde." />
+
+<Reply code={"Ich habe mir die Arbeitsbereiche unter Visitenkarten-Übung angesehen und nichts geändert.\n\nZwei sind fertig und noch ohne Review:\n1. „Neue Farben“: Der Agent ist gestern Nachmittag fertig geworden, 2 Dateien geändert, nichts committet.\n2. „QR-Code hinzufügen“: Vor zwei Tagen fertig geworden, committet, kein Pull Request.\n\nSoll ich diese Liste jeden Werktag um 9 Uhr erstellen? Dieser Zeitplan ist im Moment ausgeschaltet."} />
+
+## Den Zeitplan einschalten
+
+Die Zeitpläne einer Vorlage sind anfangs ausgeschaltet. In der Dokumentation heißt es dazu: Schalte sie im Panel des Bots ein, sobald du ihm gesagt hast, welches Repository oder welchen Kanal er nutzen soll. Danach zeigt der Eintrag im Panel an, wann die nächste Ausführung ist, und an derselben Stelle pausierst du ihn wieder, wenn du ihn nicht mehr möchtest.
+
+<Callout type="tip" title="Vorlagen berichten zuerst und handeln dann">
+Laut Dokumentation berichten die meisten Vorlagen zuerst, was sie gefunden haben, und fragen nach, bevor sie etwas ändern. Was der Bot fragt, wartet unter <strong>Braucht dich</strong> im Bereich <strong>Home</strong> des Bots auf deine Antwort. Was er selbstständig tun darf, kannst du im Chat erweitern. Was Orca technisch erzwingt und was dem Bot nur als Anweisung mitgegeben wird, steht auf der offiziellen Seite <a href="https://orca.dev/docs/bots/security">Bot security</a>.
+</Callout>
+
+## Die 24 Vorlagen und wann jede berichtet
+
+Die Zeiten unten sind die Standardwerte aus der offiziellen Übersicht [Bot use cases](https://orca.dev/docs/bots/use-cases); du kannst sie im Chat ändern, sobald der Bot existiert.
+
+<strong>Was bei dir ansteht</strong>
+
+- **Agentenarbeit ohne Review**: Fertige Agentenarbeit, für die es noch kein Review und keinen Pull Request gibt. Werktags um 9 Uhr.
+- **Arbeitsbereiche aufräumen**: Erledigte oder aufgegebene Arbeitsbereiche; entfernt nur diejenigen, die du auswählst. Freitags um 16 Uhr.
+- **Ausstehende Antworten**: Fragen an dich in Slack und Linear, auf die du noch nicht geantwortet hast, sowie Dinge, die du zugesagt hast. Täglich um 16 Uhr.
+- **E-Mail-Übersicht**: E-Mails, die eine Antwort von dir brauchen. Laut Dokumentation verschickt diese Vorlage niemals selbst E-Mails. Werktags um 9 Uhr und 14 Uhr.
+- **Meeting-Vorbereitung**: Die Issues, Pull Requests und Dokumente, um die es in einem Meeting geht. 15 Minuten vor jedem Termin.
+
+<strong>Für eine kleine Gruppe im Blick behalten</strong>
+
+- **Stand-up-Notizen**: Was du und deine Agenten gestern erledigt habt und was als Nächstes ansteht. Werktags um 9 Uhr.
+- **Projektübersicht**: Was sich geändert hat, was blockiert ist und wo eine Entscheidung nötig ist. Freitags um 15 Uhr.
+- **Feedback-Übersicht**: Rückmeldungen aus Slack, nach Themen geordnet, mit Zitaten und Zahlen. Montags um 9 Uhr.
+- **Spezifikationsentwurf**: Macht aus einem Slack-Thread oder einem Dokument eine einseitige Spezifikation. Immer wenn du danach fragst.
+
+<strong>Rund um ein Code-Repository</strong>
+
+Die offizielle Seite [Bot use cases](https://orca.dev/docs/bots/use-cases) geht sechs davon Schritt für Schritt durch: Fehleranalyse, CI-Fehler, Pull-Request-Review, Versionshinweise, Dokumentation pflegen und Deployment-Monitor. Die übrigen sind Fehlerberichte, GitHub-Issues sichten, Support-Triage, Backlog aufräumen, Paket-Updates, Sicherheitsprüfung, Release-Vorbereitung, Vorfallsnotizen und Bereitschaftsübergabe. Für die meisten müssen zuerst GitHub, Slack oder Linear verbunden sein; siehe [Andere Personen deinen Bot über Slack fragen lassen](/de/howto/bot-connectors/).
+
+## Keine Vorlage passt: den ersten Auftrag selbst schreiben
+
+Wähl **Ohne Vorlage starten** und schreib es direkt in den ersten Chat. Laut Dokumentation nennt ein guter erster Auftrag vier Dinge:
+
+- <strong>Wann</strong>: ein Zeitplan, ein Ereignis oder einfach „jetzt“.
+- <strong>Was zu tun ist</strong>: eine Aufgabe, in einem Satz.
+- <strong>Wo er berichten soll</strong>: im Chat des Bots, in einem Slack-Kanal oder in dem Issue beziehungsweise Pull Request, in dem er gefragt wurde.
+- <strong>Wann er dich braucht</strong>: wozu er nachfragen soll, bevor er handelt.
+
+<Copy id="bot-templates-own" code="[[Jeden Montag um 9 Uhr]] geh bitte die Dateien durch, die letzte Woche neu in den Ordner „Kundendaten“ gekommen sind, und sag mir, bei welchen noch keine Kontaktperson eingetragen ist. Es reicht, wenn du mir das hier im Chat mitteilst. Ändere keine Datei, sondern frag mich, bevor du etwas veränderst." />
+
+## Prüfen, ob es geklappt hat
+
+Er steht in der Seitenleiste unter **Bots**; in seinem Panel ist der Zeitplan eingeschaltet und zeigt die Uhrzeit der nächsten Ausführung an; und sobald es so weit ist und der Computer wach ist, erscheint eine neue Liste in seinem Chat.
+
+## Kommst du nicht weiter?
+
+<Q q="Die geplante Zeit ist gekommen, aber er ist nicht gelaufen.">
+
+Prüf zuerst, ob der Zeitplan noch ausgeschaltet ist: Zeitpläne, die eine Vorlage mitbringt, sind anfangs aus, bis du sie einschaltest. Schau danach auf den Computer: Ein Bot arbeitet nur, solange sein Computer wach und online ist, und das gilt genauso für seine Zeitpläne. Ein Mac geht in den Ruhezustand, wenn du den Deckel zuklappst.
+
+</Q>
+<Q q="Er meldet, dass etwas, das er für die Aufgabe braucht, nicht verbunden ist.">
+
+Viele Vorlagen lesen Inhalte aus GitHub, Slack, Linear oder Google, und diese Dienste müssen zuerst im Tab **Konnektoren** des Bots hinzugefügt werden. Der Bot kann dir auch direkt im Chat eine „Verbinden“-Karte anzeigen; verbunden wird aber nichts, bevor du diesen Schritt abschließt. Lies vorher [Andere Personen deinen Bot über Slack fragen lassen](/de/howto/bot-connectors/): Dieser Schritt erweitert, worauf der Bot zugreifen kann.
+
+</Q>
+<Q q="Die Vorlage macht fast das, was ich will, aber eben nicht ganz.">
+
+Sag es ihm einfach im Chat: „nur dieses eine Projekt“, „mach montags und donnerstags daraus“, „wenn du etwas findest, fass es nicht an, frag mich“. Was er dabei lernt, behält er in seinem Gedächtnis, sodass der nächste Durchlauf mit der korrigierten Fassung startet.
+
+</Q>
+<Q q="Ich habe schon einen Bot in einer anderen Bot-App.">
+
+Klick im Bereich **Bots** auf **+**, wähl **Neuer Bot** und dann **Aus einer anderen App importieren…**. Der neue Bot liest den alten ein und zeigt dir einen Plan: was übernommen wird, was sich ändert und was zurückbleibt. Es wird nichts eingerichtet, bevor du zustimmst. Laut Dokumentation kommen importierte Automatisierungen pausiert an, Schlüssel- und Anmeldedateien werden übersprungen und jeden Dienst verbindest du in Orca neu. Details stehen auf der offiziellen Seite [Import a bot](https://orca.dev/docs/bots/import).
+
+</Q>
+
+Jetzt weißt du, dass die Aufgabe eines Bots nicht aus dem Nichts erfunden werden muss: Schau zuerst die Vorlagen durch, pass eine an, wenn sie ungefähr passt, und falls keine passt, nennst du selbst diese vier Dinge. Wenn du möchtest, dass ihn auch andere Personen fragen können, geh weiter zu [Andere Personen deinen Bot über Slack fragen lassen](/de/howto/bot-connectors/).

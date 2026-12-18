@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: design-mode
+step: 5
+time: Cinco minutos
+for: Algo en la página está mal, ya lo describiste varias veces y el agente sigue cambiando el elemento equivocado
+tldr: En el navegador integrado, usa la herramienta Anotar para hacer clic en el botón, escribe qué debe cambiar y envíalo. Lo que recibe el agente es ese mismo botón.
+description: Pasar un elemento de una página a un agente con la herramienta Anotar, capturar o dibujar del navegador integrado de Orca (la documentación la llama Design Mode). Cómo abrir la página, elegir el elemento, escribir y enviar tu nota; qué se entrega; cómo confirmar el arreglo; y qué hacer cuando no encuentras el botón o la página no cambia.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import Annot from "../../../components/Annot.astro";
+
+La página de pedidos de la dueña de una panadería tiene dos botones verdes: «Pan del día» en el centro de la página y «Reservar» en la esquina superior derecha. Los clientes dicen que el de la esquina es demasiado pequeño y siempre fallan al tocarlo en el teléfono. Le dice al agente (una IA que edita archivos por sí sola, como Claude Code o Codex) «haz más grande el botón verde de arriba a la derecha», y agranda el del centro. Se lo repite y agranda los dos. Al tercer intento ya está contando cuántas palabras escribió. Después de esta página, haces clic una vez en ese botón sobre la página y el agente sabe a cuál te refieres.
+
+<p><mark>No describas dónde está. Señálalo: el elemento en el que haces clic es el elemento que recibe el agente.</mark></p>
+
+## Cuándo te hará falta
+
+La página tiene varias cosas parecidas, o el punto es difícil de explicar con palabras: el tercer botón de una fila, el espacio entre dos tarjetas, la línea pequeña debajo de un título. Por mucho cuidado que pongas al describirlo, el agente sigue adivinando.
+
+El <Term k="内置浏览器" text="navegador integrado" /> de Orca tiene una herramienta justo para esto. La documentación oficial lo llama «Design Mode» (en este sitio, <Term k="设计模式" text="modo diseño" />), aunque en la app no hay ningún botón con ese nombre. Es un icono en la barra de herramientas del navegador que, al pasar el cursor, dice **Anotar, capturar o dibujar**.
+
+## Cómo hacerlo
+
+1. En el **Explorador** de la barra lateral derecha, haz clic derecho en el archivo de la página de pedidos y elige **Abrir en Orca Browser**. La página se abre en una pestaña del navegador que pertenece a este <Term k="工作区" text="espacio de trabajo" />.
+2. Haz clic en **Anotar, capturar o dibujar** en la barra de herramientas y elige **Anotar** en la tira de herramientas que aparece.
+3. Pasa el cursor sobre «Reservar», arriba a la derecha. Los elementos se resaltan al pasar por encima. Cuando el resaltado quede exactamente alrededor del botón, haz clic, escribe qué quieres cambiar en la tarjetita que aparece y luego haz clic en **Agregar**.
+4. Si hay otras cosas que cambiar, sigue haciendo clic y escribiendo. La tira de herramientas cuenta tus notas. Cuando termines, haz clic en **Enviar** y elige el agente que está trabajando en este espacio de trabajo.
+
+<Annot src="design-mode/1-open.png" w={1156} h={990} date="2026-12" alt="Una página de pedidos de una panadería abierta en el navegador integrado de Orca. El icono de la barra de herramientas arriba a la derecha está iluminado y en la parte inferior de la página apareció una tira de herramientas con Capturar, Anotar, Dibujar, Copiar y Captura de pantalla." marks={[{ arrow: [960, 96, 1098, 28], n: 1, label: "Haz clic en este icono" }, { box: [372, 926, 412, 52], n: 2, label: "La tira de herramientas aparece abajo" }]} />
+
+<Annot src="design-mode/2-note.png" w={1156} h={400} date="2026-12" alt="Con Anotar elegido, el botón Reservar de arriba a la derecha queda seleccionado y junto a él se abrió una tarjetita con el cambio solicitado y el botón Agregar abajo a la derecha." marks={[{ box: [1080, 54, 58, 36], n: 1, label: "El botón elegido", at: [1060, 72], dir: -1 }, { arrow: [880, 352, 1040, 314], n: 2, label: "Escribe y haz clic en Agregar" }]} />
+
+<Annot src="design-mode/3-send.png" w={1156} h={990} date="2026-12" alt="Después de agregar la nota, el botón Reservar muestra un número 1 y la tira de herramientas de abajo indica una nota junto al botón Enviar." marks={[{ box: [604, 936, 62, 32], n: 1, label: "Cuántas notas", at: [600, 900], dir: -1 }, { arrow: [800, 836, 716, 932], n: 2, label: "Haz clic en Enviar", at: [806, 836], dir: 1 }]} />
+
+Las capturas muestran la interfaz en chino. En español los botones están en los mismos sitios: **Capturar**, **Anotar** y **Dibujar** en la tira de herramientas, **Agregar** en la tarjeta y **Enviar** junto al contador de notas.
+
+<Copy id="h-design-ask" title="Con «Reservar» seleccionado, podrías escribir" code={`Este botón es demasiado pequeño para tocarlo en un teléfono. Hazlo una vez y media más alto, sube el texto un tamaño y mantén el color. No toques el botón «Pan del día» del centro de la página.`} />
+
+Esta vez no tiene que escribir «arriba a la derecha» en absoluto. El mensaje que envía **Anotar** lleva más que su frase: la dirección de la página, en qué elemento hizo clic (su etiqueta y el texto que contiene) y un selector que lo localiza en la página. Cuando la página es una versión de desarrollo que incluye mapas de origen, también indica en qué parte del archivo fuente vive el elemento. Para añadir el HTML del elemento y sus estilos calculados (colores, fuentes, espaciado), marca **Incluir detalles de la página** en el menú de envío. La documentación describe que el HTML, los estilos y una captura recortada al elemento se entregan juntos. Así lo dice la documentación, así que guíate por lo que ves en pantalla. Consulta la página oficial [Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat).
+
+<Callout type="warn">
+Lo que envías incluye el texto visible en el elemento y, si marcas <strong>Incluir detalles de la página</strong>, también el texto que está al lado. Si la página de pedidos ya muestra nombres y teléfonos de clientes, no hagas clic en esas zonas y deja esa casilla sin marcar.
+</Callout>
+
+## Unas teclas prácticas y las notas sin enviar
+
+Mientras la tira de herramientas esté abierta, presiona `A`, `G` o `D` para cambiar entre **Anotar**, **Capturar** y **Dibujar**. Cuando termines, haz clic en la × del extremo derecho de la tira o presiona `Esc`. En **Capturar**, haz clic en un elemento o pasa el cursor por encima, y luego presiona `C` para copiarlo o `S` para tomar su captura de pantalla.
+
+Puedes cambiar las notas después de escribirlas. La tira de herramientas muestra la cantidad, por ejemplo **3 notas**, y al abrirla aparece la lista completa. Corrige la que esté mal y haz clic en **Guardar**. Para descartarlas todas, haz clic en **Borrar notas**.
+
+Orca conserva las notas que aún no enviaste. Según la documentación, las notas de texto sobreviven a una recarga de la página y al reinicio de la app, y una nota puede incluir una imagen pegada. Las notas que envías se quitan de la página, mientras que las que agregues o edites durante el envío se quedan en su sitio ([Design Mode](https://orca.dev/docs/browser/design-mode)). Si cierras una pestaña que todavía tiene notas sin enviar, la app pregunta primero **¿Descartar las notas sin enviar?**, para que puedas cancelar si fue sin querer.
+
+<Annot src="design-mode/4-close.png" w={512} h={174} date="2026-12" alt="El diálogo que aparece cuando cierras una pestaña que todavía tiene notas sin enviar, en la interfaz en chino: ¿Descartar las notas sin enviar? con un botón para cancelar y otro para cerrar." marks={[]} />
+
+Si lo usas todos los días, ponle un atajo: busca **Anotar elemento de la página** en <strong>Ajustes ▸ Atajos</strong>.
+
+## Cómo confirmar que funcionó
+
+Cuando el agente diga que terminó, vuelve a la pestaña del navegador y recarga. «Reservar» debería verse más grande y «Pan del día» debería seguir igual que antes. La forma que indica la documentación para verificarlo es volver a hacer clic en el mismo elemento y dejar otra nota si todavía no queda bien. Todo ese ir y venir se queda en la misma página, sin cambiar a otro lado. Consulta la página oficial [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). Para ver la página con ancho de teléfono, consulta [el paso 5 de la guía completa](/es/guide/5-browser/).
+
+## ¿Te atascaste?
+
+<Q q="No encuentro ningún botón llamado Design Mode.">
+<p>La app no usa ese nombre; así es como llama la documentación oficial a esta función. Busca en la barra de herramientas del navegador el icono que, al pasar el cursor, dice <strong>Anotar, capturar o dibujar</strong>.</p>
+</Q>
+<Q q="Dice que ya terminó, pero la página se ve igual.">
+<p>Recarga primero. Si nada cambia, haz clic derecho en el botón de recargar y elige <strong>Recarga forzada</strong>, que omite la caché y vuelve a leer todo. Luego comprueba que estás viendo la página en el espacio de trabajo donde trabajó el agente: cada espacio de trabajo es una copia aparte.</p>
+</Q>
+<Q q="Solo quiero los detalles de este elemento, para pegarlos en otro lado.">
+<p>Cambia a la herramienta <strong>Capturar</strong>. Después de hacer clic en un elemento, haz clic en <strong>Copiar</strong> en la tira de herramientas para copiar su contexto como texto, o en <strong>Captura de pantalla</strong> para copiar una imagen de él, y luego pégalo donde lo necesites. Para marcar una captura de la página, usa <strong>Dibujar</strong>.</p>
+</Q>
+
+<Q q="Dejé notas pero todavía no las envié. ¿El agente puede verlas?">
+<p>Sí. La documentación dice que un agente de escritorio puede leer las notas sin enviar con el comando <code>orca tab annotations</code>. No hace falta que lo recuerdes. Solo dile al agente «mira las notas que dejé en el navegador».</p>
+</Q>
+
+Un clic es más preciso que decirlo tres veces. El resto de lo que puede hacer el navegador integrado está en [el paso 5 de la guía completa](/es/guide/5-browser/).

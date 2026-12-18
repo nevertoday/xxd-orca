@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-items
+step: 7
+time: 10 Minuten
+for: Du hast mehrere Dinge abgegeben und weißt zwei Tage später nicht mehr, was erledigt ist und was auf dich wartet
+tldr: Lies die Elemente unter Home eines Bots. Fang bei „Braucht dich“ an, antworte im Element und sag, was als erledigt gilt.
+description: Ein Bot führt unter Home für jede übernommene Aufgabe ein Element; was die sechs Status bedeuten; nur die anzeigen lassen, die dich brauchen, und mit einer Option oder einem Kommentar antworten; bei der Übergabe sagen, was als erledigt zählt; wie wartende Elemente wieder geprüft werden; zurückstellen und „Zugewiesen an“ ändern; und welche kleinen Aufgaben kein Element brauchen.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Nach dieser Seite öffnest du morgens Orca, wirfst einen Blick in einen kleinen Bereich und weißt, welche wenigen Dinge auf deine Entscheidung warten. Den Rest kannst du einfach liegen lassen.
+
+Eine freiberufliche Übersetzerin hat ihre gesamte laufende Arbeit einem <Term k="Bot" text="Bot" /> übergeben. Ein Manuskript braucht einheitliche Namen, eines wartet auf eine Kunden-E-Mail, und eines braucht eine Begleitnotiz zur Abgabe. Sie hat alle drei Dinge im selben Chat gesagt. Zwei Tage später muss sie das ganze Gespräch nach oben scrollen, um sich überhaupt daran zu erinnern, dass der Bot sie etwas zu den Namen gefragt hat und sie nie geantwortet hat.
+
+Phil, der einen [langen chinesischen Beitrag über Orca](https://x.com/lhfflb/status/2133174616017498620) geschrieben hat, hat früher genauso gearbeitet. Vor Orca hat Phil jeden Morgen die ersten zwanzig Minuten damit verbracht, Dutzende Gespräche durchzugehen, und im Spaß vom Job als „Chatroom-Wachdienst“ gesprochen. Jetzt beginnt der Morgen mit zwei oder drei Dingen, die eine Entscheidung brauchen.
+
+<p><mark>Der Chat ist zum Reden da, die Elemente sind fürs Nachhalten. Um zu sehen, wo jede Sache steht und wer am Zug ist, schau beim Bot unter Home nach, nicht weiter oben im Chat.</mark></p>
+
+## Woher Elemente kommen
+
+Du legst sie nicht selbst an. Wenn ein Bot eine Sache übernimmt, trägt er sie selbst unter **Home** ein, und die App nennt das ein <strong>Element</strong>. Du kannst auch mehrere Dinge auf einmal sagen, dann führt er für jedes ein eigenes Element und verfolgt jedes bis zum Schluss:
+
+<Copy id="bot-items-ask" code="Ich habe drei Dinge. Halt sie getrennt. Erstens: Vereinheitliche die Namen in [[Kapitel zwei]] und liste alle auf, bei denen du unsicher bist, damit ich entscheiden kann. Zweitens: Von Kundenseite kommt in den nächsten ein, zwei Tagen eine E-Mail, um den Abgabetermin festzulegen. Warte darauf, bevor du weitermachst. Drittens: Schreib eine Begleitnotiz zur Abgabe, [[unter 200 Wörtern, in der steht, welche Teile geändert wurden]], und damit ist dieser Punkt erledigt. Fass das Originalmanuskript noch nicht an." />
+
+Lass den Teil mit „damit ist dieser Punkt erledigt“ nicht weg. Ein Bot schreibt für jedes Element auf, <strong>was als erledigt gilt</strong>. Wenn du das nicht angibst, rät er selbst, und wenn seine Vermutung von deiner abweicht, findest du ein als „Erledigt“ markiertes Element, das nicht das ist, was du wolltest.
+
+## Sechs Status, einer davon zuerst
+
+Jedes Element trägt einen Status. <strong>Nur der erste verlangt etwas von dir.</strong> Bei den anderen reicht ein kurzer Blick:
+
+- **Braucht dich**: Es hat angehalten und wartet auf deine Antwort, eine Anmeldung oder eine Genehmigung.
+- **In Bearbeitung**: Der Bot oder ein von ihm gestarteter Agent arbeitet daran.
+- **Wartet**: Es hängt von etwas anderem ab, etwa von einer Rückmeldung oder einem noch laufenden Check, und der Grund wird angezeigt.
+- **Geplant**: Notiert, noch nicht begonnen.
+- **Erledigt** und **Abgebrochen**: Abgeschlossen.
+
+Wenn es viele werden, wähl im Filter **Nur „Braucht dich“**, und was übrig bleibt, ist deine Liste für heute. Die offizielle Beschreibung findest du im [Bots quickstart](https://orca.dev/docs/bots#talk-to-it).
+
+## Im Element antworten
+
+Öffne ein Element unter **Braucht dich**, dann siehst du seine Frage, meist mit ein paar Optionen:
+
+<Reply code={"Ein Name in Kapitel zwei wird auf zwei Arten geschrieben.\n\nIn Kapitel eins steht 14-mal „Eileen“. In Kapitel zwei taucht 6-mal „Aileen“ auf. Welche Schreibweise soll das ganze Buch verwenden?\n\n· Überall Eileen\n· Überall Aileen\n· Erst einmal lassen, ich frage auf Kundenseite nach"} />
+
+Wähl eine Option oder schreib deine Antwort in eigenen Worten in das Feld darunter, dann geht das Element zurück auf **In Bearbeitung**, während der Bot weitermacht. Wenn du etwas ergänzen willst, bevor er fragt, schreib an derselben Stelle einen Kommentar, dann antwortet er unter diesem Element.
+
+Im Element zu antworten ist besser, als in den Chat zurückzugehen. Frage und Antwort bleiben beieinander, sodass du auch eine Woche später noch siehst, warum du dich so entschieden hast.
+
+## Dinge verschieben, bis sie dran sind
+
+- <strong>Gerade nicht</strong>: Nutz **Zurückstellen** und wähl später heute, morgen, Montag, in einer Woche oder eine eigene Zeit. Dann taucht es wieder auf.
+- <strong>Das soll jemand anderes machen</strong>: Ändere im geöffneten Element **Zugewiesen an** auf dich selbst oder einen anderen Bot auf demselben Computer. Laut Doku wandern Links, Kommentare und Status mit. Wenn du es einem Bot zuweist, weckt das diesen Bot; weist du es dir selbst zu, wird niemand geweckt.
+- <strong>Was, wenn etwas wartet und vergessen wird?</strong> Ein Bot ist angewiesen, zuerst festzulegen, wann er wieder nachschaut, bevor er etwas als **Wartet** markiert. Hat er das nicht getan, lässt Orca ihn trotzdem nach drei Tagen noch einmal nachsehen.
+
+## Was kein Element braucht
+
+Phil geht nach Größe vor. Eine kleine Aufgabe, die in zehn Minuten erledigt ist, lässt sich im Chat fragen und beantworten, ohne dass etwas festgehalten wird. Dinge, die über mehrere Tage laufen, von anderen abhängen oder unterwegs eine Entscheidung von dir brauchen, sind ein Element wert.
+
+<Callout type="tip">
+Der Bot markiert Elemente selbst als „Erledigt“. Orca hält ihn zunächst zurück: Es schließt ein Element nicht einfach, solange noch ein <Term k="PR" text="PR" /> offen ist oder ein Agent daran arbeitet. Der Bot kann es aber trotzdem schließen, indem er einen Grund angibt. Bei den wenigen wichtigen Punkten solltest du daher die <strong>Links</strong> im Element öffnen und dir das Ergebnis selbst ansehen.
+</Callout>
+
+## Prüfen, ob es geklappt hat
+
+Unter **Home** beim Bot stehen drei Elemente. Die Namen liegen unter **Braucht dich**, beim E-Mail-Element steht **Wartet** mit dem Grund, und die Begleitnotiz ist **In Bearbeitung** oder schon fertig. Sobald du zu den Namen antwortest, verschwindet dieses Element aus **Braucht dich**.
+
+## Kommst du nicht weiter?
+
+<Q q="Ich habe um etwas gebeten, aber unter Home ist kein Element aufgetaucht.">
+
+Vielleicht war es klein genug, um es direkt zu beantworten, und solche Dinge werden nicht immer festgehalten. Wenn du es nachverfolgt haben willst, sag es dazu: „Halt das als Element fest“.
+
+</Q>
+<Q q="Unter „Braucht dich“ hat sich so viel angesammelt, dass ich nicht mehr hinterherkomme.">
+
+Wahrscheinlich fragt der Bot bei zu vielen Kleinigkeiten nach. Sag ihm, was er nicht zu fragen braucht, zum Beispiel „Korrigier Zeichensetzung und Tippfehler selbst und frag mich nur bei Namen und Zahlen“. So eine Regel behält er in seinem Gedächtnis und hält sich von da an daran.
+
+</Q>
+<Q q="Die Arbeit eines Bots ist ein Durcheinander aus ganz verschiedenen Dingen geworden.">
+
+Dann geht es darum, wie du die Arbeit aufteilst, nicht darum, noch mehr Elemente anzulegen. Siehe [Einen Bot mehrere Projekte betreuen lassen](/de/howto/bot-many-projects/).
+
+</Q>
+
+Ab jetzt öffnest du Orca, schaust auf **Braucht dich**, antwortest und machst mit deiner eigenen Arbeit weiter. Wenn du noch keinen Bot hast, beginne mit [Deinen ersten Bot erstellen](/de/howto/first-bot/).

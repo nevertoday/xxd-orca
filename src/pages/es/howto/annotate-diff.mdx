@@ -1,0 +1,49 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: annotate-diff
+step: 4
+time: Cinco minutos
+for: El trabajo del agente quedó bien en general y solo quieres que cambie una línea, nada más
+tldr: Haz clic en el + junto a una línea en el diff, escribe tu nota y envía las notas en un solo lote para que el agente cambie solo lo que señalaste.
+description: Dejar una nota en una sola línea del diff de Orca. Dónde abrir el diff, cómo hacer aparecer el +, cómo guardar, cómo enviar un lote de notas a un agente, cómo comprobar después que hizo lo que pediste y qué hacer si una nota está mal o no encuentras el botón de enviar.
+---
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+
+Una profesora le pide a un agente (una IA que edita archivos por sí sola, como Claude Code o Codex) que pula el aviso para los padres sobre una visita al museo. Hace un buen trabajo, salvo en la línea 12. El original decía «Por favor, traigan el almuerzo de casa», y el agente, queriendo ayudar, lo cambió a «La escuela proporcionará el almuerzo». Vuelve a la conversación y le dice «vuelve a dejar la línea 12 como estaba», y el agente reescribe todo el párrafo otra vez, incluidas las frases que ya estaban bien. Después de esta página podrás fijar una nota en la línea exacta que cambió, para que toque solo ese punto y nada más.
+
+<p><mark>Pon la nota en la línea y lo que recibe el agente es «qué archivo, qué línea, qué dijiste». Ya no tiene que adivinar a qué frase te refieres.</mark></p>
+
+## Cuándo te hará falta
+
+El trabajo está bien en general, hay uno o dos puntos que cambiar y no quieres que el agente aproveche la ocasión para rehacer todo lo demás. Si en la conversación le dices «esa frase del tercer párrafo», tiene que ponerse a buscar la frase, y si adivina mal pierdes una ronda. Deja una <Term k="批注" text="anotación" /> en el <Term k="改动对比" text="diff" /> (la vista que muestra el antes y el después lado a lado) y Orca registra la posición por ti. Tú solo escribes qué debe cambiar.
+
+## Cómo hacerlo
+
+1. Selecciona el <Term k="工作区" text="espacio de trabajo" /> en el que trabajó el agente, abre **Control de código fuente** en la barra lateral derecha y haz clic en el aviso debajo de **Cambios** para abrir su diff.
+2. Mueve el puntero a la línea 12. Aparecerá un **+** junto al número de línea. Haz clic en él. Si el cursor ya está en esa línea, presionar `Cmd+Shift+A` (`Ctrl+Shift+A` en Windows / Linux) también funciona.
+3. Escribe tu nota como una frase completa y luego haz clic en **Agregar nota**. En macOS `Cmd+Enter` también guarda, y `Esc` cancela.
+4. Si hace falta cambiar otras líneas, deja notas en ellas también. Cuando termines, haz clic en el botón encima del diff que muestra la cantidad, por ejemplo **Enviar 2 notas** (en una ventana estrecha se reduce a un icono de avión de papel y un número). En el menú, elige si quieres enviar solo **Este archivo** o **Todas las notas no enviadas**, y luego, debajo de **Enviar notas a**, elige el agente que hizo el trabajo. Si prefieres iniciar otro en su lugar, elige entre los agentes que aparecen debajo de **Nuevo agente**.
+
+<Copy id="h-annot-note" title="Una nota para la línea 12" code={`Vuelve a dejar esta línea como en el original: «Por favor, traigan el almuerzo de casa». La escuela no proporcionará el almuerzo. Deja las demás líneas como están.`} />
+
+Orca reúne cada nota con su número de línea en un solo mensaje y lo envía. La documentación recomienda juntar primero tus notas en lugar de enviarlas de una en una: enviadas sueltas hacen que el agente vaya dando bandazos de un lado a otro, mientras que un solo lote le da una ronda de análisis y una ronda de cambios, con muchas más probabilidades de acertar. Consulta la página oficial [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+## Cómo comprobar que hizo lo que pediste
+
+Espera a que se detenga y vuelve a abrir el diff. La línea 12 volvió al original, así que ya no debería verse en rojo ni en verde, y si las demás líneas se ven igual que antes de que enviaras la nota, no tocó nada de más. En cuanto las notas llegan al agente, Orca las quita de sus líneas (la documentación todavía dice que se quedan fijadas, pero la app ya no funciona así), así que compruébalo leyendo cómo quedó cada línea. Donde haya hecho algo mal, deja una nota nueva y envía otro lote, hasta que todo el diff quede limpio. La documentación recoge este ciclo paso a paso en [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+
+## ¿Te atascaste?
+
+<Q q="Paso el cursor sobre la línea y no aparece ningún +.">
+<p>Comprueba que hayas abierto el diff y no el archivo en sí. Vuelve a <strong>Control de código fuente</strong> y haz clic en el archivo debajo de <strong>Cambios</strong>. Eso abre el diff.</p>
+</Q>
+<Q q="Escribí mal la nota o ya no la quiero.">
+<p>Puedes cambiarla en cualquier momento antes de enviarla. La tarjeta de la nota tiene los botones <strong>Editar nota</strong> y <strong>Eliminar nota</strong>. Corrígela o elimínala, y luego envía.</p>
+</Q>
+<Q q="No hay ningún botón de enviar encima del diff.">
+<p>Solo aparece cuando este archivo tiene notas que todavía no se han enviado. Deja primero una en una línea.</p>
+</Q>
+
+Una sola nota fijada en una línea te ahorra tres rondas de «ahí no, aquí». Para saber qué hacer una vez que leíste todo el diff y quieres quedártelo, consulta el [paso 4 de la guía completa](/es/guide/4-review/).

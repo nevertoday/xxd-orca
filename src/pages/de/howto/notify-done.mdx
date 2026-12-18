@@ -1,0 +1,52 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: notify-done
+step: 6
+time: Fünf Minuten
+for: Du übergibst einem Agenten eine Aufgabe, erledigst etwas anderes und merkst bei deiner Rückkehr, dass er längst fertig ist oder schon auf dich wartet
+tldr: Schalte in den Einstellungen unter Benachrichtigungen die Hinweise für „fertig“ und „braucht dich“ ein, sende eine Testbenachrichtigung und prüfe, ob sich dein Computer wirklich bei dir meldet.
+description: So meldet sich Orca bei dir, wenn ein Agent fertig ist oder auf eine Antwort wartet. Wie eine Benachrichtigung aussieht, was jeder Schalter unter Einstellungen ▸ Benachrichtigungen bewirkt, wie du den Ton änderst und mit einer Testbenachrichtigung prüfst, ob sie ankommt; wie du nach deiner Rückkehr über die Glocke und den Feed aufholst; und was hilft, wenn nichts ankommt oder es zu oft klingelt.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Vor einer Besprechung bittet ein Büroangestellter einen Agenten (eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex), die zwölf Besprechungsprotokolle des letzten Quartals auf einer Seite zusammenzufassen. Die Besprechung dauert eine Stunde. Zurück am Schreibtisch stellt er fest, dass der Agent vier Minuten nach seinem Weggehen stehen geblieben ist, „Soll ich die Zahlen aus demselben Quartal des Vorjahres mit aufnehmen?“ gefragt hat und seitdem wartet. Nach dieser Seite gibt dein Computer einen Ton von sich, sobald ein Agent fertig ist oder eine Antwort von dir braucht.
+
+<p><mark>Es gibt zwei Arten von Benachrichtigungen, und jede hat ihren eigenen Schalter: „Ich bin fertig“ und „Ich warte auf dich“. Die zweite Art willst du am wenigsten verpassen.</mark></p>
+
+## Wann du das brauchst
+
+Du hast zwei oder drei <Term k="工作区" text="Arbeitsbereiche" /> gleichzeitig offen oder übergibst etwas und wechselst zu deinen E-Mails oder in eine Besprechung. Orca weiß, ob der Agent darin arbeitet oder untätig geworden ist, sodass es in dem Moment, in dem ein Agent vom Arbeiten in den Leerlauf wechselt, eine <Term k="通知" text="Benachrichtigung" /> senden kann: Eine Systembenachrichtigung erscheint, ein Ton ertönt, und der Arbeitsbereich bekommt eine Markierung. Siehe die offizielle Seite [Notifications & Inbox](https://orca.dev/docs/notifications#agent-finished-pings). Auf dieser Seite prüfst du, ob diese Hinweise dich wirklich erreichen, und stellst sie dann auf ein angenehmes Maß ein.
+
+## So geht es
+
+Öffne **Einstellungen ▸ Benachrichtigungen** und geh die Liste durch:
+
+- **Agentenaufgabe abgeschlossen**: Benachrichtigt dich, wenn ein Agent fertig ist und in den Leerlauf wechselt.
+- **Agent benötigt Eingabe**: Benachrichtigt dich, wenn er deine Zustimmung zu etwas braucht oder eine Frage hat. Genau das hat der Mann in der Besprechung verpasst, und es lohnt sich, diesen Schalter eingeschaltet zu lassen.
+- **Terminal-Signalton**: Benachrichtigt dich, wenn ein Terminal im Hintergrund selbst einen Signalton auslöst. Schalte ihn aus, wenn du ihn nicht brauchst.
+- **Bei Fokus unterdrücken**: Wenn diese Option an ist, erscheint keine Benachrichtigung, wenn der betreffende Arbeitsbereich bereits vor dir geöffnet ist.
+
+Weiter unten steht **Benachrichtigungston**. Wähl einen der eingebauten Töne von Orca aus oder klick auf **Benutzerdefinierte Datei auswählen**, um eine eigene Audiodatei zu verwenden. In der Dokumentation sind als Formate MP3, WAV, OGG, M4A, AAC und FLAC aufgeführt. Wähl etwas, das ganz anders klingt als deine E-Mail- oder Chat-Apps, damit du sofort weißt, dass sich ein Agent meldet.
+
+## So prüfst du, ob es geklappt hat
+
+Klick auf derselben Seite auf **Testbenachrichtigung senden**. Auf deinem Bildschirm sollte eine Benachrichtigung von Orca zusammen mit einem Ton erscheinen. Klappt das, ist der Weg von Orca zu deinem System frei.
+
+Mach danach einen echten Test. Gib einem Agenten eine kleine Aufgabe, die ein oder zwei Minuten dauert, und wechsle in ein anderes Fenster. Wenn er anhält, solltest du den Ton hören. Zurück in Orca liegt in der Glocke oben im Fenster ein ungelesener Eintrag, und ein Klick darauf bringt dich genau zu diesem Arbeitsbereich und Fensterbereich. Unter macOS zeigt auch das Dock-Symbol von Orca die Anzahl ungelesener Einträge an.
+
+Wenn du länger weg warst, sammeln sich die Benachrichtigungen an. In der Glocke kannst du eine per Rechtsklick als ungelesen markieren und dich später darum kümmern. In der Seitenleiste gibt es außerdem eine zentrale Stelle, die sammelt, was die Agenten getan haben, in der Dokumentation [Agents feed](https://orca.dev/docs/activity) genannt: wer fertig ist, wer wartet und was jeder zuletzt gesagt hat, zeitlich geordnet. Damit du auch erreichbar bist, wenn du nicht am Computer sitzt, brauchst du dein Smartphone. Wie das geht, zeigt die Kurzanleitung [Stand prüfen und vom Smartphone antworten](/de/howto/phone/).
+
+## Kommst du nicht weiter?
+
+<Q q="Ich habe auf „Testbenachrichtigung senden“ geklickt, und es ist nichts erschienen.">
+<p>Höchstwahrscheinlich erlaubt dein System keine Benachrichtigungen von Orca. Der eigene Hinweis der App besagt, dass du unter macOS in den Benachrichtigungseinstellungen des Systems nach Orca suchen und Benachrichtigungen erlauben sollst, falls kein Banner erschienen ist. Schau auch auf anderen Systemen in den Benachrichtigungseinstellungen des Systems beim Eintrag für Orca nach und teste dann erneut.</p>
+</Q>
+<Q q="Ich saß direkt vor Orca und habe keine Benachrichtigung bekommen, als der Agent fertig war.">
+<p>Prüf, ob <strong>Bei Fokus unterdrücken</strong> eingeschaltet ist. Das bedeutet: Der Arbeitsbereich ist schon vor dir geöffnet, also unterbricht Orca dich nicht. Schalte die Option aus, wenn du jedes Mal eine Benachrichtigung möchtest.</p>
+</Q>
+<Q q="Zu viele Benachrichtigungen. Es klingelt den ganzen Nachmittag.">
+<p>Schalte sie nach Art ab. Wenn es dir nur darum geht, wann ein Agent auf dich wartet, lass <strong>Agent benötigt Eingabe</strong> an und schalte <strong>Agentenaufgabe abgeschlossen</strong> sowie <strong>Terminal-Signalton</strong> aus. Was fertig geworden ist, schaust du nach deiner Rückkehr einfach im Feed in der Seitenleiste nach.</p>
+</Q>
+
+Benachrichtigungen decken die Zeiten ab, in denen du noch am Computer sitzt und nur gerade nicht auf Orca schaust. Was passiert, sobald du weggehst, steht in Schritt 6 der vollständigen Anleitung: [Wenn du nicht am Schreibtisch sitzt](/de/guide/6-away/).

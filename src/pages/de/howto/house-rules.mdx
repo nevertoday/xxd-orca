@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: house-rules
+time: 10 Minuten
+for: Du wiederholst in jedem neuen Gespräch denselben Hinweis, und der Agent vergisst ihn trotzdem
+tldr: Schreib die Hinweise, die du ständig wiederholst, in eine Regeldatei im Projekt und committe sie einmal, damit jeder Agent in jedem Arbeitsbereich sie vor dem Start liest.
+description: Agenten lesen vor dem Start eine Regeldatei im Stammverzeichnis des Projekts (Claude Code liest CLAUDE.md, Codex liest AGENTS.md). Orca rührt sie nicht an, und du kannst sie direkt über die Dateiliste bearbeiten. Fang mit drei oder vier Regeln an und ergänze erst dann eine, wenn sich derselbe Fehler wiederholt. Committe die Datei, sonst fehlt sie in neuen Arbeitsbereichen. Lass die Regeln nicht vom Agenten selbst schreiben.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Nach dieser Seite hat dein <Term k="项目" text="Projekt" /> eine zusätzliche Datei mit ein paar Zeilen darin. Egal, welchen <Term k="工作区" text="Arbeitsbereich" /> du öffnest und welchen <Term k="智能体" text="Agenten" /> du startest (eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex): Er liest diese Zeilen, bevor er irgendetwas anfasst.
+
+Eine Büroangestellte legt ihre Wochenberichte in einem Ordner ab, eine Datei pro Woche. Jede Woche lässt sie einen Agenten den neuen Bericht anhand ihrer Notizen entwerfen. Aber er hilft gern ein wenig zu eifrig mit: Er poliert auch die Berichte vom letzten Monat mit auf und benennt Dateien so um, wie er es ordentlicher findet. Jedes Mal ergänzt sie „Lass die alten in Ruhe“, und im nächsten neuen Gespräch hat er es wieder vergessen.
+
+Er ist nicht stur. Jedes neue Gespräch beginnt bei null, und was du beim letzten Mal gesagt hast, hat er nicht vor sich.
+
+<p><mark>Alles, was er sich jedes Mal merken soll, gehört ins Projekt, nicht in den Chat: Ein Gespräch endet, eine Datei bleibt.</mark></p>
+
+## In welche Datei du schreibst
+
+Das ist eine Konvention der Agenten, keine Funktion von Orca. Die offizielle Dokumentation sagt dazu eines: Die `CLAUDE.md` von Claude Code und die `AGENTS.md` von Codex gehören dem Agenten, Orca rührt sie nicht an und führt sie in der Dateiliste auf, damit du sie öffnen und bearbeiten kannst. Siehe [Agent hooks & memory](https://orca.dev/docs/agents/hooks-memory).
+
+Bei Claude Code schreibst du also `CLAUDE.md`, bei Codex `AGENTS.md`, beide im obersten Ordner des Projekts. Welche Datei ein anderer Agent liest, steht in seiner eigenen Dokumentation.
+
+## Mit drei oder vier Regeln anfangen
+
+Am einfachsten lässt du den Agenten die Datei anlegen, während <strong>du jede Regel vorgibst</strong>:
+
+<Copy id="house-rules-first" code="Erstelle im obersten Ordner dieses Projekts eine Regeldatei (die du bei jedem Start selbst liest). Schreib nur diese drei Regeln hinein und füg nichts Eigenes hinzu: 1. [[Bearbeite niemals frühere Wochenberichte; erstelle nur den für diese Woche.]] 2. [[Benenne keine Datei um.]] 3. [[Sag mir, wenn du fertig bist, welche Dateien du angefasst hast und bei welchen Teilen du dir unsicher bist.]]" />
+
+Was hineingehört, zeigen zwei Leute, die Orca intensiv nutzen.
+
+@CopperForgeAI auf X hat einen langen [chinesischsprachigen Orca-Leitfaden](https://x.com/CopperForgeAI/status/2108830306014998719) geschrieben und sagt darin, eine Regeldatei, die sich bewährt, habe nur wenige Zeilen: was nicht geändert werden darf, bei welcher Art von Dingen der Agent anhalten und nachfragen soll und dass er sagen muss, was geprüft wurde und was nicht. Der Leitfaden ergänzt noch eine Gewohnheit: Fang nicht mit Dutzenden Regeln an. Ergänze eine, wenn der Agent immer wieder denselben Fehler macht.
+
+Orca-Mitgründerin Jinjing Liang rät dazu, [diese Dateien selbst zu schreiben](https://x.com/JinjingLiang/status/2119876175258402906) und nicht den Agenten improvisieren zu lassen, und [sie kurz zu halten](https://x.com/JinjingLiang/status/2077296471418998945): Der Agent liest die Datei bei jedem Start, also kostet eine lange Datei Kontingent und lässt die Regeln untergehen, auf die es ankommt.
+
+## Datei committen
+
+Das ist der Schritt, den viele übersehen. Ein neuer Arbeitsbereich ist eine saubere Kopie aus einem gespeicherten Stand, und darin liegen nur Dateien, die <Term k="Git" text="Git" /> verfolgt. Siehe die offizielle Seite [Worktrees](https://orca.dev/docs/model/worktrees). Steckt die Regeldatei nicht in einem <Term k="提交" text="Commit" />, liegt sie nur in dem Arbeitsbereich, in dem du sie geschrieben hast, und Agenten in anderen Arbeitsbereichen sehen sie nie.
+
+Bitte den Agenten, sie zu committen, oder mach es selbst mit [Committen, pushen und einen PR öffnen](/de/howto/commit-push/).
+
+Wenn du die Regeln später ändern willst, öffne die Datei in der rechten Seitenleiste in der **Dateiübersicht**, bearbeite sie und committe noch einmal.
+
+<Callout type="warn">
+Eine Regeldatei ist ein Hinweis, kein Schloss. Standardmäßig lässt Orca Agenten ohne Rückfrage handeln, und hin und wieder setzt sich einer über das hinweg, was du geschrieben hast. Bei allem, was du auf keinen Fall verlieren darfst, schränk die Berechtigungen mit [Einen Agenten vorher fragen lassen](/de/howto/ask-first/) ein, und lies trotzdem den Diff, bevor du seine Arbeit behältst.
+</Callout>
+
+## Prüfen, ob es geklappt hat
+
+Leg einen neuen Arbeitsbereich an, starte einen Agenten und frag ihn: „Welche Regeln in diesem Projekt musst du einhalten?“ Wenn er deine drei aufzählt, passt alles.
+
+## Kommst du nicht weiter?
+
+<Q q="Der Agent in einem neuen Arbeitsbereich sagt, er sieht keine Regeln.">
+<p>Höchstwahrscheinlich ist die Datei noch nicht committet, oder ihr Name ist nicht der, nach dem dieser Agent sucht. Geh zurück in den Arbeitsbereich, in dem du sie geschrieben hast, und stell sicher, dass sie committet ist. Schau danach, ob die Datei im obersten Ordner des Projekts liegt und den Namen hat, den dein Agent liest.</p>
+</Q>
+<Q q="Ich nutze zwei Agenten. Brauche ich zwei Dateien?">
+<p>Jeder liest seine eigene Datei. Am sichersten pflegst du beide Dateien mit demselben Inhalt. Manche Agenten können auch die Datei des jeweils anderen lesen; schau dazu in die eigene Dokumentation dieses Agenten.</p>
+</Q>
+<Q q="Meine Regeln werden immer mehr. Ich bin jetzt bei über dreißig.">
+<p>Behalt die Regeln, gegen die der Agent in letzter Zeit verstoßen hat, und lösch den Rest. Eine Regel, die schon lange nicht mehr nötig war, hat ihren Zweck wahrscheinlich erfüllt. Falls du die falsche löschst, hat Git noch die frühere Version.</p>
+</Q>
+
+Sobald die Regeln stehen, sagst du jeden Hinweis nur einmal. Ob der Agent sich daran gehalten hat, zeigt sich trotzdem erst im Diff. Siehe Schritt 4 der vollständigen Anleitung: [Änderungen prüfen und dann committen](/de/guide/4-review/).

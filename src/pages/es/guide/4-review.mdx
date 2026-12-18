@@ -1,0 +1,96 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 4
+need: Haber terminado las tres lecciones para principiantes y tener un espacio de trabajo donde un agente haya cambiado algo
+tldr: Abre el diff para ver exactamente qué líneas tocó, envía tus notas de vuelta en un solo lote y, cuando estés conforme, haz commit, haz push y abre un PR.
+description: Revisar los cambios de un agente. Dónde está el diff y cómo leerlo (rojo y verde, con qué compara, la vista previa de la página), cómo dejar notas en una línea y enviárselas al agente en un solo lote, qué significan stage, commit, push y PR, y las formas habituales de atascarse.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Una profesora lleva una página con el horario que se envía cada trimestre a todos los padres de la clase. Esta semana, la segunda hora del miércoles cambia de música a arte, así que le pide a un agente (una IA que edita archivos por sí sola, como Claude Code o Codex) que la actualice. Dos minutos después responde: listo.
+
+Pero esta página llega a más de treinta familias. ¿Cambió solo esa celda o aprovechó también para «ordenar» la sesión del club del viernes por la tarde? Su respuesta no se lo puede decir. Y revisar toda la tabla a ojo de arriba abajo significaría volver a hacer el trabajo ella misma.
+
+<p><mark><strong>Cuando un agente dice «listo», esa es su versión de los hechos. El diff es lo que hizo realmente. Léelo primero línea por línea y luego decide qué te quedas.</strong></mark></p>
+
+## Dónde está el diff y cómo leerlo
+
+Cada <Term k="工作区" text="espacio de trabajo" /> incluye su propio <Term k="改动对比" text="diff" />, la vista que muestra el antes y el después lado a lado. Abre **Control de código fuente** en la barra lateral derecha. Debajo de **Cambios** verás cada archivo que tocó el agente. Haz clic en el nombre de un archivo para abrir su diff, o haz clic en **Ver todo** para ver los cambios de todos los archivos en una sola página que lees de arriba abajo.
+
+<Reply code={`- <td>Mié, hora 2: Música</td>
++ <td>Mié, hora 2: Arte</td>`} />
+
+Leerlo es sencillo. Las líneas rojas con un signo menos se quitaron, las líneas verdes con un signo más se añadieron y las líneas sin color no se tocaron. Una línea roja justo encima de una verde, como aquí, significa «esta línea se reemplazó por esa otra». Ahí tiene la profesora su respuesta: es lo único en rojo y verde de la página, y la fila del viernes no tiene color, así que el agente no la tocó.
+
+Por defecto, el diff compara con el punto desde el que partió este espacio de trabajo, así que estás viendo todo lo que esta tarea cambió hasta ahora. La explicación oficial está en [Diff viewer](https://orca.dev/docs/review/diff-viewer#scoping). Una imagen modificada muestra ambas versiones lado a lado. Un archivo HTML tiene un icono de ojo (**Abrir en el navegador de Orca en el lateral**) que muestra la página terminada junto al diff. Si las líneas son demasiado largas y tienes que desplazarte hacia los lados, activa **Ajuste de línea** en el menú <strong>⋯</strong> arriba a la derecha del diff. `F7` y `Shift+F7` saltan al cambio siguiente y al anterior.
+
+Orca también lleva la cuenta de qué líneas escribió un agente y pone una marca sutil junto al número de línea. Las líneas que editas a mano después vuelven a ser tuyas. La marca se queda dentro de Orca y nunca entra en Git. Consulta [Attribution](https://orca.dev/docs/review/attribution).
+
+Para cada cambio, el consejo oficial es hacerse tres preguntas. ¿Es necesario? ¿Es tan pequeño como podría ser? ¿Encaja con el resto del archivo? Consulta [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+
+Si es código y no entiendes ni una línea, no te saltes este paso. Quien escribió un [tutorial de Orca para principiantes en chino](https://x.com/Pluvio9yte/status/2128488283781116005), @Pluvio9yte, señala tres cosas en las que fijarse si no sabes programar, y ninguna requiere saber código:
+
+- Nombres de archivo. ¿Se tocó algún archivo que no tiene nada que ver con esta tarea?
+- Líneas rojas. ¿Se eliminó un bloque grande que nunca pediste quitar?
+- Cadenas largas que parecen una contraseña o una clave. Si hay alguna, no hagas commit todavía y, desde luego, no hagas push.
+
+Cuando algo no te cuadre, pregúntale en esa misma línea «¿por qué cambiaste esto?» y deja que el agente te lo explique con palabras sencillas.
+
+<Quiz q="El agente dice «el horario ya está actualizado». Antes de enviarlo a las familias, ¿qué te indica de forma más fiable qué cambió?" options={["Su respuesta diciendo «listo»", "Las líneas rojas y verdes en el diff", "Volver a preguntarle «¿estás seguro?»"]} answer={2} why="Una respuesta es el agente describiendo lo que hizo, y puede omitir cosas o equivocarse. <strong>El diff es la diferencia real entre los archivos antes y después</strong>, y una línea sin color no se tocó." />
+
+## Reúne lo que está mal y envíalo en un lote
+
+Imagina que detectas un cambio de más. No hace falta volver al chat y escribir qué línea y qué palabra son. Pasa el cursor sobre esa línea en el diff y aparecerá un **+** junto al número de línea. Haz clic en él, escribe qué te parece y luego haz clic en **Agregar nota**. Eso es una <Term k="批注" text="anotación" /> y queda fijada en esa línea.
+
+<Copy id="g4-note" title="Una nota puede decir algo así" code={`Deja esta línea como está. La sesión del club del viernes por la tarde no ha cambiado. Solo la segunda hora del miércoles.`} />
+
+No envíes las notas de una en una. Recorre todo el diff, deja todas las notas que necesites y luego haz clic en el botón de enviar arriba del diff. Con tres notas dice **Enviar 3 notas**, y cuando hay poco espacio se reduce a un icono de avión de papel con un número. En el menú que se abre, debajo de **Enviar notas a**, elige uno de los agentes de este espacio de trabajo o elige uno del grupo **Nuevo agente** para iniciar otro. Orca junta todas tus notas, cada una con su número de línea, en un solo mensaje. La documentación explica por qué conviene agruparlas: si las envías una por una, el agente va dando bandazos de un lado a otro, mientras que un solo lote produce una sola ronda de análisis y una sola ronda de cambios, con una tasa de acierto mucho mayor. Consulta [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+Cuando termine de corregirlo, vuelve a abrir el diff. Las notas que enviaste ya no están en sus líneas, así que fíjate en las líneas mismas: ¿hizo lo que le pediste? Deja notas nuevas en lo que haya faltado y envía otro lote, hasta que el diff quede limpio. Para el caso en que solo quieras cambiar una línea, consulta el how-to [Dejar una nota en la línea exacta que cambió](/es/howto/annotate-diff/).
+
+<Fig id="l3-review" />
+
+## Si estás conforme: commit, push y abrir un PR
+
+Cuando todo se vea bien, el siguiente paso es quedártelo. Aquí aparecen tres palabras de Git, y cada una va un poco más lejos que la anterior.
+
+Un <Term k="提交" text="commit" /> guarda este lote de cambios como una versión con un mensaje breve. Una vez hecho el commit, esa versión queda en el historial y siempre puedes volver a ella. Todo ocurre en el mismo panel de **Control de código fuente**. Primero agregas al «stage» los archivos que te vas a quedar, lo que simplemente significa marcar cuáles entran en este guardado (**Agregar al stage** junto a un archivo, o **Hacer stage de todo** abajo). Luego escribe un mensaje, o haz clic en **Generar mensaje de commit con IA** junto al cuadro si prefieres no escribirlo. Después haz clic en **Commit**. El botón principal de abajo va cambiando según la situación: ofrece agregar al stage cuando hay cambios por elegir, hacer commit cuando ya hay cambios listos y hacer push después.
+
+Un <Term k="推送" text="push" /> sube tus commits locales al repositorio en un sitio como GitHub, para que otras personas puedan verlos. Haz clic en **Push**. La primera vez que sube esta <Term k="分支" text="rama" /> (una línea paralela del historial del proyecto, y cada espacio de trabajo tiene la suya), el botón dice **Publicar rama**. Un <Term k="PR" text="PR" /> va un paso más allá: es un Pull Request, una propuesta en GitHub para fusionar esta rama en la línea principal, que otras personas pueden leer y comentar antes. Después de hacer push, haz clic en **Crear PR**, confirma en qué rama se va a fusionar, el título y la descripción, y envíalo.
+
+No necesitas hacer los tres pasos cada vez. Como la profesora es la única que se encarga de su horario, con un commit basta. Haz push cuando tenga que estar en línea para otras personas, y abre un PR cuando alguien deba revisarlo primero. Para hacer push y abrir PR hace falta que el proyecto tenga un repositorio en un sitio como GitHub y que Orca esté conectado a él. La versión paso a paso está en el how-to [Hacer commit, hacer push y abrir un PR](/es/howto/commit-push/), y las páginas oficiales son [Commit & push from Orca](https://orca.dev/docs/review/commit-push) y [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github).
+
+<Callout type="tip">
+Antes de hacer commit los cambios pueden seguir modificándose, y un commit solo añade una versión más, así que no hay por qué temer un clic equivocado. El paso que sí conviene pensar dos veces es hacer push: una vez que sube, otras personas pueden verlo.
+</Callout>
+
+Este paso se resume en un hábito: mira antes de quedártelo. Lo siguiente es el [navegador integrado](/es/guide/5-browser/), que le permite al agente ver la misma página que tú.
+
+<Fig id="g4-ladder" />
+
+## ¿Te atascaste?
+
+<Q q="Control de código fuente está vacío. No hay ni un solo archivo.">
+<p>Primero comprueba que el espacio de trabajo seleccionado a la izquierda sea en el que trabajó el agente, porque cada espacio de trabajo tiene sus propios cambios. Si es el correcto y sigue vacío, no hay nada sin commit ahí: o el agente todavía no cambió nada, o los cambios ya están en un commit.</p>
+</Q>
+<Q q="Paso el cursor sobre una línea y no aparece ningún +.">
+<p>El <strong>+</strong> solo aparece en un diff. Si en su lugar abriste el archivo directamente, vuelve a <strong>Control de código fuente</strong> y haz clic en el archivo debajo de <strong>Cambios</strong>.</p>
+</Q>
+<Q q="El botón para enviar notas está en gris.">
+<p>No se puede hacer clic en él mientras no haya notas sin enviar. Deja primero una en alguna línea.</p>
+</Q>
+<Q q="Hice clic en Commit y falló.">
+<p>Algunos proyectos ejecutan comprobaciones automáticamente antes de cada commit y rechazan el commit si fallan. Orca te muestra ahí mismo la salida de la comprobación. Puedes corregirlo por tu cuenta o hacer clic en <strong>Arreglar con IA</strong> en los detalles del fallo para pasarle esa salida a un agente. La documentación aclara que al agente solo se le pide que repare el problema; no se le pide que se salte las comprobaciones ni que haga commit o push por ti.</p>
+</Q>
+<Q q="El push fue rechazado porque el repositorio remoto tiene contenido más reciente.">
+<p>Orca no sobrescribe en silencio lo que hay en el remoto, y es adrede. Lo más probable es que otra persona (o tú, en otra computadora) haya hecho push a esta rama. Trae primero esos cambios y luego haz push. Si tienes dudas, déjalo así y sigue el <a href="/es/howto/commit-push/">how-to</a> paso a paso.</p>
+</Q>
+
+<Checkpoint id="guide-4" items={["Puedo abrir el diff de un espacio de trabajo y sé qué significan el rojo y el verde", "Dejé una nota en una línea y envié mis notas al agente en un solo lote", "Puedo explicar hasta dónde llega cada uno: commit, push y PR"]} />

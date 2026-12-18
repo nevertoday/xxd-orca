@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-many-projects
+step: 7
+time: 15 minutos
+for: Creaste un bot por proyecto y, para el quinto, ya olvidaste cuál se encarga de qué
+tldr: Empieza con un solo bot para varios proyectos del mismo tipo, haz que repita de memoria de qué se encarga y separa uno aparte solo cuando de verdad haya crecido.
+description: Dividir los bots por trabajo a largo plazo, no por proyecto; empezar juntándolos y separar uno cuando se cumplen dos de cuatro condiciones; darle al bot una lista de lo que lleva y hacer que te la lea de vuelta; el chat de Inicio para el panorama general y los chats secundarios para tareas sueltas; hacer bien un proyecto por tu cuenta antes de usar «Traspasar a un bot…» para pasarle el espacio de trabajo.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Al terminar esta página sabrás cuántos <Term k="Bot" text="bots" /> necesita tu trabajo y tendrás uno que pueda decirte con exactitud de qué carpetas se encarga.
+
+Una profesora aprendió a crear bots y le asignó uno a cada carpeta: uno para los materiales de cada uno de sus dos cursos, uno para la página del club extracurricular y otro para el repaso de fin de curso. Un mes después hay dos con los que nunca habla, y tuvo que explicarles a todos el formato de material que le gusta.
+
+<p><mark>Divide los bots según el trabajo a largo plazo, no por proyecto. Dale primero los proyectos parecidos al mismo bot, así lo que aprende se aprovecha una segunda vez.</mark></p>
+
+## Junta primero, separa cuando crezca
+
+Este enfoque viene de la [publicación larga en chino sobre Orca](https://x.com/lhfflb/status/2133174616017498620) de Phil. Phil lleva diez bots y piensa en cada uno como el gerente de un departamento: un gerente para una línea de trabajo a largo plazo, con varios proyectos a su cargo. La recomendación es quedarse entre seis y ocho, y no pasar de diez.
+
+¿Cuándo vale la pena crear otro? Phil enumera cuatro condiciones y <strong>solo separa uno cuando se cumplen dos</strong>:
+
+- El trabajo va a seguir durante medio año o más.
+- Tiene sus propias reglas sobre lo que no se debe tocar, distintas al resto.
+- Tiene varias tareas que se ejecutan seguido según una programación.
+- Lo necesitas todos los días, así que merece un lugar fijo en la barra lateral.
+
+Con ese criterio, las cuatro carpetas de la profesora son una sola línea de trabajo. Todas son para preparar clases, usan el mismo formato y tienen más trabajo en las mismas fechas. Con un bot basta.
+
+## Haz que repita de qué se encarga
+
+Cuando un mismo bot lleva varias carpetas, el riesgo es que confunda una con otra. La solución de Phil es darle una lista que el bot pueda leerte de vuelta:
+
+<Copy id="bot-many-roster" code="A partir de ahora te encargas de estas cuatro carpetas: [[Materiales de 7.º, Materiales de 8.º, Club, Repaso final]]. Están todas en mi carpeta Documentos. Echa un vistazo a qué contiene cada una, sin cambiar ningún archivo. Luego guarda en tu memoria una lista con tres datos de cada una: su nombre, en qué carpeta está y para qué sirve. Cuando termines, léemela." />
+
+<Reply code={"Listo. Solo miré las cuatro carpetas y no cambié nada.\n\n· Materiales de 7.º: Documentos/Materiales de 7.º, uno por semana, 12 hasta ahora\n· Materiales de 8.º: Documentos/Materiales de 8.º, uno por semana, 9 hasta ahora\n· Club: Documentos/Club, una página de actividades y una lista de integrantes\n· Repaso final: Documentos/Repaso final, solo un esquema por ahora\n\nTanto 7.º como 8.º tienen un archivo llamado «Semana 3». Cuando digas semana 3, te preguntaré primero de qué grado se trata."} />
+
+La lista es para cosas que casi nunca cambian. <u>No anotes ahí hasta dónde va cada tarea.</u> El avance se queda viejo rápido y ya tiene su propio lugar: consulta [Seguir de cerca lo que hace un bot](/es/howto/bot-items/).
+
+La memoria es un archivo normal dentro de la carpeta del bot, llamado `MEMORY.md`, y puedes abrirlo y editarlo por tu cuenta. De vez en cuando, pregúntale «¿de qué te encargas?» y corrige al momento cualquier respuesta equivocada. Sale mucho más barato que descubrir después que cambió el archivo equivocado.
+
+## Lo general en Inicio, cada tarea aparte
+
+Cada bot tiene un chat de **Inicio**, al que llegan sus automatizaciones y las peticiones de otras personas. Para tratar en detalle un solo proyecto, haz clic en **+** en su barra de pestañas y abre un **Chat secundario**. La documentación dice que lo que aprende se guarda en su memoria, así que en un chat nuevo no hace falta volver a explicarle todo.
+
+La profesora decide en Inicio qué curso preparar primero esta semana. Para rehacer el material de la semana 3 de 8.º grado abre un chat secundario, y cuando termina ya no tiene que volver a mirar ese chat.
+
+## Hazlo bien tú primero y luego traspásalo
+
+No le tires un trabajo recién empezado a un bot. El orden que sigue Phil es sacar primero un buen resultado en el proyecto por tu cuenta, para saber cómo se ve cuando queda bien, y después traspasarlo. Si ya va avanzado en un <Term k="工作区" text="espacio de trabajo" />, puedes entregarlo entero:
+
+1. Haz clic derecho en el espacio de trabajo en la barra lateral y elige **Traspasar a un bot…**.
+2. Elige un bot, o selecciona **Nuevo bot…** para asignarle uno propio.
+3. Debajo de «¿Qué debe hacer con esto?», escribe el objetivo en una frase. Es opcional, pero le ahorra al bot tener que adivinar.
+4. Haz clic en **Traspasar**.
+
+El espacio de trabajo se mueve debajo de ese bot. Sus <Term k="智能体" text="agentes" /> no se detienen: siguen trabajando, pero ahora para el bot. Si quieres recuperarlo, sácalo desde su propio menú. Los proyectos abiertos como una carpeta normal no tienen esta opción, así que anota la carpeta en la lista.
+
+<Callout type="warn">
+Cada carpeta de más es otro sitio donde un bot puede cambiar lo que no debía. Trabaja con tus mismos permisos, y sus conversaciones nuevas actúan sin preguntar por defecto. Antes de dejar que se encargue de varios proyectos, cámbialo a <strong>Pedir aprobación</strong> en sus ajustes. Los pasos están en <a href="/es/howto/first-bot/">Crear tu primer bot</a>.
+</Callout>
+
+## Comprueba que funcionó
+
+Abre un nuevo chat secundario y pregúntale solo: «¿De qué carpetas te encargas y para qué sirve cada una?». Si acierta las cuatro sin mirar la conversación anterior, la lista quedó bien guardada. Después haz como Phil: usa dos de ellas en serio durante tres días y agrega las demás cuando veas que no mezcló nada.
+
+## ¿Te atascaste?
+
+<Q q="Mezcló dos proyectos.">
+
+Pregúntale primero por qué pasó. La mayoría de las veces ambos tienen un archivo con el mismo nombre. Anota la diferencia en la lista, por ejemplo «cuando diga semana 3, pregunta de qué grado». Si sigue pasando, esos dos ya están listos para separarse.
+
+</Q>
+<Q q="Ya tengo un montón de bots. ¿Cómo los vuelvo a juntar?">
+
+Elige uno para conservar y haz que agregue a su lista las carpetas de los demás. Luego revisa **Alma y memoria** en los que vas a retirar y copia las reglas que valga la pena conservar. Borra los viejos solo cuando el que conservaste ya pueda repetirlo todo de memoria.
+
+</Q>
+<Q q="Su memoria sigue creciendo y parte de ella está desactualizada.">
+
+Dile qué línea está mal y pídele que la corrija. La documentación dice que un bot que usa Claude Code o Codex ordena su memoria por defecto la noche siguiente a un día con chats nuevos, y tú puedes ver qué cambió.
+
+</Q>
+
+Empieza con uno. Cuando vaya fluido, piensa en el segundo. Los cuatro caminos para ir más lejos están en el [paso 7 de la guía completa](/es/guide/7-further/).

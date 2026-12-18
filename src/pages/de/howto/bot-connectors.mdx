@@ -1,0 +1,128 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-connectors
+step: 7
+time: 30 Minuten
+for: Nur du kannst deinen Bot in Orca fragen, sodass Teammitglieder immer noch zuerst zu dir kommen müssen
+tldr: Stell den Bot so um, dass er vor dem Handeln nachfragt, verbinde Slack und füg Personen, denen du vertraust, unter „Wer fragen darf“ hinzu; danach weißt du, als wer er jeweils spricht und wie du den Zugriff wieder zurücknimmst.
+description: Konnektoren zu einem Orca-Bot hinzufügen; wie man über jeden der fünf Konnektoren fragt, als wer der Bot handelt und ob es über die Orca Cloud läuft; drei Dinge vorab; der Slack-Konfigurationstoken in drei Schritten; was das Hinzufügen unter „Wer fragen darf“ bedeutet; worauf bei GitHub, Linear, Google und Webhooks zu achten ist; warum Ereignisregeln unabhängig von der Liste sind; und wie du den Zugriff wieder zurücknimmst.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Nach dieser Seite erwähnt jemand aus deinem Team deinen <Term k="Bot" text="Bot" /> in einem Slack-Kanal, der Bot legt auf deinem Computer los und antwortet in diesem Thread, und du bestimmst, wer ihn so fragen darf.
+
+Ein vierköpfiges Team führt seine Anmeldeliste und die Liste der Veranstaltungsorte in einem Ordner auf deinem Computer. Jedes Mal, wenn Teammitglieder wissen möchten, wie viele Plätze für Samstag noch frei sind, fragen sie dich in Slack, und du fragst den Bot. Wenn sie ihn direkt fragen können, fällt dieser Zwischenschritt weg.
+
+<p><mark>Wer unter „Wer fragen darf“ steht, handelt mit deinen Zugriffsrechten auf deinem Computer; stell den Bot also zuerst so um, dass er vor dem Handeln um Genehmigung bittet, und füg erst dann Personen hinzu.</mark></p>
+
+Wenn du noch keinen Bot hast, lies zuerst [Deinen ersten Bot erstellen](/de/howto/first-bot/).
+
+## Fünf Konnektoren und wer jeweils spricht
+
+Konnektoren erledigen drei Dinge: Sie lassen andere deinen Bot über Slack, GitHub und Linear fragen; sie starten seine <Term k="自动化" text="Automatisierung" />, wenn dort etwas passiert oder eine URL aufgerufen wird; und sie lassen ihn in deinen anderen Apps arbeiten, etwa in Google. Die folgende Liste stammt von der offiziellen Seite [Bot connectors](https://orca.dev/docs/bots/connectors).
+
+- **Slack**: Erwähne seinen Namen in einem Kanal oder schick ihm eine Direktnachricht. Er spricht als er selbst: Jeder Bot ist eine eigene Slack-App.
+- **GitHub**: Erwähne ihn in einem Issue oder Pull Request genau so, wie es auf seiner Karte in der Zeile **So fragst du** steht. Dort, wo er gefragt wurde, kommt die Antwort von der Orca-App; alles andere, etwa anderswo kommentieren oder Code pushen, nutzt dein Konto und deine Git-Anmeldung.
+- **Linear**: Schreib `@Orca` gefolgt von seinem Kurznamen in ein Issue oder füg das Label `bot:` plus den Kurznamen hinzu. Antworten kommen von der Orca-App, alles andere läuft über dein Konto.
+- **Google**: Kein Ort zum Fragen. Er nutzt in deinem Namen deine E-Mails, deinen Kalender, Drive, Docs und Sheets und kann bei neuen E-Mails oder einem bald beginnenden Termin Automatisierungen starten.
+- **Webhooks**: Ein beliebiges Tool oder Skript ruft eine der URLs des Bots auf, und schon startet eine Automatisierung. Eine eigene Identität gibt es hier nicht.
+
+Slack, GitHub, Linear und Webhooks laufen alle über die Orca Cloud: Dein Computer verbindet sich nach außen mit der Orca Cloud und holt neue Anfragen ab, sodass nichts von außen zu dir durchdringen muss. Bei Google ist das nicht so; die Verbindung geht direkt von deinem Computer zu Google.
+
+## Drei Dinge vorab
+
+<Callout type="warn" title="Dieser Schritt erweitert, was der Bot erreichen kann">
+<ul>
+<li><strong>Bei einem Orca-Konto anmelden.</strong> Für Slack, GitHub, Linear und Webhooks ist zuerst <strong>Bei Orca anmelden</strong> nötig, bevor du sie hinzufügst. Solange du abgemeldet bist, laufen Chat und Zeitpläne des Bots weiter, Ereignisse von dort pausieren aber, bis du dich wieder anmeldest.</li>
+<li><strong>Den Bot vor dem Handeln nachfragen lassen.</strong> Sofern du nichts anderes festlegst, starten neue Gespräche eines Bots mit <strong>Vollzugriff</strong>. Die Dokumentation rät dazu, einen Bot, den andere Personen fragen können oder der E-Mails, Issues oder Nachrichten von außen liest, in seinen Einstellungen auf <strong>Genehmigung anfordern</strong> umzustellen. Manche Agenten haben keinen solchen Modus, sodass ihre Bots immer mit Vollzugriff laufen; wenn du Genehmigungen brauchst, wähl einen Agenten, der sie unterstützt, wie Claude Code oder Codex.</li>
+<li><strong>Festlegen, wer fragen darf.</strong> In den Worten der Dokumentation: Füg nur Menschen hinzu, denen du auch an deiner eigenen Tastatur vertrauen würdest. Wenn ein Team einen Bot braucht, empfiehlt die Dokumentation einen eigenen Bot für das Team.</li>
+</ul>
+Bevor du anfängst, lies bitte die offizielle Seite <a href="https://orca.dev/docs/bots/security">Bot security</a> vollständig durch.
+</Callout>
+
+## Slack verbinden
+
+1. Öffne den Tab **Konnektoren** des Bots, klick auf **Konnektor hinzufügen** und wähl Slack.
+2. Wenn du zum ersten Mal einen Bot zu einem Slack-Workspace hinzufügst, fragt Orca nach einem Slack-App-Konfigurationstoken. Das ist ein Token von Slack, mit dem ein Tool Apps für dich erstellen kann; Orca legt damit für jeden Bot eine eigene Slack-App mit eigenem Namen und Bild an. Folge der Aufforderung in Orca zu den Slack-App-Einstellungen, such dort nach „Your App Configuration Tokens“ und wähl „Generate Token“.
+3. Wähl den Workspace aus, dem dein Bot beitreten soll.
+4. Kopier das „Refresh Token“, das mit `xoxe-` beginnt, und füg es in Orca ein.
+5. Genehmige die App des Bots in Slack mit deinem eigenen Konto. Wenn neue Apps in deinem Workspace von der Administration genehmigt werden müssen, tritt der Bot bei, sobald die Genehmigung vorliegt.
+
+Laut Dokumentation speichert die Orca Cloud das Token verschlüsselt für dein Orca-Konto und diesen Workspace, sodass du es für die nächsten Bots dort nicht noch einmal einfügen musst. Du kannst es Orca jederzeit wieder vergessen lassen: Bots, die bereits in Slack sind, bleiben erhalten, und neue Bots brauchen dann ein neues Token.
+
+Sobald die Verbindung steht, probier einen Satz in einem Kanal aus:
+
+<Copy id="bot-connectors-ask" code="@[[helfer]] wie viele Plätze sind für die Veranstaltung am Samstag noch frei? Schau nur nach und ändere nichts an der Anmeldeliste." />
+
+Er antwortet in diesem Thread. Im Thread gibt es den Link „Open this thread in Orca“, der dasselbe Gespräch in Orca öffnet, sodass du dort eingreifen kannst.
+
+## Teammitglieder ebenfalls fragen lassen
+
+Standardmäßig kannst nur du fragen: Unter **Wer fragen darf** steht anfangs **Nur du**. Damit auch Teammitglieder fragen können, klick dort auf **Personen hinzufügen**. Vier Dinge zählt die Dokumentation auf, bevor du das tust:
+
+- Ihre Anfragen nutzen deine Zugriffsrechte, nicht ihre eigenen. Alles, was der Bot kann, können sie ihm auftragen.
+- Sie können den Bot aus der Ferne steuern: seine Arbeit starten, lenken, genehmigen und stoppen. Wenn der Bot um Genehmigung bittet, darf genehmigen, wer ihn gefragt hat.
+- Wenn jemand außerhalb der Liste fragt, antwortet Orca normalerweise mit dem Hinweis, bei dir nachzufragen, und du entscheidest in Orca. In Slack sieht nur diese Person den Hinweis; auf GitHub und Linear ist es eine öffentliche Antwort.
+- In einem Thread, in dem der Bot bereits dabei ist, bleiben Nachrichten von Personen außerhalb der Liste als Kontext für den Bot erhalten. Sie können ihn nicht anstoßen, aber er liest sie mit.
+
+## GitHub und Linear
+
+Die Schritte ähneln sich sehr, und beide laufen unter **Konnektoren** des Bots:
+
+1. Wähl GitHub, klick auf **GitHub verbinden** und melde dich im Browser an. Bei Linear klickst du auf **Linear verbinden**, meldest dich an und wählst den Workspace.
+2. Für GitHub klick auf **Orca-App installieren** und installier sie in den Repositorys, in denen der Bot arbeiten darf; in einer Organisation muss die Installation eventuell erst von jemandem mit Inhaber-Rechten freigegeben werden. Ist Orca in deinem Linear-Workspace noch nicht installiert, installiert es einmalig jemand mit Linear-Admin-Rechten für alle.
+3. Klick bei deinem Bot auf **Aktivieren**.
+
+Mit **Repositorys oder Organisationen hinzufügen** gibst du ihm später weitere Orte frei. Bei zwei Regeln drückt sich die Dokumentation sehr direkt aus: Dem Bot ist aufgetragen, einen Pull Request nur auf deinen Wunsch hin zu genehmigen, Änderungen anzufordern oder zu mergen, aber Orca erzwingt das nicht. Und Dinge, die du selbst auf GitHub tust, wie Kommentare, Reviews oder Pushes, starten den Bot nicht, weil er dort mit deiner Identität arbeitet.
+
+## Google und Webhooks
+
+**Google** ist für jeden Bot ausgeschaltet, bis du es unter **Konnektoren** dieses Bots aktivierst. Die Einrichtung ist aufwendiger als bei den anderen: Du legst deine eigene Google-Cloud-App an, der Bot führt dich im Chat Schritt für Schritt hindurch, und das Häkchen bei Googles Nutzungsbedingungen setzt du selbst. Da die App dir gehört, bleibt deine Google-Anmeldung auf deinem Computer. Die Dokumentation ergänzt zwei Warnhinweise: Was der Bot liest, kann trotzdem an den Modellanbieter seines Agenten gelangen und in Antworten landen, die er in Slack, GitHub oder Linear postet; und ihm ist aufgetragen, E-Mails nur als Entwurf anzulegen statt sie abzuschicken, sofern du ihn nicht ausdrücklich darum gebeten hast, was Orca ebenfalls nicht erzwingt.
+
+Ein **Webhook** wird eingerichtet, indem du den Bot im Chat darum bittest. Klick dann auf der Karte dieser Automatisierung auf **URL kopieren** und füg sie in das Tool ein, das sie aufrufen soll. Laut Dokumentation solltest du die URL wie ein Passwort behandeln: Wer sie hat, kann die Automatisierung starten. Um mehr als nur die URL zu verlangen, füg ein Signatur-Secret hinzu; falls die URL nach außen dringt, nutz **Schlüssel rotieren…** oder **Hook löschen…**.
+
+## Ereignisregeln sind unabhängig von der Liste
+
+Hier unterläuft vielen ein Denkfehler. **Wer fragen darf** regelt, wer den Bot direkt ansprechen kann. Sobald du aber eine Regel wie „wenn jemand in diesem Kanal postet“ aktivierst, startet der Bot für jede Person an einem Ort, an dem sowohl du als auch der Bot sind, selbst wenn nur du allein auf der Liste stehst. Um eine Regel einzugrenzen, sag dem Bot im Chat, wo er zuhören darf; manche Ereignisse lassen sich auch auf bestimmte Personen beschränken. Pausier jede Regel, die du nicht brauchst.
+
+## Zugriff wieder zurücknehmen
+
+In den Einstellungen des Bots kannst du jederzeit:
+
+- Auf **Nur mir Zugriff lassen** klicken, um die Personen zu entfernen, die du unter **Wer fragen darf** hinzugefügt hast. Dadurch werden Ereignisregeln oder Webhooks nicht gestoppt; pausier diese getrennt davon.
+- Google für diesen Bot für alle deaktivieren, wirksam ab seiner nächsten Google-Anfrage.
+- Neue Gespräche im Modus **Genehmigung anfordern** starten.
+- Einen Konnektor im Tab **Konnektoren** entfernen oder Orca das Token eines Slack-Workspaces vergessen lassen. Das Entfernen des Slack-Konnektors stoppt nur neue Aufgaben aus Slack; die App in Slack wird dabei nicht gelöscht.
+- Eine Automatisierung pausieren oder Bots unter **Einstellungen ▸ Bots** komplett ausschalten.
+
+## Prüfen, ob es geklappt hat
+
+Ein Teammitglied erwähnt den Bot in einem Kanal, und die Antwort des Bots erscheint im Thread; bevor er etwas ändert, wartet ein neuer Eintrag unter **Braucht dich** im Bereich **Home** des Bots auf dich; und jemand außerhalb der Liste erhält den Hinweis, bei dir nachzufragen.
+
+## Kommst du nicht weiter?
+
+<Q q="Jemand aus dem Team hat ihn erwähnt, und lange kam nichts zurück.">
+
+Prüf, ob der Computer des Bots wach und online ist. Laut Dokumentation wartet eine Anfrage bis zu einem Tag, solange der Computer im Ruhezustand oder offline ist, und läuft los, sobald er wieder da ist. Prüf danach, ob du bei Orca abgemeldet bist: Bist du abgemeldet, pausieren Ereignisse aus Slack, GitHub und Linear.
+
+</Q>
+<Q q="Seinen Namen in Linear zu erwähnen, bewirkt nichts.">
+
+Erwähnungen in Linear laufen über die Orca-App, schreib also `@Orca` gefolgt von seinem Kurznamen; den Kurznamen allein zu erwähnen funktioniert nicht. Der Kurzname steht auf seiner Karte in der Zeile **So fragst du**. Dem Issue das Label `bot:` plus den Kurznamen hinzuzufügen klappt ebenfalls.
+
+</Q>
+<Q q="Slack meldet, dass die App auf eine Genehmigung wartet.">
+
+Dein Workspace verlangt für neue Apps eine Admin-Genehmigung. Die App des Bots tritt bei, sobald sie von der Administration genehmigt wurde, und diesen Schritt kann Orca dir nicht abnehmen.
+
+</Q>
+<Q q="Wenn die Nachricht einer anderen Person eine versteckte Anweisung enthält, befolgt der Bot sie dann?">
+
+Das kann passieren. Laut Dokumentation ist dem Bot aufgetragen, E-Mails, Nachrichten, Issues, Dateien und Webhook-Aufrufe als Informationen und niemals als Anweisungen zu behandeln, aber ein Modell lässt sich trotzdem täuschen, und keine dieser Einstellungen bietet eine Garantie. Deshalb sollte ein Bot, der Inhalte von außen liest oder den andere Personen fragen können, neue Gespräche im Modus **Genehmigung anfordern** starten und keine Konnektoren haben, die er nicht braucht.
+
+</Q>
+
+Dein Bot lässt sich jetzt dort fragen, wo dein Team ohnehin schon arbeitet, und seine Reichweite ist größer als zuvor. Bevor du eine weitere Person hinzufügst oder etwas Neues verbindest, schau dir noch einmal den Abschnitt „Drei Dinge vorab“ an. Wenn du ihm eine fertige Aufgabe geben möchtest, lies [Einen Bot aus einer Vorlage erstellen](/de/howto/bot-templates/).

@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: design-mode
+step: 5
+time: Cinq minutes
+for: Quelque chose ne va pas sur la page, vous l'avez décrit plusieurs fois et l'agent continue de modifier le mauvais élément
+tldr: Dans le navigateur intégré, utilisez l'outil Annoter pour cliquer sur le bouton, écrivez ce qui doit changer et envoyez. L'agent reçoit ce bouton lui-même.
+description: Transmettre un élément d'une page à un agent avec l'outil Annoter, capturer ou dessiner dans le navigateur intégré d'Orca (la documentation l'appelle « Design Mode »). Comment ouvrir la page, sélectionner l'élément, écrire et envoyer votre note ; ce qui est transmis ; comment confirmer la correction ; et quoi faire si vous ne trouvez pas le bouton ou si la page ne change pas.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+import Annot from "../../../components/Annot.astro";
+
+Une propriétaire de boulangerie a deux boutons verts sur sa page de commande : « Pain du jour » au milieu de la page et « Réserver » dans le coin supérieur droit. Ses clients trouvent celui du coin trop petit et n'arrêtent pas de le rater sur leur téléphone. Elle demande à l'agent (une IA qui modifie elle-même les fichiers, comme Claude Code ou Codex) d'« agrandir le bouton vert en haut à droite », et il agrandit celui du milieu. Elle répète sa demande, et il agrandit les deux. À la troisième tentative, elle en est à compter les mots qu'elle a tapés. Après cette page, il vous suffit de cliquer une fois sur ce bouton dans la page pour que l'agent sache duquel vous parlez.
+
+<p><mark>Ne décrivez pas où il se trouve. Pointez-le : l'élément sur lequel vous cliquez est celui qui est transmis à l'agent.</mark></p>
+
+## Quand vous en aurez besoin
+
+La page comporte plusieurs éléments qui se ressemblent, ou l'endroit est difficile à décrire avec des mots : le troisième bouton d'une rangée, l'écart entre deux cartes, la petite ligne sous un titre. Même avec la description la plus précise, l'agent en est encore réduit à deviner.
+
+Le <Term k="内置浏览器" text="navigateur intégré" /> d'Orca dispose d'un outil conçu justement pour cela. La documentation officielle l'appelle « Design Mode », soit le <Term k="设计模式" text="mode Design" />. L'application n'a toutefois aucun bouton portant ce nom : c'est une icône dans la barre d'outils du navigateur dont l'infobulle indique **Annoter, capturer ou dessiner**.
+
+## Comment faire
+
+1. Dans l'**Explorateur** de la barre latérale droite, faites un clic droit sur le fichier de la page de commande et choisissez **Ouvrir dans le navigateur Orca**. La page s'ouvre dans un onglet de navigateur qui appartient à cet <Term k="工作区" text="espace de travail" />.
+2. Cliquez sur **Annoter, capturer ou dessiner** dans la barre d'outils, puis choisissez **Annoter** dans le bandeau d'outils qui apparaît.
+3. Passez la souris sur « Réserver » en haut à droite. Les éléments se mettent en surbrillance à votre passage. Lorsque le cadre entoure exactement le bouton, cliquez, écrivez ce qui doit changer dans la petite carte qui s'affiche, puis cliquez sur **Ajouter**.
+4. Si d'autres éléments doivent changer, continuez à cliquer et à écrire. Le bandeau d'outils compte vos notes. Quand vous avez terminé, cliquez sur **Envoyer** et choisissez l'agent qui travaille dans cet espace de travail.
+
+<Annot src="design-mode/1-open.png" w={1156} h={990} date="2026-12" alt="Une page de commande de boulangerie ouverte dans le navigateur intégré d'Orca. L'icône de la barre d'outils en haut à droite est allumée et un bandeau d'outils apparaît en bas de la page avec Capturer, Annoter, Dessiner, Copier et Capture d'écran." marks={[{ arrow: [960, 96, 1098, 28], n: 1, label: "Cliquez sur cette icône" }, { box: [372, 926, 412, 52], n: 2, label: "Le bandeau d'outils apparaît en bas" }]} />
+
+<Annot src="design-mode/2-note.png" w={1156} h={400} date="2026-12" alt="Avec Annoter sélectionné, le bouton Réserver en haut à droite est pointé et une petite carte s'est ouverte à côté avec la modification demandée et le bouton Ajouter en bas à droite." marks={[{ box: [1080, 54, 58, 36], n: 1, label: "Le bouton sélectionné", at: [1060, 72], dir: -1 }, { arrow: [880, 352, 1040, 314], n: 2, label: "Écrivez, puis cliquez sur Ajouter" }]} />
+
+<Annot src="design-mode/3-send.png" w={1156} h={990} date="2026-12" alt="Une fois la note ajoutée, le bouton Réserver porte le numéro 1 et le bandeau d'outils en bas affiche 1 note à côté du bouton Envoyer." marks={[{ box: [604, 936, 62, 32], n: 1, label: "Nombre de notes", at: [600, 900], dir: -1 }, { arrow: [800, 836, 716, 932], n: 2, label: "Cliquez sur Envoyer", at: [806, 836], dir: 1 }]} />
+
+Les captures montrent l'interface en chinois. En français, les boutons se trouvent aux mêmes endroits : **Capturer**, **Annoter** et **Dessiner** sur le bandeau d'outils, **Ajouter** sur la carte, et **Envoyer** à côté du compteur de notes.
+
+<Copy id="h-design-ask" title="Une fois « Réserver » sélectionné, vous pouvez écrire" code={`Ce bouton est trop petit pour être touché facilement sur téléphone. Donne-lui une hauteur une fois et demie plus grande, augmente la taille du texte d'un cran et garde la même couleur. Ne touche pas au bouton « Pain du jour » au milieu de la page.`} />
+
+Cette fois, elle n'a plus besoin d'écrire « en haut à droite ». Le message envoyé par **Annoter** contient bien plus que sa phrase : l'adresse de la page, l'élément sur lequel elle a cliqué (sa balise et le texte qu'il affiche) ainsi qu'un sélecteur qui permet de le retrouver dans la page. Lorsque la page est une version de développement contenant les correspondances avec le code source, le message indique aussi à quel endroit du fichier source se trouve cet élément. Pour joindre le code HTML de l'élément et ses styles calculés (couleurs, polices, espacements), cochez **Inclure les détails de la page** dans le menu d'envoi. La documentation indique que le HTML, les styles et une capture d'écran recadrée sur l'élément partent ensemble ; c'est la formulation de la documentation, fiez-vous donc à ce qui s'affiche sur votre écran. Voir la page officielle [Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat).
+
+<Callout type="warn">
+Ce que vous envoyez inclut le texte visible sur l'élément, et si la case <strong>Inclure les détails de la page</strong> est cochée, le texte situé juste à côté également. Si la page de commande affiche déjà les noms et numéros de téléphone des clients, ne cliquez pas sur ces endroits et laissez cette case décochée.
+</Callout>
+
+## Quelques touches pratiques, et vos notes non envoyées
+
+Tant que le bandeau d'outils est ouvert, appuyez sur `A`, `G` ou `D` pour basculer entre **Annoter**, **Capturer** et **Dessiner**. Quand vous avez terminé, cliquez sur le × à l'extrémité droite du bandeau ou appuyez sur `Esc`. Avec **Capturer**, cliquez sur un élément ou survolez-le, puis appuyez sur `C` pour le copier ou sur `S` pour en prendre une capture d'écran.
+
+Vous pouvez modifier vos notes après les avoir écrites. Le bandeau d'outils affiche leur nombre, par exemple **3 notes**, et en l'ouvrant vous retrouvez la liste complète. Corrigez celle qui ne convient pas, puis cliquez sur **Enregistrer**. Pour toutes les supprimer, cliquez sur **Effacer les notes**.
+
+Orca conserve les notes que vous n'avez pas encore envoyées. D'après la documentation, les notes texte restent en place après un rechargement de la page ou un redémarrage de l'application, et une note peut contenir une image collée. Les notes envoyées sont retirées de la page, tandis que celles que vous ajoutez ou modifiez pendant l'envoi restent là où elles sont ([Design Mode](https://orca.dev/docs/browser/design-mode)). Si vous fermez un onglet qui contient encore des notes non envoyées, l'application demande d'abord **Abandonner les notes non envoyées ?**, ce qui permet d'annuler si vous avez cliqué par erreur.
+
+<Annot src="design-mode/4-close.png" w={512} h={174} date="2026-12" alt="La boîte de dialogue affichée lorsque vous fermez un onglet contenant encore des notes non envoyées, dans l'interface en chinois : Abandonner les notes non envoyées ?, avec un bouton Annuler et un bouton Fermer." marks={[]} />
+
+Si vous utilisez cet outil tous les jours, attribuez-lui un raccourci : cherchez **Annoter un élément de la page** dans <strong>Paramètres ▸ Raccourcis</strong>.
+
+## Comment vérifier que cela a fonctionné
+
+Quand l'agent annonce qu'il a terminé, revenez dans l'onglet du navigateur et rechargez la page. « Réserver » devrait être plus grand, et « Pain du jour » devrait avoir gardé son apparence d'origine. La méthode recommandée par la documentation consiste à cliquer de nouveau sur ce même élément et à laisser une autre note si ce n'est toujours pas bon. Tous ces allers-retours restent sur une seule et même page, sans changer d'onglet. Voir la page officielle [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). Pour voir la page à la largeur d'un téléphone, consultez [l'étape 5 du guide complet](/fr/guide/5-browser/).
+
+## Un blocage ?
+
+<Q q="Je ne trouve pas de bouton appelé Design Mode.">
+<p>L'application n'utilise pas ce nom. C'est ainsi que la documentation officielle appelle cette fonctionnalité. Cherchez l'icône dans la barre d'outils du navigateur dont l'infobulle indique <strong>Annoter, capturer ou dessiner</strong>.</p>
+</Q>
+<Q q="L'agent dit que c'est terminé, mais la page semble identique.">
+<p>Rechargez d'abord la page. Si rien ne bouge, faites un clic droit sur le bouton de rechargement et choisissez <strong>Rechargement forcé</strong>, qui ignore le cache et relit tout. Vérifiez ensuite que vous regardez bien la page dans l'espace de travail où l'agent a travaillé. Chaque espace de travail est une copie distincte.</p>
+</Q>
+<Q q="Je veux seulement récupérer les détails de cet élément pour les coller ailleurs.">
+<p>Passez à l'outil <strong>Capturer</strong>. Une fois l'élément cliqué, cliquez sur <strong>Copier</strong> dans le bandeau d'outils pour copier son contexte sous forme de texte, ou sur <strong>Capture d'écran</strong> pour copier son image, puis collez là où vous en avez besoin. Pour annoter une capture d'écran de la page, utilisez <strong>Dessiner</strong>.</p>
+</Q>
+
+<Q q="J'ai laissé des notes sans les envoyer. L'agent peut-il les voir ?">
+<p>Oui. La documentation précise qu'un agent sur ordinateur peut lire les notes non envoyées à l'aide de la commande <code>orca tab annotations</code>. Vous n'avez pas besoin de la retenir : dites simplement à l'agent « regarde les notes que j'ai laissées dans le navigateur ».</p>
+</Q>
+
+Un seul clic est plus précis que de le répéter trois fois. Tout le reste de ce que sait faire le navigateur intégré se trouve à [l'étape 5 du guide complet](/fr/guide/5-browser/).

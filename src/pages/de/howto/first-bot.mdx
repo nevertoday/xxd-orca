@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: first-bot
+step: 7
+time: 20 Minuten
+for: Jedes Mal, wenn jemand die gleiche Art Frage stellt, schaust du selbst in denselben paar Dateien nach
+tldr: Erstelle einen Bot mit einem Namen und einem Gedächtnis, gib ihm eine kleine Aufgabe zum reinen Nachsehen, lerne „Braucht dich“ kennen und lass ihn dann nach Zeitplan arbeiten.
+description: Deinen ersten Bot von Grund auf erstellen; wie er sich von einem gewöhnlichen Agenten unterscheidet; vier offizielle Hinweise, die du zuerst kennen solltest (er handelt mit deinen Zugriffsrechten, neue Gespräche starten mit Vollzugriff, standardmäßig kannst nur du fragen, sein Computer muss wach sein); ihm im Chat eine erste rein lesende Aufgabe geben; was „Braucht dich“ bedeutet; ihn nach Zeitplan laufen lassen; und wo du über Konnektoren nachlesen kannst.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Nach dieser Seite hast du einen <Term k="Bot" text="Bot" /> mit eigenem Namen: Fragst du ihn, wie eine Veranstaltung geplant ist, durchsucht er den Ordner und antwortet dir, und einmal pro Woche fasst er selbstständig die kommende Woche zusammen.
+
+Ein ehrenamtlicher Helfer, der in einem Verein die Veranstaltungen organisiert, bewahrt einen Zeitplan, einen Raumplan und einen Einsatzplan in einem Ordner auf. Ein paar Tage vor jeder Veranstaltung beginnen die Fragen: Um wie viel Uhr treffen wir uns am Samstag, an welchem Eingang, wer bringt die Anwesenheitsliste mit? Jedes Mal öffnet er alle drei Dateien erneut.
+
+<p><mark>Ein Bot ist ein Agent mit einem Namen, einem Gedächtnis und einer festen Aufgabe; er liest deine Dateien für dich, arbeitet aber mit deinen Zugriffsrechten, also lass ihn bei seiner ersten Aufgabe nur schauen und nichts ändern.</mark></p>
+
+## Der Unterschied zum normalen Agenten
+
+Einen gewöhnlichen <Term k="智能体" text="Agenten" /> (eine KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex) startest du und nutzt ihn für einen Einsatz. Ein Bot bleibt dauerhaft da. Laut Doku hat jeder Bot einen Namen, einen Zweck, ein Gedächtnis und <Term k="自动化" text="Automatisierungen" /> und liegt in einem Ordner auf einem Computer; seine Aufträge können aus seinem Chat, über Slack, Linear, GitHub oder nach Zeitplan kommen. Siehe [Bots quickstart](https://orca.dev/docs/bots).
+
+Er bringt keine eigene KI mit. Die Arbeit erledigt weiterhin der Agent, den du auf diesem Computer installiert hast und bei dem du angemeldet bist, sodass alles, was der Bot tut, auf das Kontingent dieses Abos angerechnet wird. Für Chat und Zeitpläne allein musst du dich nicht bei einem Orca-Konto anmelden. Die Doku ergänzt, dass ein Bot mit Claude Code oder Codex von sich aus zwei kleine Aufgaben übernimmt: Tagsüber schaut er alle paar Stunden nach, was auf dich wartet (nur lesend), und nachts räumt er sein Gedächtnis auf. Beides zählt ebenfalls zum Abo, und du kannst beides in seinen Einstellungen unter **Umsehen** und **Gedächtnispflege** anpassen oder ausschalten.
+
+<Callout type="warn" title="Vier Dinge, die du laut Doku zuerst wissen solltest">
+<ul>
+<li><strong>Er handelt mit deinen Zugriffsrechten.</strong> Auf seinem Computer hat er Zugriff auf deine Dateien, Befehle und Konten.</li>
+<li><strong>Neue Gespräche handeln ohne Rückfrage.</strong> Sofern du nichts anderes eingestellt hast, beginnen neue Gespräche eines Bots mit <strong>Vollzugriff</strong>: Er hält nicht an, um vor dem Ausführen von Befehlen oder dem Bearbeiten von Dateien nachzufragen. Damit er fragt, stell ihn in seinen Einstellungen auf <strong>Genehmigung anfordern</strong> um; manche Agenten haben keine Genehmigungsmodi, und ihre Bots laufen immer mit Vollzugriff.</li>
+<li><strong>Standardmäßig kannst nur du ihn fragen.</strong> Unter <strong>Wer fragen darf</strong> steht zunächst <strong>Nur du</strong>. Wenn du jemanden hinzufügst, arbeitet diese Person mit deinen Zugriffsrechten auf deinem Computer; die Doku formuliert es so, dass du nur Menschen hinzufügen solltest, denen du auch an deiner eigenen Tastatur vertrauen würdest.</li>
+<li><strong>Sein Computer muss wach und online sein.</strong> Wenn der Computer im Ruhezustand ist, tut der Bot nichts.</li>
+</ul>
+All das stammt von der offiziellen Seite <a href="https://orca.dev/docs/bots/security">Bot security</a>, die du komplett lesen solltest, bevor du weitere Personen hinzufügst oder Nachrichten von außen zulässt.
+</Callout>
+
+## Einen anlegen
+
+1. Klick in der Seitenleiste im Bereich **Bots** auf **+**, wähl **Neuer Bot** und dann **Ohne Vorlage starten**. Möchtest du mit einer fertigen Aufgabe beginnen, wähl stattdessen **Vorlagen durchsuchen**; siehe [Einen Bot aus einer Vorlage erstellen](/de/howto/bot-templates/).
+2. Gib ihm einen Namen und such ein Bild aus.
+3. Beschreib seine Aufgabe in einem Satz in dem Feld „Wer er ist und was er tut“. Du kannst das auch überspringen und es ihm gleich im Chat sagen.
+4. Prüf, auf welchem Computer er läuft und welchen Agenten er nutzt, und ändere das hier, falls etwas nicht stimmt. Ein Bot bleibt auf dem Computer, auf dem du ihn anlegst.
+5. Klick auf **Erstellen**. Die Doku merkt an, dass vorher noch nichts angelegt wird.
+
+## Eine kleine erste Aufgabe geben
+
+Ein ohne Vorlage gestarteter Bot begrüßt dich und fragt, woran er zuerst arbeiten soll. Antworte mit einer echten, kleinen Aufgabe und sag klar, dass er nur nachschauen soll:
+
+<Copy id="first-bot-job" code="Alle Unterlagen für das Frühlingsfest liegen im Ordner „Frühlingsfest“ in meinen Dokumenten: ein Zeitplan, ein Raumplan und ein Einsatzplan. Wenn mich künftig jemand fragt, wie die Veranstaltung organisiert ist, frage ich dich. Ändere vorerst keine Datei. Sag mir nur, um wie viel Uhr wir uns diesen Samstag treffen, wo und wer die Anwesenheitsliste mitbringt." />
+
+Die Doku beschreibt, was als Nächstes passiert: Er schaut nach, was für die Aufgabe nötig ist, erledigt sofort einen kleinen Teil und zeigt ihn dir, und hält dann fest, wozu er da ist. Was er dabei erfährt, wandert in sein Gedächtnis, sodass du später für jede Aufgabe einen neuen Chat starten kannst, ohne alles noch einmal zu erklären.
+
+<Reply code={"Ich habe die drei Dateien in „Frühlingsfest“ gelesen und nichts geändert.\n\nDiesen Samstag: Treffpunkt um 9:00 Uhr am Osteingang. Die Anwesenheitsliste hat die erste Person, die im Einsatzplan unter Samstag eingetragen ist.\n\nEine Sache passt nicht zusammen: Im Zeitplan steht Treffpunkt 9:00 Uhr, und im Raumplan steht Einlass ab 9:30 Uhr. Wonach soll ich mich richten?"} />
+
+## „Braucht dich“ verstehen
+
+Wie in der Antwort oben sagt ein Bot Bescheid, wenn er eine Entscheidung, eine Anmeldung oder eine Genehmigung von dir braucht, und die Anfrage wartet außerdem unter **Braucht dich** auf seiner Seite **Home**, bis du antwortest. Du kannst eine der vorgeschlagenen Antworten auswählen oder in eigenen Worten antworten. Sobald du ihm mehr als nur ein paar Dinge übertragen hast, schau unter [Den Überblick behalten, was ein Bot gerade tut](/de/howto/bot-items/).
+
+## Nach Zeitplan laufen lassen
+
+Du musst dafür auf keine andere Seite wechseln. Sag es einfach im Chat:
+
+<Copy id="first-bot-schedule" code="Schreib mir ab jetzt [[jeden Freitag um 17 Uhr]] einen kurzen Absatz zu den Veranstaltungsplänen für die kommende Woche und liste alles auf, worin sich zwei der Dateien widersprechen. Weiterhin nur nachsehen, keine Dateien ändern." />
+
+Er richtet eine Automatisierung für dich ein und sagt dir, wo sie läuft und wo die Ergebnisse landen. Die Automatisierung erscheint im Panel des Bots, wo du sie pausieren oder fortsetzen kannst.
+
+## Wenn er Code ändern soll
+
+Die Aufgabe auf dieser Seite schaut nur nach. Sobald du ihn Code ändern lässt, bearbeitet ein Bot laut Doku nicht deine eigene Kopie der Dateien. Er übergibt die Arbeit an einen Worker: eine Sitzung mit Claude Code oder Codex in einem eigenen neuen <Term k="工作区" text="Arbeitsbereich" />. Worker erscheinen in der Seitenleiste unter dem Bot; wählst du einen aus, bist du in diesem Arbeitsbereich mit Editor, Terminal und Browser, und seine Pull Requests kommen zum Bot zurück, damit du sie wie gewohnt prüfen kannst.
+
+Außerdem kannst du in jedem Orca-Chat `@` eintippen, um einen Bot zu erwähnen und ihn in das Gespräch zu holen.
+
+## Prüfen, ob es geklappt hat
+
+Sein Name steht in der Seitenleiste unter **Bots**; er hat deine Frage beantwortet, indem er die Dateien gelesen hat; und in seinem Panel ist die Freitags-Automatisierung mit dem Zeitpunkt der nächsten Ausführung aufgeführt.
+
+Damit andere Personen ihn über Slack, GitHub oder Linear fragen können, fügst du diese Dienste im Tab **Konnektoren** des Bots hinzu, und dafür musst du dich zuerst bei einem Orca-Konto anmelden. Das erweitert seine Reichweite noch einmal; die drei Dinge, die vorher zu tun sind, und jeden einzelnen Schritt findest du unter [Andere Personen deinen Bot über Slack fragen lassen](/de/howto/bot-connectors/).
+
+## Kommst du nicht weiter?
+
+<Q q="In meiner Seitenleiste gibt es gar keinen Bereich für Bots.">
+
+Bots sind standardmäßig eingeschaltet. Wenn du den Bereich nicht siehst, schalte unter **Einstellungen ▸ Bots** die Option **Bots aktivieren** ein. Laut Doku blendet das Ausschalten Bots nur aus und stoppt neue Nachrichten sowie Automatisierungsläufe; ihre Ordner, ihr Gedächtnis und ihre Chats bleiben erhalten.
+
+</Q>
+<Q q="Der Durchlauf am Freitag ist ausgeblieben, oder er hat sich nicht mehr gerührt, nachdem ich den Laptop zugeklappt habe.">
+
+Ein Bot arbeitet nur, solange sein Computer wach und online ist. Orca hat die Einstellung **Computer wach halten**, die verhindert, dass der Computer bei Untätigkeit in den Ruhezustand geht, solange Agenten arbeiten; laut Doku wechselt ein Mac beim Zuklappen des Deckels aber trotzdem in den Ruhezustand. Damit ein Bot erreichbar bleibt, empfiehlt die Doku, ihn auf einem gekoppelten Server laufen zu lassen, der wach bleibt; siehe [Agenten auf einem anderen Computer laufen lassen](/de/howto/remote-machine/).
+
+</Q>
+<Q q="Ich möchte, dass er mich fragt, bevor er irgendetwas tut.">
+
+Stell in den Einstellungen dieses Bots die Berechtigung für neue Gespräche auf **Genehmigung anfordern** um. Zwei Dinge solltest du wissen: Bereits geöffnete Gespräche behalten ihre bisherige Berechtigung, und erst neue übernehmen die Änderung; außerdem haben manche Agenten keine Genehmigungsmodi, sodass ihre Bots immer mit **Vollzugriff** laufen. Wenn du Genehmigungen brauchst, rät die Doku dazu, einen Agenten zu wählen, der sie anbietet, etwa Claude Code oder Codex.
+
+</Q>
+
+Du hast jetzt einen Helfer mit einem Namen und einem Gedächtnis, der vorerst nur nachschaut und nur auf dich hört. Bevor du ihn Dinge ändern lässt oder andere ihn fragen dürfen, lies diese vier Punkte noch einmal durch. Falls du noch weitere Projekte hast, leg nicht vorschnell einen zweiten Bot an, sondern schau zuerst unter [Einen Bot mehrere Projekte betreuen lassen](/de/howto/bot-many-projects/). Von den vier Wegen zum Weitergehen reichen Bots am weitesten, und die ganze Übersicht findest du in Schritt 7 der vollständigen Anleitung: [Weiterführendes: entfernte Rechner, Orchestrierung, Automatisierungen und Bots](/de/guide/7-further/).

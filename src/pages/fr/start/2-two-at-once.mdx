@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 2
+tldr: Ouvrez deux autres espaces de travail et demandez à deux agents de compléter votre carte en même temps. Déchiffrez l'roue qui tourne, le point d'interrogation et le point vert, et passez de l'un à l'autre avec un seul raccourci
+description: "Leçon 2 pour débutants : ouvrez deux espaces de travail sur le projet de carte, un agent ajoute un mode sombre pendant qu'un autre ajoute une courte section « trois choses que je fais en ce moment », les deux en même temps sans se gêner. Découvrez les indicateurs d'état, les notifications et le raccourci pour naviguer rapidement."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+La carte existe maintenant, et vous voulez déjà ajouter deux choses : un mode sombre, et une courte section intitulée « trois choses que je fais en ce moment ». Avec un seul agent, vous demanderiez la première, vous le regarderiez finir, puis vous demanderiez la seconde. Pendant les quelques minutes où il travaille, vous ne pouvez rien faire d'autre qu'attendre.
+
+Et si vous lanciez un deuxième agent dans le même dossier pour les laisser travailler tous les deux ? C'est là que les ennuis commencent. Les deux tâches modifient `index.html`. Un agent vient juste d'écrire quelques lignes quand l'autre enregistre le fichier tel qu'il l'avait vu la dernière fois, et à la fin vous ne savez plus quelle version il reste ni ce qui a disparu.
+
+<Fig id="l2-collide" />
+
+## Une tâche, une copie
+
+La réponse d'Orca est simple : <mark><strong>une tâche, un espace de travail. Chaque agent modifie sa propre copie, et aucun ne peut toucher à celle de l'autre.</strong></mark>
+
+Un <Term k="工作区" text="espace de travail" /> est une copie séparée de votre projet créée pour une tâche, avec son propre dossier. Derrière lui se cache un worktree Git (un dossier de travail séparé pour le même dépôt Git). Chaque espace de travail a aussi sa propre <Term k="分支" text="branche" />, une ligne d'historique parallèle dans le même projet, si bien que rien de ce que vous y modifiez ne touche à la ligne principale ([page officielle](https://orca.dev/docs/model/worktrees)). La copie part de la version enregistrée, ce qui explique pourquoi la leçon précédente se terminait par un commit. Sans cela, un nouvel espace de travail serait vide.
+
+<Quiz q="Deux agents, chacun dans son propre espace de travail, modifient tous les deux index.html. Que se passe-t-il ?" options={["Celui qui enregistre en dernier écrase l'autre", "Chacun modifie sa propre copie sans gêner l'autre", "Orca bloque le deuxième et le fait attendre"]} answer={2} why="Chaque espace de travail est une copie séparée : les deux fichiers index.html sont donc deux fichiers distincts. C'est vous qui déciderez, dans la prochaine leçon, si vous gardez les modifications et lesquelles." />
+
+## Ouvrir le premier espace de travail : mode sombre
+
+1. En haut de la barre latérale se trouve un signe plus. Passez la souris dessus : il affiche **Nouvel espace de travail**. Cliquez dessus. La boîte de dialogue qui s'ouvre s'intitule **Créer un worktree**. Dans l'interface d'Orca, « worktree » et « espace de travail » désignent la même chose.
+2. **Projet** doit déjà indiquer `my-card`. Si ce n'est pas le cas, choisissez-le.
+3. Dans le champ sous **Créer à partir de**, tapez un nom pour cet espace de travail : `dark-mode`.
+4. **Agent (facultatif)** affiche l'agent par défaut que vous avez choisi à la leçon précédente. Laissez-le tel quel.
+5. Cliquez sur **Créer**.
+
+La boîte de dialogue se ferme aussitôt et la copie s'effectue en arrière-plan. Une nouvelle ligne, `dark-mode`, apparaît sous `my-card` dans la barre latérale, et dès qu'elle est prête, l'agent vous attend à l'intérieur ([page officielle](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Dites-lui :
+
+<Copy id="l2-dark" code={"Ajoute un mode sombre à cette carte. Place un petit bouton en haut à droite qui bascule entre clair et sombre, et mémorise mon choix pour la prochaine ouverture de la page. Ne modifie que index.html."} />
+
+## N'attendez pas, ouvrez le deuxième
+
+Il est occupé maintenant. Inutile de le regarder faire. Répétez les cinq mêmes étapes avec une seule différence : cette fois, laissez le nom vide. Quand vous ne nommez pas un espace de travail, Orca le baptise d'après une créature marine ([page officielle](https://orca.dev/docs/first-session)). Regardez sur laquelle vous tombez. Ensuite, dans ce nouvel espace de travail, demandez la deuxième chose :
+
+<Copy id="l2-three" code={"Sous la carte, j'aimerais une autre courte section avec le titre « Trois choses que je fais en ce moment ». Liste trois éléments, d'une phrase chacun. Invente le contenu pour l'instant, et garde une apparence cohérente avec la partie au-dessus."} />
+
+Deux agents travaillent maintenant en même temps, chacun dans sa propre copie.
+
+## Lire les petits repères dans la barre latérale
+
+Vous ne pouvez pas surveiller les deux à la fois, et vous n'en avez pas besoin. Chaque ligne d'espace de travail dans la barre latérale est précédée d'un <Term k="状态图标" text="indicateur d'état" />. Voici ce qu'ils signifient selon la documentation ([page officielle](https://orca.dev/docs/model/agents-sessions#state-indicators)) :
+
+- Une roue qui tourne : il travaille.
+- Un point d'interrogation ambre : il vous attend, soit pour une approbation, soit avec une question.
+- Un point vert : il a terminé.
+- Un point rouge : il est bloqué, a été interrompu ou a échoué.
+- Un point gris : il est inactif.
+
+Il n'y en a donc que deux qui demandent une action de votre part. Un point d'interrogation attend votre réponse, et un point vert signifie qu'un résultat est prêt à être consulté. Le reste du temps, laissez-les faire leur travail.
+
+Dès qu'un agent passe de l'état actif à inactif, Orca vous avertit aussi : une notification système, un son et un repère sur cet espace de travail. La cloche en haut de la fenêtre conserve toutes les notifications que vous n'avez pas encore lues, et un clic sur l'une d'elles vous amène directement à l'espace de travail correspondant ([page officielle](https://orca.dev/docs/notifications)). Vous pouvez vraiment vous occuper d'autre chose et attendre qu'on vous appelle.
+
+<Fig id="l2-status" />
+
+## Un seul raccourci pour passer de l'un à l'autre
+
+Cliquer dans la barre latérale fonctionne bien sûr, mais dès que vous avez plusieurs espaces de travail, le clavier va plus vite. Appuyez sur `Cmd+K` sous macOS, ou `Ctrl+K` sous Windows et Linux. (Si vous utilisez Orca depuis longtemps, c'est peut-être encore `Cmd+J` et `Ctrl+Shift+J`.) Le champ de recherche qui s'ouvre est la <Term k="跳转面板" text="palette d'accès rapide" />. Tapez `dark`, appuyez sur Entrée, et vous voilà dans l'espace de travail `dark-mode`. Appuyez de nouveau sur le raccourci, tapez les premières lettres de l'autre nom, et vous revenez en arrière ([page officielle](https://orca.dev/docs/model/quick-open)).
+
+Chaque espace de travail garde en mémoire ses propres onglets et son agencement, si bien qu'en y basculant vous retrouvez les choses comme vous les avez laissées ([page officielle](https://orca.dev/docs/model/tabs-panes-splits)). Quand les deux lignes affichent un point vert, regardez chaque résultat comme dans la leçon précédente : dans l'**Explorateur** de la barre latérale droite, faites un clic droit sur `index.html` et choisissez **Ouvrir dans le navigateur Orca**.
+
+<Callout type="ok">
+Trois endroits, trois cartes différentes. Celle dans `dark-mode` comporte un bouton pour passer en mode sombre. Celle dans l'espace de travail au nom de créature marine affiche « Trois choses que je fais en ce moment ». Et dans la ligne qui était déjà là sous `my-card`, la copie utilisée à la leçon précédente, la carte est exactement telle qu'elle était. Pas un mot n'a changé.
+</Callout>
+
+Voilà à quoi ressemble « chacun fait sa part de son côté » quand on le voit de ses propres yeux. Pour l'instant, les deux séries de modifications ne sont que des propositions. Aucune des deux ne compte encore.
+
+<strong>Juste pour le plaisir (facultatif)</strong> : pendant que vous y êtes, ouvrez un troisième espace de travail, laissez son nom vide lui aussi, et demandez à l'agent de refaire la carte dans des couleurs que vous aimez. Voyez quelle créature marine vous obtenez cette fois, puis passez de l'un à l'autre parmi les trois avec la palette d'accès rapide. Sauter cette étape n'aura aucun effet sur la leçon suivante.
+
+<Checkpoint id="lesson-2" items={["Il y a deux nouveaux espaces de travail sous my-card dans la barre latérale, chacun avec un agent", "Je sais dire ce que signifient l'roue qui tourne, le point d'interrogation ambre et le point vert", "J'ai utilisé le raccourci pour passer d'un espace de travail à l'autre", "J'ai vu une carte différente dans chacun des deux espaces de travail, et la carte d'origine n'a pas changé"]} />
+
+Dans cette leçon, deux agents ont accompli deux tâches en même temps, aucun n'a empiété sur l'autre, et vous n'avez eu à surveiller ni l'un ni l'autre. Mais quand ils annoncent que c'est « terminé », quelles lignes ont-ils vraiment touchées, et ont-ils modifié autre chose en chemin ? Dans la prochaine leçon, vous ouvrirez le diff (l'aperçu avant/après des lignes modifiées) pour le lire ligne par ligne, garder ce qui vous plaît et supprimer ce dont vous n'avez pas besoin.
+
+## Si quelque chose ne va pas
+
+<Q q="Le nouvel espace de travail a été créé, mais il ne contient aucune carte.">
+
+La copie est prise à partir de la version enregistrée, donc le commit à la fin de la leçon précédente n'a probablement pas abouti. Revenez sur la ligne qui était déjà là sous `my-card`, redites à l'agent « fais un commit de cette version dans Git », attendez qu'il confirme que le commit est fait, puis créez un nouvel espace de travail. Laissez celui qui est vide de côté pour l'instant : la prochaine leçon montre comment le supprimer.
+
+</Q>
+<Q q="J'ai cliqué sur Créer et la ligne reste bloquée en préparation, ou affiche une erreur.">
+
+L'onglet du nouvel espace de travail indique où en est la préparation. En cas d'échec, il explique pourquoi et propose de réessayer ([page officielle](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Une cause mentionnée sur la page officielle de dépannage est un nom qui entre en conflit avec un nom déjà existant : réessayez donc avec un autre nom ([page officielle de dépannage](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="Une ligne de la barre latérale n'a aucun repère.">
+
+L'absence de repère signifie que cet onglet ne fait pas tourner un agent reconnu par Orca. C'est un simple terminal. La documentation conseille de lancer l'agent depuis le sélecteur d'agents d'Orca et non en tapant vous-même sa commande dans un terminal ([page officielle](https://orca.dev/docs/model/agents-sessions)).
+
+</Q>
+<Q q="Il a clairement terminé, mais je n'ai reçu aucune notification.">
+
+Vérifiez que votre système autorise Orca à envoyer des notifications, puis vérifiez si une catégorie n'est pas désactivée dans les paramètres de notification d'Orca. Pour la marche à suivre étape par étape, consultez [Recevoir une notification quand un agent a terminé](/fr/howto/notify-done/).
+
+</Q>
+<Q q="J'ai appuyé sur le raccourci et aucun champ de recherche n'est apparu.">
+
+Le raccourci a peut-être été modifié, ou une autre application l'utilise déjà. En haut de la barre latérale se trouve un bouton **Rechercher** qui ouvre la même palette d'accès rapide. Pour choisir d'autres touches, consultez [Aller à n'importe quel espace de travail en un raccourci](/fr/howto/jump-around/).
+
+</Q>
+<Q q="Faire travailler deux agents à la fois consomme-t-il mon quota plus vite ?">
+
+Chaque agent utilise le quota de votre propre abonnement, donc deux en même temps le consomment naturellement plus vite. Pour voir ce qu'il reste, lisez [Voir ce qu'il reste de votre quota](/fr/howto/usage-limits/). Pour connaître les règles exactes, consultez le site de chaque fournisseur.
+
+</Q>

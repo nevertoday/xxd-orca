@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 3
+need: As três lições para iniciantes concluídas e pelo menos uma conversa com um agente
+tldr: Você sabe distinguir o que a interface de chat e o terminal mostram, definir qual usar por padrão e levar uma conversa para o outro lado na metade do caminho. Também sabe arrastar uma aba para uma borda para dividir a janela e manter o agente, um arquivo e as alterações juntos na tela.
+description: Chat ou terminal. Duas visualizações do mesmo agente, em que o chat mostra a conversa e o terminal mostra tudo o que ele imprime; escolher o padrão em Configurações e outro diferente para um único agente; continuar uma conversa na outra visualização; os poucos recursos da caixa de texto e do terminal de que quem está começando precisa; abas, painéis divididos e a organização própria de cada espaço de trabalho.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Uma escritora tem o manuscrito de um livro com cerca de cem mil palavras, um arquivo por capítulo, tudo na mesma pasta. Ela pede a um <Term k="智能体" text="agente" /> que a ajude a revisar (um agente é uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex), e conversa com ele quase do mesmo jeito que falaria com quem edita livros: “o capítulo três está arrastado, dê uma enxugada”, “mude este exemplo de lugar”. Um terminal de letras brancas sobre fundo preto a deixa desconfortável. Em uma tela com texto rolando sem parar, ela não consegue encontrar a única linha em que ele realmente respondeu.
+
+Até que um dia ele diz “Conferi os títulos de todos os doze capítulos”, e ela fica na dúvida. Será que olhou mesmo os doze? Agora sim ela quer ver o texto rolando na tela, porque quais arquivos ele leu e quais comandos rodou estão todos ali dentro.
+
+<p><mark><strong>A interface de chat e o terminal são duas visualizações do mesmo agente: o chat mostra a conversa, e o terminal mostra tudo o que ele imprime. Use a que for mais confortável para os seus olhos e, quando você precisar da outra, a conversa vai junto.</strong></mark></p>
+
+## Duas visualizações, e o que cada uma mostra
+
+O <Term k="终端" text="terminal" /> é o agente na sua forma original: é um programa que roda em um terminal, e o Orca coloca esse terminal dentro de uma aba. A <Term k="聊天界面" text="interface de chat" /> é uma camada que o Orca construiu por cima, com o histórico da conversa em cima, uma caixa de texto embaixo e alguns controles para o agente. A documentação resume a diferença em poucas palavras. O chat mostra a conversa: mensagens, uso de ferramentas, elementos visuais e links para arquivos. O terminal mostra tudo o que o agente imprime, até a última linha de status. Os dois têm suporte completo. Veja a página oficial [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+A interface de chat está disponível para todo mundo. A documentação explica que ela já vem selecionada quando você configura o Orca pela primeira vez, e que quem já usava o Orca antes mantém a escolha que tinha. Para mudar, vá em **Configurações ▸ Interface de chat**, onde **Usar a interface de chat por padrão** define o padrão geral. Na lista **Instalado** dentro de **Configurações ▸ Agentes**, a linha de cada agente tem a própria opção entre **Chat** e **CLI**, então um agente pode usar uma opção diferente dos demais. CLI significa rodá-lo no terminal.
+
+Vale saber duas coisas logo de cara, para você não achar que a mudança falhou. Só alguns agentes oferecem suporte à interface de chat, então um agente que não oferece continua abrindo no terminal, qualquer que seja a sua escolha. E a configuração só vale para <strong>novas</strong> <Term k="会话" text="sessões" />. As que já estão abertas continuam como estão.
+
+A escritora muda o padrão para o chat, abre uma nova sessão e escreve do jeito que normalmente falaria:
+
+<Copy id="g3-draft" code="O capítulo três está arrastado. Você pode reduzi-lo para cerca de metade do tamanho atual, manter os dois exemplos e preservar a minha voz? Antes de mexer em qualquer coisa, me diga quais parágrafos você pretende cortar e por quê." />
+
+## Na metade do caminho, troque de lado
+
+Quando ela quer conferir aquela afirmação de “todos os doze capítulos”, não precisa começar tudo de novo. Ela clica com o botão direito na aba do chat e escolhe **Continuar no terminal**, e o Orca inicia um agente no terminal com uma cópia da conversa. Também funciona ao contrário: clicar com o botão direito na aba de um agente no terminal compatível oferece **Continuar no chat**.
+
+Uma conversa que você já fechou também pode ser retomada do mesmo jeito. Abra **Histórico de Sessões de Agente** na barra lateral direita e, no menu dessa conversa, escolha **Retomar em novo chat** ou **Retomar em novo terminal**. Dos dois jeitos você ganha uma nova aba com uma cópia da conversa, e a original fica intacta. A documentação também diz que essas ações dependem do agente, da conversa salva e da máquina em que ele roda, então nem toda sessão tem essas opções. Veja a página oficial [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal) e, para encontrar conversas antigas, o how-to [Retomar a conversa de ontem](/pt/howto/resume-session/).
+
+<Quiz q="Ela quer ver com os próprios olhos quais arquivos o agente leu e quais comandos ele rodou. Qual visualização ela deve olhar?" options={["A interface de chat, que é a mais clara", "O terminal, onde tudo o que ele imprime aparece", "Qualquer uma das duas, são iguais"]} answer={2} why="A interface de chat mostra a conversa organizada. <strong>O terminal</strong> é a saída bruta, com cada linha que o agente imprime. Para conferir os detalhes, clique com o botão direito na aba do chat e escolha “Continuar no terminal”, e a conversa vai junto." />
+
+## Algumas coisas práticas de cada lado
+
+Na caixa de texto da interface de chat, além de digitar e enviar, a documentação lista estas funções: você pode parar o agente enquanto ele trabalha, anexar arquivos e imagens, digitar `/` para ver comandos de barra e as habilidades que esse agente conhece, e usar os botões pequenos ao lado da caixa de texto para opções como o modelo, quando o agente oferece. Quando o agente faz uma pergunta a você, ela aparece como um cartão dentro da conversa, e você responde direto no cartão.
+
+Depois de alguns dias você vai passar por três situações chatas, e a interface de chat tem uma resposta para cada uma:
+
+- <strong>Ele ainda está trabalhando e você lembrou de mais uma coisa.</strong> Digite e aperte Enter normalmente. A mensagem entra na fila acima da caixa de texto e é enviada quando este turno terminar. Você pode editar mensagens na fila e arrastá-las para mudar a ordem. Se não puder esperar, clique em **Orientar** e o agente vê na hora.
+- <strong>Você falou a coisa errada e ele já começou a executar.</strong> Assim que ele parar, passe o mouse sobre a mensagem que você enviou e escolha **Voltar até aqui**. A conversa retorna para aquele momento, e a sua mensagem volta para a caixa de texto para você corrigir. <u>Os arquivos não voltam atrás por padrão.</u> Quando dá para reverter, aparece uma opção extra, **Também reverter arquivos do espaço de trabalho**, que desfaz todas as alterações feitas desde então, inclusive as que você fez à mão.
+- <strong>Você quer testar outra ideia sem perder esta aqui.</strong> Na resposta dele, escolha **Criar ramificação a partir desta resposta**. Um novo chat abre ao lado do primeiro com a conversa até aquele ponto, e o original continua como estava. Vale lembrar que os dois chats mexem nos arquivos do mesmo espaço de trabalho, então se a ideia alterar arquivos, é mais seguro abrir um espaço de trabalho separado.
+
+Se você só quiser perguntar algo de passagem, comece com `/btw` em um chat compatível, e a resposta aparece em um **Chat paralelo** ao lado deste. Tudo isso está na página oficial [Chat UI](https://orca.dev/docs/agents/native-chat#composer).
+
+No terminal, quem está começando precisa de muito pouco. Vale guardar três recursos da página oficial [Terminal](https://orca.dev/docs/terminal):
+
+- Buscar texto: `Cmd+F` pesquisa o que já rolou na tela. Se ela quiser saber se “capítulo sete” apareceu em algum momento, uma busca resolve.
+- Clicar em um link: clicar em um link no terminal abre primeiro um pequeno menu onde você escolhe entre o navegador próprio do Orca e o navegador do sistema.
+- Copiar um trecho: clique com o botão direito no terminal e escolha **Copiar Contexto** para copiar uma parte recente daquele terminal, pronta para colar em outro lugar.
+
+Uma nova aba de terminal é `Cmd+T`. A documentação traz esses dois atalhos para o macOS. Quais são em outros sistemas, e como você prefere configurá-los, fica em **Configurações ▸ Atalhos**.
+
+## Organizando a janela
+
+Enquanto revisa, ela quer ver o que o agente diz e como o próprio capítulo três está ficando. No Orca, cada aba guarda uma coisa: um terminal, um arquivo aberto, uma página web, um <Term k="改动对比" text="diff" />. As abas podem ser arrastadas, e é arrastando que você cria um <Term k="分屏" text="painel dividido" />:
+
+- Arraste uma aba para a <strong>borda direita</strong> de um painel para dividi-lo entre esquerda e direita.
+- Arraste-a para a <strong>borda inferior</strong> para dividi-lo entre cima e baixo.
+
+Uma divisão pode ser dividida de novo. A organização que a documentação descreve coloca o agente à esquerda, o diff no alto à direita e uma página web embaixo à direita, tudo visível ao mesmo tempo. A dela é mais simples: chat à esquerda e o arquivo do capítulo três à direita. Uma aba de terminal também pode se dividir sozinha, com **Dividir terminal à direita** e **Dividir terminal para baixo** no menu da aba. Veja a página oficial [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits).
+
+Quando já há muitas abas, o teclado é mais rápido:
+
+<Tabs id="g3-tabkeys" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Próxima aba / aba anterior: <code>Cmd+Shift+]</code> / <code>Cmd+Shift+[</code>. Voltar para a aba que você acabou de usar: <code>Ctrl+Tab</code>.</p>
+</div>
+<div slot="win">
+<p>Próxima aba / aba anterior: <code>Ctrl+Shift+]</code> / <code>Ctrl+Shift+[</code>. Voltar para a aba que você acabou de usar: <code>Ctrl+Tab</code>.</p>
+</div>
+</Tabs>
+
+Dois detalhes deixam isso bem prático no dia a dia. A divisória fica exatamente onde você a arrastou, e redimensionar a janela não bagunça a organização. Além disso, cada <Term k="工作区" text="espaço de trabalho" /> guarda a própria organização, então trocar para outro espaço de trabalho muda a tela inteira e, quando você volta, o chat, o arquivo e a página web continuam onde você deixou.
+
+<Callout type="tip">
+Para ver mais combinações, confira o how-to [Deixar terminal, diff e navegador lado a lado](/pt/howto/split-panes/). Quando você tiver muitos espaços de trabalho e quiser ir direto para um deles, use a <Term k="跳转面板" text="Jump Palette" /> (a caixa de busca rápida aberta com `Cmd+K` / `Ctrl+K`), explicada em [Pular para qualquer espaço de trabalho com um atalho](/pt/howto/jump-around/).
+</Callout>
+
+É isso neste passo: chat e terminal são dois lados do mesmo agente, então use o que preferir e passe para o outro quando precisar conferir algo, e a janela se divide arrastando abas. O próximo passo é a parte que mais importa: depois que ele faz as alterações, como você as lê e como fica com elas.
+
+## Travou?
+
+<Q q="Mudei a configuração para o chat, mas o que está aberto ainda é um terminal.">
+<p>A configuração só vale para novas sessões, e as que já estão abertas continuam como estão. Para levar a que está na sua frente para o outro lado, clique com o botão direito na aba dela e escolha <strong>Continuar no chat</strong>, ou comece uma nova sessão.</p>
+</Q>
+<Q q="O menu de clique direito não tem “Continuar no chat”.">
+<p>Nem todo agente ou conversa oferece suporte a isso. A documentação diz que depende do agente, da conversa salva e da máquina em que ele roda. Um agente sem suporte à interface de chat só pode ser usado no terminal.</p>
+</Q>
+<Q q="No chat eu só vejo ele dizer que terminou, não o que realmente fez.">
+<p>A interface de chat mostra quais ferramentas ele usou, mas o terminal traz a saída bruta completa. Clique com o botão direito na aba do chat e escolha <strong>Continuar no terminal</strong>, e uma cópia da conversa abre em um terminal. Para ver exatamente quais linhas ele mudou, o caminho mais direto é o diff, que está no <a href="/pt/guide/4-review/">passo 4</a>.</p>
+</Q>
+<Q q="Meus painéis divididos viraram uma bagunça e quero juntar tudo de novo.">
+<p>Arraste a aba que você separou de volta para cima do grupo original de abas, e ela se junta a ele de novo. Como diz a documentação, soltar uma aba sobre outro grupo apenas a move, e só soltar em uma borda cria uma divisão.</p>
+</Q>
+<Q q="Troquei de espaço de trabalho e a divisão que eu tinha montado sumiu.">
+<p>Ela não se perdeu. Cada espaço de trabalho tem a sua própria organização, e você está vendo a de outro espaço de trabalho. Volte para o anterior e tudo estará exatamente como você deixou.</p>
+</Q>
+
+<Checkpoint id="guide-3" items={["Sei dizer o que a interface de chat e o terminal me mostram", "Sei onde escolher o padrão, e que ele só vale para novas sessões", "Consigo continuar uma conversa na outra visualização", "Consigo arrastar uma aba para uma borda para dividir a janela, e sei que cada espaço de trabalho tem a sua própria organização"]} />

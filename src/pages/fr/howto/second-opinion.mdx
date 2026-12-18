@@ -1,0 +1,59 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: second-opinion
+time: 10 minutes
+for: L'agent dit que c'est terminé et vous avez lu le diff, mais il y a des points que vous ne pouvez pas juger vous-même
+tldr: Ouvrez un autre agent dans le même espace de travail, demandez-lui uniquement de chercher les problèmes sans rien modifier, puis transmettez ce qu'il a relevé au premier agent pour qu'il corrige.
+description: Une fois qu'un agent a terminé, ouvrir un autre agent depuis la barre d'onglets dans le même espace de travail ; lui demander de lire uniquement et de lister chaque problème, le fichier et la raison ; transmettre ses constats à l'agent d'origine pour qu'il corrige ; pourquoi un autre agent vérifie mieux que le même qui se relit ; pourquoi deux agents qui disent « c'est bon » ne sont toujours pas une preuve.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Après cette page, vous aurez une liste en main : les endroits du travail du premier <Term k="智能体" text="agent" /> (un agent est une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) où un deuxième pense qu'il y a une erreur, point par point.
+
+Une mère prépare un voyage en famille et demande à un agent de transformer un budget de voyage en page web : une ligne par jour pour l'hébergement, les repas et le transport, avec un total en bas. Il dit que c'est fait. Elle ouvre le <Term k="改动对比" text="diff" /> et voit beaucoup de lignes ajoutées, et la page a l'air correcte. Mais le total est-il juste ? Une journée a-t-elle été comptée deux fois ? Une quarantaine de lignes de chiffres, c'est plus qu'elle ne peut vérifier à l'œil.
+
+Demander au même agent « tu en es sûr ? » n'aide pas beaucoup. Il déroule de nouveau son propre raisonnement et vous répond que oui.
+
+<p><mark>Faites vérifier le travail par un autre agent : celui qui n'a pas participé ne suit pas le raisonnement d'origine, il repère donc des erreurs que le premier ne peut pas voir.</mark></p>
+
+Jinjing Liang, cofondatrice d'Orca, travaille ainsi tout le temps. Sa raison est que [chaque modèle laisse passer des problèmes](https://x.com/JinjingLiang/status/2118798029214175627), si bien qu'elle ne s'en remet jamais à un seul relecteur. Elle a aussi un duo habituel : [un agent se contente de chercher les défauts, un autre de les corriger](https://x.com/JinjingLiang/status/2081138921791275188), sur quelques tours.
+
+## Comment faire
+
+Vous devez avoir deux agents différents installés. Si vous n'en avez qu'un seul, consultez le deuxième point sous « Un blocage ? ».
+
+1. Restez dans l'<Term k="工作区" text="espace de travail" /> où le premier agent a travaillé. Cliquez sur **+** dans la barre d'onglets, tapez le nom du deuxième agent dans le champ de recherche et sélectionnez-le. Il s'ouvre dans un nouvel onglet, tandis que le premier reste tel quel. Consultez la page officielle [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open).
+2. Donnez ceci au deuxième agent :
+
+<Copy id="second-opinion-ask" code="Un autre agent vient de terminer des modifications dans ce dossier et elles ne sont pas encore commitées. Vérifie-les uniquement ; ne modifie aucun fichier. Concentre-toi sur [[les totaux du budget : est-ce que la somme des trois postes de chaque journée est juste, est-ce que l'addition de toutes les journées correspond au total en bas, et est-ce qu'une ligne a été comptée deux fois ?]] Liste chaque problème trouvé avec le fichier, la ligne et la raison pour laquelle tu penses que c'est faux. Si tu ne trouves rien, dis-moi ce que tu as vérifié." />
+
+3. Quand il a listé ce qu'il a trouvé, copiez toute sa réponse, revenez dans l'onglet du premier agent et collez-la en ajoutant : « Vérifie chaque point, corrige ceux qui sont réels, puis dis-moi ce que tu as fait pour chacun. »
+
+Les deux agents se trouvent dans le même espace de travail et voient les mêmes fichiers, le deuxième n'a donc besoin de rien d'autre de votre part. C'est aussi pour cela que le prompt précise de ne rien modifier.
+
+<Callout type="warn">
+Deux agents dans un même espace de travail modifient les mêmes fichiers, et si tous les deux écrivent, ils écrasent le travail l'un de l'autre. Celui qui vérifie ne fait que lire ; la correction revient au premier agent. De plus, par défaut, Orca laisse les agents agir sans demander, et « ne modifie aucun fichier » n'est qu'une phrase que vous avez tapée. Si cela vous inquiète, resserrez d'abord les autorisations en suivant [Demander votre accord avant qu'un agent agisse](/fr/howto/ask-first/).
+</Callout>
+
+## Vérifier que cela a fonctionné
+
+Le premier agent a répondu à chaque point de la liste : soit il a corrigé, soit il a expliqué pourquoi aucune correction n'était nécessaire. Rouvrez le diff, et les nouvelles modifications ne doivent apparaître qu'aux endroits indiqués par la liste.
+
+Gardez une chose en tête. Sur X, @CopperForgeAI, qui a écrit un long [guide en chinois sur Orca](https://x.com/CopperForgeAI/status/2108830306014998719), prévient que si deux agents disent tous les deux « aucun problème », ils ont peut-être simplement manqué le même endroit. Pour les quelques chiffres qui comptent le plus, faites le calcul vous-même à la calculatrice.
+
+## Un blocage ?
+
+<Q q="Le deuxième agent a commencé à modifier des fichiers avant que j'aie fini d'expliquer.">
+<p>Arrêtez-le, puis regardez le diff pour voir ce qu'il a touché et ne gardez rien dont vous ne vouliez pas. La prochaine fois, placez « vérifie uniquement, ne modifie aucun fichier » dès la première phrase, ou changez les autorisations pour qu'il demande avant d'agir.</p>
+</Q>
+<Q q="Je n'ai qu'un seul agent installé.">
+<p>Cela fonctionne tout de même, un peu moins bien. Ouvrez un autre onglet avec le même agent : c'est une nouvelle conversation qui ne connaît pas le raisonnement de la première, ce qui vaut mieux que de demander à l'agent d'origine de se relire lui-même. Quand vous le pouvez, un agent d'un autre fournisseur trouve davantage de problèmes.</p>
+</Q>
+<Q q="Le deuxième agent a listé plus de vingt points, et beaucoup ressemblent à du pinaillage.">
+<p>Demandez-lui de les classer : ne garder que ce qui rendrait le résultat faux, du plus grave au moins grave, et laisser de côté le reste. Ne transmettez que ces points-là au premier agent.</p>
+</Q>
+
+Demander dès le départ à plusieurs agents de produire chacun leur propre version est une autre approche. Consultez [Mettre trois agents en concurrence sur la même tâche](/fr/howto/race-agents/).

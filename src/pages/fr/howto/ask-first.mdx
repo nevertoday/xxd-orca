@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: ask-first
+step: 2
+time: 5 minutes
+for: Le dossier contient des choses que vous ne pouvez pas vous permettre de perdre, et vous ne voulez pas qu'un agent agisse sans prévenir
+tldr: Remplacez le réglage par défaut « Accès complet » d'Orca par une option qui demande d'abord votre accord, afin que les agents nouvellement démarrés s'arrêtent et attendent votre feu vert avant d'agir.
+description: Dans le réglage des autorisations sous Paramètres ▸ Agents, passer d'Accès complet à Demander l’approbation, Approuver pour moi ou Paramètres propres à chaque agent ; comment l'application elle-même décrit chaque choix ; le changement ne s'applique qu'aux nouveaux lancements ; les agents ayant leurs propres arguments de lancement ne suivent pas ce réglage ; un espace de travail n'est pas un bac à sable de sécurité.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Après cette page, un <Term k="智能体" text="agent" /> nouvellement démarré (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) s'arrête pour demander votre accord avant de modifier des fichiers ou d'exécuter des commandes, au lieu de vous prévenir après coup.
+
+Une mère a rassemblé plus de dix ans de photos de famille dans une liste : l'année, le lieu, qui est sur la photo, une ligne par cliché. Cela lui a pris plusieurs week-ends. À présent, elle aimerait qu'un agent découpe cette liste par année. Puis elle entend dire qu'Orca laisse par défaut les agents « agir sans demander », et cela l'inquiète. Et s'il jugeait que quelques lignes sont en double et les supprimait ?
+
+<p><mark>Qu'un agent demande d'abord ou non dépend d'un réglage que vous pouvez changer. Par défaut, Orca choisit de ne pas demander ; si cela vous inquiète, modifiez-le avant que l'agent commence.</mark></p>
+
+## Le réglage par défaut, et pourquoi le changer
+
+La documentation le dit clairement : quand Orca démarre n'importe quel agent qu'il prend en charge, il ajoute pour vous l'option de contournement des autorisations propre à cet agent, afin qu'il ne s'arrête pas pour demander confirmation à chaque commande. Voir [Permissions default](https://orca.dev/docs/agents/supported#permissions-default).
+
+Le haut de cette même page comporte une mise en garde : un <Term k="工作区" text="espace de travail" /> est une copie isolée, pas un bac à sable de sécurité, et l'agent peut toujours atteindre les fichiers et les ressources réseau accessibles à son processus. Le conseil officiel est donc d'éviter le choix entièrement automatique, sauf si vous faites vraiment confiance à la fois à l'agent et à la tâche.
+
+## Comment le modifier
+
+1. Ouvrez **Paramètres ▸ Agents**.
+2. Trouvez **Autorisations**. Certaines versions l'appellent **Permissions des agents**, et c'est le même réglage. Le menu juste à côté affiche actuellement **Accès complet**.
+3. Ouvrez le menu et sélectionnez un autre choix.
+
+Fiez-vous aux choix qui s'affichent sur votre propre écran. La description après chaque option ci-dessous reprend les mots exacts de l'application :
+
+- **Demander l’approbation** : demande avant les modifications ou commandes qu'il n'est pas déjà autorisé à effectuer. Seul le volet le plus récent propose cette option.
+- **Approuver pour moi** : examine les demandes d'approbation à votre place, et les agents pris en charge approuvent eux-mêmes les actions sans risque. Tous les agents ne prennent pas en charge cette option.
+- **Accès complet** : ne demande jamais avant les modifications ou commandes. C'est le réglage par défaut, et la documentation l'appelle « Yolo ».
+- **Paramètres propres à chaque agent** : Orca n'ajoute aucune option, et le fait que l'agent demande ou non dépend de sa propre configuration. La documentation l'appelle « Manual ».
+
+Pour qu'il demande d'abord, choisissez **Demander l’approbation** si vous l'avez. Sinon, choisissez **Paramètres propres à chaque agent**, qui est aussi l'option recommandée par la documentation. <u>La documentation indique que ces options sont appliquées aux nouveaux lancements, donc un agent déjà en cours d'exécution ne changera pas</u> : après avoir modifié le réglage, ouvrez un nouvel onglet d'agent ou créez un nouvel espace de travail et confiez-lui la tâche.
+
+## Vérifier que cela a fonctionné
+
+Démarrez un nouvel agent dans un endroit que vous ne craignez pas de casser et confiez-lui une petite tâche qui touche à un fichier :
+
+<Copy id="ask-first-test" code="Crée un fichier appelé test.txt dans ce dossier avec une seule ligne qui dit bonjour. Ne touche à aucun autre fichier." />
+
+S'il s'arrête pour vous attendre, un point d'interrogation ambre apparaît sur l'onglet et dans la barre latérale, ce que la documentation définit comme « il vous attend ». Cliquez dedans, approuvez ou refusez, et c'est seulement à ce moment-là qu'il continue. Les actions exactes pour lesquelles il pose la question dépendent des règles propres à cet agent ; fiez-vous donc à sa documentation officielle.
+
+<Callout type="warn">
+Qu'un agent demande d'abord, ce n'est pas pour autant un mur. Un espace de travail ne sépare que les fichiers du projet, et même avec des autorisations plus strictes, ce n'est toujours pas un bac à sable de sécurité. Gardez ailleurs votre propre copie de tout ce que vous ne pouvez pas vous permettre de perdre. Aucun réglage ici ne remplace cela.
+</Callout>
+
+## Quand poser une question de plus avant d'approuver
+
+Une fois qu'il demande d'abord, vous pouvez rencontrer le problème inverse : il demande si souvent que vous finissez par cliquer oui à tout. Phil, qui a écrit un [long billet en chinois sur Orca](https://x.com/lhfflb/status/2133174616017498620), s'appuie sur trois signaux pour s'arrêter. Un seul suffit :
+
+- Il veut nettoyer un gros lot d'éléments d'un coup, ou changer l'organisation de tout le dossier.
+- La modification touche un autre bot, ou quelque chose qui tourne selon un horaire.
+- Pendant deux tours de suite, vous avez seulement répondu « ok », « d'accord » ou « continue », sans pouvoir dire ce qu'il est en train de modifier.
+
+Vous n'avez besoin d'aucune connaissance technique pour l'arrêter. Trois questions suffisent, et cela prend moins d'une minute :
+
+<Copy id="ask-first-sync" code="Arrête-toi un instant et ne touche à aucun fichier. Dis-moi trois choses avec des mots que je puisse suivre : pourquoi cette modification est nécessaire, ce que tu promets de ne pas toucher, et à quoi cela ressemblera une fois que tu auras fini. Continue seulement quand je t'aurai dit oui." />
+
+## Un blocage ?
+
+<Q q="J'ai changé le réglage, et un agent continue d'agir sans demander.">
+<p>Vérifiez d'abord s'il tournait déjà avant le changement : le réglage ne concerne que les nouveaux lancements. Si un agent nouvellement démarré ne demande pas non plus, vous lui avez probablement donné ses propres arguments de lancement. La documentation précise qu'un agent dont vous avez personnalisé les arguments ou l'environnement n'est pas touché par le réglage global, afin de ne pas écraser votre propre configuration. Dépliez sa ligne dans <strong>Paramètres ▸ Agents</strong> et regardez ses arguments.</p>
+</Q>
+<Q q="Mon menu ne propose pas « Demander l’approbation ».">
+<p>C'est l'ancien volet, qui comporte trois choix. Sélectionnez <strong>Paramètres propres à chaque agent</strong> : Orca cesse d'ajouter l'option de contournement, et c'est de nouveau la configuration propre à l'agent qui décide s'il demande ou non. La manière de configurer chaque agent figure dans sa propre documentation.</p>
+</Q>
+<Q q="Je veux qu'un seul agent demande d'abord et que les autres restent tels quels.">
+<p>Vous pouvez régler un seul agent différemment sous le choix global. Comme l'explique la documentation : dépliez la ligne de cet agent dans <strong>Paramètres ▸ Agents</strong> et modifiez ses arguments par défaut. Orca mémorise ce réglage spécifique et l'utilise à chaque lancement suivant.</p>
+</Q>
+
+Avec des autorisations resserrées, vous voyez chaque étape à mesure qu'elle se produit. La manière de lire ensuite ligne par ligne ce qu'il a modifié est expliquée à [l'étape 4 du guide complet](/fr/guide/4-review/).

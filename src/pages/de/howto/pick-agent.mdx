@@ -1,0 +1,51 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: pick-agent
+step: 2
+time: 3 Minuten
+for: Bei jedem neuen Arbeitsbereich musst du in der Auswahl wieder nach demselben Agenten suchen
+tldr: Mach deinen gewohnten Agenten zum Standard, damit jeder neue Arbeitsbereich direkt mit ihm startet; außerdem weißt du danach, wo du ab und zu einen anderen auswählst.
+description: Einen Standard-Agenten im Dialog für neue Arbeitsbereiche oder unter Einstellungen ▸ Agenten festlegen; einen anderen Agenten nur für einen einzelnen Arbeitsbereich wählen; einen zweiten Agenten in einem bereits geöffneten Arbeitsbereich starten; eine lange Auswahl verkürzen; was tun, wenn der gewünschte Agent nicht in der Liste steht.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Nach dieser Seite zeigt die Auswahl in einem neuen <Term k="工作区" text="Arbeitsbereich" /> direkt den <Term k="智能体" text="Agenten" />, den du normalerweise nutzt (ein Agent ist eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex), sodass du nicht mehr danach suchen musst.
+
+Eine Studentin schreibt eine Buchbesprechung, eine Datei pro Kapitel. Für jede Aufgabe öffnet sie einen Arbeitsbereich: einen zum Prüfen der Zitate, einen zum Straffen der Zusammenfassung, vier oder fünf an einem Abend. Sie nutzt immer nur einen einzigen Agenten, doch bei jedem neuen Arbeitsbereich muss sie ihn erneut auswählen, und beim dritten Mal wird es langsam lästig.
+
+<p><mark>Du legst einmal einen Standard-Agenten fest, und jeder neue Arbeitsbereich startet direkt mit ihm; ein Standard hindert dich aber nie daran, für eine einzelne Aufgabe einen anderen zu wählen.</mark></p>
+
+## Als Standard festlegen
+
+Laut der offiziellen Seite [Your first 3-agent session](https://orca.dev/docs/first-session) öffnet sich ein neuer Arbeitsbereich bereits mit deinem vorausgewählten Standard-Agenten. Es gibt zwei Stellen, an denen du ihn festlegen kannst. Beide bewirken dasselbe, nimm also die, die gerade näher liegt.
+
+Die erste ist der Dialog für einen neuen Arbeitsbereich selbst. Klick in der Seitenleiste auf **+** neben dem Projektnamen, öffne im Dialog die Agenten-Auswahl, mach einen Rechtsklick auf den gewünschten Agenten und wähl **Als Standard festlegen**. Bei dem, der bereits der Standard ist, steht im selben Menü **Aktueller Standard**. Die offizielle Seite [Worktrees](https://orca.dev/docs/model/worktrees) ergänzt, dass sich **Leeres Terminal** auf dieselbe Weise zum Standard machen lässt. Das passt gut, wenn du lieber mit einem leeren Terminal startest und erst danach entscheidest, wen du aufrufst.
+
+Die zweite Stelle ist **Einstellungen ▸ Agenten**. Such dort unter **Neue Agenten** den Punkt **Standard-Agent** und wähl im Menü den gewünschten aus. Um das wieder rückgängig zu machen, stell dasselbe Menü zurück auf **Automatisch**.
+
+## Nur diesmal wechseln
+
+Ein Standard legt dich nicht fest. Klick beim Anlegen eines Arbeitsbereichs in der Auswahl auf einen anderen Namen, dann nutzt dieser Arbeitsbereich den anderen Agenten. Der Standard bleibt, wie er war.
+
+Um in einem bereits geöffneten Arbeitsbereich einen anderen Agenten aufzurufen, klick in der Tableiste auf **+** und tipp seinen Namen ins Suchfeld ein. Laut Doku durchsucht dieses eine Feld offene Tabs, Dateien, URLs und Agenten gleichzeitig, siehe [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open). Der neue Agent öffnet sich in einem neuen Tab, und der bisherige bleibt, wo er ist. Zwei Agenten dieselbe Aufgabe erledigen zu lassen, um ihre Ergebnisse zu vergleichen, läuft anders, nämlich mit je einem eigenen Arbeitsbereich. Siehe [Drei Agenten an derselben Aufgabe gegeneinander antreten lassen](/de/howto/race-agents/).
+
+## Prüfen, ob es funktioniert hat
+
+Leg noch einen weiteren Arbeitsbereich an: Sobald sich der Dialog öffnet, zeigt die Auswahl bereits den Agenten, den du gewählt hast. Zurück unter **Einstellungen ▸ Agenten** steht bei **Standard-Agent** jetzt sein Name.
+
+Welchen Agenten du auch wählst, wie viel er tun darf, bleibt gleich. Standardmäßig lässt Orca jeden Agenten handeln, ohne vorher zu fragen; ändern kannst du das unter [Einen Agenten vorher fragen lassen](/de/howto/ask-first/).
+
+## Kommst du nicht weiter?
+
+<Q q="Der gewünschte Agent steht nicht in der Auswahl, oder im Terminal heißt es, der Befehl wurde nicht gefunden.">
+<p>Ein Name in der Auswahl bedeutet nicht, dass der Agent auch auf deinem Computer installiert ist. Installier ihn so, wie es auf seiner eigenen Website beschrieben steht, melde dich einmal in einem beliebigen Terminal an und komm dann zurück, um ihn auszuwählen. Liegt er an einem ungewöhnlichen Ort, lautet die offizielle Lösung, seine Zeile unter <strong>Einstellungen ▸ Agenten</strong> aufzuklappen und den vollständigen Pfad zur ausführbaren Datei unter <strong>Befehl</strong> einzutragen. Die Liste der Agenten findest du auf der offiziellen Seite <a href="https://orca.dev/docs/agents/supported">Supported agents</a>.</p>
+</Q>
+<Q q="Die Auswahl ist zu lang. Ich nutze nur zwei oder drei davon.">
+<p>Auf der offiziellen Seite <a href="https://orca.dev/docs/settings">Settings</a> heißt es, dass du jeden erkannten Agenten unter <strong>Einstellungen ▸ Agenten</strong> aktivieren oder deaktivieren kannst; deaktivierte Agenten tauchen in Startmenüs nicht mehr auf. Auf deinem Computer wird dabei nichts entfernt, und du kannst jeden später wieder einschalten.</p>
+</Q>
+<Q q="Ich habe einen Standard festgelegt, aber die bereits geöffneten Arbeitsbereiche haben sich nicht geändert.">
+<p>Der Standard legt fest, wer beim nächsten Mal vorausgewählt wird, wenn du etwas neu anlegst. Einen bereits laufenden Agenten tauscht er nicht aus. Um einen anderen Agenten in einen geöffneten Arbeitsbereich zu holen, füg wie unter „Nur diesmal wechseln“ beschrieben einen Tab hinzu.</p>
+</Q>
+
+Wenn der Standard festgelegt ist, braucht jeder neue Arbeitsbereich einen Klick weniger. Ein guter nächster Schritt ist zu entscheiden, ob er vor dem Handeln nachfragen soll: [Einen Agenten vorher fragen lassen](/de/howto/ask-first/).

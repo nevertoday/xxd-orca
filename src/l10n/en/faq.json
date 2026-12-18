@@ -119,7 +119,7 @@
       ],
       [
         "Is Orca available in my language? Is this site in other languages?",
-        "Orca's interface comes in eleven languages: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português, Français, Deutsch, Русский and Türkçe, switched under **Settings ▸ Appearance ▸ Language**, and the phone app has the same set. The official docs are in English only for now. This site is in Chinese and English at the moment; both cover the same content, and each uses the button names of that language's interface. Other languages may come later."
+        "Orca's interface comes in eleven languages: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português, Français, Deutsch, Русский and Türkçe, switched under **Settings ▸ Appearance ▸ Language**, and the phone app has the same set. The official docs are in English only for now. This site comes in ten languages: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español, Português and Русский, switched from the language menu in the top bar. Every version covers the same content, and button names follow that language's Orca interface. The Chinese and English pages are the originals; the other eight are translated from them, so if something reads oddly, the English page is the reference."
       ]
     ]
   }

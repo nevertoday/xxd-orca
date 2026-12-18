@@ -1,0 +1,105 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 1
+need: As três lições para iniciantes concluídas e um projeto já no Orca
+tldr: Você sabe o que é um espaço de trabalho (uma cópia por tarefa, com pasta e branch próprias), consegue escolher de onde ele parte, entende pelo que está esperando enquanto ele é criado e sabe como excluí-lo e o que vai junto.
+description: Espaços de trabalho. Por trás de cada um existe um worktree do Git, uma cópia por tarefa com pasta e branch próprias; a referência base e de onde um espaço de trabalho parte; criação em segundo plano; como as branches ganham nome; como a barra lateral é agrupada e filtrada; excluir remove a pasta e a branch, e quando o Git mantém uma branch; continua sendo Git comum.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+O dono de uma pequena loja de esquina mantém a lista de preços como uma página da web. Neste mês, ela precisa de duas alterações. Alguns preços subiram e têm que entrar na página hoje. Ele também anda incomodado há um tempo com o jeito apertado da lista e quer reorganizá-la em colunas, o que vai levar alguma tentativa e erro, talvez uns três dias.
+
+Faça as duas coisas na mesma pasta e o problema começa na hora. No meio do novo layout, a página está uma bagunça, mas os novos preços precisam sair hoje. Esperar o layout ficar pronto? Não dá. Jogar fora as alterações de layout feitas até agora? É trabalho perdido.
+
+<p><mark><strong>Abra um espaço de trabalho por tarefa: cada espaço de trabalho é uma cópia completa do projeto com pasta e branch próprias, então os preços e o layout podem ser trabalhados ao mesmo tempo, e o que ficar pronto primeiro é guardado enquanto o outro continua.</strong></mark></p>
+
+## O que é um espaço de trabalho
+
+Por trás de um <Term k="工作区" text="espaço de trabalho" /> existe um worktree do <Term k="Git" text="Git" /> (uma cópia de trabalho ligada ao mesmo repositório), e a documentação oficial na maior parte do tempo chama apenas de worktree. O Git é uma ferramenta que guarda o histórico de uma pasta e tem um truque que importa aqui: ele consegue colocar várias cópias do mesmo <Term k="项目" text="projeto" /> no disco ao mesmo tempo, cada uma na sua própria <Term k="分支" text="branch" />. Uma branch é uma linha paralela de histórico no mesmo projeto, e tudo o que você altera nela deixa a linha principal intacta.
+
+A documentação resume o funcionamento em quatro frases, em [Worktrees](https://orca.dev/docs/model/worktrees):
+
+- Cada projeto tem uma <Term k="基准分支" text="referência base" /> (o ponto de partida padrão), geralmente `origin/main`, que é a linha principal do projeto.
+- Cada espaço de trabalho tem um ponto de partida, e a nova cópia é criada a partir de como o projeto estava naquele ponto.
+- Cada espaço de trabalho tem sua própria branch, seus próprios arquivos no disco e seus próprios terminais de agente.
+- Excluir um espaço de trabalho remove a pasta e a branch juntos (depois de perguntar a você).
+
+Como os arquivos ficam separados, dois <Term k="智能体" text="agentes" /> (um agente é uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) podem trabalhar ao mesmo tempo sem um atrapalhar o outro. Então o dono da loja abre dois espaços de trabalho, um chamado “preços” e outro chamado “layout”, e dá uma frase para cada um:
+
+<Copy id="g1-price" title="Para o agente no espaço de trabalho “preços”" code="Três preços da lista mudaram: café coado sobe 2, latte sobe 3, scone cai 1. Altere só esses três números e mais nada, nem uma única palavra, e depois leia as três linhas de volta para mim." />
+
+<Copy id="g1-layout" title="Para o agente no espaço de trabalho “layout”" code="Esta lista de preços está apertada demais. Você pode dividi-la em três colunas (bebidas, confeitaria e produtos da loja) e empilhá-las em uma coluna só no celular? Deixe os preços como estão por enquanto. Me diga como abrir quando terminar." />
+
+Um lembrete antes de seguir: por padrão, o Orca deixa os agentes agirem sem perguntar, e um espaço de trabalho separa apenas os arquivos do projeto. Ele não é uma barreira de segurança. O quanto um agente pode fazer, e como fazer o agente perguntar antes, está no [passo 2](/pt/guide/2-agents/).
+
+<Fig id="g1-tree" />
+
+<Quiz q="O dono da loja quer os preços prontos hoje enquanto trabalha no layout sem pressa. Qual é a configuração mais segura?" options={["Um espaço de trabalho, com um agente fazendo as duas coisas", "Dois espaços de trabalho, um para cada tarefa", "Um espaço de trabalho com dois agentes, um em cada tarefa"]} answer={2} why="As duas tarefas andam em ritmos diferentes. Nos mesmos arquivos, um layout pela metade segura os preços que precisam sair hoje. Com <strong>um espaço de trabalho por tarefa</strong>, os arquivos e as branches ficam separados, então os preços podem ser guardados assim que estiverem certos sem afetar o layout." />
+
+## O que acontece ao criar um
+
+Clique em **+** ao lado do nome do projeto na barra lateral e a janela de novo espaço de trabalho se abre. Você pode deixar o nome em branco, e o Orca vai dar a ele o nome de uma criatura marinha. Se você não mudar o ponto de partida, ele parte da referência base. Clique em **Criar** e a janela fecha na hora, para que você possa seguir fazendo outra coisa.
+
+O trabalho de verdade continua em segundo plano: o Orca busca o estado mais recente do projeto e então monta a cópia. Enquanto isso, a barra lateral mostra uma nova linha com o andamento, e a aba do espaço de trabalho indica em que etapa da preparação ele está, mudando para o terminal assim que a cópia fica pronta. Você pode ir para outro espaço de trabalho enquanto espera ou cancelar nessa aba. Se falhar, o erro aparece ali com uma opção para tentar de novo. Veja a página oficial [Creation runs in the background](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background).
+
+O ponto de partida não precisa ser a linha principal. A documentação lista quatro opções: a referência base do projeto (o caminho rápido), outra branch local, um commit específico (uma versão salva) ou uma branch que já existe no repositório remoto. Se o dono da loja quiser testar um segundo esquema de cores em cima do layout pela metade, ele pode abrir outro espaço de trabalho a partir daquela branch e testar os dois esquemas separadamente.
+
+<Callout type="warn">
+Um novo espaço de trabalho é uma cópia <strong>limpa</strong> que traz apenas os arquivos que o Git acompanha. Coisas que nunca foram entregues ao Git, como dependências instaladas, caches ou um `.env` com configurações desta máquina, não vêm junto, então alguns projetos não rodam de primeira em um espaço de trabalho recém-criado. O Orca tem algumas formas de trazer esses arquivos. Veja o how-to [Novo espaço de trabalho sem dependências e .env](/pt/howto/missing-files/).
+</Callout>
+
+## O nome e o nome da branch
+
+O Orca cria o nome da branch a partir do nome que você dá ao espaço de trabalho, e normalmente você nem precisa se preocupar com isso. Para escolher o nome da branch por conta própria, expanda **Avançado** na janela e preencha **Nome da branch**. No mesmo lugar fica **Aninhar em**, que coloca o novo espaço de trabalho abaixo de outro espaço de trabalho do mesmo projeto. A documentação deixa claro que isso afeta apenas a organização na barra lateral. Não muda o histórico nem as branches do Git.
+
+Você também pode renomear depois: dê um clique duplo no título do espaço de trabalho na barra lateral e digite.
+
+## A barra lateral quando os espaços de trabalho se acumulam
+
+Por padrão, a barra lateral agrupa os espaços de trabalho por projeto. Quando você tiver vários deles, algumas coisas ajudam, todas da seção oficial [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout):
+
+- Uma caixa de filtro no topo reduz a lista conforme você digita, e o menu de filtro ao lado dela permite ocultar alguns tipos por enquanto, como espaços de trabalho em suspensão ou o da linha principal.
+- Um espaço de trabalho que você usa muito pode ser fixado no topo do projeto dele.
+- Clique com o botão direito em um espaço de trabalho para arquivar, suspender e excluir. Segure `Cmd` (`Ctrl` no Windows e no Linux) e clique para escolher vários, ou segure `Shift` para selecionar um intervalo, e a ação do botão direito se aplica a tudo o que estiver selecionado.
+
+Para um jeito mais rápido de se mover entre eles, veja o how-to [Pular para qualquer espaço de trabalho com um atalho](/pt/howto/jump-around/).
+
+## Quando terminar, exclua
+
+A documentação descreve a vida de um espaço de trabalho em cinco etapas: criar, trabalhar, revisar, entregar e depois arquivar ou excluir. Não pule a última etapa, senão a barra lateral enche rápido.
+
+Excluir remove a pasta e a branch juntos, depois de uma janela de confirmação. Além do menu do botão direito, você pode passar o mouse sobre um espaço de trabalho e pressionar `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` no Windows e no Linux), e a confirmação continua aparecendo. <u>Portanto, guarde as alterações que você quer manter antes de excluir</u>: como fazer commit e mesclar de volta à linha principal está no [passo 4](/pt/guide/4-review/).
+
+Em um caso, o Git guarda uma coisa para você. Quando você exclui vários espaços de trabalho de uma vez e uma branch ainda pode ter commits que nunca chegaram à linha principal, o Git se recusa a apagar essa branch, então o Orca a mantém e mostra um aviso pedindo para você revisar: marque as que você realmente não quer e force a exclusão delas, e o restante fica no projeto. As pastas não voltam. O que fica guardado é a branch e os commits dela. Veja a página oficial [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches) e, para fazer uma limpeza em lote, o how-to [Organizar espaços de trabalho concluídos](/pt/howto/clean-up/).
+
+## Continua sendo Git comum
+
+Um espaço de trabalho não é um formato inventado pelo Orca. Cada um deles é um worktree real do Git. Você pode abrir um terminal dentro dele e digitar `git status` para ver em que pé as coisas estão, e quem já sabe usar Git pode rodar qualquer outro comando ali também. O Orca se atualiza na próxima vez que recarregar. No sentido inverso, um worktree que você cria com o Git fora do Orca não entra sozinho. Ele só aparece na barra lateral depois que você escolhe exibi-lo. Veja a página oficial [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git).
+
+Este passo em uma linha: um espaço de trabalho é a cópia do projeto para uma tarefa, criada a partir do ponto de partida que você escolher e excluída junto com a sua branch quando você terminar. A seguir vem quem trabalha lá dentro, o agente.
+
+## Travou?
+
+<Q q="A página não abre em um espaço de trabalho novo, ou reclama que está faltando alguma coisa.">
+<p>Um espaço de trabalho novo tem apenas os arquivos que o Git acompanha. Dependências, caches e arquivos como <code>.env</code> que nunca foram entregues ao Git não chegam sozinhos. Configure uma vez seguindo <a href="/pt/howto/missing-files/">Novo espaço de trabalho sem dependências e .env</a> e todo novo espaço de trabalho vai passar a tê-los.</p>
+</Q>
+<Q q="Excluí um espaço de trabalho. Consigo recuperar as alterações dele?">
+<p>Excluir remove a pasta e a branch juntos, e é por isso que há uma janela de confirmação. As alterações que já entraram em um commit e foram mescladas na linha principal não são afetadas. As alterações sem commit foram embora com a pasta. Se o Git manteve a branch porque ela ainda tinha commits não mesclados, o Orca pede para você revisar, e nesse momento a branch e os commits ainda estão lá, mas a pasta não está mais.</p>
+</Q>
+<Q q="Não quero partir da linha principal. Quero continuar de outra branch.">
+<p>Mude o ponto de partida ao criar o espaço de trabalho: outra branch local, um commit específico ou uma branch que já existe no repositório remoto. O uso que a documentação cita é construir em cima de uma alteração que ainda está esperando a revisão de alguém.</p>
+</Q>
+<Q q="Meu projeto é apenas uma pasta comum. Mesmo assim consigo abrir um espaço de trabalho por tarefa?">
+<p>Consegue abrir, mas eles não ficam separados. Um projeto adicionado com <strong>Abrir como Pasta</strong> não é gerenciado pelo Git, e todos os espaços de trabalho dele usam a mesma pasta, então dois agentes trabalhando ao mesmo tempo ainda podem atrapalhar um ao outro. Para separá-los de verdade, coloque o projeto no Git antes: crie um com <strong>Criar novo projeto…</strong> e coloque seus arquivos lá dentro, do jeito que a <a href="/pt/start/1-first-agent/">lição 1 para iniciantes</a> faz.</p>
+</Q>
+<Q q="Está faltando um espaço de trabalho na barra lateral.">
+<p>Provavelmente há um filtro ocultando esse espaço de trabalho. Se o botão de filtro estiver mostrando um número, existem filtros ativados, e limpá-los faz ele voltar. Digitar o nome dele na caixa de filtro ou na Jump Palette (a caixa de busca rápida aberta com <code>Cmd+K</code> ou <code>Ctrl+K</code>) também encontra espaços de trabalho ocultos.</p>
+</Q>
+
+<Checkpoint id="guide-1" items={["Consigo dizer o que é um espaço de trabalho: a cópia do projeto para uma tarefa, com pasta e branch próprias", "Sei que um novo espaço de trabalho parte da referência base por padrão, e que posso escolher outro ponto de partida", "Sei que um novo espaço de trabalho é uma cópia limpa, então arquivos que o Git não acompanha não vêm junto", "Sei que excluir um espaço de trabalho exclui a branch dele também, então guardo antes o que eu quiser manter"]} />

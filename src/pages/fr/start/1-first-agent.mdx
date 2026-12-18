@@ -1,0 +1,126 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 1
+tldr: Installez Orca, créez un projet d'entraînement, dites à un agent ce que vous voulez et voyez directement dans Orca la page de carte qu'il a créée
+description: "Leçon 1 pour débutants : installez Orca, créez un projet d'entraînement vide, demandez à un agent de créer une page de carte personnelle, affichez-la dans le navigateur intégré d'Orca et enregistrez la première version."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Vous avez sans doute déjà utilisé l'IA comme ceci : vous demandez une page web dans une fenêtre de discussion, elle vous répond par un long bloc de code, puis vous créez le fichier, vous collez, vous enregistrez, vous l'ouvrez, vous repérez quelque chose qui cloche et vous retournez lui demander. Au bout de quelques tours, l'essentiel de votre temps est passé à transporter du texte dans un sens et dans l'autre.
+
+Un <Term k="智能体" text="agent" /> supprime toute cette corvée de transport. C'est une IA qui modifie des fichiers toute seule, comme Claude Code ou Codex : vous dites ce que vous voulez, et elle crée les fichiers, les rédige et les corrige jusqu'à ce que cela fonctionne. Dans cette leçon, vous allez passer vingt minutes à demander à un agent de vous construire une page de carte, et vous la verrez sans quitter Orca. Les trois leçons travaillent sur cette même carte, alors détendez-vous. Ce n'est qu'un exercice.
+
+## En toute franchise : Orca n'est pas une IA
+
+<mark><strong>Orca est l'établi entre vous et vos agents : vous dites ce que vous voulez, un agent le fait, et le résultat se trouve juste à côté pour que vous puissiez le voir.</strong></mark> L'IA qui fait le travail ne vit pas à l'intérieur d'Orca. La documentation officielle le dit elle-même : ce n'est pas un modèle, l'application lance des agents que vous utilisez déjà, et l'abonnement est le vôtre ([page officielle](https://orca.dev/docs#what-orca-is-not)). Orca lui-même est gratuit et open source.
+
+Avant de commencer, il vous faut donc un agent installé et connecté sur votre ordinateur. Orca en connaît des dizaines, tous répertoriés sur la [page officielle des agents pris en charge](https://orca.dev/docs/agents/supported), chacun avec un lien vers sa propre documentation d'installation. Pour les abonnements et les tarifs, consultez le site de chaque fournisseur. Pour les deux plus courants, la configuration officielle se fait en deux étapes : installez l'agent comme l'indique sa propre documentation, connectez-vous une fois depuis n'importe quel terminal, et Orca le détecte tout seul ([Claude Code](https://orca.dev/docs/agents/claude-code), [Codex](https://orca.dev/docs/agents/codex)).
+
+## L'installer et l'ouvrir
+
+Téléchargez la version adaptée à votre système sur [orca.dev/download](https://orca.dev/download). Il en existe une pour macOS, Windows et Linux ([page officielle d'installation](https://orca.dev/docs/install)). Au premier lancement, Orca demande l'accès à votre dossier personnel afin de pouvoir ajouter des projets.
+
+Ensuite, Orca vous guide à travers quelques étapes de configuration. Deux d'entre elles méritent une pause, et pour le reste les valeurs par défaut conviennent très bien :
+
+1. « Comment voulez-vous travailler avec les agents ? » Choisissez **Interface de chat** (avec la mention **Recommandé**). Elle ressemble à une application de messagerie, avec la conversation en haut et une zone de saisie en bas.
+2. **Choisissez votre agent par défaut**. Celui que vous avez installé figure sous **Détectés sur votre système**. En général, Orca l'a déjà sélectionné pour vous. Sinon, cliquez dessus.
+
+Juste en dessous de cette liste se trouve un interrupteur activé par défaut, appelé **Mode Yolo**. Ne cliquez pas tout de suite pour continuer. Lisez d'abord la suite.
+
+<Callout type="warn" title="Par défaut, l'agent agit sans demander">
+Quand Orca lance un agent, il lui ajoute par défaut son option « ne pas me demander à chaque étape ». L'agent crée des fichiers, les modifie et exécute des commandes sans s'arrêter pour attendre votre feu vert ([page officielle](https://orca.dev/docs/model/agents-sessions#launch-defaults)). La documentation ajoute une mise en garde : un <Term k="工作区" text="espace de travail" /> est une copie séparée de votre projet, pas un bac à sable de sécurité, et l'agent peut toujours accéder aux fichiers et au réseau que son processus peut atteindre ([formulation officielle](https://orca.dev/docs/agents/supported)).
+
+Dans cette leçon, vous pouvez sans souci le laisser agir librement, car vous allez créer un projet d'entraînement vide qui ne contient rien que vous risquiez de perdre. Quand vous passerez à un vrai projet et voudrez qu'il demande avant d'agir, [cette fiche pratique](/fr/howto/ask-first/) montre comment changer ce réglage. Cela prend une minute.
+</Callout>
+
+Si votre Orca s'affiche dans une autre langue, changez-la dans **Paramètres ▸ Apparence ▸ Langue** pour que les noms de boutons ici correspondent à ce que vous voyez.
+
+## Créer un projet d'entraînement
+
+Tout dans Orca se passe dans un <Term k="项目" text="projet" />, et un projet n'est rien d'autre qu'un dossier. Vous n'allez toucher à aucun dossier que vous possédez déjà. Créez-en un nouveau :
+
+1. En haut de la barre latérale gauche, cliquez sur **Ajouter un projet** (une icône de dossier avec un signe plus) et choisissez **Créer un projet…** dans le menu. Si vous venez tout juste de terminer la configuration, Orca a peut-être déjà ouvert une fenêtre intitulée **Ajouter un projet**. Dans ce cas, cliquez directement sur **Créer un nouveau projet** sous **Autres moyens d'ajout**.
+2. Saisissez `my-card` sous **Nom**. La ligne en dessous indique qu'il s'agira d'un **Dépôt Git** et dans quel dossier il sera placé. N'y touchez pas.
+3. Cliquez sur **Créer le projet**.
+
+<Callout type="ok">
+Un message **Projet créé** apparaît brièvement, `my-card` s'affiche dans la barre latérale, et Orca l'a déjà ouvert pour vous.
+</Callout>
+
+Un mot rapide sur <Term k="Git" text="Git" /> : c'est un outil qui conserve l'historique d'un dossier, et chaque enregistrement ajoute une version à laquelle vous pouvez revenir. Les meilleurs atouts d'Orca reposent dessus, c'est pourquoi il a configuré ce dossier comme un dossier Git pour vous. Vous n'avez pas besoin d'apprendre Git maintenant. Savoir qu'il est là suffit.
+
+## Lui dire votre première phrase
+
+Si la conversation avec votre agent est déjà devant vous, continuez. Si vous voyez un terminal vide, ou rien du tout, cliquez sur le **+** dans la barre d'onglets et choisissez votre agent dans la liste.
+
+Tapez ensuite ce que vous voulez. Un nom et des coordonnées inventés conviennent très bien :
+
+<Copy id="l1-card" code={"Crée-moi une page web de carte personnelle dans ce dossier, s'il te plaît. Appelle le fichier index.html et fais en sorte qu'il ne dépende d'aucun autre fichier. Mets-y mon nom (utilise « [[Sam Rivers]] » pour l'instant), une ligne de présentation (« [[J'aime rendre simples les choses compliquées]] ») et trois moyens de me contacter. Invente-les. Quand tu as terminé, dis-moi quels fichiers tu as créés."} />
+
+L'agent commente ce qu'il fait au fur et à mesure, puis termine par un court compte rendu :
+
+<Reply code={"C'est fait. J'ai créé un fichier dans ce dossier :\n\nindex.html   la page de carte, avec ses styles dans le même fichier\n\nLe nom, la présentation et les trois coordonnées sont des exemples. Donnez-moi les vraies informations et je les remplacerai."} />
+
+## Jeter un œil au résultat
+
+La colonne sur le côté droit de la fenêtre est la barre latérale droite (si elle est masquée, cherchez le bouton appelé **Basculer la barre latérale droite** et cliquez dessus). Cliquez sur **Explorateur** à cet endroit (c'est l'une des petites icônes, et le survol affiche chaque nom) pour voir les fichiers de ce projet. Faites un clic droit sur `index.html` et choisissez **Ouvrir dans le navigateur Orca**.
+
+Votre carte s'affiche à côté de la conversation, dans le navigateur intégré d'Orca ([page officielle](https://orca.dev/docs/browser/overview)). Si quelque chose vous gêne, revenez dans la conversation et dites-le, par exemple « agrandis la ligne de présentation ». Quand il a fini, rechargez la page côté navigateur et vous verrez la nouvelle version. Cet aller-retour résume tout le rythme de travail avec un agent : vous dites, il fait, vous regardez.
+
+<Fig id="l1-chain" />
+
+<Quiz q="Par défaut, les agents agissent sans demander. Quel est le meilleur endroit pour votre premier essai ?" options={["Le dossier avec vos photos et vos fichiers importants", "Un tout nouveau projet d'entraînement vide", "Le bureau, parce qu'il est facile à retrouver"]} answer={2} why="Il ne demandera pas avant d'agir, et un espace de travail n'est pas un bac à sable de sécurité. Un projet d'entraînement vide ne contient rien que vous regretteriez : si quelque chose tourne mal, vous le supprimez et vous recommencez. Passez à un vrai projet une fois que vous lui faites confiance." />
+
+## Enregistrer cette version
+
+Une dernière petite chose pour préparer la leçon suivante. Dites-lui :
+
+<Copy id="l1-save" code={"Enregistre cette version dans Git : fais un commit avec le message « Première version de la carte »."} />
+
+Cette action est un <Term k="提交" text="commit" />, c'est-à-dire enregistrer l'état actuel des choses comme une version. Dans la leçon suivante, deux agents reçoivent chacun leur propre copie du projet, et chaque copie est prise à partir de la version enregistrée, si bien que tout ce qui n'est pas enregistré ne suivrait pas. Vous ferez un commit de vos propres mains à la leçon 3.
+
+<strong>Juste pour le plaisir (facultatif)</strong> : « orca » désigne l'orque. Demandez-lui d'en dessiner une toute petite dans un coin de la carte et voyez ce qu'il entend par « toute petite ». Si cela vous plaît, enregistrez une autre version. Sauter cette étape n'aura aucun effet sur la leçon suivante.
+
+<Checkpoint id="lesson-1" items={["Je sais que l'agent qui fait le travail est celui que j'ai installé, et qu'Orca ne fait que le lancer", "Le projet d'entraînement my-card se trouve dans ma barre latérale", "J'ai vu la carte dans le navigateur intégré d'Orca", "J'ai fait faire à l'agent le commit de la première version"]} />
+
+Vous avez installé Orca, créé un projet d'entraînement où vous pouvez faire des essais librement, demandé à un agent de créer une carte, et vous l'avez vue de vos propres yeux. Dans la leçon suivante, un deuxième agent entre en scène : deux agents travaillent en même temps, chacun sur sa propre copie, sans jamais toucher à celle de l'autre. Laissez les autres fonctionnalités de côté pour l'instant. Tout ce qui dépasse ces trois leçons se consulte au fil des besoins.
+
+## Si quelque chose ne va pas
+
+<Q q="À l'étape de l'agent par défaut, aucun agent n'a été détecté.">
+
+Soit aucun n'est encore installé sur cet ordinateur, soit un agent est bien présent mais Orca ne le trouve pas. Cliquez sur celui que vous voulez à cette étape et **Instructions d'installation** s'affiche à côté. Suivez-les, puis connectez-vous. Si cela ne fonctionne toujours pas, la vérification officielle consiste à ouvrir vous-même un terminal et à exécuter directement la commande de cet agent. Si cela échoue là aussi, le problème vient de l'installation ou de la connexion de l'agent lui-même, pas d'Orca ([page officielle de dépannage](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="La création du projet indique que Git est requis.">
+
+Les projets d'Orca reposent sur Git, il faut donc que Git soit déjà présent sur votre ordinateur. Installez la version adaptée à votre système depuis le site de Git, [git-scm.com](https://git-scm.com/), puis rouvrez Orca et créez à nouveau le projet.
+
+</Q>
+<Q q="La création du projet affiche un texte rouge disant que l'identité de l'auteur Git n'est pas configurée.">
+
+Quand Git enregistre une version, il note qui l'a enregistrée, et vous ne le lui avez pas encore indiqué. Le texte rouge vous donne deux commandes : `git config --global user.name` suivi de votre nom, et `git config --global user.email` suivi de votre adresse e-mail. Exécutez chacune une fois dans un terminal, puis revenez cliquer à nouveau sur **Créer le projet**.
+
+</Q>
+<Q q="Le menu du clic droit ne propose pas « Ouvrir dans le navigateur Orca », ou la page s'ouvre blanche.">
+
+Vérifiez d'abord que vous avez bien cliqué sur le fichier `index.html` et non sur un dossier. Si l'agent a donné un autre nom au fichier ou l'a placé dans un sous-dossier, demandez-lui « quel fichier est la carte ? ». Si la page refuse vraiment de s'ouvrir, demandez-lui l'emplacement complet du fichier et ouvrez-le dans votre navigateur habituel. L'affichage y est identique.
+
+</Q>
+<Q q="L'agent s'est arrêté en chemin et son onglet affiche un point d'interrogation ambre.">
+
+Le point d'interrogation signifie qu'il vous attend. Il vous pose peut-être une question, ou vous avez désactivé le **Mode Yolo** et il attend votre feu vert pour l'étape suivante. Lisez ce qu'il demande et répondez-lui, et il poursuivra. La prochaine leçon présente ces petits repères en détail.
+
+</Q>
+<Q q="J'ai déjà un dossier de projet. Puis-je l'utiliser à la place ?">
+
+Oui. Dans le menu **Ajouter un projet**, choisissez **Parcourir un dossier…**. Cela vaut toutefois la peine de terminer d'abord les trois leçons dans le projet d'entraînement, pour voir à quoi ressemble un agent au travail avant de l'amener sur un vrai projet. Et lisez auparavant la fiche pratique [Demander votre accord avant qu'un agent agisse](/fr/howto/ask-first/).
+
+</Q>

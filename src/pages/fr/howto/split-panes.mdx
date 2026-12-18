@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: split-panes
+step: 3
+time: 5 minutes
+for: L'agent travaille dans un onglet et la page est dans un autre, et passer sans cesse de l'un à l'autre vous fatigue
+tldr: Faites glisser un onglet vers le bord d'un volet et la fenêtre se scinde, afin que l'agent, le diff et la page web soient tous visibles en même temps.
+description: Faire glisser un onglet vers le bord droit ou inférieur d'un volet pour ouvrir un nouveau volet ; les volets scindés s'imbriquent, par exemple l'agent à gauche, le diff en haut à droite et la page en bas à droite ; un onglet de terminal peut aussi se scinder à l'intérieur de lui-même ; les positions des barres de séparation sont mémorisées par espace de travail et sont toujours là quand vous revenez ; comment remettre un onglet en place après un mauvais dépôt.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Après cette page, votre fenêtre est divisée en volets : un volet où l'<Term k="智能体" text="agent" /> (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) travaille, un autre qui montre ce qu'il a modifié, et un troisième qui montre à quoi ressemble la page terminée, tous visibles en même temps.
+
+Une enseignante a demandé à un agent de modifier la page de l'emploi du temps de sa classe : inverser les deux cours du mercredi après-midi et agrandir un peu le texte pour que les parents puissent le lire sur leur téléphone. L'agent écrit ligne après ligne dans un onglet, la page est ouverte dans un autre, et toutes les trente secondes, elle bascule pour voir si quelque chose a changé, puis revient lire ce qu'il a répondu. Au dixième aller-retour, elle se demande si tout ne pourrait pas simplement s'afficher ensemble.
+
+<p><mark>On peut faire glisser les onglets : déposez-en un sur le bord d'un volet et un nouveau volet s'ouvre à cet endroit. C'est un <Term k="分屏" text="volet scindé" />.</mark></p>
+
+## Trois mots pour commencer
+
+La page officielle [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits) le présente ainsi : un onglet contient une seule chose, qui peut être un <Term k="终端" text="terminal" />, un fichier, une page web ou un <Term k="改动对比" text="diff" />. Plusieurs onglets alignés forment un groupe d'onglets. Une fenêtre peut contenir plusieurs groupes, chacun dans sa propre zone, et cette zone est un volet. Mettre des éléments côte à côte consiste donc à faire glisser un onglet hors de son groupe pour qu'il ait sa propre zone.
+
+## Comment faire glisser
+
+Ouvrez d'abord les trois éléments. L'onglet de l'agent est déjà là. La page s'ouvre dans le <Term k="内置浏览器" text="navigateur intégré" />, présenté à [l'étape 5 du guide complet](/fr/guide/5-browser/). L'ouverture du diff se trouve à [l'étape 4 du guide complet](/fr/guide/4-review/). À ce stade, ils sont tous dans la même rangée d'onglets.
+
+1. Maintenez le clic sur l'onglet de la page, faites-le glisser vers le <strong>bord droit</strong> du volet et relâchez. La fenêtre se divise en gauche et droite, avec l'agent à gauche et la page à droite.
+2. Maintenez ensuite le clic sur l'onglet du diff, faites-le glisser vers le <strong>bord inférieur</strong> du volet de droite et relâchez. Le côté droit se divise en haut et bas.
+
+La documentation indique que les volets scindés s'imbriquent, et l'exemple qu'elle donne est précisément cette disposition : le terminal de l'agent à gauche, le diff en haut à droite et le navigateur en bas à droite. Lequel des deux placer en haut dépend de celui que vous consultez le plus.
+
+La barre de séparation entre deux volets peut être déplacée : poussez-la lorsqu'un côté a besoin de plus de place. Une barre de couleur sur l'onglet indique quel volet est actif.
+
+Les terminaux ont une méthode plus simple, sans rien faire glisser : faites un clic droit sur l'onglet du terminal, ouvrez **Scinder le terminal** et choisissez **Scinder le terminal vers la droite** ou **Scinder le terminal vers le bas**, et un second terminal apparaît à l'intérieur du même onglet. La documentation ajoute que l'en-tête d'un volet de terminal comporte un bouton pour scinder vers la droite. C'est pratique quand vous voulez observer l'agent tout en tapant rapidement `git status` vous-même.
+
+## Vérifier que cela a fonctionné
+
+Trois volets sont visibles en même temps, chacun avec ses propres onglets. Demandez une modification de plus à l'agent et vous pouvez le regarder répondre à gauche sans changer d'onglet, avec les deux volets de droite sous les yeux tout du long.
+
+Faites encore un essai : passez à un autre <Term k="工作区" text="espace de travail" /> et revenez. La disposition doit être exactement telle que vous l'avez laissée. Selon les termes de la documentation, chaque espace de travail possède sa propre disposition d'onglets, les positions des barres de séparation sont enregistrées par espace de travail, et redimensionner la fenêtre ne les chamboule pas. Quittez Orca puis rouvrez-le, et les volets scindés reviennent aussi. Consultez la page officielle [Session restore](https://orca.dev/docs/model/session-restore).
+
+## Un blocage ?
+
+<Q q="J'ai fait glisser l'onglet, mais il a rejoint les autres onglets au lieu d'ouvrir un nouveau volet.">
+<p>L'endroit où vous relâchez détermine ce qui se passe. Déposer sur les onglets d'un autre groupe déplace l'onglet dans ce groupe. Déposer sur le bord droit ou inférieur d'un volet crée un volet scindé. Recommencez en visant plus près du bord cette fois-ci.</p>
+</Q>
+<Q q="J'ai trop scindé et je veux remettre un onglet avec les autres.">
+<p>Faites-le glisser sur les onglets du groupe où vous le voulez et relâchez : il s'y déplace. Le faire glisser à l'intérieur d'un même groupe modifie sa position dans ce groupe.</p>
+</Q>
+<Q q="J'ai agencé cet espace de travail, mais un autre espace de travail n'affiche de nouveau qu'un seul grand volet.">
+<p>La disposition appartient à l'espace de travail. Elle n'est pas globale. Chaque espace de travail a une tâche différente et conserve son propre agencement : il faut donc agencer un nouvel espace de travail une fois, et ensuite il s'en souvient.</p>
+</Q>
+
+Une fois la fenêtre scindée, vous pouvez observer l'agent et le résultat ensemble sans changer d'onglet. Le choix entre l'interface de chat et le terminal est expliqué à [l'étape 3 du guide complet](/fr/guide/3-chat-terminal/).

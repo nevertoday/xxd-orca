@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: phone
+step: 6
+time: Dez minutos
+for: Você está longe do computador e um agente parou esperando uma frase sua
+tldr: Pareie o app para celular com o seu computador para ver no celular se os agentes estão trabalhando ou esperando e responder. Se perder o celular, revogue-o no computador.
+description: Como acompanhar o progresso e responder com o app para celular do Orca. Qual app instalar, como gerar o código QR no computador, como escolher entre os dois tipos de conexão, como parear e responder no celular; o que o pareamento libera e como revogar um celular; e o que fazer quando ele não consegue se conectar, o pareamento falha ou pede uma atualização.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Um homem tem levado o pai ao hospital com frequência ultimamente. Antes de sair, ele pede a um agente (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) para transformar um ano de contas de água e luz da casa em uma única tabela. Sentado no corredor esperando ser chamado, ele fica inquieto: até onde já chegou? Na verdade, o agente parou no terceiro minuto para perguntar “há duas contas iguais de março, qual eu mantenho?”, e o computador está em casa, onde ele só volta à noite. Depois desta página, uma pergunta assim você já consegue responder pelo celular.
+
+<p><mark>O celular não é um segundo Orca. Ele é um controle remoto para o computador de casa: o trabalho continua acontecendo lá, e você dá uma olhada e responde pelo celular.</mark></p>
+
+## Quando você precisa disso
+
+A tarefa vai demorar para rodar e você não pode ficar na frente do computador. O <Term k="手机 App" text="app para celular" /> do Orca existe para iOS e Android, e a documentação o marca como beta. Depois de pareado, ele mostra se o agente em cada <Term k="工作区" text="espaço de trabalho" /> está trabalhando, pronto ou esperando por você, deixa você ler o que ele disse por último e responder quando estiver esperando, e recebe os mesmos avisos de “terminou” que chegam no computador. O computador precisa continuar ligado, com o Orca rodando.
+
+## Como fazer
+
+1. Instale o app no seu celular. A versão de iOS está na App Store e a de Android no Google Play, e os dois links ficam na página oficial [Mobile companion](https://orca.dev/docs/mobile). Para celulares Android sem Google Play, a documentação tem uma página separada sobre [como instalar o APK](https://orca.dev/docs/android-apk).
+2. No computador, abra **Configurações ▸ Mobile**, encontre **Parear um celular** e escolha como conectar. **Orca Relay** alcança o computador de qualquer rede e exige que você faça login em uma conta do Orca. **LAN** não precisa de conta, mas o celular precisa estar no mesmo Wi-Fi que o computador ou conectado via Tailscale. Se você estiver indo para o hospital, escolha a primeira opção.
+3. Clique em **Gerar código QR**.
+4. No app para celular, escolha **Emparelhe um computador** e escaneie a tela. Se não conseguir escanear, copie o código de pareamento do computador e escolha **Colar código** no celular.
+
+Depois de conectado, o celular lista seus espaços de trabalho com o status de cada um. Abra o que estiver esperando, leia o que ele perguntou e responda. Os exemplos da documentação são respostas curtas como `continue` e `yes`, e você também pode digitar uma mensagem mais longa, anexar uma foto ou tocar no microfone e ditar. Agentes compatíveis também podem ser abertos em uma visualização em estilo de chat no celular, que é mais fácil de ler do que um terminal.
+
+<Callout type="warn">
+Parear é entregar as chaves para esse celular. A documentação afirma que um celular pareado pode ler arquivos dos espaços de trabalho, digitar nos terminais e controlar os agentes daquele computador, além de máquinas remotas conectadas por meio dele. Não existe nível somente leitura nem uma forma de liberar apenas um projeto. Portanto, trate o código QR e o código de pareamento como uma senha: use-os só no seu próprio celular, não mande captura de tela deles para ninguém e mantenha o bloqueio de tela ativado no celular. A documentação também avisa que os alertas enviados para o celular podem conter textos do projeto e do agente.
+</Callout>
+
+## Como confirmar que funcionou
+
+De volta ao computador, em **Configurações ▸ Mobile**, seu celular deve aparecer listado em **Dispositivos Pareados**. Depois faça um teste real: dê a um agente uma tarefa em que ele vá parar para perguntar algo, saia de perto do computador e pegue o celular. Se você conseguir ver a pergunta dele e responder, está tudo pronto.
+
+## Se perder ou trocar o celular
+
+No computador, vá em **Dispositivos Pareados** dentro de **Configurações ▸ Mobile**, revogue esse celular (o botão se chama **Revogar dispositivo**) e confira se a revogação deu certo. Se o celular tiver sido pareado com vários computadores, faça isso em cada um deles. Revogar remove a autorização do celular neste computador e encerra as conexões dele. A documentação deixa três pontos claros. Remover o computador da lista no celular não é revogação: isso precisa acontecer no computador. Se um computador estiver offline ou a limpeza ainda não tiver terminado, não há garantia de que a revogação faça efeito na hora, e o conselho da documentação é restringir o acesso desse computador à rede até confirmar que deu certo. Além disso, revogar não apaga arquivos nem capturas de tela que já tenham sido salvos no celular, então um celular perdido ainda precisa ser bloqueado ou apagado com as ferramentas do próprio sistema. Se achar que alguém viu um código de pareamento, gere um novo e dê uma olhada na lista de dispositivos pareados. Veja a página oficial [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#pairing).
+
+## Travou?
+
+<Q q="Meu celular não consegue se conectar ao computador.">
+<p>Confira se o computador está ligado e se o Orca está rodando. Fechar o Orca no computador desconecta um celular conectado diretamente, e o celular se reconecta sozinho quando você abrir o Orca de novo. Se você pareou por <strong>LAN</strong>, o celular e o computador precisam estar na mesma rede.</p>
+</Q>
+<Q q="O pareamento falha.">
+<p>A documentação lista três motivos. Com o <strong>Orca Relay</strong>, o computador precisa estar com login feito antes. Com <strong>LAN</strong>, o celular precisa conseguir alcançar o endereço do computador. E, se o código QR tiver expirado, gere um novo. Um código de pareamento gerado no computador para um celular vale por dez minutos.</p>
+</Q>
+<Q q="O celular pede para atualizar o app para celular ou atualizar o Orca no computador.">
+<p>O celular e o computador conversam usando um protocolo com versão, e quando um dos dois lados está antigo demais, o celular não se conecta àquele computador. Atualize o lado que ele indicar e depois recarregue a conexão. Se isso não resolver, remova o computador no celular e pareie novamente.</p>
+</Q>
+
+“Mantenha a de maior valor”, enviada do corredor. Para saber o que mais importa sobre o computador enquanto estiver fora, veja o [passo 6 do guia completo](/pt/guide/6-away/).

@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: usage-limits
+step: 2
+time: 3 minutes
+for: Un agent s'arrête en plein travail, et c'est seulement là que vous découvrez que le quota de votre abonnement est épuisé
+tldr: Jetez un coup d'œil à la barre d'état pour voir quelle part du quota de chaque agent est utilisée et quand il se réinitialise, afin de savoir où vous en êtes avant de lancer une grosse tâche.
+description: Quels agents ont leur utilisation affichée dans la barre d'état d'Orca ; ouvrir le panneau Utilisation pour voir ce que chaque fournisseur a consommé et dans combien de temps le quota se réinitialise ; les vues Détaillé et Compact ; choisir utilisé ou restant sous Apparence ; l'avertissement à 80 % ; ce que signifient les courts messages lorsqu'une ligne n'a pas de chiffres.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Après cette page, vous saurez vérifier s'il vous reste assez de quota avant de confier une grosse tâche à un <Term k="智能体" text="agent" /> (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex).
+
+Un indépendant met en page un manuel produit de soixante pages pour un client. À quinze heures, l'agent s'arrête à la page quarante. Il croit que l'agent est bloqué et attend dix minutes avant de comprendre : le quota pour cette période est épuisé et ne reviendra pas avant quelques heures, alors que les pages doivent être rendues ce soir. S'il avait su avant de commencer qu'il ne restait presque plus rien, il aurait fait les chapitres les plus importants en premier.
+
+<p><mark>Le quota est fixé par votre abonnement auprès du fournisseur de l'agent et Orca ne peut pas le modifier, mais il va chercher les chiffres pour vous et affiche dans la barre d'état la part utilisée ainsi que le temps restant avant la réinitialisation.</mark></p>
+
+## Quels agents Orca vérifie
+
+La page officielle [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) liste Claude Code, Codex, Gemini, Antigravity, OpenCode Go, Kimi Code, MiniMax, Grok, Cursor et GLM Coding Plan. L'utilisation d'Antigravity est lue en exécutant `agy -p /usage`, ce qui nécessite `agy` 1.1.11 ou une version plus récente. Elle s'affiche par défaut dès que `agy` est installé, et vous pouvez la masquer depuis le menu de la barre d'état.
+
+Orca interroge les serveurs de chaque fournisseur via le réseau, en utilisant la connexion dont dispose déjà cet agent et, pour quelques-uns, un identifiant que vous ajoutez dans les paramètres d'Orca. La plupart du temps, une fois la connexion faite depuis un terminal, les chiffres apparaissent donc ici. La façon dont chaque fournisseur compte ses limites et les différences entre ses formules figurent sur son propre site, et ce site ne cite pas de chiffres.
+
+## Comment lire l'utilisation
+
+La barre d'état en bas de la fenêtre comporte un petit bloc dédié à l'utilisation. Il indique où en est le compte actif par rapport à sa formule. Dès que vous dépassez 80 % d'une limite, une petite marque d'avertissement y apparaît, ce que la documentation explique comme un moyen de le savoir avant qu'un agent ne s'arrête.
+
+Pour en voir davantage, cliquez sur ce bloc et le panneau **Utilisation** s'ouvre :
+
+- Une ligne par fournisseur, avec la formule, le temps restant avant la réinitialisation la plus proche et la part utilisée sur chaque fenêtre temporelle. Les fenêtres mentionnées par la documentation sont celles de 5 heures, de la journée et de la semaine ; celles qui s'appliquent dépendent du fournisseur.
+- Le fournisseur dont la marge est la plus étroite remonte tout en haut, si bien que la première ligne est celle qu'il faut lire.
+- Le panneau propose deux vues, **Détaillé** et **Compact** : la première liste chaque fenêtre avec sa barre et son pourcentage, tandis que la seconde ne garde que la fenêtre la plus serrée pour chaque fournisseur.
+- Un bouton d'actualisation en haut du panneau va rechercher les chiffres à nouveau.
+
+Libre à vous d'afficher ces chiffres en utilisé ou en restant : sous **Paramètres ▸ Apparence**, repérez **Pourcentages d'utilisation** et choisissez **Utilisé** ou **Restant**. Si « 20 % restants » vous incite mieux à lever le pied que « 80 % utilisés », choisissez la seconde option.
+
+Si vous avez enregistré plusieurs comptes dans Orca, la barre d'état affiche toujours celui qui est actif, et les autres apparaissent avec leur propre utilisation dans le sélecteur de compte. Ce qu'est le changement de compte et comment le configurer figurent sur la page officielle [Settings](https://orca.dev/docs/settings).
+
+## Vérifier que cela a fonctionné
+
+Ouvrez le panneau : le fournisseur que vous utilisez dispose d'une ligne avec des chiffres et des barres, et les chiffres sont à jour après une actualisation. Désormais, jetez un œil à la barre d'état avant de lancer une grosse tâche. Sans marque d'avertissement et avec une réinitialisation encore lointaine, vous pouvez y aller. Si la marque est déjà là, découpez la tâche en plus petits morceaux et faites le plus important en premier.
+
+## Un blocage ?
+
+<Q q="La ligne de mon fournisseur n'affiche aucun chiffre, seulement un court message.">
+<p>La documentation en cite plusieurs. <strong>Chargement de l'utilisation…</strong> signifie que la récupération est toujours en cours, attendez donc un instant. <strong>non connecté</strong> indique que cet agent n'est pas connecté sur cet ordinateur, connectez-vous donc une fois depuis un terminal comme l'explique son site. <strong>Utilisation indisponible</strong> et <strong>Aucune donnée d'utilisation</strong> signifient que rien n'a pu être lu pour le moment, actualisez un peu plus tard. Certaines lignes affichent plutôt l'erreur propre au fournisseur.</p>
+</Q>
+<Q q="Je préférerais qu'Orca n'interroge pas les serveurs de Claude à ma place.">
+<p>Vous pouvez désactiver cette option. La documentation indique que la section Claude de <strong>Paramètres ▸ Comptes de fournisseurs d'IA</strong> comporte <strong>Vérifier l’utilisation de Claude</strong>, activée par défaut. Une fois l'option désactivée, Orca cesse d'envoyer ces requêtes et se rabat sur les pourcentages sur cinq heures et hebdomadaires que Claude Code affiche dans le terminal ; aucune mesure n'apparaît donc tant qu'une session de terminal n'en a pas signalé.</p>
+</Q>
+<Q q="Il n'y a aucun bloc d'utilisation dans ma barre d'état.">
+<p>Vérifiez d'abord que votre agent figure dans la liste ci-dessus et qu'il est connecté. Les éléments affichés dans la barre d'état se règlent sous <strong>Paramètres ▸ Apparence</strong> : vérifiez donc si l'utilisation y a été masquée.</p>
+</Q>
+
+Vérifier le quota sert à anticiper, pas à en tirer davantage. À qui appartient l'agent et ce qu'Orca gère pour vous sont expliqués à [l'étape 2 du guide complet](/fr/guide/2-agents/).

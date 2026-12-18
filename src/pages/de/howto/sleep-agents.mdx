@@ -1,0 +1,59 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: sleep-agents
+step: 6
+time: Fünf Minuten
+for: Dein Computer hat nicht viel Arbeitsspeicher und wird träge, wenn ein paar Agenten offen sind
+tldr: Schalte in den experimentellen Einstellungen „Agenten-Ruhezustand“ ein. Agenten, die fertig sind und die du gerade nicht ansiehst, halten nach einer Weile an, um Arbeitsspeicher freizugeben, und nehmen das Gespräch wieder auf, wenn du zurückkommst.
+description: So lässt du Orca untätige Agenten anhalten, um Arbeitsspeicher zu sparen. Wo du „Agenten-Ruhezustand“ einschaltest, wie du „Ruhezustand nach“ einstellst, in welchen Fällen ein Agent nie angehalten wird, wie du einen ganzen Arbeitsbereich von Hand in den Ruhezustand versetzt, wie das Fortsetzen funktioniert, welche Agenten nicht unterstützt werden und was passiert, wenn ein Fortsetzen fehlschlägt.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Vor den Abschlussprüfungen öffnet ein Student für jeden von fünf Kursen einen <Term k="工作区" text="Arbeitsbereich" />, und in jedem stellt ein Agent (eine KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex) eine Lernübersicht zusammen. Vier sind schon lange fertig, und er überarbeitet gerade den fünften. Doch der Laptop, den er schon seit Jahren hat, wird immer langsamer. Der Lüfter läuft ununterbrochen, und selbst das Wechseln zwischen Fenstern dauert einen Moment. Nach dieser Seite halten Agenten, die fertig sind und die du gerade nicht ansiehst, von selbst an und überlassen ihren Arbeitsspeicher dem, den du gerade benutzt.
+
+<p><mark>Ein fertiger Agent belegt weiter Arbeitsspeicher, solange er offen ist. Ihn ruhen zu lassen heißt nicht, ihn zu schließen: Das Gespräch bleibt erhalten, und er macht weiter, wenn du zurückkommst.</mark></p>
+
+## Wann du das brauchst
+
+Die Probleme fangen an, sobald sich Arbeitsbereiche ansammeln. In der Dokumentation heißt es, dass jeder untätige Agent ein aktives Terminal ist, das seine Sitzung im Arbeitsspeicher hält, und bei genügend vielen davon summiert sich das. Durch den <Term k="休眠" text="Ruhezustand" /> kann Orca diese Terminals still anhalten und dasselbe Gespräch wieder aufnehmen, wenn du zu dem Tab zurückkehrst. In der offiziellen Dokumentation heißt die Funktion Agent hibernation, und in der Oberfläche der App steht „Agenten-Ruhezustand“.
+
+## So geht es
+
+Diese Funktion ist experimentell und standardmäßig ausgeschaltet.
+
+1. Öffne **Einstellungen ▸ Experimentell** und schalte **Agenten-Ruhezustand** ein.
+2. **Ruhezustand nach** direkt darunter legt fest, wie viele Minuten ein fertiger Agent untätig bleiben muss, bevor er angehalten wird. Der Standard ist 30 Minuten, möglich ist alles von 1 Minute bis 24 Stunden. Stell den Wert kürzer ein, wenn der Arbeitsspeicher knapp ist: Agenten halten früher an, und du wartest bei jeder Rückkehr einen Moment auf das Fortsetzen. Stell ihn länger ein, wenn du weniger Unterbrechungen möchtest, dafür sparst du aber auch weniger Arbeitsspeicher.
+
+Wenn du nicht warten willst, mach es von Hand: Klick in der Seitenleiste mit der rechten Maustaste auf einen Arbeitsbereich und wähl **In Ruhezustand versetzen**. Alle offenen Bereiche in diesem Arbeitsbereich schließen sich und geben Arbeitsspeicher und Rechenleistung frei.
+
+Orca wählt vorsichtig aus, welche Agenten es anhält. Laut Dokumentation wird keiner der folgenden automatisch angehalten:
+
+- einer, der noch auf deine Antwort wartet, denn nur ein wirklich fertiger Agent zählt;
+- einer, dessen Tab auf dem Bildschirm zu sehen ist;
+- einer, bei dem du seit dem Abschluss wieder etwas eingetippt hast;
+- einer, der gerade vom Smartphone aus gesteuert wird;
+- solche Agenten, die ein früheres Gespräch nicht wieder aufnehmen können. Die Dokumentation nennt hier Cursor CLI, Hermes, Copilot und Trae. Die Liste der Agenten, die in den Ruhezustand gehen können, steht auf der offiziellen Seite [Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated).
+
+<Callout type="tip">
+Um sofort zu sehen, wie es wirkt, stell <strong>Ruhezustand nach</strong> auf 1 Minute, lass einen fertigen Agenten im Hintergrund offen und schau etwas später wieder nach. Wenn du es gesehen hast, denk daran, wieder einen Wert einzustellen, der für dich gut passt.
+</Callout>
+
+## So prüfst du, ob es geklappt hat
+
+Sobald die eingestellte Zeit abgelaufen ist, geh zurück zum Tab des fertigen Agenten. Wenn er angehalten wurde, steht auf dem Tab **Im Ruhezustand**. Laut Dokumentation startet Orca ihn wieder mit demselben Gespräch, sobald du zurückkehrst, ohne dass du etwas drücken musst. Falls er nicht von selbst weitermacht, klick darauf. Alles, was du vorher gesagt hast, ist noch da, und du machst einfach weiter. Ein Arbeitsbereich, den du von Hand in den Ruhezustand versetzt hast, ist in der Seitenleiste ebenfalls mit **Im Ruhezustand** markiert. Wenn dir solche Einträge im Weg sind, findest du im Filtermenü der Seitenleiste **Ruhende Arbeitsbereiche ausblenden**.
+
+## Kommst du nicht weiter?
+
+<Q q="Ich finde „Agenten-Ruhezustand“ in den Einstellungen nicht.">
+<p>Die Option liegt nicht unter <strong>Einstellungen ▸ Agenten</strong>, sondern unter <strong>Einstellungen ▸ Experimentell</strong>. In der offiziellen Dokumentation heißt die Funktion Agent hibernation, und die App nennt sie <strong>Agenten-Ruhezustand</strong>.</p>
+</Q>
+<Q q="Die Zeit ist abgelaufen, und der Agent ist immer noch nicht im Ruhezustand.">
+<p>Geh die Liste oben durch. Die häufigsten Gründe sind, dass er in Wirklichkeit auf eine Antwort von dir wartet oder sein Tab die ganze Zeit auf dem Bildschirm sichtbar war, zum Beispiel in einem geteilten Bereich neben dem, woran du gerade arbeitest.</p>
+</Q>
+<Q q="Als ich zurückkam, erinnerte er sich nicht mehr daran, worüber wir gesprochen hatten.">
+<p>In der Dokumentation steht dazu: Wenn der Agent das alte Gespräch nicht wieder aufnehmen kann, öffnet sich das Terminal mit einem frischen Start, und das frühere Protokoll bleibt im Sitzungsverlauf erhalten. Du findest es im Tab <strong>Agenten</strong> der rechten Seitenleiste. Siehe <a href="/de/howto/resume-session/">Ein Gespräch von gestern fortsetzen</a>.</p>
+</Q>
+
+Ein ruhender Agent gibt seinen Arbeitsspeicher wieder frei, und ihn zurückzuholen kostet keine Mühe. Ist der Computer immer noch langsam, mach weiter mit [Wenn Orca langsam wird oder viel Arbeitsspeicher braucht](/de/howto/slow-memory/).

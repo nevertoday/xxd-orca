@@ -1,0 +1,96 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 4
+need: Les trois leçons pour débutants terminées, et un espace de travail où un agent a modifié quelque chose
+tldr: Ouvrez le diff pour voir exactement quelles lignes il a touchées, renvoyez vos notes en une seule fois, puis faites un commit, un push et ouvrez une PR quand le résultat vous convient.
+description: Relire les modifications d'un agent. Où se trouve le diff et comment le lire (rouge et vert, ce à quoi il compare, aperçu de la page), laisser des notes sur une ligne et les envoyer à l'agent en une fois, ce que signifient staging, commit, push et PR, et les blocages courants.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Une enseignante tient à jour une page d'emploi du temps envoyée chaque trimestre à tous les parents de la classe. Cette semaine, la deuxième heure du mercredi passe de la musique aux arts plastiques, alors elle demande à un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) de la mettre à jour. Deux minutes plus tard, il répond : c'est fait.
+
+Mais cette page est envoyée à plus de trente familles. N'a-t-il modifié que cette case, ou a-t-il aussi « mis au propre » au passage la séance de club du vendredi après-midi ? Sa réponse ne permet pas de le savoir. Et vérifier tout le tableau à l'œil de haut en bas reviendrait à refaire le travail elle-même.
+
+<p><mark><strong>Quand un agent dit « c'est fait », ce n'est que sa version des choses. Le diff, lui, montre ce qu'il a vraiment fait. Lisez-le d'abord ligne par ligne, puis décidez de ce que vous gardez.</strong></mark></p>
+
+## Où trouver le diff et comment le lire
+
+Chaque <Term k="工作区" text="espace de travail" /> possède son propre <Term k="改动对比" text="diff" />, la vue qui affiche l'avant et l'après côte à côte. Ouvrez **Contrôle de code source** dans la barre latérale droite. Sous **Modifications**, vous voyez chaque fichier que l'agent a touché. Cliquez sur le nom d'un fichier pour ouvrir son diff, ou cliquez sur **Tout afficher** pour réunir les modifications de tous les fichiers sur une seule page à lire de haut en bas.
+
+<Reply code={`- <td>Mer, 2e heure : Musique</td>
++ <td>Mer, 2e heure : Arts plastiques</td>`} />
+
+La lecture est simple. Les lignes rouges avec un moins ont été supprimées, les lignes vertes avec un plus ont été ajoutées, et les lignes sans couleur n'ont pas été touchées. Une ligne rouge juste au-dessus d'une ligne verte, comme ici, signifie « cette ligne a été remplacée par celle-là ». L'enseignante tient sa réponse : c'est la seule zone rouge et verte de la page, et la ligne du vendredi n'a aucune couleur, donc l'agent n'y a pas touché.
+
+Par défaut, le diff compare avec le point de départ de cet espace de travail, si bien que vous voyez tout ce que cette tâche a modifié jusqu'ici. L'explication officielle se trouve dans [Diff viewer](https://orca.dev/docs/review/diff-viewer#scoping). Pour une image modifiée, les deux versions s'affichent côte à côte. Un fichier HTML comporte une icône en forme d'œil (**Ouvrir dans le navigateur Orca sur le côté**) qui affiche la page obtenue juste à côté du diff. Si les lignes sont trop longues et vous obligent à faire défiler horizontalement, activez **Retour à la ligne** dans le menu <strong>⋯</strong> en haut à droite du diff. `F7` et `Shift+F7` permettent de passer à la modification suivante ou précédente.
+
+Orca garde aussi la trace des lignes écrites par un agent et place un repère discret à côté du numéro de ligne. Les lignes que vous modifiez ensuite à la main redeviennent les vôtres. Ce repère reste dans Orca et n'entre jamais dans Git. Consultez [Attribution](https://orca.dev/docs/review/attribution).
+
+Pour chaque modification, la documentation officielle conseille de se poser trois questions. Est-elle nécessaire ? Est-elle aussi réduite que possible ? S'accorde-t-elle avec le reste du fichier ? Consultez [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff).
+
+S'il s'agit de code et que vous n'en comprenez pas une ligne, ne sautez pas cette étape pour autant. À l'origine d'un [tutoriel Orca en chinois pour débutants](https://x.com/Pluvio9yte/status/2128488283781116005), @Pluvio9yte indique aux personnes qui ne codent pas trois points à vérifier, et aucun n'exige de connaître le code :
+
+- Les noms de fichiers. Un fichier qui n'a rien à voir avec cette tâche a-t-il été touché ?
+- Les lignes rouges. Un grand passage a-t-il été supprimé alors que vous n'aviez rien demandé ?
+- Les longues suites de caractères qui ressemblent à un mot de passe ou à une clé. S'il y en a une, ne faites pas encore de commit, et surtout ne faites pas de push.
+
+Si quelque chose vous semble suspect, demandez directement sur cette ligne « pourquoi as-tu modifié ceci ? » et faites-vous expliquer la raison en mots simples.
+
+<Quiz q={`L'agent dit « l'emploi du temps est à jour ». Avant de l'envoyer aux parents, qu'est-ce qui vous indique le plus sûrement ce qu'il a modifié ?`} options={[`Sa réponse disant « c'est fait »`, "Les lignes rouges et vertes dans le diff", `Lui redemander : « Tu en es sûr ? »`]} answer={2} why="Une réponse est le récit que fait l'agent, et il peut oublier des détails ou se tromper. <strong>Le diff représente la différence réelle entre les fichiers avant et après</strong>, et une ligne sans couleur n'a pas été touchée." />
+
+## Regrouper ce qui ne va pas et l'envoyer en une fois
+
+Mettons que vous repériez une modification de trop. Inutile de revenir à la conversation pour décrire quelle ligne et quel mot sont concernés. Survolez cette ligne dans le diff : un **+** apparaît à côté du numéro de ligne. Cliquez dessus, écrivez votre remarque, puis cliquez sur **Ajouter une note**. C'est une <Term k="批注" text="annotation" />, et elle est épinglée à cette ligne.
+
+<Copy id="g4-note" title="Une note peut ressembler à ceci" code={`Ne touche pas à cette ligne. La séance de club du vendredi après-midi n'a pas changé. Uniquement la deuxième heure du mercredi.`} />
+
+N'envoyez pas les notes une par une. Parcourez tout le diff, laissez toutes les notes nécessaires, puis cliquez sur le bouton d'envoi au-dessus du diff. Avec trois notes, il affiche **Envoyer 3 notes**, et quand la place manque il se réduit à une icône d'avion en papier accompagnée d'un chiffre. Dans le menu qui s'ouvre, sous **Envoyer les notes à**, choisissez un des agents de cet espace de travail, ou choisissez-en un dans le groupe **Nouvel agent** pour en démarrer un autre. Orca rassemble toutes vos notes, chacune avec son numéro de ligne, dans un seul message. La documentation explique pourquoi il vaut mieux les grouper : envoyées une par une, les notes font osciller l'agent d'un côté puis de l'autre, alors qu'un seul envoi groupé entraîne un seul cycle de réflexion et un seul cycle de modifications, avec un taux de réussite bien plus élevé. Consultez [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+Une fois ses corrections terminées, rouvrez le diff. Les notes déjà envoyées ne figurent plus sur leurs lignes, regardez donc directement les lignes elles-mêmes : a-t-il fait ce que vous avez demandé ? Laissez de nouvelles notes sur ce qui reste à corriger et renvoyez un lot, jusqu'à ce que le diff soit propre. Si vous voulez ne faire changer qu'une seule ligne, consultez la fiche pratique [Laisser une note sur la ligne exacte qu'il a modifiée](/fr/howto/annotate-diff/).
+
+<Fig id="l3-review" />
+
+## Le résultat vous convient : commit, push, ouvrir une PR
+
+Une fois que tout vous semble juste, l'étape suivante consiste à conserver ces changements. Trois mots de Git interviennent ici, chacun allant un peu plus loin que le précédent.
+
+Un <Term k="提交" text="commit" /> enregistre ce lot de modifications comme une version accompagnée d'un court message. Une fois le commit effectué, cette version figure dans l'historique et vous pouvez toujours y revenir. Tout se passe dans le même panneau **Contrôle de code source**. Vous commencez par « stager » les fichiers que vous gardez, c'est-à-dire les sélectionner (les indexer) pour qu'ils entrent dans cet enregistrement (**Stager** à côté d'un fichier, ou **Tout indexer** en bas). Écrivez ensuite un message, ou cliquez sur **Générer le message de commit avec l'IA** à côté du champ si vous préférez ne pas le rédiger. Cliquez enfin sur **Commit**. Le bouton principal en bas s'adapte à la situation : il propose d'indexer quand il reste des fichiers à sélectionner, de faire un commit quand il y a quelque chose à enregistrer, puis de faire le push.
+
+Un <Term k="推送" text="push" /> envoie vos commits locaux vers le dépôt en ligne sur un site comme GitHub, afin que d'autres personnes puissent les voir. Cliquez sur **Push**. La première fois que cette <Term k="分支" text="branche" /> (une ligne d'historique parallèle dans le projet, et chaque espace de travail a la sienne) est envoyée, le bouton affiche **Publier la branche**. Une <Term k="PR" text="PR" /> (Pull Request) va encore un peu plus loin : c'est une proposition sur GitHub pour fusionner cette branche dans la ligne principale, que l'on peut d'abord relire et discuter. Après le push, cliquez sur **Créer une PR**, confirmez la branche vers laquelle fusionner, le titre et la description, puis validez.
+
+Vous n'avez pas besoin des trois à chaque fois. L'enseignante est la seule à gérer son emploi du temps, donc un commit suffit. Faites un push quand le travail doit être en ligne pour d'autres personnes, et ouvrez une PR quand quelqu'un doit le relire avant. Le push et les PR supposent que le projet possède un dépôt sur un site comme GitHub et qu'Orca y soit connecté. La version étape par étape est dans la fiche pratique [Faire un commit, un push et ouvrir une PR](/fr/howto/commit-push/), et les pages officielles sont [Commit & push from Orca](https://orca.dev/docs/review/commit-push) et [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github).
+
+<Callout type="tip">
+Avant le commit, les modifications peuvent encore changer, et un commit ne fait qu'ajouter une version de plus, donc inutile de craindre un mauvais clic. L'étape qui mérite qu'on y réfléchisse à deux fois, c'est le push : une fois le travail en ligne, d'autres personnes peuvent le voir.
+</Callout>
+
+Cette étape se résume à une habitude : regarder avant de garder. Vient ensuite le [navigateur intégré](/fr/guide/5-browser/), qui permet à l'agent de voir la même page que vous.
+
+<Fig id="g4-ladder" />
+
+## Un blocage ?
+
+<Q q="Le panneau Contrôle de code source est vide. Pas un seul fichier.">
+<p>Vérifiez d'abord que l'espace de travail sélectionné à gauche est bien celui dans lequel l'agent a travaillé, car chaque espace de travail a ses propres modifications. Si c'est le bon et qu'il reste vide, il n'y a rien qui attende un commit à cet endroit : soit l'agent n'a encore rien modifié, soit les modifications ont déjà fait l'objet d'un commit.</p>
+</Q>
+<Q q="Je survole une ligne et aucun + n'apparaît.">
+<p>Le <strong>+</strong> n'apparaît que dans un diff. Si vous avez ouvert le fichier lui-même à la place, revenez dans <strong>Contrôle de code source</strong> et cliquez sur le fichier sous <strong>Modifications</strong>.</p>
+</Q>
+<Q q="Le bouton pour envoyer les notes est grisé.">
+<p>On ne peut pas cliquer dessus tant qu'il n'y a aucune note non envoyée. Laissez-en d'abord une sur une ligne.</p>
+</Q>
+<Q q="J'ai cliqué sur commit et ça a échoué.">
+<p>Certains projets lancent automatiquement des vérifications avant chaque commit et le refusent si elles échouent. Orca affiche directement la sortie de cette vérification à cet endroit. Vous pouvez corriger le problème vous-même, ou cliquer sur <strong>Corriger avec l'IA</strong> dans les détails de l'échec pour transmettre cette sortie à un agent. La documentation précise qu'on demande uniquement à l'agent de réparer ce qui bloque ; on ne lui demande pas de contourner les vérifications, ni de faire le commit ou le push à votre place.</p>
+</Q>
+<Q q="Le push a été rejeté parce que le dépôt distant contient des modifications plus récentes.">
+<p>Orca n'écrase pas silencieusement ce qui se trouve sur le dépôt distant, et c'est voulu. Il est très probable que quelqu'un d'autre (ou vous, depuis un autre ordinateur) ait déjà fait un push sur cette branche. Récupérez d'abord ces modifications (pull), puis faites le push. En cas de doute, n'y touchez pas et suivez la <a href="/fr/howto/commit-push/">fiche pratique</a> étape par étape.</p>
+</Q>
+
+<Checkpoint id="guide-4" items={["Je sais ouvrir le diff d'un espace de travail et reconnaître ce que signifient le rouge et le vert", "J'ai laissé une note sur une ligne et envoyé mes notes à l'agent en un seul lot", "Je sais jusqu'où vont respectivement le commit, le push et la PR"]} />

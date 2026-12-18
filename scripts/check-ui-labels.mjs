@@ -18,7 +18,7 @@
 //   3. 在下面的 ALLOW 里。
 // 不认识的逐条报 文件:行。只是大小写不同的，顺带给出 App 里的写法。
 // 写手不要自己往 ALLOW 里加：App 里确实有、这里不认识的名字，写进报告，由维护的人核对后再加，并写明出处。
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, relative, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -47,6 +47,15 @@ const build = (...sets) => {
 };
 // 英文页只认英文界面；中文页认中文界面，也认英文界面（中文界面里留着英文的那些名字）
 const EN = build(L.en), ZH = build(L.zh, L.en);
+// 另外 8 种语言：只认那种语言的界面（界面文件里没翻的键已经用英文补进去了）和下面这几个系统名字
+const SYS = {
+  "zh-hant": ["系統設定", "隱私權與安全性", "檔案與檔案夾"], ja: ["システム設定", "プライバシーとセキュリティ", "ファイルとフォルダ"], ko: ["시스템 설정", "개인정보 보호 및 보안", "파일 및 폴더"],
+  es: ["Ajustes del Sistema", "Privacidad y seguridad", "Archivos y carpetas"], pt: ["Ajustes do Sistema", "Privacidade e Segurança", "Arquivos e Pastas"], fr: ["Réglages Système", "Confidentialité et sécurité", "Fichiers et dossiers"],
+  de: ["Systemeinstellungen", "Datenschutz & Sicherheit", "Dateien und Ordner"], ru: ["Системные настройки", "Конфиденциальность и безопасность", "Файлы и папки"],
+};
+const MORE = Object.fromEntries(Object.entries(L.langs ?? {}).map(([code, set]) => [code, build({ labels: [...set.labels, ...(SYS[code] ?? []), "+"], formats: set.formats })]));
+// 这三种语言没有大小写，每一处加粗都算界面名字（和中文页一样）
+const EVERY_BOLD = new Set(["zh-hant", "ja", "ko"]);
 
 const walk = (dir) => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
@@ -55,8 +64,11 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
 const args = process.argv.slice(2);
 const files = args.length
   ? args.map((f) => join(process.cwd(), f))
-  : [...walk(join(ROOT, "src/pages")), ...["faq.js", "faq.en.js", ...readdirSync(join(ROOT, "src/data/wiki")).map((f) => `wiki/${f}`)].map((f) => join(ROOT, "src/data", f))];
+  : [...walk(join(ROOT, "src/pages")), ...["faq.js", "faq.en.js", ...readdirSync(join(ROOT, "src/data/wiki")).map((f) => `wiki/${f}`)].map((f) => join(ROOT, "src/data", f)),
+    ...Object.keys(MORE).flatMap((l) => ["wiki.json", "faq.json"].map((f) => join(ROOT, "src/l10n", l, f))).filter((f) => existsSync(f))];
 const isEnglish = (file) => /[\\/]en[\\/]/.test(relative(ROOT, file)) || /\.en\.js$/.test(basename(file));
+/** 另外 8 种语言的文件：src/pages/<语言>/… 和 src/l10n/<语言>/… */
+const moreLang = (file) => relative(ROOT, file).match(/^src[\\/](?:pages|l10n)[\\/]([a-z]{2}(?:-[a-z]+)?)[\\/]/)?.[1];
 
 // 代码和注释换成同样长度的空白（换行留着），行号不变
 const blank = (m) => m.replace(/[^\n]/g, " ");
@@ -66,14 +78,17 @@ const MENU = /\s*(?:▸|→|\s>\s)\s*/;
 const bad = [];
 let checked = 0;
 for (const file of files) {
-  const en = isEnglish(file);
-  const K = en ? EN : ZH;
+  const ml = moreLang(file);
+  const more = ml && MORE[ml] ? ml : null;
+  // 有大小写的语言和英文页一样：大写字母开头的加粗才算名字
+  const en = isEnglish(file) || (more && !EVERY_BOLD.has(more));
+  const K = more ? MORE[more] : en ? EN : ZH;
   const text = strip(readFileSync(file, "utf8"));
   for (const m of text.matchAll(/\*\*([^*\n]+?)\*\*/g)) {
     const bold = m[1].trim();
     const menu = MENU.test(bold);
     for (const part of menu ? bold.split(MENU) : [bold]) {
-      if (en && !/^[A-Z+]/.test(part)) continue;
+      if (en && !/^[\p{Lu}+]/u.test(part)) continue;
       if (en && !menu && (/[.!?]$/.test(part) || part.split(" ").length > 8)) continue;
       checked++;
       const label = norm(part);

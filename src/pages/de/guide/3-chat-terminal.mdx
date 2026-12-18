@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 3
+need: Die drei Einsteiger-Lektionen erledigt und mindestens einmal mit einem Agenten gesprochen
+tldr: Du weißt, was dir Chat-Oberfläche und Terminal jeweils zeigen, legst deinen Standard fest und nimmst ein Gespräch mittendrin auf die andere Seite mit. Außerdem kannst du einen Tab an den Rand ziehen, um das Fenster zu teilen, damit der Agent, eine Datei und die Änderungen gleichzeitig im Blick sind.
+description: "Chat oder Terminal: zwei Ansichten desselben Agenten, bei denen der Chat das Gespräch zeigt und das Terminal alles, was er ausgibt; den Standard in den Einstellungen wählen und für einen einzelnen Agenten abweichend festlegen; ein Gespräch in der anderen Ansicht fortsetzen; die paar Funktionen in Eingabefeld und Terminal, die man am Anfang braucht; Tabs, geteilte Bereiche und das eigene Layout jedes Arbeitsbereichs."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Tabs from "../../../components/Tabs.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Eine Autorin hat ein Buchmanuskript mit rund hunderttausend Wörtern, eine Datei pro Kapitel, alles in einem Ordner. Sie lässt sich beim Überarbeiten von einem <Term k="智能体" text="Agenten" /> helfen (ein Agent ist eine KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex) und spricht mit ihm ähnlich wie mit jemandem aus dem Lektorat: „Kapitel drei zieht sich, straff es“, „verschieb dieses Beispiel“. Ein Terminal mit weißer Schrift auf Schwarz ist ihr nicht geheuer. In einem Bildschirm voller vorbeilaufender Ausgaben findet sie die eine Zeile nicht wieder, in der er ihr tatsächlich geantwortet hat.
+
+Doch eines Tages sagt er: „Ich habe die Überschriften in allen zwölf Kapiteln geprüft“, und sie stutzt. Hat er sich wirklich alle zwölf angesehen? Auf einmal will sie genau diesen durchlaufenden Text sehen, denn welche Dateien er gelesen und welche Befehle er ausgeführt hat, steht alles dort.
+
+<p><mark><strong>Chat-Oberfläche und Terminal sind zwei Ansichten desselben Agenten: Der Chat zeigt dir das Gespräch, und das Terminal zeigt dir alles, was er ausgibt. Nutz die Ansicht, die für dich angenehmer zu lesen ist, und wenn du die andere brauchst, kommt das Gespräch einfach mit.</strong></mark></p>
+
+## Zwei Ansichten, und was jede zeigt
+
+Im <Term k="终端" text="Terminal" /> siehst du den Agenten in seiner ursprünglichen Form: Er ist ein Programm, das in einem Terminal läuft, und Orca legt dieses Terminal in einen Tab. Die <Term k="聊天界面" text="Chat-Oberfläche" /> ist eine Schicht, die Orca darübergelegt hat, mit dem Gesprächsverlauf oben, einem Eingabefeld unten und ein paar Schaltflächen zur Steuerung des Agenten. In der Dokumentation wird der Unterschied kurz erklärt. Der Chat zeigt das Gespräch: Nachrichten, Werkzeug-Aktivitäten, Bilder und Dateilinks. Das Terminal zeigt alles, was der Agent ausgibt, bis hin zu jeder einzelnen Statuszeile. Beide werden vollständig unterstützt. Siehe die offizielle Seite [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+Die Chat-Oberfläche steht allen zur Verfügung. Laut Dokumentation ist sie bei der Ersteinrichtung von Orca bereits vorausgewählt, während alle, die Orca schon vorher genutzt haben, ihre bisherige Einstellung behalten. Um das zu ändern, geh auf **Einstellungen ▸ Chat-Oberfläche**, wo **Chat-Oberfläche standardmäßig verwenden** den allgemeinen Standard festlegt. In der Liste **Installiert** unter **Einstellungen ▸ Agenten** hat jeder Agent in seiner Zeile eine eigene Auswahl zwischen **Chat** und **CLI**, sodass ein einzelner Agent von den übrigen abweichen kann. CLI bedeutet, dass er im Terminal läuft.
+
+Zwei Dinge solltest du vorab wissen, damit du nicht denkst, die Umstellung hätte nicht geklappt. Nur einige Agenten unterstützen die Chat-Oberfläche; einer, der sie nicht unterstützt, öffnet sich trotzdem im Terminal, egal was du auswählst. Und die Einstellung gilt nur für <strong>neue</strong> <Term k="会话" text="Sitzungen" />. Bereits offene bleiben so, wie sie sind.
+
+Die Autorin stellt den Standard auf Chat um, startet eine neue Sitzung und tippt genau so, wie sie auch sonst sprechen würde:
+
+<Copy id="g3-draft" code="Kapitel drei zieht sich. Kannst du es ungefähr auf die Hälfte der aktuellen Länge kürzen, beide Beispiele behalten und meinen Tonfall nicht verändern? Bevor du irgendetwas anfasst, sag mir erst, welche Absätze du streichen willst und warum." />
+
+## Mitten im Gespräch die Seite wechseln
+
+Als sie diese Angabe zu „allen zwölf Kapiteln“ überprüfen will, muss sie nicht von vorn anfangen. Sie klickt mit der rechten Maustaste auf den Chat-Tab und wählt **Im Terminal fortsetzen**, woraufhin Orca einen Terminal-Agenten mit einer Kopie des Gesprächs startet. Umgekehrt geht es genauso: Ein Rechtsklick auf einen unterstützten Terminal-Agenten-Tab bietet **Im Chat fortsetzen**.
+
+Ein bereits geschlossenes Gespräch lässt sich genauso wieder aufnehmen. Öffne **Verlauf der Agentensitzungen** in der rechten Seitenleiste und wähl im Menü dieses Gesprächs **In neuem Chat fortsetzen** oder **In neuem Terminal fortsetzen**. In beiden Fällen erhältst du einen neuen Tab mit einer Kopie des Gesprächs, und das Original bleibt unangetastet. In der Dokumentation steht auch, dass diese Aktionen vom Agenten, vom gespeicherten Gespräch und vom Rechner abhängen, auf dem es läuft, weshalb sie nicht bei jeder Sitzung verfügbar sind. Siehe die offizielle Seite [Continue a conversation in chat or the terminal](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal), und zum Wiederfinden älterer Gespräche die Kurzanleitung [Ein Gespräch von gestern fortsetzen](/de/howto/resume-session/).
+
+<Quiz q="Sie möchte selbst sehen, welche Dateien der Agent gelesen und welche Befehle er ausgeführt hat. In welche Ansicht sollte sie schauen?" options={["In die Chat-Oberfläche, die ist am übersichtlichsten", "Ins Terminal, dort wird alles angezeigt, was er ausgibt", "In eine von beiden, die sind gleich"]} answer={2} why="Die Chat-Oberfläche zeigt das Gespräch aufgeräumt an. <strong>Das Terminal</strong> ist die ungefilterte Ausgabe mit jeder Zeile, die der Agent ausgibt. Um die Details zu prüfen, klick mit der rechten Maustaste auf den Chat-Tab und wähl „Im Terminal fortsetzen“, dann kommt das Gespräch einfach mit." />
+
+## Ein paar praktische Dinge auf beiden Seiten
+
+Für das Eingabefeld der Chat-Oberfläche listet die Dokumentation neben Tippen und Senden Folgendes auf: Du kannst den Agenten stoppen, während er arbeitet, Dateien und Bilder anhängen, `/` tippen, um Slash-Befehle und die Skills zu sehen, die dieser Agent kennt, und über kleine Buttons neben dem Eingabefeld Optionen wie das Modell auswählen, sofern der Agent sie anbietet. Wenn der Agent dir eine Frage stellt, erscheint sie als Karte im Gespräch, und du antwortest direkt auf dieser Karte.
+
+Nach ein paar Tagen begegnen dir drei heikle Momente, und die Chat-Oberfläche hat für jeden eine Antwort:
+
+- <strong>Er arbeitet noch, und dir ist noch etwas eingefallen.</strong> Tipp einfach wie gewohnt und drück Enter. Die Nachricht reiht sich über dem Eingabefeld ein und geht raus, sobald dieser Durchgang endet. Du kannst wartende Nachrichten bearbeiten und sie in eine andere Reihenfolge ziehen. Wenn es nicht warten kann, klick auf **Steuern**, dann sieht der Agent sie sofort.
+- <strong>Du hast etwas Falsches gesagt, und er handelt schon danach.</strong> Sobald er angehalten hat, fahr mit der Maus über die Nachricht, die du geschickt hast, und wähl **Bis hierher zurücksetzen**. Das Gespräch springt zu diesem Zeitpunkt zurück, und deine Nachricht landet wieder im Eingabefeld, damit du sie korrigieren kannst. <u>Dateien werden standardmäßig nicht zurückgesetzt.</u> Wenn das möglich ist, gibt es zusätzlich die Option **Auch Arbeitsbereichsdateien zurücksetzen**, die jede Änderung seit diesem Punkt rückgängig macht, auch die, die du selbst von Hand gemacht hast.
+- <strong>Du willst eine andere Idee ausprobieren, ohne die aktuelle zu verlieren.</strong> Wähl bei seiner Antwort **Ab dieser Antwort abzweigen**. Neben dem ersten Chat öffnet sich ein neuer mit dem Gespräch bis zu dieser Stelle, und das Original bleibt unverändert. Beachte, dass beide Chats an den Dateien desselben Arbeitsbereichs arbeiten; wenn die Idee also Dateien ändert, ist ein eigener Arbeitsbereich sicherer.
+
+Wenn du nur nebenbei etwas fragen willst, beginn deine Nachricht in einem unterstützten Chat mit `/btw`, dann erscheint die Antwort in einem **Nebenchat** direkt daneben. All das findest du auf der offiziellen Seite [Chat UI](https://orca.dev/docs/agents/native-chat#composer).
+
+Im Terminal braucht man am Anfang nur sehr wenig. Drei Dinge von der offiziellen Seite [Terminal](https://orca.dev/docs/terminal) lohnen sich zu merken:
+
+- Text suchen: `Cmd+F` durchsucht das, was schon nach oben durchgelaufen ist. Wenn sie wissen will, ob „Kapitel sieben“ überhaupt einmal vorkam, zeigt ihr eine Suche das sofort.
+- Link anklicken: Ein Klick auf einen Link im Terminal öffnet zuerst ein kleines Menü, in dem du zwischen dem eigenen Browser von Orca und deinem Systembrowser wählst.
+- Einen Abschnitt herauskopieren: Klick mit der rechten Maustaste ins Terminal und wähl **Kontext kopieren**, um einen aktuellen Ausschnitt aus diesem Terminal zum Einfügen an anderer Stelle zu kopieren.
+
+Ein neuer Terminal-Tab ist `Cmd+T`. Diese beiden Tastenkürzel nennt die Dokumentation für macOS. Wie sie auf anderen Systemen lauten und wie du sie selbst anpassen kannst, steht unter **Einstellungen ▸ Tastenkürzel**.
+
+## Das Fenster anordnen
+
+Beim Überarbeiten möchte sie gleichzeitig sehen, was der Agent sagt und was aus Kapitel drei selbst geworden ist. In Orca steckt in jedem Tab genau eine Sache: ein Terminal, eine geöffnete Datei, eine Webseite, ein <Term k="改动对比" text="Diff" />. Tabs lassen sich ziehen, und genau durch Ziehen bekommst du einen <Term k="分屏" text="geteilten Bereich" />:
+
+- Zieh einen Tab an den <strong>rechten Rand</strong> eines Bereichs, um ihn links und rechts zu teilen.
+- Zieh ihn an den <strong>unteren Rand</strong>, um ihn oben und unten zu teilen.
+
+Ein geteilter Bereich lässt sich noch einmal teilen. Die Aufteilung, die die Dokumentation beschreibt, zeigt den Agenten links, den Diff oben rechts und eine Webseite unten rechts, alles auf einmal im Blick. Ihre eigene ist einfacher: links der Chat, rechts die Datei von Kapitel drei. Ein Terminal-Tab kann sich auch selbst aufteilen, über **Terminal nach rechts teilen** und **Terminal nach unten teilen** in seinem Tab-Menü. Siehe die offizielle Seite [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits).
+
+Wenn viele Tabs offen sind, geht es mit der Tastatur schneller:
+
+<Tabs id="g3-tabkeys" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Nächster / vorheriger Tab: <code>Cmd+Shift+]</code> / <code>Cmd+Shift+[</code>. Zurück zum gerade genutzten Tab: <code>Ctrl+Tab</code>.</p>
+</div>
+<div slot="win">
+<p>Nächster / vorheriger Tab: <code>Ctrl+Shift+]</code> / <code>Ctrl+Shift+[</code>. Zurück zum gerade genutzten Tab: <code>Ctrl+Tab</code>.</p>
+</div>
+</Tabs>
+
+Zwei Details machen das Ganze im Alltag angenehm. Eine Trennlinie bleibt dort, wohin du sie ziehst, und beim Ändern der Fenstergröße gerät die Aufteilung nicht durcheinander. Außerdem merkt sich jeder <Term k="工作区" text="Arbeitsbereich" /> sein eigenes Layout: Wenn du zu einem anderen Arbeitsbereich wechselst, tauscht sich die gesamte Ansicht aus, und sobald du zurückwechselst, liegen Chat, Datei und Webseite wieder genau dort, wo du sie gelassen hast.
+
+<Callout type="tip">
+Weitere Aufteilungen findest du in der Kurzanleitung [Terminal, Diff und Browser nebeneinander legen](/de/howto/split-panes/). Wenn du viele Arbeitsbereiche hast und sofort zu einem wechseln willst, nutz die <Term k="跳转面板" text="Jump Palette" /> (das Suchfeld zum schnellen Wechseln), erklärt unter [Mit einem Tastenkürzel zu jedem Arbeitsbereich springen](/de/howto/jump-around/).
+</Callout>
+
+Das war dieser Schritt: Chat und Terminal sind zwei Seiten desselben Agenten. Nutz die Ansicht, die dir besser liegt, und wechsle zur anderen, wenn du etwas nachprüfen musst; das Fenster teilst du einfach durch Ziehen von Tabs. Im nächsten Schritt geht es um das Wichtigste: Wie du die Änderungen liest und wie du sie behältst, sobald der Agent sie gemacht hat.
+
+## Kommst du nicht weiter?
+
+<Q q="Ich habe die Einstellung auf Chat geändert, aber was ich offen habe, ist immer noch ein Terminal.">
+<p>Die Einstellung gilt nur für neue Sitzungen, bereits offene bleiben so, wie sie sind. Um die laufende Sitzung vor dir umzuschalten, klick mit der rechten Maustaste auf ihren Tab und wähl <strong>Im Chat fortsetzen</strong>, oder starte eine neue Sitzung.</p>
+</Q>
+<Q q="Im Rechtsklick-Menü gibt es kein „Im Chat fortsetzen“.">
+<p>Nicht jeder Agent und nicht jedes Gespräch unterstützt das. Laut Dokumentation hängt es vom Agenten, vom gespeicherten Gespräch und vom Rechner ab, auf dem es läuft. Ein Agent ohne Unterstützung für die Chat-Oberfläche lässt sich nur im Terminal verwenden.</p>
+</Q>
+<Q q="Im Chat sehe ich nur die Meldung, dass er fertig ist, aber nicht, was er tatsächlich gemacht hat.">
+<p>Die Chat-Oberfläche zeigt, welche Werkzeuge er benutzt hat, aber das Terminal ist die vollständige Rohausgabe. Klick mit der rechten Maustaste auf den Chat-Tab und wähl <strong>Im Terminal fortsetzen</strong>, dann öffnet sich eine Kopie des Gesprächs in einem Terminal. Um genau zu sehen, welche Zeilen er geändert hat, ist der Diff der direktere Weg, darum geht es in <a href="/de/guide/4-review/">Schritt 4</a>.</p>
+</Q>
+<Q q="Meine geteilten Bereiche sind ein Durcheinander und ich möchte sie wieder zusammenführen.">
+<p>Zieh den abgetrennten Tab einfach zurück auf die ursprüngliche Tab-Gruppe, dann fügt er sich dort wieder ein. Wie es in der Dokumentation heißt: Wenn du einen Tab auf eine andere Gruppe ablegst, wird er verschoben; nur das Ablegen an einem Rand teilt den Bereich.</p>
+</Q>
+<Q q="Ich habe den Arbeitsbereich gewechselt und mein eingerichteter geteilter Bereich ist weg.">
+<p>Er ist nicht verloren. Jeder Arbeitsbereich hat sein eigenes Layout, und du schaust gerade auf das eines anderen Arbeitsbereichs. Wechsle zurück, und alles ist genau so, wie du es verlassen hast.</p>
+</Q>
+
+<Checkpoint id="guide-3" items={["Ich kann sagen, was mir Chat-Oberfläche und Terminal jeweils zeigen", "Ich weiß, wo ich den Standard auswähle und dass er nur für neue Sitzungen gilt", "Ich kann ein Gespräch in der anderen Ansicht fortsetzen", "Ich kann einen Tab an einen Rand ziehen, um das Fenster zu teilen, und weiß, dass jeder Arbeitsbereich sein eigenes Layout hat"]} />

@@ -1,0 +1,126 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 1
+tldr: Instala Orca, crea un proyecto de práctica, dile a un agente qué quieres y mira justo dentro de Orca la página de tarjeta que creó
+description: "Lección 1 para principiantes: instala Orca, crea un proyecto de práctica vacío, pídele a un agente que construya una página con tu tarjeta personal, mírala en el navegador integrado de Orca y guarda la primera versión."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Probablemente hayas usado la IA así: le pides una página web en un cuadro de chat, te responde con un bloque largo de código y luego tú creas el archivo, pegas, guardas, lo abres, ves algo que no está bien y vuelves a preguntar. Unas cuantas vueltas de esas y la mayor parte de tu tiempo se va en llevar y traer texto.
+
+Un <Term k="智能体" text="agente" /> te quita ese acarreo de encima. Es una IA que edita archivos por sí sola, como Claude Code o Codex: tú dices qué quieres, y el agente crea los archivos, los escribe y los corrige hasta que funcionan. En esta lección pasarás veinte minutos pidiéndole a un agente que construya una página con tu tarjeta, y la verás sin salir de Orca. Las tres lecciones trabajan sobre esta misma tarjeta, así que relájate. Es solo práctica.
+
+## Primero, siendo sinceros: Orca no es una IA
+
+<mark><strong>Orca es la mesa de trabajo entre tú y tus agentes: tú dices qué quieres, un agente lo hace y el resultado queda justo al lado para que lo mires.</strong></mark> La IA que hace el trabajo no vive dentro de Orca. La propia documentación oficial lo dice: no es un modelo, ejecuta agentes que ya usas y la suscripción es tuya ([página oficial](https://orca.dev/docs#what-orca-is-not)). Orca en sí es gratis y de código abierto.
+
+Así que, antes de empezar, necesitas tener un agente instalado y con la sesión iniciada en tu computadora. Orca reconoce docenas de ellos; todos figuran en la [página oficial de agentes compatibles](https://orca.dev/docs/agents/supported), cada uno con un enlace a su propia guía de instalación. Para suscripciones y precios, consulta el sitio de cada proveedor. Con los dos más comunes, la configuración oficial lleva dos pasos: instálalo como indica su propia documentación, inicia sesión una vez desde cualquier terminal y Orca lo detectará por su cuenta ([Claude Code](https://orca.dev/docs/agents/claude-code), [Codex](https://orca.dev/docs/agents/codex)).
+
+## Instálalo y ábrelo
+
+Descarga la versión para tu sistema desde [orca.dev/download](https://orca.dev/download). Hay una para macOS, Windows y Linux ([página oficial de instalación](https://orca.dev/docs/install)). Al abrirlo por primera vez te pedirá acceso a tu carpeta personal para poder agregar proyectos.
+
+Después Orca te guía por algunos pasos de configuración. Vale la pena detenerse en dos, y en los demás puedes dejar las opciones predeterminadas:
+
+1. «¿Cómo quieres trabajar con los agentes?» Elige **Interfaz de chat** (lleva la etiqueta **Recomendado**). Se ve como una app de chat, con la conversación arriba y un cuadro abajo para escribir.
+2. **Elija su agente predeterminado**. El que instalaste aparece bajo **Detectados en tu sistema**. Por lo general Orca ya lo seleccionó por ti. Si no, haz clic en él.
+
+Justo debajo de esa lista hay un interruptor que viene activado de entrada, llamado **Modo Yolo**. No hagas clic para continuar todavía. Lee primero la parte siguiente.
+
+<Callout type="warn" title="Por defecto actúa sin preguntar">
+Cuando Orca inicia un agente, añade de forma predeterminada la opción de ese agente para «no preguntar en cada paso». Crea archivos, los edita y ejecuta comandos sin detenerse a pedir tu visto bueno ([página oficial](https://orca.dev/docs/model/agents-sessions#launch-defaults)). La documentación añade una advertencia: un <Term k="工作区" text="espacio de trabajo" /> es una copia aparte de tu proyecto, no un sandbox de seguridad, y el agente sigue teniendo acceso a los archivos y a la red a los que pueda llegar su proceso ([texto oficial](https://orca.dev/docs/agents/supported)).
+
+En esta lección no pasa nada por dejarlo actuar libremente, porque vas a crear un proyecto de práctica vacío sin nada que vayas a echar de menos. Cuando lo lleves a un proyecto real y quieras que pregunte antes de actuar, [este how-to](/es/howto/ask-first/) muestra cómo cambiarlo. Lleva un minuto.
+</Callout>
+
+Si tu Orca aparece en otro idioma, cámbialo en **Ajustes ▸ Apariencia ▸ Idioma** para que los nombres de los botones aquí coincidan con lo que ves.
+
+## Crea un proyecto de práctica
+
+Todo en Orca ocurre dentro de un <Term k="项目" text="proyecto" />, y un proyecto es simplemente una carpeta. No vas a tocar ninguna carpeta que ya tengas. Crea una nueva:
+
+1. En la parte superior de la barra lateral izquierda, haz clic en **Agregar proyecto** (un icono de carpeta con un signo más) y elige **Crear proyecto nuevo…** en el menú. Si acabas de terminar la configuración, puede que Orca ya haya abierto un cuadro de diálogo titulado **Agregar un proyecto**. En ese caso, haz clic ahí mismo en **Crear nuevo proyecto**, bajo **Otras formas de agregar**.
+2. Escribe `my-card` en **Nombre**. La línea de abajo indica que será un **Repositorio Git** y en qué carpeta se guardará. Déjalo tal cual.
+3. Haz clic en **Crear proyecto**.
+
+<Callout type="ok">
+Aparece brevemente el aviso **Proyecto creado**, `my-card` se muestra en la barra lateral y Orca ya lo abrió por ti.
+</Callout>
+
+Un apunte rápido sobre <Term k="Git" text="Git" />: es una herramienta que guarda el historial de una carpeta, y cada guardado añade una versión a la que puedes volver. Las mejores funciones de Orca se apoyan en él, y por eso configuró esta carpeta como una carpeta de Git para ti. No hace falta que aprendas Git ahora. Basta con saber que está ahí.
+
+## Dile tu primera frase
+
+Si ya tienes delante la conversación con tu agente, sigue adelante. Si ves un terminal vacío, o nada en absoluto, haz clic en el **+** de la barra de pestañas y elige tu agente de la lista.
+
+Luego escribe lo que quieres. Un nombre y unos datos de contacto inventados sirven perfectamente:
+
+<Copy id="l1-card" code={"Por favor, créame en esta carpeta una página web con mi tarjeta personal. Llama al archivo index.html y haz que no dependa de ningún otro archivo. Pon en ella mi nombre (usa «[[Sam Rivers]]» por ahora), una presentación en una línea («[[Me gusta hacer sencillo lo complicado]]») y tres formas de contactarme. Invéntalas tú. Cuando termines, dime qué archivos creaste."} />
+
+El agente va contando lo que hace sobre la marcha y termina con un breve resumen:
+
+<Reply code={"Listo. Creé un archivo en esta carpeta:\n\nindex.html   la página de la tarjeta, con sus estilos en el mismo archivo\n\nEl nombre, la presentación y los tres datos de contacto son contenido de ejemplo. Pásame los reales y los cambio."} />
+
+## Échale un vistazo
+
+La columna en el lado derecho de la ventana es la barra lateral derecha (si está oculta, busca el botón llamado **Alternar barra lateral derecha** y haz clic en él). Haz clic ahí en **Explorador** (es uno de los iconos pequeños; al pasar el cursor por encima ves cada nombre) para ver los archivos de este proyecto. Haz clic derecho en `index.html` y elige **Abrir en Orca Browser**.
+
+Tu tarjeta aparece junto a la conversación, en el navegador integrado de Orca ([página oficial](https://orca.dev/docs/browser/overview)). Si algo no te convence, vuelve a la conversación y díselo, por ejemplo «haz más grande la línea de presentación». Cuando termine, recarga la página en el lado del navegador y verás la versión nueva. Ese ir y venir es todo el ritmo de trabajar con un agente: tú dices, él hace, tú miras.
+
+<Fig id="l1-chain" />
+
+<Quiz q="Por defecto, los agentes actúan sin preguntar. ¿Cuál es el mejor lugar para tu primera prueba?" options={["La carpeta con tus fotos y archivos importantes", "Un proyecto de práctica nuevo y vacío", "El escritorio, porque es fácil de encontrar"]} answer={2} why="No va a preguntar antes de actuar, y un espacio de trabajo no es un sandbox de seguridad. Un proyecto de práctica vacío no tiene nada que vayas a echar de menos, así que si algo sale mal lo borras y empiezas de nuevo. Llévalo a un proyecto real cuando ya confíes en él." />
+
+## Guarda esta versión
+
+Una última cosita, para dejar todo listo para la siguiente lección. Dile:
+
+<Copy id="l1-save" code={"Guarda esta versión en Git: haz un commit con el mensaje «Primera versión de la tarjeta»."} />
+
+Esa acción es un <Term k="提交" text="commit" />, que significa guardar cómo están las cosas ahora mismo como una versión. En la próxima lección dos agentes reciben cada uno su propia copia del proyecto, y cada copia se toma de la versión guardada, así que lo que no esté guardado no se incluiría. En la lección 3 harás un commit con tus propias manos.
+
+<strong>Solo por diversión (opcional)</strong>: una orca es una ballena asesina. Pídele que dibuje una pequeñita en una esquina de la tarjeta y mira qué entiende por «pequeñita». Si te gusta, guarda otra versión. Saltarte esto no afectará a la siguiente lección.
+
+<Checkpoint id="lesson-1" items={["Sé que el agente que hace el trabajo es uno que yo instalé, y que Orca solo lo inicia", "El proyecto de práctica my-card está en mi barra lateral", "Vi la tarjeta en el navegador integrado de Orca", "Le pedí al agente que hiciera commit de la primera versión"]} />
+
+Instalaste Orca, creaste un proyecto de práctica en el que puedes experimentar sin miedo, hiciste que un agente creara una tarjeta y la viste con tus propios ojos. En la siguiente lección se suma un segundo agente: dos trabajando a la vez, cada uno en su propia copia, sin tocar la del otro. Por ahora deja en paz las demás funciones. Todo lo que vaya más allá de estas tres lecciones se consulta cuando haga falta.
+
+## Si algo no cuadra
+
+<Q q="En el paso del agente predeterminado, no se detectó ningún agente.">
+
+O bien todavía no hay ninguno instalado en esta computadora, o sí hay uno pero Orca no lo encuentra. Haz clic en el que quieras en ese paso y al lado aparecerá **Instrucciones de instalación**. Síguelas y luego inicia sesión. Si aun así no funciona, la comprobación oficial consiste en abrir un terminal por tu cuenta y ejecutar directamente el comando de ese agente. Si también falla ahí, el problema está en la instalación o el inicio de sesión del propio agente, no en Orca ([página oficial de solución de problemas](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="Al crear el proyecto dice que se necesita Git.">
+
+Los proyectos de Orca se apoyan en Git, así que Git tiene que estar primero en tu computadora. Instálalo para tu sistema desde el sitio de Git, [git-scm.com](https://git-scm.com/), luego vuelve a abrir Orca y crea el proyecto otra vez.
+
+</Q>
+<Q q="Al crear el proyecto aparece un texto rojo que dice que la identidad de autor de Git no está configurada.">
+
+Cuando Git guarda una versión registra quién la guardó, y todavía no se lo has dicho. El texto rojo te da dos comandos: `git config --global user.name` seguido de tu nombre, y `git config --global user.email` seguido de tu correo electrónico. Ejecuta cada uno una vez en un terminal, luego vuelve y haz clic otra vez en **Crear proyecto**.
+
+</Q>
+<Q q="El menú del clic derecho no tiene «Abrir en Orca Browser», o la página se abre en blanco.">
+
+Primero comprueba que hiciste clic en el archivo `index.html` y no en una carpeta. Si el agente le puso otro nombre al archivo o lo metió en una subcarpeta, pregúntale «¿qué archivo es la tarjeta?». Si de verdad no abre, pídele que te diga la ubicación completa del archivo y ábrela en tu navegador habitual. Ahí se ve igual.
+
+</Q>
+<Q q="El agente se detuvo a mitad de camino y su pestaña muestra un signo de interrogación ámbar.">
+
+El signo de interrogación significa que te está esperando. Puede que esté haciendo una pregunta, o que hayas desactivado el **Modo Yolo** y quiera tu aprobación para el siguiente paso. Lee lo que pregunta y respóndele, y seguirá adelante. La próxima lección explica bien estas pequeñas marcas.
+
+</Q>
+<Q q="Ya tengo una carpeta de proyecto. ¿Puedo usar esa en su lugar?">
+
+Sí. En el menú **Agregar proyecto**, elige **Buscar carpeta…**. Aun así, vale la pena terminar primero las tres lecciones en el proyecto de práctica, para que sepas cómo se ve un agente trabajando antes de llevarlo a un proyecto real. Y antes de hacerlo, lee [Hacer que un agente pregunte antes de actuar](/es/howto/ask-first/).
+
+</Q>

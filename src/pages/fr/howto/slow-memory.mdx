@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: slow-memory
+step: 6
+time: Dix minutes
+for: Après une journée d'utilisation, la saisie et le basculement dans Orca commencent à saccader
+tldr: Fermez les espaces de travail et les onglets de navigateur que vous n'utilisez pas, laissez les agents inactifs se mettre en veille, puis vérifiez dans le Gestionnaire de ressources ce qui consomme le plus. Si cela reste lent, envoyez un commentaire avec les journaux.
+description: Que faire quand Orca ralentit ou consomme beaucoup de mémoire, dans l'ordre donné par la documentation officielle. Pourquoi les espaces de travail et les onglets de navigateur inutilisés consomment des ressources, comment laisser les agents se mettre en veille, ce qu'affiche le Gestionnaire de ressources dans la barre d'état, où nettoyer les espaces de travail, le cas sous Windows où la mémoire disparaît sans qu'aucune application ne soit en cause, ainsi que l'emplacement des journaux et où signaler le problème.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Une écrivaine retravaille un long manuscrit depuis le matin, avec un <Term k="工作区" text="espace de travail" /> par chapitre. En fin de journée, elle en a neuf, et dans trois d'entre eux, la moitié de l'écran est scindée pour afficher un navigateur qui prévisualise les pages mises en forme. En début de soirée, lorsqu'elle tape une ligne dans le champ de saisie, les lettres sortent par à-coups, et passer d'un espace de travail à l'autre prend une ou deux secondes. Après cette page, vous saurez où regarder en premier quand Orca ralentit, et dans quel ordre faire du rangement.
+
+<p><mark>La lenteur vient surtout du fait de garder trop de choses ouvertes : chaque espace de travail ouvert, chaque onglet de navigateur et chaque agent inactif garde sa part.</mark></p>
+
+## Quand vous en aurez besoin
+
+Tout allait bien à l'ouverture, puis Orca a ralenti tout au long de la journée, ou bien le système vous avertit que la mémoire est presque pleine. Cette page ne couvre que ce que conseille la documentation officielle. Tout revient à ranger ce que vous n'utilisez pas, et il n'y a aucune commande à taper.
+
+## Comment faire
+
+Suivez cet ordre et essayez de taper quelque chose après chaque étape. Dès que cela redevient fluide, vous pouvez vous arrêter.
+
+1. <strong>Fermez les espaces de travail que vous n'utilisez pas en ce moment.</strong> C'est le premier point mentionné dans la documentation, et la raison donnée est que chaque espace de travail garde un processus qui surveille les modifications de ses fichiers. Supprimez ceux qui sont terminés comme indiqué dans [Faire le ménage dans les espaces de travail terminés](/fr/howto/clean-up/). Pour ceux que vous voulez garder, faites un clic droit sur l'espace de travail dans la barre latérale et choisissez **Mettre en veille**. Ses panneaux ouverts se ferment, ce qui libère de la mémoire et du processeur.
+2. <strong>Fermez les onglets de navigateur dont vous n'avez pas besoin.</strong> La documentation indique que ce sont les agencements en volets scindés avec beaucoup d'onglets de navigateur qui consomment le plus de mémoire. Parmi ces trois aperçus, elle n'en regarde qu'un seul : les deux autres peuvent donc être fermés, puis rouverts au besoin.
+3. <strong>Laissez les agents inactifs se mettre en veille.</strong> Un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) qui a terminé mais reste ouvert conserve tout de même sa session en mémoire. Activez **Mise en veille des agents** sous **Paramètres ▸ Expérimental**. Les détails figurent dans [Mettre en veille les agents inactifs](/fr/howto/sleep-agents/).
+4. <strong>Regardez ce qui consomme le plus.</strong> La barre d'état en bas de la fenêtre contient le **Gestionnaire de ressources**, qui affiche le processeur, la mémoire et les sessions ouvertes. S'il ne figure pas dans la barre d'état, activez-le sous **Paramètres ▸ Apparence**. Il dispose également d'un onglet **Nettoyage**, où **Nettoyer** sur la ligne **Espaces de travail** liste chaque espace de travail dans un seul tableau, en indiquant son activité récente, sa taille et s'il contient des modifications sans commit, afin que vous y voyiez clair avant de choisir quoi supprimer.
+
+<Callout type="warn">
+Le Gestionnaire de ressources peut aussi mettre fin à un terminal. La documentation avertit qu'y mettre fin supprime également son historique enregistré, exactement comme si vous fermiez son onglet. Si vous n'arrivez pas à reconnaître à qui appartient ce terminal, n'y touchez pas ici et allez d'abord voir dans son propre onglet.
+</Callout>
+
+Les explications officielles sont réparties sur trois pages : [Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting), [Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) et [Terminal](https://orca.dev/docs/terminal).
+
+## Comment vérifier que cela a fonctionné
+
+Revenez là où cela saccadait et tapez une ligne. Les lettres devraient suivre vos doigts. Ouvrez ensuite de nouveau le **Gestionnaire de ressources** dans la barre d'état : le chiffre de mémoire est plus bas qu'avant le rangement, et ce qui reste dans la liste correspond aux espaces de travail que vous reconnaissez et utilisez.
+
+## Un blocage ?
+
+<Q q="Je suis sous Windows. La mémoire ne cesse de diminuer, mais le Gestionnaire des tâches n'indique aucune application qui l'utilise.">
+<p>La documentation officielle traite précisément ce cas. Lorsqu'un pilote du système est défectueux (l'exemple connu est un pilote de carte graphique intégrée AMD), les processus qui se terminent ne sont jamais libérés, et comme Orca lance justement de nombreux processus de courte durée, c'est souvent lui qui est mis en cause. Comment vérifier, quelles versions du pilote sont touchées et comment les remplacer figurent dans la section Windows de la page officielle <a href="https://orca.dev/docs/troubleshooting">Troubleshooting & FAQ</a>. La documentation rappelle également qu'il faut utiliser Redémarrer, et non Arrêter, pour récupérer cette mémoire.</p>
+</Q>
+<Q q="J'ai tout rangé et cela reste lent.">
+<p>Dans ce cas, cela vaut la peine de prévenir l'équipe de développement. La documentation indique qu'Orca enregistre ses journaux dans le dossier <code>logs</code> de son dossier de données utilisateur (<code>~/Library/Application Support/Orca/logs</code> sous macOS, <code>%APPDATA%\Orca\logs</code> sous Windows, <code>~/.config/Orca/logs</code> sous Linux), et recommande de les joindre quand vous signalez un problème. Vous pouvez faire un signalement avec <strong>Envoyer un commentaire</strong>, qui se trouve dans le menu <strong>Aide</strong> (le point d'interrogation) de l'application tout en bas de la barre latérale des espaces de travail, et non dans la barre de menus du système, et qui accepte les captures d'écran collées, ou sur la page <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a> d'Orca. Avant d'envoyer, vérifiez dans les captures d'écran et les journaux qu'ils ne contiennent rien que vous ne vouliez pas rendre public.</p>
+</Q>
+<Q q="Si je mets un espace de travail en veille, est-ce que je perds le travail qu'il contient ?">
+<p>Tous les fichiers sont toujours là, et les modifications aussi. D'après la documentation, une mise en veille manuelle conserve l'historique des conversations terminées et interrompues ; ainsi, quand vous rouvrez l'espace de travail, les agents capables de reprendre une session repartent de la même conversation.</p>
+</Q>
+
+Quand tout ralentit, ne vous précipitez pas pour réinstaller. Rangez d'abord ce qui reste ouvert. Pour voir tout ce dont Orca s'occupe pendant que vous n'êtes pas devant l'ordinateur, consultez [l'étape 6 du guide complet](/fr/guide/6-away/).

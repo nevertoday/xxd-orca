@@ -1,0 +1,74 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: jump-around
+step: 3
+time: 3 minutes
+for: Avec beaucoup d'espaces de travail ouverts, en trouver un dans la barre latérale prend bien trop de temps
+tldr: Appuyez sur un raccourci, tapez quelques lettres du nom de l'espace de travail et appuyez sur Entrée. Avant même de taper quoi que ce soit, les sessions qui méritent le plus un coup d'œil sont déjà en haut.
+description: La palette d'accès rapide. L'ouvrir avec Cmd+K (Ctrl+K sous Windows / Linux), taper une partie d'un nom et appuyer sur Entrée ; les sessions récentes affichées quand le champ est vide et leurs touches numériques ; ce qu'elle trouve d'autre ; filtrer par machine et par projet avec Tab ; la ligne de création quand rien ne correspond ; le bouton Rechercher dans la barre latérale ; modifier le raccourci.
+---
+import Tabs from "../../../components/Tabs.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Après cette page, quel que soit le nombre d'<Term k="工作区" text="espaces de travail" /> ouverts, deux ou trois touches suffisent pour vous retrouver dans celui que vous voulez.
+
+Un employé de bureau s'occupe de la page d'aide interne de son service. Cette semaine, ses collègues ont envoyé plus de demandes que d'habitude et, fidèle à sa règle d'un espace de travail par tâche, il en a ouvert huit d'affilée : corriger le pied de page, remplacer les images, compléter la FAQ, ajuster la taille de police, et ainsi de suite. L'après-midi, quelqu'un passe lui demander où en est le pied de page. Il parcourt la barre latérale depuis le haut, ligne par ligne, et le temps qu'il le retrouve, cette personne a déjà regagné son bureau.
+
+<p><mark>Vous vous souvenez du nom, alors ne le cherchez pas des yeux. Cherchez-le au clavier : ouvrez la <Term k="跳转面板" text="palette d'accès rapide" />, tapez « pied de page », appuyez sur Entrée.</mark></p>
+
+## Comment faire
+
+<Tabs id="jump-os" items={[["mac", "macOS"], ["win", "Windows / Linux"]]}>
+<div slot="mac">
+<p>Ouvrez la palette : <code>Cmd+K</code>. Tant qu'elle est ouverte et sans rien taper, passez directement aux sessions récentes 1 à 6 : <code>Cmd+1</code> à <code>Cmd+6</code>.</p>
+</div>
+<div slot="win">
+<p>Ouvrez la palette : <code>Ctrl+K</code>. Tant qu'elle est ouverte et sans rien taper, passez directement aux sessions récentes 1 à 6 : <code>Ctrl+1</code> à <code>Ctrl+6</code>.</p>
+</div>
+</Tabs>
+
+Rien ne se passe ? Une version d'Orca installée il y a quelque temps utilise une autre paire de touches, `Cmd+J` sous macOS et `Ctrl+Shift+J` sous Windows / Linux. Les mises à jour ne la changent pas, et la documentation mentionne encore cette paire. Pour voir celle qu'utilise votre Orca, regardez la ligne **Tout rechercher** dans **Paramètres ▸ Raccourcis**, où vous pouvez aussi la modifier.
+
+Appuyez sur la touche qui ouvre la palette et un champ de recherche apparaît. Tapez n'importe quelle partie du nom de l'espace de travail, par exemple « pied de page », et la liste se réduit aussitôt aux lignes qui correspondent. Entrée vous y emmène. La page officielle [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) indique que ce champ comprend « projet/espace de travail », et vous pouvez taper l'une ou l'autre moitié ; ainsi, quand vous avez beaucoup de projets, le nom du projet réduit aussi la liste.
+
+Si vous préférez ne pas retenir de raccourci, le bouton **Rechercher** en haut de la barre latérale ouvre la même palette.
+
+## Utile même avant de taper
+
+Lorsque la palette vient de s'ouvrir et que le champ est vide, elle commence par **Chats et terminaux récents** : jusqu'à six sessions récentes, avec d'abord celles qui attendent votre réponse, puis celles qui ont terminé, puis celles qui sont inactives. L'onglet que vous avez déjà sous les yeux est écarté s'il est inactif, ce que la documentation explique par le souci de ne garder que ce qui demande une action.
+
+Ces lignes disposent des touches numériques indiquées ci-dessus. Ainsi, « aller voir la session qui m'attend » ne demande que deux combinaisons de touches : ouvrez la palette, puis appuyez sur la combinaison du numéro 1.
+
+La section juste en dessous s'intitule **Espaces de travail récents**, dans l'ordre de votre dernière visite.
+
+## Ce qu'elle trouve d'autre
+
+Dès que vous commencez à taper, elle ne trouve pas seulement des espaces de travail. La documentation liste :
+
+- Chaque espace de travail, regroupé par <Term k="项目" text="projet" />.
+- Les projets eux-mêmes, si bien que le nom d'un projet vous amène à sa section dans la barre latérale.
+- Chaque onglet ouvert, d'abord ceux de l'espace de travail actuel, puis les autres.
+- Les espaces de travail liés à une <Term k="PR" text="PR" />, d'après le titre ou le numéro de la PR (par exemple `#123`).
+
+Lorsqu'il y a trop de résultats, `Tab` ouvre un menu permettant de filtrer par machine et par projet. Chaque choix devient une petite pastille que vous pouvez retirer une par une. Ce filtre est temporaire et disparaît dès que la palette se ferme. Lorsqu'une section contient plus de résultats qu'elle n'en affiche, cliquez sur **Voir plus** sur cette ligne pour en afficher 20 de plus à la fois.
+
+Les espaces de travail masqués par les filtres de la barre latérale peuvent quand même être retrouvés ici en tapant leur nom, et le champ de filtre de la barre latérale fonctionne de la même manière.
+
+## Vérifier que cela a fonctionné
+
+Appuyez sur le raccourci, tapez « pied de page », appuyez sur Entrée. Toute la fenêtre bascule vers l'espace de travail du pied de page, avec ses onglets et ses <Term k="分屏" text="volets scindés" /> tels que vous les avez laissés. Appuyez de nouveau sur le raccourci sans rien taper, et l'endroit d'où vous venez devrait figurer dans l'une des deux listes récentes.
+
+## Un blocage ?
+
+<Q q="Le raccourci ne fait rien, ou c'est autre chose qui s'ouvre.">
+<p>Le raccourci a peut-être été modifié, ou une autre application utilise les mêmes touches. La documentation indique que chaque raccourci peut être réattribué dans <strong>Paramètres ▸ Raccourcis</strong>, où celui-ci s'appelle <strong>Tout rechercher</strong>. En attendant, le bouton <strong>Rechercher</strong> en haut de la barre latérale fait très bien l'affaire.</p>
+</Q>
+<Q q="L'espace de travail existe bien, mais taper son nom ne trouve rien.">
+<p>La palette s'ouvre avec le périmètre actuel de machine et de projet de la barre latérale. Si la barre latérale n'affiche qu'un seul projet, la palette cherche uniquement dans ce projet. Appuyez sur <code>Tab</code>, repérez une pastille de filtre qui ne devrait pas être là, retirez-la et relancez la recherche. Par ailleurs, la documentation indique que la saisie trouve les espaces de travail qui ne sont pas archivés.</p>
+</Q>
+<Q q="J'ai fait une faute de frappe dans le nom et une ligne proposant de créer un worktree est apparue.">
+<p>Lorsque ce que vous tapez ne correspond à aucun espace de travail, la palette propose une ligne pour créer un worktree (un dossier de travail séparé pour le même dépôt Git) portant ce nom. Tant qu'une vraie correspondance existe, l'espace de travail existant reste sélectionné en premier ; Entrée y bascule donc directement sans rien créer par erreur. Si vous ne voulez pas en créer un nouveau, appuyez sur <code>Esc</code> ou corrigez l'orthographe.</p>
+</Q>
+
+Désormais, pour trouver un espace de travail, il suffit de taper au clavier. Une fois sur place, l'agencement du terminal, des modifications et de la page web dans la fenêtre est expliqué dans [Afficher le terminal, le diff et le navigateur côte à côte](/fr/howto/split-panes/).

@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: commit-push
+step: 4
+time: Zehn Minuten
+for: Die Arbeit ist so weit, dass jemand auf Kundenseite oder im Team sie ansehen soll, also muss sie als Version gespeichert und hochgeladen werden
+tldr: In der Quellcodeverwaltung merkst du Änderungen der Reihe nach vor, committest und pusht sie und öffnest dann einen PR, der der anderen Person genau die Änderungen vorlegt, die du geprüft hast.
+description: Geprüfte Änderungen direkt aus Orca heraus übergeben. Was Vormerken, Commit, Push und das Öffnen eines PR jeweils bedeuten und wo die Buttons sitzen, warum ein Push ein entferntes Repository braucht und für einen PR die GitHub CLI installiert und angemeldet sein muss, wie du prüfst, ob es geklappt hat, und was hilft, wenn ein Commit fehlschlägt, ein Push abgelehnt wird oder GitHub nicht erreichbar ist.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Eine Freiberuflerin hat die Preisseite einer Kundin fertig aktualisiert. Die Beschreibungen der drei Pakete sind neu formuliert, die Fußzeile enthält die neuen Kontaktdaten, und sie hat die Änderungen Zeile für Zeile durchgelesen. Die Kundin hatte nur eine Bitte: „Keine ZIP-Dateien, lad es in unser Repository auf GitHub hoch, und ich schaue drüber, bevor es übernommen wird.“ Im Moment liegen die Änderungen aber nur in einem <Term k="工作区" text="Arbeitsbereich" /> auf ihrem Computer. Nach dieser Seite kannst du geprüfte Änderungen direkt in Orca als Version speichern, hochladen und für die andere Person eine Anfrage zur Durchsicht öffnen, ganz ohne einen Git-Befehl einzutippen.
+
+<p><mark>Jeder der vier Schritte geht ein Stück weiter: Vormerken wählt aus, Committen speichert, Pushen lädt hoch, und ein PR bittet jemanden, es sich anzusehen.</mark></p>
+
+## Zwei Dinge vorab
+
+Ein Push braucht ein Ziel. Das Projekt muss ein entferntes Repository auf einer Website wie GitHub haben, und Orca pusht zu dem mit dem Namen `origin`. Wenn das Projekt über die Repository-Adresse heruntergeladen wurde, die dir die Kundin gegeben hat, ist das bereits erledigt.
+
+Für einen PR muss Orca diese Website außerdem erreichen können. Laut Dokumentation spricht Orca über die GitHub CLI auf deinem Computer (ein Kommandozeilentool namens `gh`) mit GitHub; sie muss also installiert und bei deinem Konto angemeldet sein. Den Verbindungsstatus siehst du unter **Einstellungen ▸ Integrationen**, wo auch GitLab, Bitbucket und die anderen Dienste verbunden werden. Diese Website geht Installation und Anmeldung nicht im Einzelnen durch. Halt dich dafür an die offiziellen Anleitungen [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider) und [Troubleshooting GitHub errors](https://orca.dev/docs/github-errors).
+
+## So geht es
+
+Wähl den Arbeitsbereich aus und öffne **Quellcodeverwaltung** in der rechten Seitenleiste. Alle vier Schritte passieren in diesem einen Bereich.
+
+1. <Term k="暂存" text="Vormerken" /> bedeutet, die Dateien auszuwählen, die du diesmal behalten möchtest. Klick unter **Änderungen** neben einer Datei auf **Vormerken**, oder unten auf **Alle vormerken**, wenn du alles übernehmen willst.
+2. Ein <Term k="提交" text="Commit" /> speichert das Ausgewählte mit einer kurzen Nachricht als eine Version. Schreib eine Zeile darüber, was sich geändert hat, oder klick neben dem Feld auf **Commit-Nachricht mit KI generieren**, falls du das lieber nicht selbst schreibst, und klick dann auf **Committen**.
+3. Ein <Term k="推送" text="Push" /> lädt deine lokalen Commits in das entfernte Repository hoch; erst dann kann die andere Person sie sehen. Klick auf **Pushen**. Wenn dieser <Term k="分支" text="Branch" /> (eine parallele Verlaufslinie des Projekts, eine pro Arbeitsbereich) zum ersten Mal hochgeladen wird, steht auf dem Button **Branch veröffentlichen**.
+4. Ein <Term k="PR" text="PR" /> ist eine Anfrage auf GitHub, die Änderungen dieses Branches in die Hauptlinie zu übernehmen. Klick auf **PR erstellen**, bestätige, in welchen Branch zusammengeführt werden soll, sowie Titel, Beschreibung und ob er ein Entwurf ist, und sende ab.
+
+Der Hauptbutton unten ändert sich je nach Stand. Laut Dokumentation hält er immer die nächste sinnvolle Aktion einen Klick entfernt bereit; wenn du also nicht sicher bist, bei welchem Schritt du gerade stehst, lies einfach, was darauf steht. Siehe die offizielle Seite [Commit & push from Orca](https://orca.dev/docs/review/commit-push).
+
+<Callout type="warn">
+Geh die Dateien vor dem Pushen noch einmal durch. Ein Commit bleibt auf deinem eigenen Computer, aber sobald du pushst, sehen ihn alle, die dieses Repository sehen können. Passwörter, Schlüssel und private Kundendaten sollten nicht darin stehen.
+</Callout>
+
+## Prüfen, ob es geklappt hat
+
+Sobald der PR existiert, trägt der Arbeitsbereich in der Seitenleiste den verknüpften PR samt Status, und laut Dokumentation erkennst du dort, ob er noch offen, zusammengeführt oder geschlossen ist. Die Zeile ganz oben in der **Quellcodeverwaltung**, die den Branch anzeigt, hat außerdem einen Link, der die Seite des PR im Browser öffnet. Öffne ihn und schick diese Adresse an die Kundin. Die roten und grünen Änderungen, die sie sehen möchte, stehen alle auf dieser Seite.
+
+## Kommst du nicht weiter?
+
+<Q q="Es heißt, die GitHub CLI sei nicht installiert oder nicht authentifiziert.">
+<p>Das ist der zweite Punkt von oben auf dieser Seite. Fehlt sie, empfiehlt die Dokumentation, <code>gh</code> zu installieren, Orca dann vollständig zu beenden und wieder zu öffnen. Ist sie installiert, aber nicht angemeldet, führ in einem Terminal <code>gh auth status</code> aus, um den Stand zu prüfen, und danach <code>gh auth login</code>. Die Einzelheiten stehen auf der offiziellen Seite <a href="https://orca.dev/docs/github-errors">Troubleshooting GitHub errors</a>.</p>
+</Q>
+<Q q="Der Push wurde abgelehnt, weil das entfernte Repository neuere Inhalte hat.">
+<p>Wahrscheinlich hat die andere Person oder du selbst auf einem anderen Computer etwas auf diesen Branch hochgeladen. Laut Dokumentation erzwingt Orca nicht stillschweigend das Überschreiben des entfernten Stands, wenn der Branch zurückliegt. Der Hauptbutton unten wechselt zu <strong>Pullen</strong> oder <strong>Synchronisieren</strong>. Hol dir zuerst den Stand der anderen Seite herunter und push dann.</p>
+</Q>
+<Q q="Ich habe auf Committen geklickt und es ist fehlgeschlagen.">
+<p>Manche Projekte führen vor einem Commit automatisch Checks aus und lehnen ihn ab, wenn sie nicht bestehen. Orca zeigt die Ausgabe des Checks direkt dort an. Du kannst das Problem selbst beheben oder in den Fehlerdetails auf <strong>Mit KI beheben</strong> klicken, um es an einen Agenten (eine KI, die Dateien selbst bearbeitet) zu übergeben. Laut Dokumentation wird der Agent dabei nur gebeten, das Problem zu beheben, und nicht, die Checks zu umgehen oder für dich zu committen oder zu pushen.</p>
+</Q>
+
+Du musst nicht jedes Mal alle vier Schritte bis zum Ende gehen. Wenn du nur eine Version für dich selbst willst, reicht ein Commit. Wie du die Änderungen vor der Übergabe richtig durchliest, steht in Schritt 4 der vollständigen Anleitung: [Änderungen prüfen und dann committen](/de/guide/4-review/).

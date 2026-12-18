@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-templates
+step: 7
+time: 15 minutos
+for: Você quer um bot, mas não sabe qual tarefa dar a ele nem como escrever o primeiro pedido
+tldr: Crie um bot a partir de um dos 24 modelos prontos, saiba que os agendamentos de um modelo começam desligados e aprenda as quatro coisas que um bom primeiro pedido precisa dizer.
+description: Como criar um bot do Orca a partir de um modelo integrado; onde ficam os modelos, como escolher a primeira tarefa, o que responder no primeiro chat, por que o agendamento não roda no começo, como os modelos avisam antes de agir, quando cada um dos 24 modelos oficiais envia o relatório e as quatro coisas para definir ao escrever sua própria tarefa.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Depois desta página, você terá um <Term k="Bot" text="bot" /> criado a partir de um modelo: a tarefa já estava pronta, você ativou o agendamento por conta própria e, toda manhã de dia útil, ele deixa uma lista no chat para você.
+
+Você abriu um <Term k="工作区" text="espaço de trabalho" /> para cada uma de três ou quatro tarefas, deixou um <Term k="智能体" text="agente" /> trabalhar em cada um e, dois dias depois, não lembra mais quais terminaram sem ninguém olhar e quais estão só ocupando espaço. Uma rotina desse tipo, de “dar uma olhada de tempos em tempos”, é exatamente trabalho para um bot, e o Orca já deixou tudo escrito para você.
+
+<p><mark>Um modelo é uma descrição de tarefa que já vem pronta; os agendamentos dele começam desligados, e ele só passa a rodar na hora certa depois que você diz onde olhar e os ativa por conta própria.</mark></p>
+
+Se você ainda não criou um bot, leia [Criar seu primeiro bot](/pt/howto/first-bot/) antes. Essa página traz quatro coisas que vale saber antes de criar um.
+
+## Abra os modelos
+
+1. Na seção **Bots** da barra lateral, clique em **+**, escolha **Novo bot** e depois **Ver modelos**.
+2. A documentação diz que o Orca traz 24 modelos. Comece por um que olha para o que está dentro do próprio Orca: **Trabalho de agente não revisado**, que lista trabalhos concluídos de agentes que ainda não têm revisão nem pull request.
+3. Dê um nome e uma imagem para ele, e confira em qual computador e com qual agente ele vai rodar.
+4. Clique em **Criar**. Nada é criado até você clicar.
+
+## O que responder no primeiro chat
+
+A documentação diz que um modelo já vem com um propósito e, em alguns casos, com habilidades e agendamentos. Suas <Term k="自动化" text="automações" /> e conectores não são ligados na criação. Eles são configurados no primeiro chat, depois que você diz qual projeto ou canal usar. Então, quando ele perguntar, basta responder:
+
+<Copy id="bot-templates-first" code="Olhe para o meu projeto [[Prática de cartão de visita]] no Orca. Não exclua nada e não abra pull requests por mim. Apenas liste o que já terminou e ainda ninguém olhou." />
+
+<Reply code={"Olhei os espaços de trabalho em Prática de cartão de visita e não alterei nada.\n\nDois já terminaram e ninguém olhou ainda:\n1. “Novas cores”: o agente terminou ontem à tarde, 2 arquivos alterados, sem commit.\n2. “Adicionar QR code”: terminou há dois dias, já tem commit, sem pull request.\n\nQuer esta lista todo dia útil às 9h? Esse agendamento está desligado no momento."} />
+
+## Ative o agendamento
+
+Os agendamentos de um modelo começam desligados. A documentação explica assim: ative-os no painel do bot depois de dizer qual repositório ou canal usar. A partir daí, o item no painel mostra quando será a próxima execução, e você o pausa no mesmo lugar quando não quiser mais.
+
+<Callout type="tip" title="Modelos primeiro avisam, depois agem">
+A documentação diz que a maioria dos modelos informa o que encontrou e pergunta antes de alterar qualquer coisa. O que ele perguntar fica esperando em <strong>Precisa de você</strong>, no <strong>Início</strong> do bot, até você responder. Você pode ampliar no chat o que ele pode fazer por conta própria. Para ver o que o Orca impõe de fato e o que são apenas instruções passadas ao bot, leia a página oficial <a href="https://orca.dev/docs/bots/security">Bot security</a>.
+</Callout>
+
+## Os 24 modelos e quando cada um envia o relatório
+
+Os horários abaixo são os padrões listados na página oficial [Bot use cases](https://orca.dev/docs/bots/use-cases); você pode alterá-los no chat depois que o bot existir.
+
+<strong>Suas próprias tarefas</strong>
+
+- **Trabalho de agente não revisado**: trabalhos concluídos de agentes que ainda não têm revisão nem pull request. Dias úteis às 9h.
+- **Limpeza de espaços de trabalho**: espaços de trabalho concluídos ou abandonados; remove apenas os que você escolher. Sextas-feiras às 16h.
+- **Respostas que você deve**: perguntas feitas a você sem resposta no Slack e no Linear, além de coisas que você disse que faria. Todos os dias às 16h.
+- **Resumo de e-mails**: e-mails que precisam de resposta sua. A documentação afirma que ele nunca envia e-mails. Dias úteis às 9h e às 14h.
+- **Preparação para reunião**: as issues, os pull requests e os documentos de que trata uma reunião. 15 minutos antes de cada reunião.
+
+<strong>De olho em tudo para um grupo pequeno</strong>
+
+- **Notas diárias de standup**: o que você e seus agentes fizeram ontem e o que vem a seguir. Dias úteis às 9h.
+- **Briefing de projeto**: o que mudou, o que está bloqueado e o que precisa de decisão. Sextas-feiras às 15h.
+- **Resumo de feedback**: feedbacks do Slack agrupados por tema, com trechos citados e contagens. Segundas-feiras às 9h.
+- **Redação de especificações**: transforma uma thread do Slack ou um documento em uma especificação de uma página. Quando você pedir.
+
+<strong>Em torno de um repositório de código</strong>
+
+A página oficial [Bot use cases](https://orca.dev/docs/bots/use-cases) mostra o passo a passo de seis deles: Investigação de bugs, Falhas de CI, Revisão de pull request, Notas de lançamento, Manutenção de documentação e Acompanhamento de deploy. Os demais são Coleta de relatos de bug, Triagem de issues do GitHub, Triagem de suporte, Limpeza de backlog, Atualizações de dependências, Verificação de segurança, Prontidão para lançamento, Notas de incidentes e Passagem de plantão. A maioria deles precisa primeiro de GitHub, Slack ou Linear conectados; veja [Deixar outras pessoas falarem com seu bot pelo Slack](/pt/howto/bot-connectors/).
+
+## Nenhum modelo serve: escreva seu primeiro pedido
+
+Escolha **Começar do zero** e diga no primeiro chat. A documentação diz que um bom primeiro pedido deixa claras quatro coisas:
+
+- <strong>Quando</strong>: um agendamento, um evento ou simplesmente “agora”.
+- <strong>O que fazer</strong>: uma tarefa, em uma frase.
+- <strong>Onde reportar</strong>: o chat do bot, um canal do Slack ou a issue ou pull request em que o pedido foi feito.
+- <strong>O que precisa de você</strong>: sobre o que ele deve perguntar antes de agir.
+
+<Copy id="bot-templates-own" code="[[Toda segunda-feira às 9h]], dê uma olhada nos arquivos adicionados na semana passada à pasta Registros de Clientes e me diga quais ainda estão sem contato preenchido. Pode me avisar neste chat mesmo. Não altere nenhum arquivo; me pergunte antes de mudar qualquer coisa." />
+
+## Confira se funcionou
+
+Ele aparece listado em **Bots** na barra lateral; o painel dele mostra o agendamento ativado, com o horário da próxima execução; e, quando essa hora chega com o computador ativo, uma nova lista aparece no chat dele.
+
+## Travou?
+
+<Q q="Chegou a hora e ele não rodou.">
+
+Primeiro confira se o agendamento ainda está desligado: os agendamentos que vêm com um modelo começam desligados até você ativá-los. Depois confira o computador: um bot só trabalha enquanto o computador dele está ativo e online, e os agendamentos dele também. Um Mac entra em repouso quando você fecha a tampa.
+
+</Q>
+<Q q="Ele diz que algo de que a tarefa precisa não está conectado.">
+
+Muitos modelos leem informações no GitHub, no Slack, no Linear ou no Google, e eles precisam ser adicionados primeiro na aba **Conectores** do bot. O bot também pode mostrar no chat um cartão para conectar, e nada é ligado até você concluir essa etapa. Antes de fazer isso, leia [Deixar outras pessoas falarem com seu bot pelo Slack](/pt/howto/bot-connectors/): esse passo amplia o que o bot consegue alcançar.
+
+</Q>
+<Q q="O modelo faz quase o que eu quero, mas não exatamente.">
+
+Diga isso no chat: “só este projeto aqui”, “mude para segundas e quintas”, “se encontrar algo, não mexa, me pergunte”. Ele guarda o que aprende na memória, então a próxima execução já parte da versão corrigida.
+
+</Q>
+<Q q="Eu já tenho um bot em outro app de bots.">
+
+Na seção **Bots**, clique em **+**, escolha **Novo bot** e depois **Importar de outro app…**. O novo bot lê o antigo e mostra um plano para você: o que vem junto, o que muda e o que fica para trás. Nada é configurado até você aprovar. A documentação diz que as automações importadas chegam pausadas, arquivos de chave e de login são ignorados, e você reconecta cada serviço no Orca. Os detalhes estão na página oficial [Import a bot](https://orca.dev/docs/bots/import).
+
+</Q>
+
+Agora você já sabe que a tarefa de um bot não precisa ser inventada do zero: dê uma olhada nos modelos primeiro, adapte um se servir e, se nenhum servir, diga essas quatro coisas por conta própria. Quando quiser que outras pessoas também consigam fazer pedidos a ele, vá para [Deixar outras pessoas falarem com seu bot pelo Slack](/pt/howto/bot-connectors/).

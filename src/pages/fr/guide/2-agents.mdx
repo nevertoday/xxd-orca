@@ -1,0 +1,110 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 2
+need: Les trois leçons pour débutants terminées, et au moins un agent installé et connecté sur votre ordinateur
+tldr: Vous savez quels agents Orca reconnaît et comment lui faire détecter le vôtre, vous voyez d'un coup d'œil si l'un d'eux travaille, vous attend ou rencontre un problème, vous comprenez ce que signifie agir sans demander par défaut et où le modifier, et vous savez relancer un agent qui s'est arrêté.
+description: Agents. Orca n'en inclut aucun et démarre celui que vous avez installé et connecté ; ce dont Claude Code, Codex et Cursor CLI ont chacun besoin ; les six indicateurs d'état et les quatre étapes d'une session ; les agents démarrent par défaut en autonomie complète, un espace de travail n'est pas un bac à sable de sécurité, et où modifier cela dans Paramètres ; redémarrer après un arrêt ; où voir l'utilisation.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Deux semaines avant les examens, une étudiante ouvre son dossier Statistiques. Il contient tout un semestre de notes réparties dans une douzaine de fichiers, certaines tapées à la hâte en cours, d'autres ajoutées pendant les révisions, avec la même formule écrite de trois façons différentes à trois endroits. Elle veut les rassembler en un seul plan de révision, chapitre par chapitre. Elle a deux <Term k="智能体" text="agents" /> sur son ordinateur (un agent est une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) et prend d'habitude le premier qui lui vient à l'esprit. Cette fois, elle veut faire une vraie comparaison : envoyer la même demande aux deux, et voir quel plan est le plus clair.
+
+Ouvrir deux <Term k="工作区" text="espaces de travail" /> avec un agent dans chacun, c'était l'étape précédente. Mais dès qu'elle les lance pour de bon, trois questions surgissent. Il y a tellement de noms dans le sélecteur, lesquels puis-je utiliser ? Il reste silencieux depuis un moment, alors réfléchit-il ou est-il bloqué ? Et pourrait-il supprimer mes notes d'origine sans rien dire ?
+
+<p><mark><strong>L'agent vous appartient, et Orca fait trois choses avec lui : il le démarre, surveille son état pour vous et le laisse agir selon l'autorisation que vous réglez. Par défaut, cette autorisation est « agir sans demander ».</strong></mark></p>
+
+## Lequel choisir
+
+Orca n'est fourni avec aucun agent, comme l'expliquait [l'étape 0](/fr/guide/0-what/). La documentation le dit ainsi : il fonctionne avec n'importe quel agent qui tourne dans un terminal, parce que tout ce que fait le sélecteur, c'est lancer un programme dans un terminal. Des dizaines d'agents sont déjà préconfigurés dans le sélecteur. Consultez [Supported agents](https://orca.dev/docs/agents/supported).
+
+« Déjà préconfiguré » ne veut pas dire « prêt à l'emploi ». Un nom dans le sélecteur ne démarre que si l'agent est vraiment installé et connecté sur votre ordinateur. Pour les trois plus courants, la documentation consacre une page à chacun sur ce qu'il faut préparer :
+
+- [Claude Code](https://orca.dev/docs/agents/claude-code) : installez-le depuis son propre site et connectez-vous une fois depuis n'importe quel terminal. Orca le détecte tout seul, sans rien d'autre à configurer.
+- [Codex](https://orca.dev/docs/agents/codex) : installez-le en suivant la documentation d'OpenAI et connectez-vous depuis un terminal.
+- [Cursor CLI](https://orca.dev/docs/agents/cursor-cli) : installez-le en suivant la documentation de Cursor et connectez-vous une fois. Le modèle qu'il utilise dépend de ses propres réglages, et Orca n'y touche pas.
+
+Tous trois demandent leur propre abonnement. Pour les tarifs et les limites, consultez le site de chaque fournisseur.
+
+L'étudiante a installé deux d'entre eux ; elle en choisit donc un dans chaque espace de travail et colle la même demande :
+
+<Copy id="g2-notes" code="Ce dossier contient mes notes de statistiques de tout le semestre. Elles sont en désordre et la même idée est éparpillée dans plusieurs fichiers. Transforme-les en un seul plan de révision organisé par chapitre, dans un nouveau fichier, sans modifier ni supprimer aucune des notes d'origine. Quand tu as fini, dis-moi sur quels points tu avais un doute." />
+
+Donner la même demande à plusieurs agents et choisir le meilleur résultat est exactement ce qu'enseigne la page officielle de prise en main. Les détails sont dans la fiche pratique [Mettre trois agents en concurrence sur la même tâche](/fr/howto/race-agents/). Vous pouvez aussi changer d'agent en cours de route : dans le menu clic droit du terminal d'un agent, choisissez **Passer à un agent**, et Orca ouvre une nouvelle <Term k="会话" text="session" /> qui reprend l'essentiel de la conversation jusqu'ici, en laissant celle d'origine intacte.
+
+Si choisir le même agent à chaque fois finit par vous lasser, définissez-le par défaut. Consultez [Changer d'agent ou en définir un par défaut](/fr/howto/pick-agent/).
+
+## Ce qu'il fait
+
+Avec deux agents qui tournent, elle n'a pas besoin de cliquer sans cesse sur chacun d'eux. Les onglets et les lignes d'espace de travail dans la barre latérale partagent une même série d'<Term k="状态图标" text="indicateurs d'état" />. La documentation en liste six, sous [State indicators](https://orca.dev/docs/model/agents-sessions#state-indicators) :
+
+- Une roue qui tourne : il travaille.
+- Un point d'interrogation ambre : il vous attend, soit pour approuver quelque chose, soit pour répondre à une question.
+- Une coche verte ou un point vert : c'est terminé.
+- Un point rouge : bloqué, interrompu ou en échec.
+- Un point gris : inactif.
+- Rien du tout : un terminal ordinaire sans agent reconnu par Orca à l'intérieur.
+
+La documentation découpe une session en quatre étapes : lancement, travail, inactivité, sortie. Dès qu'un agent passe de l'état actif à inactif, Orca envoie une <Term k="通知" text="notification" />, si bien que vous pouvez tranquillement faire autre chose. La configuration est expliquée dans [Recevoir une notification quand un agent a terminé](/fr/howto/notify-done/).
+
+Un peu plus tard, elle voit une coche et un point d'interrogation. Elle clique sur celui qui a le point d'interrogation :
+
+<Reply code={"Le plan est dans revision-outline.md, en 9 chapitres qui suivent le manuel.\nDeux points sur lesquels j'avais un doute :\n1. Le cours 4 et le cours 7 écrivent différemment la formule de l'intervalle de confiance. J'ai utilisé la version du cours 7. Merci de confirmer.\n2. midterm-review.md contient une section sans titre. J'ai supposé qu'il s'agissait des tests d'hypothèse et je l'ai placée à la fin du chapitre 6.\nPar ailleurs, le dossier drafts semble vide. Voulez-vous que je le supprime ?"} />
+
+Cette dernière ligne explique d'où vient le point d'interrogation ambre. Cette fois, il a posé la question. Il n'était pas obligé de le faire.
+
+<Fig id="l2-status" />
+
+## Jusqu'où il peut aller
+
+La documentation est franche sur ce qui suit, et ce site le sera tout autant.
+
+Quand Orca démarre un agent qu'il prend en charge, il ajoute pour vous par défaut l'option de lancement en autonomie complète propre à cet agent. La raison invoquée est que l'espace de travail est le terrain d'action de l'agent, et qu'il ne devrait donc pas avoir à s'arrêter pour attendre votre feu vert à chaque étape. Consultez la page officielle [Launch defaults](https://orca.dev/docs/model/agents-sessions#launch-defaults).
+
+Sur une autre page, la même documentation ajoute un avertissement : un espace de travail est une copie isolée, pas un bac à sable de sécurité, et l'agent peut toujours atteindre les fichiers et les ressources réseau accessibles à son processus. Consultez [Permissions default](https://orca.dev/docs/agents/supported#permissions-default). En clair, seuls les fichiers du projet sont séparés. Ce qui se trouve en dehors de l'espace de travail reste techniquement à sa portée, en lecture comme en modification.
+
+<Callout type="warn">
+Par défaut, un agent modifie des fichiers et exécute des commandes <strong>sans vous demander d'abord</strong>. Sur un projet d'entraînement, cela évite beaucoup de clics. Mais si le dossier contient des choses que vous ne pouvez pas vous permettre de perdre, ou si vous ne lui faites pas encore confiance pour cette tâche, resserrez d'abord l'autorisation. La documentation conseille la même chose : n'utilisez l'autonomie complète que si vous faites vraiment confiance à l'agent et à la tâche.
+
+Cela se règle dans **Autorisations** sous **Paramètres ▸ Agents** (certaines versions l'intitulent **Permissions des agents**, et la documentation nomme les options autrement que l'application actuelle, fiez-vous donc à ce qui s'affiche à l'écran). Au départ, le choix est sur **Accès complet**. Choisissez **Paramètres propres à chaque agent** et Orca n'ajoute aucune option et s'en remet à la configuration propre à l'agent. Si le menu propose **Demander l’approbation**, sélectionnez-le et l'agent vous demandera votre accord avant les modifications et commandes qu'il n'est pas déjà autorisé à effectuer. Le pas-à-pas figure dans la fiche pratique [Demander votre accord avant qu'un agent agisse](/fr/howto/ask-first/).
+</Callout>
+
+Ce menu s'applique à tous les agents que vous n'avez pas configurés individuellement. Si vous avez modifié vous-même les arguments de lancement d'un agent, Orca considère que c'est intentionnel et le réglage principal n'y touche pas.
+
+<Quiz q="Un espace de travail est une copie séparée. Cela veut-il dire que l'agent ne peut pas toucher aux fichiers situés en dehors ?" options={["Oui, l'espace de travail est un mur", "Non, seuls les fichiers du projet sont séparés, et il peut atteindre tout ce que son processus peut atteindre", "Cela dépend du fournisseur qui a conçu l'agent"]} answer={2} why="Les propres mots de la documentation : un espace de travail est une copie isolée, <strong>pas un bac à sable de sécurité</strong>. Il empêche les modifications de plusieurs agents d'entrer en collision, mais il n'empêche pas un agent qui agit sans demander de lire ou d'écrire ailleurs. Ce qu'il a le droit de faire se règle dans les autorisations." />
+
+## Quand il s'arrête
+
+Un agent est un programme. Il peut se terminer normalement ou quitter de façon inattendue, et dans les deux cas l'onglet affiche **Redémarrer**. Un clic relance le même agent dans le même espace de travail. Consultez la page officielle [Restart chip](https://orca.dev/docs/model/agents-sessions#restart-chip). Pour reprendre la conversation précédente, voir [Reprendre la conversation d'hier](/fr/howto/resume-session/).
+
+## Ce qu'il reste de votre quota
+
+Parfois un agent s'arrête en plein milieu alors que rien n'est cassé. Le quota de votre abonnement vient simplement d'être atteint. Orca récupère les chiffres d'utilisation de Claude Code, Codex et plusieurs autres et l'affiche dans la barre d'état, avec un avertissement dès que vous dépassez 80 %. Consultez la page officielle [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking), et pour savoir comment la lire, la fiche pratique [Voir ce qu'il reste de votre quota](/fr/howto/usage-limits/).
+
+Voilà pour cette étape : l'agent vous appartient, l'indicateur vous donne son état, et les autorisations sont grandes ouvertes au départ et peuvent être resserrées. L'étape suivante présente les deux façons de lui parler, chat et terminal, et comment agencer la fenêtre.
+
+## Un blocage ?
+
+<Q q="J'ai choisi un agent et le terminal indique que la commande est introuvable.">
+<p>La présence d'un nom dans le sélecteur ne signifie pas que l'agent est installé. Installez-le en suivant les instructions de son propre site, connectez-vous une fois depuis n'importe quel terminal, puis revenez le choisir à nouveau. S'il est installé à un endroit inhabituel, la solution indiquée par la documentation consiste à déplier sa ligne sous <strong>Paramètres ▸ Agents</strong> et à saisir le chemin complet vers l'exécutable.</p>
+</Q>
+<Q q="L'agent est manifestement en train de tourner, mais l'onglet n'a aucun indicateur d'état.">
+<p>L'absence d'indicateur signifie qu'Orca n'a pas reconnu quel agent s'y trouve. Le conseil de la documentation est de le lancer depuis le sélecteur plutôt que de taper vous-même sa commande dans un terminal.</p>
+</Q>
+<Q q="Il reste là sans bouger avec un point d'interrogation ambre.">
+<p>Il vous attend, soit pour approuver quelque chose, soit pour répondre à une question qu'il a posée. Cliquez dans cet onglet et répondez-lui, et il continuera.</p>
+</Q>
+<Q q="L'indicateur est devenu un point rouge.">
+<p>Un point rouge signifie bloqué, interrompu ou en échec. Cliquez dedans et lisez la dernière chose qu'il a dite, qui en donne généralement la raison. S'il s'est arrêté, l'onglet affiche <strong>Redémarrer</strong>.</p>
+</Q>
+<Q q="J'ai changé l'autorisation, mais l'agent qui était déjà ouvert continue d'agir sans demander.">
+<p>D'après la documentation, ces options sont ajoutées pour les <strong>nouveaux lancements</strong>. Celui qui tourne déjà ne changera pas. Ouvrez un nouvel onglet d'agent ou un nouvel espace de travail, et le nouveau réglage s'y appliquera.</p>
+</Q>
+
+<Checkpoint id="guide-2" items={["Je sais que je dois avoir installé et connecté un agent du sélecteur avant qu'il fonctionne", "Je sais distinguer l'roue qui tourne, le point d'interrogation ambre, le vert, le point rouge et le point gris", "Je sais qu'il agit sans demander par défaut, qu'un espace de travail n'est pas un bac à sable de sécurité, et où changer cela", "Je sais où cliquer pour relancer un agent qui s'est arrêté"]} />

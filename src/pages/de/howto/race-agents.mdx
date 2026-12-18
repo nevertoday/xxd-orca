@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: race-agents
+step: 1
+time: 15 Minuten
+for: Du möchtest mehrere Agenten jeweils einen Versuch an derselben Aufgabe machen lassen, ohne dass ihre Änderungen durcheinandergeraten
+tldr: Öffne drei Arbeitsbereiche, starte in jedem einen anderen Agenten, füg denselben Prompt ein, vergleich die drei Ergebnisse nebeneinander und behalt das beste.
+description: Der Ablauf, den der offizielle Schnelleinstieg zeigt. Drei Arbeitsbereiche vom selben Ausgangspunkt anlegen, in jedem einen anderen Agenten starten und denselben Prompt einfügen; während sie arbeiten, die Statussymbole in der Seitenleiste beobachten; jeden Diff lesen, eine Version behalten und die anderen beiden samt ihren Branches löschen; warum das besser ist, als einen nach dem anderen zu probieren.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Nach dieser Seite hast du drei Antworten auf dieselbe Aufgabe, jede von einem anderen <Term k="智能体" text="Agenten" /> (einer KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex), ohne dass sie sich in die Quere kommen, und du behältst eine davon.
+
+Jemand auf Jobsuche hat im Lebenslauf-Ordner eine Datei namens „about-me.md“. Seit einer Woche schreibt er den ersten Absatz immer wieder um, und er gefällt ihm noch immer nicht: Er klingt nach Standardfloskel und sagt nichts darüber aus, wer er ist. Er hat drei Agenten installiert und möchte von jedem eine Version. Wenn aber alle drei dieselbe Datei bearbeiten, überschreibt jeder das Ergebnis des vorherigen, und am Ende bleibt ihm nur eine einzige Version.
+
+<p><mark>Jeder der drei Agenten bekommt seinen eigenen <Term k="工作区" text="Arbeitsbereich" /> und arbeitet getrennt mit demselben Prompt, sodass du am Ende drei vollständige Ergebnisse erhältst statt eines einzigen Ergebnisses, das dreimal umgeschrieben wurde.</mark></p>
+
+Die Dokumentation nennt das „race“ und beschreibt es als das, was Orca am besten kann. Siehe [Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents).
+
+## So geht es
+
+Bevor du startest, müssen alle drei Agenten auf deinem Computer installiert und angemeldet sein. Zwei reichen auch. Die Schritte bleiben gleich, nur mit einem Arbeitsbereich weniger.
+
+1. Klick in der Seitenleiste neben dem Namen des <Term k="项目" text="Projekts" /> auf **+** und leg den ersten Arbeitsbereich mit einem Namen an, den du wiedererkennst, zum Beispiel „about-me-1“. Lass den Ausgangspunkt unverändert, damit alle drei von derselben Stelle abzweigen. So arbeiten alle mit demselben Entwurf.
+2. Wähl in der Auswahl den ersten Agenten aus und klick auf **Erstellen**.
+3. Wiederhol das noch zweimal mit den Namen „about-me-2“ und „about-me-3“ und jedes Mal einem anderen Agenten.
+4. Geh in jeden der drei Arbeitsbereiche und füg denselben Prompt ein:
+
+<Copy id="race-intro" code="Der erste Absatz von about-me.md klingt nach Standardfloskel. Bitte schreib diesen Absatz in unter 80 Wörtern neu, sodass beim Lesen klar wird, was ich gemacht habe und worin ich gut bin. Ändere nur diesen Absatz und lass den Rest unverändert. Wenn du fertig bist, sag mir, warum du ihn genau so formuliert hast." />
+
+<Callout type="warn">
+Damit hast du gerade drei Agenten gleichzeitig losgeschickt. Standardmäßig lässt Orca sie handeln, ohne nachzufragen, und ein Arbeitsbereich hält nur die Projektdateien auseinander. In den Worten der Doku ist er keine Sicherheits-Sandbox. Für einen Übungsordner ist das genau richtig. Liegen im Ordner Dinge, die du nicht verlieren darfst, schränk die Berechtigungen zuerst mit [Einen Agenten vorher fragen lassen](/de/howto/ask-first/) ein und leg erst dann los.
+</Callout>
+
+## Während sie arbeiten
+
+Du musst dich nicht ständig durch drei Fenster klicken. Die Zeile jedes Arbeitsbereichs in der Seitenleiste trägt ein <Term k="状态图标" text="Statussymbol" />: Ein Ladesymbol bedeutet, dass der Agent arbeitet, ein bernsteinfarbenes Fragezeichen heißt, er wartet auf deine Antwort, Grün heißt fertig. Siehe in der offiziellen Doku [State indicators](https://orca.dev/docs/model/agents-sessions#state-indicators). Schau dir zuerst den Arbeitsbereich an, der als Erster grün wird. Wenn du ein Fragezeichen siehst, klick hinein und antworte, sonst wartet er ewig.
+
+Um zwischen den dreien hin- und herzuwechseln, reicht ein Klick in der Seitenleiste. Wenn dir das zu langsam ist, drück `Cmd+K` (`Ctrl+K` unter Windows / Linux) und tipp einen Namen ein, um dorthin zu springen. Siehe [Mit einem Tastenkürzel zu jedem Arbeitsbereich springen](/de/howto/jump-around/).
+
+## Eins wählen, behalten, die anderen beiden löschen
+
+Wenn alle drei angehalten haben, öffne bei jedem den <Term k="改动对比" text="Diff" />, der Vorher und Nachher zusammen anzeigt. Wie das geht, steht in Schritt 4 der vollständigen Anleitung: [Änderungen prüfen und dann committen](/de/guide/4-review/).
+
+Die Dokumentation erklärt sehr einprägsam, warum sich das lohnt: Verschiedene Agenten machen verschiedene Fehler. Wo alle drei dasselbe geschrieben haben, stimmt es wahrscheinlich. Wo sie unterschiedliche Wege gehen, hast du die knifflige Stelle der Aufgabe gefunden, und genau dieser Teil verdient mehr eigenes Nachdenken.
+
+Dieser Schritt ist nicht billig: Drei Agenten bedeuten den dreifachen Verbrauch, und du liest drei Ergebnisse. @CopperForgeAI auf X hebt sich das in einer langen [chinesischsprachigen Orca-Anleitung](https://x.com/CopperForgeAI/status/2108830306014998719) für Aufgaben auf, bei denen eine falsche Änderung teuer wird, und überlässt kleine Anpassungen einem einzelnen Agenten. Ein anderer Nutzer, Ramón Chancay, [gab dieselbe Aufgabe vier Agenten](https://www.ramonchancay.me/blog/orca-parallel-coding-agent-fleet): Zwei fassten Dateien an, die sie nicht hätten anrühren sollen, einer blieb auf halbem Weg hängen, und einer erledigte sie sauber. Das ist der Vorteil eines eigenen Arbeitsbereichs pro Agent. Du löschst die misslungenen Versuche, und deine ursprünglichen Dateien wurden nie angerührt.
+
+Wähl das Ergebnis aus, das am nächsten dran ist. Wenn es fast passt, hinterlass eine <Term k="批注" text="Anmerkung" /> an den Änderungen und lass den Agenten noch einen Versuch machen, wie in [Eine Notiz genau an der geänderten Zeile hinterlassen](/de/howto/annotate-diff/). Sobald du zufrieden bist, behältst du das Ergebnis in diesem Arbeitsbereich, wie in [Committen, pushen und einen PR öffnen](/de/howto/commit-push/).
+
+Die anderen beiden Arbeitsbereiche können weg. Laut Doku entfernt ein einziger Klick den Ordner und den <Term k="分支" text="Branch" /> zusammen. Wenn in einer verworfenen Version also ein Satz steckt, den du behalten möchtest, <u>kopier ihn zuerst heraus und lösch erst dann</u>.
+
+## Prüfen, ob es funktioniert hat
+
+Von den drei angelegten Arbeitsbereichen ist in der Seitenleiste nur noch der eine übrig, den du ausgewählt hast. Seine „about-me.md“ beginnt mit dem neuen Absatz, und alle anderen Absätze sind so wie vorher.
+
+## Kommst du nicht weiter?
+
+<Q q="Einer ist schon lange fertig, bei den anderen beiden dreht sich noch das Ladesymbol.">
+<p>Du musst nicht auf alle warten. Lies dir das fertige Ergebnis schon jetzt durch; die anderen beiden laufen im Hintergrund weiter, ohne es zu beeinflussen. Dreht sich das Ladesymbol bei einem schon lange, ohne dass sich etwas tut, klick hinein und lies, was er zuletzt gesagt hat. Vielleicht stellt er dir eine Frage, und du hast das Symbol übersehen.</p>
+</Q>
+<Q q="Zwei Versionen haben jeweils einen guten Satz. Ich möchte beide.">
+<p>Wähl eine als Basis, kopier den Satz, der dir gefällt, aus der anderen heraus, füg ihn beim Agenten im Basis-Arbeitsbereich ein und sag ihm, wohin er gehört. Dateien in verschiedenen Arbeitsbereichen sind voneinander getrennt, daher ist es am einfachsten, den Satz selbst hinüberzubringen.</p>
+</Q>
+<Q q="In einem neuen Arbeitsbereich sagt der Agent sofort, dass etwas fehlt und es nicht läuft.">
+<p>Ein neuer Arbeitsbereich ist eine saubere Kopie, und Dateien, die Git nie bekommen hat, kommen nicht mit. Beim Bearbeiten eines einzelnen Dokuments passiert das selten. Braucht das Projekt installierte Abhängigkeiten, um zu laufen, schau unter <a href="/de/howto/missing-files/">In einem neuen Arbeitsbereich fehlen Abhängigkeiten und .env</a>.</p>
+</Q>
+
+Eine Aufgabe, drei Antworten, eine behalten: Das ist der Ablauf, den der offizielle Schnelleinstieg zeigt. Was ein Arbeitsbereich genau ist, steht in Schritt 1 der vollständigen Anleitung: [Arbeitsbereiche: eine Kopie pro Aufgabe](/de/guide/1-workspaces/).

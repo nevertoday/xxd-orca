@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 3
+tldr: Ouvrez le diff pour voir exactement quelles lignes il a touchées, laissez une note sur une ligne et renvoyez-la, faites un commit quand le résultat vous convient, puis supprimez l'espace de travail dont vous n'avez plus besoin
+description: "Leçon 3 pour débutants : ouvrez le diff dans chacun de vos deux espaces de travail et lisez ligne par ligne ce que l'agent a modifié. Laissez une note sur une ligne et renvoyez-la, faites vous-même un commit, puis supprimez un espace de travail dont vous n'avez plus besoin."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Les deux agents disent avoir terminé. Vous avez ouvert les deux cartes et elles ont l'air bien. Mais « cela a l'air bien » et « je sais ce qu'il a modifié » sont deux choses différentes. Celui qui a ajouté le mode sombre en a-t-il profité pour retoucher aussi votre phrase de présentation ? Celui qui a ajouté les « trois choses » a-t-il touché aux coordonnées au-dessus ? Impossible de le savoir en regardant simplement la page.
+
+C'est pourquoi la dernière étape du travail avec un agent vous revient toujours : <mark><strong>« c'est fini » ne compte pas tant que vous n'avez pas lu le diff et cliqué sur commit. C'est seulement là que le résultat est gardé.</strong></mark> Cette leçon déroule cette dernière étape une fois : regarder, faire des retours, garder ce qui convient, puis supprimer ce dont vous n'avez pas besoin.
+
+Ce n'est pas une question de méfiance. Jinjing Liang, cofondatrice d'Orca, a raconté [une histoire qu'elle a vécue](https://x.com/JinjingLiang/status/2086949881772703745) : avant de sortir, elle a demandé à un agent de corriger un problème. Il a d'abord annoncé avoir terminé à 90 %, puis un jour et demi plus tard il a dit 40 %. Le rapport d'avancement d'un agent n'est que sa propre estimation. Le diff, lui, montre ce qu'il a vraiment modifié.
+
+## Ouvrir le diff et voir ce qu'il a vraiment touché
+
+Allez d'abord dans l'espace de travail qui a ajouté « trois choses » (appuyez sur `Cmd+K` ou `Ctrl+K` et tapez les premières lettres de son nom). Dans la barre latérale droite, cliquez sur **Contrôle de code source**. Sous **Modifications**, vous voyez les fichiers auxquels cet agent a touché. Il ne devrait y en avoir qu'un seul, `index.html`. Si d'autres fichiers apparaissent, c'est exactement le genre de chose que vous voulez savoir.
+
+Cliquez sur `index.html`, et c'est le <Term k="改动对比" text="diff" /> qui s'ouvre à côté : l'avant et l'après affichés ensemble, en vert les lignes qu'il a ajoutées, en rouge celles qu'il a supprimées. Le diff de chaque espace de travail est comparé à son point de départ ([page officielle](https://orca.dev/docs/review/diff-viewer)), si bien que vous ne voyez que ce qu'a fait cet agent-là, jamais mélangé avec l'autre. Quand il y a beaucoup de fichiers, cliquez sur **Tout afficher** pour lire toutes les modifications sur une seule page.
+
+Parcourez-le de haut en bas. Le bloc vert doit correspondre à la nouvelle section « Trois choses que je fais en ce moment ». Si les lignes au-dessus, votre nom, votre phrase de présentation et vos coordonnées, ne portent aucune couleur, il n'y a pas touché.
+
+## Laisser une note sur cette ligne
+
+Disons que le titre vous semble trop long et que les trois points sont un peu verbeux. Inutile de revenir dans la conversation pour essayer de décrire laborieusement « ce titre dans la section du bas ». Pointez directement la ligne et dites-le là :
+
+1. Passez la souris sur la ligne du titre. Un **+** apparaît à côté du numéro de ligne. Cliquez dessus.
+2. Saisissez votre retour dans le petit champ, puis cliquez sur **Ajouter une note** :
+
+<Copy id="l3-note" code={"Remplace le titre par « En ce moment ». Raccourcis chacun des trois points à huit mots au plus, et ne touche à rien d'autre."} />
+
+Cette <Term k="批注" text="note" /> est maintenant épinglée sur la ligne. Si vous voulez d'autres changements, continuez à laisser des notes sur les lignes concernées sans envoyer tout de suite. La documentation recommande de les regrouper en un seul lot : envoyées une par une, les notes font osciller l'agent d'un côté puis de l'autre, alors qu'un lot complet déclenche un seul cycle de réflexion et de modifications, avec bien plus de chances d'obtenir le bon résultat du premier coup ([page officielle](https://orca.dev/docs/review/annotate-ai-diff)).
+
+Quand vous avez fini, un bouton au-dessus du diff indique le nombre de notes, par exemple **Envoyer 1 note** (dans une fenêtre étroite, il se réduit à une icône d'avion en papier accompagnée du chiffre). Cliquez dessus. Si le menu vous demande d'abord quelles notes envoyer, choisissez **Toutes les notes non envoyées**, puis sous **Envoyer les notes à**, choisissez l'agent de cet espace de travail. Orca rassemble vos notes, chacune avec sa ligne correspondante, dans un seul message et le transmet.
+
+La ligne dans la barre latérale se remet à tourner. Quand elle affiche de nouveau un point vert, regardez de nouveau le diff. La ligne du titre a changé. La note que vous avez envoyée n'apparaît plus sur cette ligne (une fois transmise à l'agent, Orca la retire), vérifiez donc directement sur la ligne qu'elle correspond à ce que vous avez demandé.
+
+<Fig id="l3-review" />
+
+<Quiz q="L'agent dit qu'il a terminé. Dans le diff, vous remarquez qu'il a aussi modifié une ligne à laquelle vous ne lui avez jamais demandé de toucher. Quelle est la meilleure réaction ?" options={["Faire un commit maintenant et vous en occuper plus tard", "Laisser une note sur cette ligne et la lui renvoyer pour qu'il annule la modification", "Supprimer tout l'espace de travail et recommencer à zéro"]} answer={2} why="Le diff vous a permis de repérer cette ligne, et une note vous permet de la pointer du doigt pour lui en parler. Faire un commit revient à valider la modification, et tout supprimer jette aussi les parties réussies. Dire ce qui ne va pas à l'endroit précis où cela ne va pas demande le moins d'effort." />
+
+## Cela vous convient ? Faites le commit vous-même
+
+Une fois que vous n'avez plus rien à ajouter, gardez le résultat. Toujours dans **Contrôle de code source** :
+
+1. Le bouton en bas affiche maintenant **Tout indexer**. Cliquez dessus. Le staging (l'indexation) signifie « voici les fichiers que j'enregistre cette fois-ci ». Quand plusieurs choses ont changé dans un dossier, vous pouvez n'en choisir que quelques-unes.
+2. Dans le champ prévu pour le message de commit, écrivez une ligne qui résume ce qu'apporte cette version, par exemple `Ajouter la section « En ce moment »`.
+3. Le bouton affiche maintenant **Commit**. Cliquez dessus.
+
+C'est exactement l'action que vous avez demandé à l'agent de faire pour vous dans la leçon 1, et maintenant vous savez la faire vous-même. Après le <Term k="提交" text="commit" />, la liste sous **Modifications** est vide et cette version est enregistrée sur la branche propre à cet espace de travail, où vous pourrez toujours y revenir ([page officielle](https://orca.dev/docs/review/commit-push)).
+
+Passez ensuite à l'espace de travail `dark-mode` et lisez son diff de la même manière.
+
+## Supprimer ce dont vous n'avez pas besoin
+
+Après avoir lu les deux, il y en a forcément un qui vous intéresse moins. Utilisez-le pour vous exercer à supprimer : faites un clic droit sur cet espace de travail dans la barre latérale et choisissez **Supprimer**. Orca demande d'abord confirmation, et la boîte de dialogue détaille ce qui va disparaître : le dossier de l'espace de travail avec toutes les modifications sans commit qu'il contient, ainsi que sa branche si celle-ci a déjà été fusionnée ([page officielle](https://orca.dev/docs/model/worktrees)). Vérifiez qu'il s'agit bien du nom voulu, puis confirmez. Si un message s'affiche ensuite pour indiquer que la branche a été conservée, vous pouvez ne pas y toucher : cette branche contient des commits qui n'ont jamais été fusionnés, donc Orca la garde pour vous.
+
+<Callout type="warn">
+<u>Faites un commit des modifications que vous voulez garder avant de supprimer un espace de travail.</u> Les modifications sans commit n'existent que dans ce dossier. Quand le dossier disparaît, elles disparaissent avec lui, sans possibilité de les récupérer.
+</Callout>
+
+La ligne disparaît de la barre latérale, sans aucun effet sur `my-card` ni sur l'autre espace de travail. Faites le tri dès qu'une tâche est terminée, et votre barre latérale ne s'allongera pas sans fin.
+
+Une dernière précision pour être honnête : la version que vous avez gardée vit pour l'instant sur la branche propre à cet espace de travail, et la carte dans la copie d'origine `my-card` est toujours la première version. La ramener dans la ligne principale s'appelle fusionner. La voie habituelle consiste à faire un <Term k="推送" text="push" /> (l'envoi vers le dépôt en ligne) sur GitHub puis à ouvrir une <Term k="PR" text="PR" /> (*Pull Request*, une demande de relecture et de fusion), ce que couvre [l'étape 4](/fr/guide/4-review/) du guide complet.
+
+<strong>Juste pour le plaisir (facultatif)</strong> : pour voir la carte fusionnée dès maintenant, revenez sur la ligne qui était déjà là sous `my-card` et dites à l'agent qui s'y trouve « fusionne telle branche ici » (le nom de la branche est affiché en haut du panneau Contrôle de code source de cet espace de travail). Puis rechargez la page de la carte.
+
+<Checkpoint id="lesson-3" items={["J'ai vu dans le diff quelles lignes l'agent a ajoutées et s'il a touché à autre chose", "J'ai laissé une note sur une ligne, je l'ai renvoyée et l'agent a effectué la modification", "J'ai cliqué moi-même sur Commit et j'ai gardé une série de modifications", "J'ai supprimé un espace de travail dont je n'avais pas besoin, et je sais que les modifications sans commit disparaissent avec lui"]} />
+
+Voilà pour les trois leçons. Vous avez fait construire quelque chose à un agent, vous en avez fait travailler deux en même temps sans qu'ils se gênent, puis vous avez vérifié leurs résultats vous-même : regarder, faire des retours, garder, nettoyer. Ces quatre étapes, précédées de « dire ce que vous voulez », forment toute l'ossature du travail dans Orca, et c'est pareil sur un vrai projet. Pour mieux comprendre les espaces de travail, lisez [l'étape 1](/fr/guide/1-workspaces/) du guide complet. Aucune des autres fonctionnalités n'est urgente. Revenez les consulter quand vous en aurez besoin.
+
+## Si quelque chose ne va pas
+
+<Q q="Le panneau Contrôle de code source est vide et il n'y a rien sous Modifications.">
+
+Vérifiez d'abord que vous êtes au bon endroit. Vous devez regarder les deux espaces de travail créés à la leçon précédente, pas la ligne d'origine sous `my-card`. Si vous êtes au bon endroit, l'agent a peut-être fait lui-même un commit de son travail une fois terminé. Dans ce cas, ses modifications apparaissent sous **Committé sur la branche**, et vous pouvez les ouvrir de la même façon.
+
+</Q>
+<Q q="L'agent a fait des modifications, mais le diff affiche encore l'ancien état.">
+
+La solution officielle consiste à cliquer sur l'icône d'actualisation dans la barre d'outils du diff pour qu'Orca relise l'espace de travail ([page officielle de dépannage](https://orca.dev/docs/troubleshooting)). Si vous ne trouvez pas cette icône, fermez l'onglet du diff, revenez dans **Contrôle de code source** et cliquez de nouveau sur le fichier.
+
+</Q>
+<Q q="Aucun + n'apparaît à côté du numéro de ligne quand je passe la souris dessus.">
+
+Passez la souris sur une ligne à l'intérieur du diff lui-même, pas sur la liste des fichiers. Il existe aussi une méthode au clavier : cliquez sur la ligne pour y placer le curseur, puis appuyez sur `Cmd+Shift+A` sous macOS ou sur `Ctrl+Shift+A` sous Windows et Linux ([liste officielle des raccourcis](https://orca.dev/docs/settings)).
+
+</Q>
+<Q q="Quand j'envoie les notes, Orca me demande d'abord d'ouvrir le terminal de l'agent dans cet espace de travail.">
+
+Aucun agent n'est ouvert dans cet espace de travail pour l'instant, il n'y a donc personne pour recevoir les notes. Cliquez sur le **+** dans la barre d'onglets pour ouvrir votre agent, puis envoyez de nouveau. Vous pouvez aussi en choisir un sous **Nouvel agent** dans le menu d'envoi, et Orca en démarrera un tout neuf pour prendre le lot.
+
+</Q>
+<Q q="Le bouton de commit est grisé.">
+
+Le plus souvent, rien n'a encore été stagé (indexé), ou le champ du message est vide. Cliquez sur **Tout indexer**, écrivez un message d'une ligne, et le bouton devient cliquable.
+
+</Q>
+<Q q="Quand je supprime, un message indique que des modifications sans commit seront perdues, ou que Git n'a pas pu le supprimer.">
+
+Ce message vous rappelle qu'il reste à l'intérieur du travail qui n'a pas fait l'objet d'un commit. Si vous voulez le garder, annulez et faites d'abord un commit. Ne continuez que si vous n'en voulez vraiment plus : quand Git refuse à cause de ces modifications, le bouton devient **Forcer la suppression**, et cliquer dessus efface définitivement les modifications en même temps que l'espace de travail.
+
+</Q>
+<Q q="Je veux garder les deux, il n'y a donc rien à supprimer.">
+
+Dans ce cas, faites un commit dans les deux et ne supprimez ni l'un ni l'autre. Un espace de travail laissé tel quel ne pose aucun problème. Pour trier plus tard ceux qui sont terminés, consultez [Faire le ménage dans les espaces de travail terminés](/fr/howto/clean-up/).
+
+</Q>

@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: schedule-prompt
+step: 7
+time: 15 minutes
+for: Il y a une vérification que vous devriez faire chaque semaine, et elle passe à la trappe dès que le travail s'accumule
+tldr: Créez une automatisation pour qu'Orca démarre un agent chaque lundi matin, exécute le prompt que vous avez écrit et garde le résultat pour que vous puissiez le lire.
+description: Créer votre première tâche planifiée sur la page Automatisations d'Orca ; écrire d'abord le prompt en lecture seule, mettre l'automatisation en pause juste après sa création, l'essayer une fois avec Exécuter maintenant, puis la reprendre quand le résultat vous convient ; ce qu'il faut mettre dans chaque champ, ce qui arrive à une exécution manquée pendant que l'ordinateur était éteint, et comment vérifier qu'elle est bien planifiée.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Après cette page, Orca démarre un <Term k="智能体" text="agent" /> (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) chaque lundi matin, exécute le prompt que vous avez écrit et laisse le résultat là pour que vous puissiez le lire.
+
+La page des tarifs d'une petite boutique affiche toujours quelques offres à durée limitée, avec une date de fin à côté de chacune. Les dates passent et personne ne pense à les retirer. Le mois dernier, un client a signalé une offre qui s'était terminée des semaines plus tôt. La propriétaire aimerait faire une vérification chaque lundi avant l'ouverture, mais le lundi matin est justement le moment où elle est la plus occupée.
+
+<p><mark>Une automatisation, c'est un prompt associé à une planification ; faites en sorte que la première regarde sans rien modifier, essayez-la une fois à la main, puis laissez la planification prendre le relais.</mark></p>
+
+## À l'heure dite, vous ne serez pas là
+
+Ce qu'une <Term k="自动化" text="automatisation" /> fait à l'heure prévue, c'est exactement ce que vous feriez vous-même en démarrant un agent et en lui envoyant ce prompt. La seule différence, c'est que personne ne regarde. De plus, Orca démarre par défaut les agents pour qu'ils agissent sans demander, et un <Term k="工作区" text="espace de travail" /> est une copie isolée, pas un bac à sable de sécurité. C'est pourquoi la documentation enseigne une approche prudente pour la première automatisation : créez-la désactivée, réglez le prompt et la cible, exécutez-la une fois à la main pour voir le résultat, puis activez-la. Consultez [Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation).
+
+Cette page officielle passe par la ligne de commande. Ci-dessous, la page **Automatisations** de l'application de bureau fait la même chose, avec une règle ajoutée par ce site : écrivez le premier prompt en lecture seule, afin qu'il dresse une liste sans modifier aucun fichier. Pour resserrer aussi les autorisations, consultez [Demander votre accord avant qu'un agent agisse](/fr/howto/ask-first/).
+
+Trois types de tâches n'ont pas leur place dans une planification sans surveillance, même si les essais se passent très bien : <strong>supprimer des choses, publier des contenus et dépenser de l'argent</strong>. @Pluvio9yte trace la même limite dans un [tutoriel Orca en chinois pour débutants](https://x.com/Pluvio9yte/status/2128488283781116005). Demandez à l'agent de dresser la liste de ce qu'il compte supprimer ou publier et d'attendre, et gardez le dernier clic pour vous.
+
+## Créer une vérification du lundi
+
+1. Cliquez sur **Automatisations** dans la barre latérale, puis sur **Nouvelle automatisation**.
+2. Donnez-lui un nom facile à reconnaître, comme « Vérification des offres du lundi ». Pour **Projet**, choisissez celui qui contient la liste des tarifs, et pour **Agent**, l'agent que vous utilisez d'habitude.
+3. Le champ **Espace de travail** propose deux façons de s'exécuter, et l'application les explique elle-même : **Nouvelle exécution** crée à chaque fois un nouvel espace de travail à partir de la <Term k="分支" text="branche" /> sélectionnée (une ligne d'historique parallèle du projet), et **Worktree** s'exécute dans l'espace de travail que vous choisissez. Pour une vérification, **Nouvelle exécution** convient très bien.
+4. Dans **Prompt**, écrivez ce que vous voulez lui faire faire :
+
+<Copy id="schedule-prompt-check" code="Parcours la page des tarifs dans ce projet et repère chaque offre qui comporte une date de fin. Dis-moi lesquelles sont déjà terminées et lesquelles se terminent dans les sept jours, avec le fichier et le numéro de ligne pour chacune. Donne-moi uniquement une liste et ne modifie aucun fichier." />
+
+5. Pour **Planification**, choisissez **Hebdomadaire**, puis réglez sur lundi et une heure avant l'ouverture.
+6. Cliquez sur **Créer**.
+
+Une petite ligne au bas de la fenêtre vous avertit qu'une fois enregistrée, l'automatisation tourne automatiquement jusqu'à ce que vous la mettiez en pause. Cliquez donc sur **Pause** dès qu'elle est créée. C'est ce que la documentation appelle « désactivée pendant que vous la réglez ».
+
+## L'exécuter une fois vous-même
+
+Une automatisation en pause peut tout de même être lancée à la main. Cliquez sur **Exécuter maintenant** ; la documentation explique que ce bouton sert justement à vérifier le prompt et la cible sans attendre l'heure prévue suivante. Quand c'est terminé, ouvrez cette exécution dans l'historique des exécutions de l'automatisation et regardez ce qui est revenu :
+
+<Reply code={"C'est fait. Je n'ai modifié aucun fichier.\n\nDéjà terminées (2)\n① price-list.html ligne 48 : remise anticipée de 10 %, terminée le 30 du mois dernier\n② price-list.html ligne 73 : offre « deuxième article à moitié prix », terminée il y a trois semaines\n\nSe terminant dans les sept jours (1)\n③ price-list.html ligne 91 : collation offerte dès un minimum d'achat, se termine ce dimanche\n\nLes 4 autres offres se terminent toutes dans plus d'un mois."} />
+
+Si la liste ne correspond pas à ce que vous vouliez, par exemple si l'agent a compté des offres sans date, cliquez sur **Modifier**, ajustez le prompt, puis relancez-le. Quand le résultat vous convient, cliquez sur **Reprendre**, et c'est à partir de là que la planification prend effet.
+
+## Vérifier que cela a fonctionné
+
+De retour sur la page **Automatisations**, celle-ci n'affiche plus **En pause**, **Prochaine exécution** indique lundi prochain à votre heure, et **Dernière exécution** correspond à celle que vous venez de lancer à la main.
+
+Un autre point décide si l'automatisation peut tourner à l'heure : <u>une automatisation est exécutée par l'ordinateur sur lequel elle est enregistrée ; cet ordinateur doit donc être allumé, avec Orca disponible</u>. Si l'ordinateur de la boutique n'est allumé qu'à huit heures et demie, l'exécution de huit heures est manquée. L'éditeur propose un champ **Marge**, et l'application l'explique ainsi : si Orca ou cet ordinateur n'était pas disponible à l'heure prévue, Orca exécute une occurrence manquée lorsqu'il redevient disponible dans cette fenêtre, et les exécutions manquées plus anciennes sont ignorées. Les choix vont de **Pas de marge** à deux jours ; prenez celui qui correspond au moment où vous allumez habituellement l'ordinateur.
+
+## Un blocage ?
+
+<Q q="Il n'y a pas « Automatisations » dans ma barre latérale.">
+
+Activez **Afficher le bouton Automatisations** sous **Paramètres ▸ Automatisations**, et le bouton revient dans la barre latérale.
+
+</Q>
+<Q q="L'heure est passée et elle ne s'est pas exécutée.">
+
+Vérifiez d'abord si elle est toujours **En pause**, et si c'est le cas, cliquez sur **Reprendre**. Demandez-vous ensuite si l'ordinateur était allumé et si Orca était disponible à cette heure-là. Après cela, ouvrez l'historique des exécutions de l'automatisation : chaque exécution indique si elle s'est terminée, si elle a échoué ou si elle a été ignorée, et pourquoi. Si l'ordinateur démarre souvent en retard, augmentez **Marge**.
+
+</Q>
+<Q q="L'historique des exécutions indique que l'agent m'attend.">
+
+Il s'est arrêté à une étape qui demande votre réponse. Les cas courants sont un agent qui entre dans ce dossier pour la première fois et vous demande si vous lui faites confiance, ou qui attend que vous approuviez une action. Ouvrez cette exécution, répondez-lui, et il continue.
+
+</Q>
+
+Une fois qu'une vérification en lecture seule tourne sans accroc, vous savez comment se comportent les automatisations. Si vous voulez plus tard qu'une d'elles apporte des modifications, essayez-la d'abord en pause de la même façon. Les automatisations et les trois autres voies pour aller plus loin se trouvent à [l'étape 7 du guide complet](/fr/guide/7-further/).

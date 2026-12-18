@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "label": "Diagrama",
+    "replay": "Ver de nuevo"
+  },
+  "l1-chain": {
+    "steps": [
+      {
+        "t": "Proyecto",
+        "d": "una carpeta nueva para practicar"
+      },
+      {
+        "t": "Agente",
+        "d": "la IA que instalaste"
+      },
+      {
+        "t": "Una frase",
+        "d": "dile qué hacer"
+      },
+      {
+        "t": "Mirar",
+        "d": "abre el resultado justo al lado"
+      },
+      {
+        "t": "Guardar una versión",
+        "d": "si estás conforme, haz un commit"
+      }
+    ],
+    "loop": "¿No quedó del todo bien? Dile una frase más y lo corrige",
+    "cap": "Esta lección, de izquierda a derecha: tú pides, el agente lo hace, tú miras"
+  },
+  "l2-collide": {
+    "a": {
+      "who": "Dos agentes, una carpeta",
+      "steps": [
+        "Los dos trabajan en los mismos archivos",
+        "Uno añade modo oscuro, el otro una sección",
+        "Los dos editan el mismo archivo"
+      ],
+      "end": "El último guardado sobrescribe el anterior"
+    },
+    "b": {
+      "who": "Un espacio de trabajo cada uno",
+      "steps": [
+        "Cada tarea tiene su propia copia",
+        "Uno añade modo oscuro, el otro una sección",
+        "Cada uno edita su propia copia"
+      ],
+      "end": "Los dos cambios se conservan y tú eliges"
+    },
+    "cap": "Las mismas dos tareas al mismo tiempo. La única diferencia es si cada agente tiene sus propios archivos"
+  },
+  "l2-status": {
+    "layers": [
+      {
+        "t": "Círculo giratorio",
+        "d": "Está trabajando. Déjalo trabajar"
+      },
+      {
+        "t": "Signo de interrogación ámbar",
+        "d": "Se detuvo y te espera: necesita tu visto bueno o te hizo una pregunta"
+      },
+      {
+        "t": "Verde",
+        "d": "Terminó. Ve a ver el resultado"
+      },
+      {
+        "t": "Punto rojo",
+        "d": "Bloqueado, interrumpido o con error"
+      },
+      {
+        "t": "Punto gris",
+        "d": "Inactivo, no está haciendo nada"
+      }
+    ],
+    "cap": "De los cinco, el signo de interrogación es el que más importa: no avanza hasta que respondas"
+  },
+  "l3-review": {
+    "steps": [
+      {
+        "t": "Leer el diff",
+        "d": "lo rojo se quitó, lo verde se añadió"
+      },
+      {
+        "t": "Dejar una nota",
+        "d": "en la línea que no te gusta"
+      },
+      {
+        "t": "Enviar de vuelta",
+        "d": "lo corrige según tus notas"
+      },
+      {
+        "t": "Hacer commit",
+        "d": "si estás conforme, guarda una versión"
+      }
+    ],
+    "gate": "tú decides",
+    "loop": "¿Sigue sin quedar bien? Lee, deja una nota y envía de nuevo",
+    "cap": "Al final, quedártelo o no siempre es decisión tuya"
+  },
+  "g1-tree": {
+    "root": {
+      "t": "Proyecto",
+      "d": "la carpeta que agregaste a Orca",
+      "tag": "línea principal"
+    },
+    "kids": [
+      {
+        "t": "actualizar-precios",
+        "tag": "rama propia"
+      },
+      {
+        "t": "nuevo-diseño",
+        "tag": "rama propia"
+      },
+      {
+        "t": "agregar-horarios",
+        "tag": "rama propia"
+      }
+    ],
+    "note": "Cada espacio de trabajo tiene su propia carpeta y rama a partir de la línea principal, y no ve los cambios de los demás",
+    "cap": "Un proyecto puede tener varios espacios de trabajo a la vez, uno por tarea"
+  },
+  "g7-where": {
+    "layers": [
+      {
+        "t": "Esta computadora",
+        "d": "Lo predeterminado. Si cierras la tapa, el trabajo se detiene"
+      },
+      {
+        "t": "Una máquina por SSH",
+        "d": "El espacio de trabajo vive allí mientras la ventana sigue frente a ti"
+      },
+      {
+        "t": "Un servidor remoto de Orca",
+        "d": "Orca sigue abierto en esa máquina y continúa aunque lo cierres en la tuya"
+      },
+      {
+        "t": "Una máquina en la nube por espacio de trabajo",
+        "d": "Una por espacio de trabajo, en tu propia cuenta de la nube"
+      }
+    ],
+    "cap": "Cuanto más abajo, más lejos de tu portátil y menos importa que cierres la tapa"
+  },
+  "g0-whose": {
+    "layers": [
+      {
+        "t": "Tú",
+        "d": "Dices qué hacer y decides qué te quedas"
+      },
+      {
+        "t": "El agente",
+        "d": "Lo instalaste e iniciaste sesión tú; funciona con tu suscripción"
+      },
+      {
+        "t": "Orca",
+        "d": "Le da una copia a cada tarea, inicia tu agente, vigila su estado y muestra los cambios"
+      },
+      {
+        "t": "Tu computadora",
+        "d": "Por defecto todo se ejecuta en esta máquina"
+      }
+    ],
+    "cap": "Solo una de las cuatro capas es Orca. No aporta ni el agente ni la máquina"
+  },
+  "g4-ladder": {
+    "high": "Solo en tu computadora",
+    "low": "Otros pueden verlo",
+    "rungs": [
+      {
+        "t": "Commit",
+        "d": "Guardado como una versión, todavía en tu computadora"
+      },
+      {
+        "t": "Push",
+        "d": "Subido al repositorio en línea, accesible desde cualquier computadora"
+      },
+      {
+        "t": "Abrir un PR",
+        "d": "Pedir a otros que lo revisen y fusionarlo en la línea principal cuando estén de acuerdo"
+      }
+    ],
+    "cap": "Tres pasos separados: hacer commit no significa que alguien más ya lo haya visto"
+  }
+}

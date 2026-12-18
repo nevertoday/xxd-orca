@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: usage-limits
+step: 2
+time: 3 Minuten
+for: Ein Agent bleibt mitten in der Aufgabe stehen, und erst dann merkst du, dass das Limit deines Abos aufgebraucht ist
+tldr: Ein kurzer Blick in die Statusleiste zeigt dir, wie viel vom Limit jedes Agenten verbraucht ist und wann es zurückgesetzt wird, damit du vor einer großen Aufgabe genau weißt, woran du bist.
+description: Welche Agenten-Nutzung Orca in der Statusleiste anzeigt; das kleine Fenster „Nutzung“ öffnen, um zu sehen, wie viel jeder Anbieter verbraucht hat und wie lange es bis zur Zurücksetzung dauert; die Ansichten „Detailliert“ und „Kompakt“; unter „Darstellung“ zwischen „Verbraucht“ und „Verbleibend“ wählen; die Warnung bei 80 Prozent; was die kurzen Meldungen bedeuten, wenn eine Zeile keine Zahlen zeigt.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Nach dieser Seite kannst du prüfen, ob noch genug von deinem Limit übrig ist, bevor du einem <Term k="智能体" text="Agenten" /> (einer KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex) eine große Aufgabe gibst.
+
+Ein Freiberufler gestaltet im Kundenauftrag ein sechzigseitiges Produkthandbuch. Um drei Uhr nachmittags bleibt der Agent bei Seite vierzig stehen. Er denkt, der Agent steckt fest, und wartet zehn Minuten, bis er merkt, was los ist: Das Limit für diesen Zeitraum ist aufgebraucht und kommt erst in ein paar Stunden zurück, und die Seiten müssen heute Abend fertig sein. Hätte er vor dem Start gewusst, dass nur noch ein winziger Rest übrig war, hätte er die wichtigsten Kapitel zuerst erledigt.
+
+<p><mark>Das Limit hängt von deinem Abo beim Anbieter des Agenten ab, und Orca kann es nicht ändern, aber es ruft die Zahlen für dich ab und zeigt in der Statusleiste, wie viel verbraucht ist und wie lange es bis zur Zurücksetzung dauert.</mark></p>
+
+## Welche Agenten Orca prüft
+
+Die offizielle Seite [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) nennt Claude Code, Codex, Gemini, Antigravity, OpenCode Go, Kimi Code, MiniMax, Grok, Cursor und GLM Coding Plan. Die Nutzung von Antigravity wird über `agy -p /usage` ausgelesen, wofür `agy` in Version 1.1.11 oder neuer nötig ist. Sobald `agy` installiert ist, erscheint der Eintrag standardmäßig, und du kannst ihn über das Menü der Statusleiste ausblenden.
+
+Orca fragt über das Netzwerk bei den Servern der jeweiligen Anbieter nach und nutzt dafür die Anmeldung, die der Agent bereits hat, sowie bei einigen wenigen Zugangsdaten, die du in den Einstellungen von Orca einträgst. Meistens sind die Zahlen also schon da, sobald du dich über ein Terminal angemeldet hast. Wie jeder Anbieter seine Limits zählt und wie sich seine Tarife unterscheiden, steht auf der Website des jeweiligen Anbieters, und diese Seite hier nennt keine Zahlen.
+
+## So liest du die Anzeige
+
+In der Statusleiste unten im Fenster gibt es einen kleinen Nutzungsbereich. Er zeigt an, wo das aktuelle Konto im Verhältnis zu seinem Tarif steht. Sobald du 80 Prozent eines Limits überschreitest, erscheint dort eine kleine Warnmarkierung; laut Dokumentation sollst du es so merken, bevor ein Agent stehen bleibt.
+
+Für mehr Details klick auf diesen Bereich, dann öffnet sich das kleine Fenster **Nutzung**:
+
+- Eine Zeile pro Anbieter, mit dem Tarif, der Zeit bis zur nächsten Zurücksetzung und dem Verbrauch in jedem Zeitfenster. Die Dokumentation erwähnt 5-Stunden-, Tages- und Wochenfenster; welche gelten, hängt vom Anbieter ab.
+- Der Anbieter, bei dem es am engsten wird, steht ganz oben, also liest du die erste Zeile zuerst.
+- Das kleine Fenster hat zwei Ansichten, **Detailliert** und **Kompakt**: Die erste listet jedes Fenster mit seinem Balken und Prozentwert auf, die zweite behält pro Anbieter nur das knappste Fenster.
+- Oben darin ruft ein Button zum Aktualisieren die Zahlen noch einmal ab.
+
+Ob die Zahlen als verbraucht oder verbleibend angezeigt werden, liegt bei dir: Such unter **Einstellungen ▸ Darstellung** nach **Nutzung in Prozent** und wähl **Verbraucht** oder **Verbleibend**. Wenn dich „20 % übrig“ besser als „80 % verbraucht“ daran erinnert, einen Gang herunterzuschalten, nimm die zweite Option.
+
+Wenn du in Orca mehr als ein Konto gespeichert hast, zeigt die Statusleiste immer das aktive Konto an, und die übrigen erscheinen mit ihrer eigenen Nutzung im Kontowechsler. Was der Kontowechsel ist und wie du ihn einrichtest, steht auf der offiziellen Seite [Settings](https://orca.dev/docs/settings).
+
+## Prüfen, ob es funktioniert hat
+
+Öffne das kleine Fenster: Der Anbieter, den du nutzt, hat eine Zeile mit Zahlen und Balken, und nach dem Aktualisieren sind die Zahlen auf dem neuesten Stand. Schau ab jetzt vor jeder großen Aufgabe in die Statusleiste. Keine Warnmarkierung und eine Zurücksetzung, die noch weit entfernt ist, heißt, du kannst loslegen. Ist die Markierung schon da, teil die Aufgabe in kleinere Stücke und mach das Wichtigste zuerst.
+
+## Kommst du nicht weiter?
+
+<Q q="In der Zeile meines Anbieters stehen keine Zahlen, sondern nur eine kurze Meldung.">
+<p>Die Dokumentation listet ein paar davon auf. <strong>Nutzung wird geladen…</strong> bedeutet, dass die Daten noch abgerufen werden, warte also einen Moment. <strong>nicht angemeldet</strong> heißt, dass dieser Agent auf diesem Computer nicht angemeldet ist; melde dich also einmal über ein Terminal an, so wie es auf seiner Website beschrieben steht. <strong>Nutzung nicht verfügbar</strong> und <strong>Keine Nutzungsdaten</strong> bedeuten, dass sich gerade nichts auslesen ließ, aktualisier also etwas später noch einmal. Manche Zeilen zeigen stattdessen die eigene Fehlermeldung des Anbieters.</p>
+</Q>
+<Q q="Mir wäre es lieber, wenn Orca die Server von Claude nicht für mich abfragt.">
+<p>Das kannst du ausschalten. Laut Dokumentation gibt es im Bereich zu Claude unter <strong>Einstellungen ▸ Konten bei KI-Anbietern</strong> den Punkt <strong>Claude-Nutzungsabfrage</strong>, der standardmäßig eingeschaltet ist. Ist er aus, sendet Orca diese Anfragen nicht mehr und greift stattdessen auf die Fünf-Stunden- und Wochenprozente zurück, die Claude Code im Terminal meldet, sodass es keinen Wert gibt, bis eine Terminal-Sitzung einen gemeldet hat.</p>
+</Q>
+<Q q="In meiner Statusleiste gibt es überhaupt keinen Nutzungsbereich.">
+<p>Prüf zuerst, ob dein Agent auf der Liste oben steht und angemeldet ist. Welche Elemente die Statusleiste zeigt, lässt sich unter <strong>Einstellungen ▸ Darstellung</strong> anpassen; schau dort also nach, ob die Nutzung ausgeblendet wurde.</p>
+</Q>
+
+Das Limit zu prüfen ist zum Vorausplanen da, nicht um noch mehr herauszuholen. Wem der Agent gehört und was Orca für dich übernimmt, steht in Schritt 2 der vollständigen Anleitung: [Agenten: welcher es ist, was er tut und wie viel er darf](/de/guide/2-agents/).

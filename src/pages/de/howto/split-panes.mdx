@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: split-panes
+step: 3
+time: 5 Minuten
+for: Der Agent arbeitet in einem Tab und die Seite ist in einem anderen, und das Hin- und Herwechseln zwischen ihnen ermüdet dich
+tldr: Zieh einen Tab an den Rand eines Bereichs, dann teilt sich das Fenster, sodass der Agent, der Diff und die Webseite gleichzeitig zu sehen sind.
+description: Einen Tab an den rechten oder unteren Rand eines Bereichs ziehen, um einen neuen Bereich abzuteilen; geteilte Bereiche lassen sich verschachteln, zum Beispiel Agent links, Diff oben rechts, Seite unten rechts; ein Terminal-Tab lässt sich auch in sich selbst teilen; die Positionen der Trennlinien werden pro Arbeitsbereich gespeichert und sind beim Zurückwechseln noch da; wie du einen Tab nach einem falschen Ablegen wieder zurückholst.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Nach dieser Seite ist dein Fenster in Bereiche aufgeteilt: einen, in dem der <Term k="智能体" text="Agent" /> (eine KI, die selbst Dateien bearbeitet, wie Claude Code oder Codex) arbeitet, einen, der zeigt, was er geändert hat, und einen, der zeigt, wie die fertige Seite aussieht, alles gleichzeitig im Blick.
+
+Eine Lehrerin hat einen Agenten gebeten, die Stundenplan-Seite ihrer Klasse zu überarbeiten: die beiden Stunden am Mittwochnachmittag vertauschen und die Schrift etwas größer machen, damit Eltern sie auf dem Smartphone lesen können. Der Agent schreibt in einem Tab Zeile um Zeile, die Seite ist in einem anderen geöffnet, und alle halbe Minute wechselt sie hinüber, um zu sehen, ob sich etwas geändert hat, und wieder zurück, um zu lesen, was er gesagt hat. Beim zehnten Wechsel fragt sie sich, ob sich nicht einfach alles auf einmal nebeneinander legen lässt.
+
+<p><mark>Tabs lassen sich ziehen: Leg einen am Rand eines Bereichs ab, und dort öffnet sich ein neuer Bereich. Das ist ein <Term k="分屏" text="geteilter Bereich" />.</mark></p>
+
+## Drei Begriffe vorab
+
+Die offizielle Seite [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits) erklärt es so: Ein Tab enthält genau eine Sache, und das kann ein <Term k="终端" text="Terminal" />, eine Datei, eine Webseite oder ein <Term k="改动对比" text="Diff" /> sein. Mehrere Tabs in einer Reihe bilden eine Tab-Gruppe. Ein Fenster kann mehrere Gruppen enthalten, jede in ihrem eigenen Abschnitt, und dieser Abschnitt ist ein Bereich. Dinge nebeneinander zu legen bedeutet also, einen Tab aus seiner Gruppe zu ziehen, damit er einen eigenen Bereich bekommt.
+
+## So ziehst du
+
+Öffne zuerst alle drei Dinge. Der Tab des Agenten ist schon da. Die Seite öffnet sich im <Term k="内置浏览器" text="integrierten Browser" />, erklärt in Schritt 5 der vollständigen Anleitung: [Der integrierte Browser: Lass ihn die Seite sehen](/de/guide/5-browser/). Wie du den Diff öffnest, steht in Schritt 4 der vollständigen Anleitung: [Änderungen prüfen und dann committen](/de/guide/4-review/). Jetzt liegen sie noch alle in derselben Reihe von Tabs.
+
+1. Halt den Tab der Seite gedrückt, zieh ihn an den <strong>rechten Rand</strong> des Bereichs und lass los. Das Fenster teilt sich in links und rechts: links der Agent, rechts die Seite.
+2. Halt nun den Tab des Diffs gedrückt, zieh ihn an den <strong>unteren Rand</strong> des rechten Bereichs und lass los. Die rechte Seite teilt sich in oben und unten.
+
+Laut Dokumentation lassen sich geteilte Bereiche verschachteln, und als Beispiel nennt sie genau dieses Layout: links das Terminal des Agenten, oben rechts der Diff, unten rechts der Browser. Welches von beiden oben liegt, hängt davon ab, worauf du öfter schaust.
+
+Die Trennlinie zwischen zwei Bereichen lässt sich verschieben; schieb sie also weiter, wenn ein Bereich mehr Platz braucht. Ein farbiger Balken am Tab zeigt an, welcher Bereich gerade aktiv ist.
+
+Für Terminals gibt es einen einfacheren Weg ganz ohne Ziehen: Klick mit der rechten Maustaste auf den Terminal-Tab, öffne **Terminal teilen** und wähl **Terminal nach rechts teilen** oder **Terminal nach unten teilen**, dann erscheint ein zweites Terminal im selben Tab. Die Dokumentation ergänzt, dass die Kopfzeile eines Terminal-Bereichs einen Button für eine Teilung nach rechts hat. Das ist praktisch, wenn du dem Agenten zusehen und nebenbei schnell selbst `git status` eintippen willst.
+
+## Prüfen, ob es funktioniert hat
+
+Drei Bereiche sind gleichzeitig sichtbar, jeder mit seinen eigenen Tabs. Bitte den Agenten um noch eine Änderung, und du kannst ihm links ohne zu wechseln beim Schreiben zusehen, während die beiden Bereiche rechts die ganze Zeit im Blick bleiben.
+
+Probier noch eins aus: Wechsle zu einem anderen <Term k="工作区" text="Arbeitsbereich" /> und wieder zurück. Das Layout sollte genau so sein, wie du es verlassen hast. Wie es in der Dokumentation heißt, hat jeder Arbeitsbereich sein eigenes Tab-Layout, die Positionen der Trennlinien werden pro Arbeitsbereich gespeichert, und beim Ändern der Fenstergröße geraten sie nicht durcheinander. Wenn du Orca beendest und wieder öffnest, sind die geteilten Bereiche ebenfalls wieder da. Siehe die offizielle Seite [Session restore](https://orca.dev/docs/model/session-restore).
+
+## Kommst du nicht weiter?
+
+<Q q="Ich habe den Tab hinübergezogen, aber er ist bei den anderen Tabs gelandet, statt einen neuen Bereich zu öffnen.">
+<p>Wo du loslässt, entscheidet darüber, was passiert. Legst du ihn auf den Tabs einer anderen Gruppe ab, wandert der Tab in diese Gruppe. Legst du ihn am rechten oder unteren Rand eines Bereichs ab, entsteht ein geteilter Bereich. Zieh noch einmal und ziel diesmal näher an den Rand.</p>
+</Q>
+<Q q="Ich habe zu viel geteilt und möchte einen Tab wieder zurücklegen.">
+<p>Zieh ihn auf die Tabs der Gruppe, in die er soll, und lass los, dann wandert er dorthin. Ziehst du ihn innerhalb derselben Gruppe, änderst du seine Reihenfolge in dieser Gruppe.</p>
+</Q>
+<Q q="Ich habe diesen Arbeitsbereich eingerichtet, aber ein anderer Arbeitsbereich ist wieder nur ein großer Bereich.">
+<p>Das Layout gehört zum Arbeitsbereich. Es gilt nicht global. Jeder Arbeitsbereich hat eine andere Aufgabe und behält seine eigene Anordnung; ein neuer Arbeitsbereich muss also einmal eingerichtet werden, und danach merkt er sich diese Anordnung.</p>
+</Q>
+
+Mit dem geteilten Fenster kannst du den Agenten und das Ergebnis zusammen beobachten, ohne zwischen Tabs hin- und herzuwechseln. Wie du zwischen Chat-Oberfläche und Terminal wählst, steht in Schritt 3 der vollständigen Anleitung: [Chat oder Terminal und wie du das Fenster anordnest](/de/guide/3-chat-terminal/).

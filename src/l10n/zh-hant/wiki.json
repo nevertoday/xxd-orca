@@ -1,0 +1,475 @@
+{
+  "groups": {
+    "基本概念": "基本概念",
+    "和它一起干活": "和它一起工作",
+    "看和收": "檢視與收下",
+    "不守着它": "不用守著它",
+    "再往深走": "更進一步"
+  },
+  "entries": {
+    "workspace": {
+      "title": "工作區",
+      "one": "工作區是為一件事單獨準備的一份專案副本：自己的資料夾、自己的分支、自己的代理程式終端機，在一個工作區裡改的東西，不會出現在別的工作區裡。",
+      "like": "像老師把同一份講義影印了三份，發給三個同學各自寫批註。誰也寫不到別人那張紙上，原件還好好地收在抽屜裡；最後挑寫得最好的那份留下，另外兩份丟掉也不心疼。工作區就是這樣一份影印本，只是在上面寫字的是代理程式。",
+      "here": [
+        "官方文件裡它叫 worktree，因為背後用的是 Git 的 worktree。平常讓 AI 改檔案，大家擠在同一個資料夾裡，一個還沒改完，另一個就沒辦法開工。Orca 的做法是每件事都在磁碟上另放一份專案副本，每份有自己的[分支](/zh-hant/wiki/git/)、自己的檔案和自己的代理程式終端機，官方說==正因為這樣，幾個代理程式同時工作才不會踩到彼此的檔案==（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）。建立一個的時候，取個名字（不填的話 Orca 會用一種海洋生物替它取名），再選好從哪裡分出來，通常就是[基準分支](/zh-hant/wiki/base-ref/)（[Your first 3-agent session](https://orca.dev/docs/first-session)）。對話框一送出就關了，副本在背景準備，側邊欄上看得到進度（[Worktrees](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)）。",
+        "一個工作區從頭到尾大致是這樣走的：建出來，讓代理程式在裡面工作，看它的[變更比對](/zh-hant/wiki/diff/)，滿意了提交、推送，最後刪掉。有一件事新手常被絆到：新工作區是一份乾淨的副本，相依套件、快取、`.env` 這類不進 Git 的東西不在裡面，要靠[共用路徑](/zh-hant/wiki/shared-paths/)帶過去。這些都寫在官方的 [Worktrees](https://orca.dev/docs/model/worktrees) 一頁裡。"
+      ],
+      "myths": [
+        "「代理程式關在自己的工作區裡，出不去，所以很安全。」不是這樣。工作區隔開的是檔案的變更，官方的原話是它是一份隔離的副本，不是安全沙箱，代理程式仍然碰得到它那個處理程序能碰到的檔案和網路（[Supported agents](https://orca.dev/docs/agents/supported)）。要不要讓它先問你再動手，看[權限模式](/zh-hant/wiki/permission-mode/)。",
+        "「刪掉工作區，只是把它從側邊欄拿掉。」不只。刪除會連那個資料夾、裡面還沒提交的變更和它的分支一起刪，刪之前會讓你確認；Git 覺得分支上可能還有沒合併的提交時，Orca 可以留著分支讓你再看一眼（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）。沒提交的變更會跟著資料夾一起不見，想留下的，先提交、推送。"
+      ]
+    },
+    "agent": {
+      "title": "代理程式",
+      "one": "代理程式是能自己讀檔案、改檔案、執行指令的 AI 幫手，像是 Claude Code、Codex；Orca 不內建，它啟動的是你自己裝好、登入好的那一個。",
+      "like": "Orca 像一間合用的工作室：桌子、燈、一個個隔間都備好了，可是來工作的師傅得你自己請，工錢也是你和師傅之間的事。工作室只管讓幾位師傅各有各的位置，誰在忙、誰在等你回話，你站在門口一眼看得到。",
+      "here": [
+        "官方在介紹裡專門寫了一句「Not a model」：Orca 不是模型，它跑的是你已經在用的代理程式，訂閱也是你自己的（[What is Orca?](https://orca.dev/docs)）。各家怎麼訂、怎麼登入，以各家官網為準。在一個新[工作區](/zh-hant/wiki/workspace/)裡，終端機一打開就有一個選代理程式的下拉選單，你選誰，Orca 就在這個工作區的資料夾裡把誰的命令列程式啟動起來（[Your first 3-agent session](https://orca.dev/docs/first-session)）。每啟動一次，就是一個[工作階段](/zh-hant/wiki/session/)。",
+        "選誰都行。官方說 Orca 能配合任何命令列代理程式，因為那個下拉選單做的只是在終端機裡啟動一個程式；清單裡預先設定好了幾十個，Claude Code、Codex、Cursor CLI、Grok、GitHub Copilot CLI、OpenCode 都在其中。配合的深淺不一樣：Claude Code 和 Codex 是「深度整合」，能看用量、能換帳號，其他的多半是幫你把安裝和啟動設定好（[Supported agents](https://orca.dev/docs/agents/supported)）。還有一件事要早點知道：Orca 預設讓代理程式不問就動手，這歸[權限模式](/zh-hant/wiki/permission-mode/)管。"
+      ],
+      "myths": [
+        "「裝了 Orca，就有 AI 可以用了。」還不行。Orca 自己不內建模型，也不內建代理程式，你得先裝好並登入一個，像是 Claude Code 或 Codex，Orca 才有東西可啟動（[What is Orca?](https://orca.dev/docs)）。",
+        "「我用的那個代理程式不在清單裡，就沒辦法用。」能用。官方說任何命令列代理程式都行，在終端機裡把它啟動起來就是了。只是 Orca 不認識的程式不會有[狀態圖示](/zh-hant/wiki/status/)，你得自己點進去看它做到哪了（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#state-indicators)）。"
+      ]
+    },
+    "project": {
+      "title": "專案",
+      "one": "專案就是你加進 Orca 的那個資料夾，通常是一個 Git 存放庫；工作區都是從它分出來的。",
+      "like": "像檔案櫃上的一個抽屜，外面貼著名字：「小店價目表」「社團報名頁」。拉開來，裡面是一個個資料夾，每個裝著正在辦的一件事。抽屜只要裝一次，裡面的資料夾來來去去，辦完一件抽走一個。",
+      "here": [
+        "加專案從側邊欄的 **新增專案** 開始，選單裡有三條路：**瀏覽資料夾…** 選電腦上已有的資料夾，**從 URL 複製…** 把網路上的存放庫拉下來，**建立新專案…** 從頭建一個。官方文件裡這個按鈕還叫 Add Repo，是舊名字，以你螢幕上的為準。加進來以後，Orca 會讀這個資料夾的 Git 狀態，把預設分支記成[基準分支](/zh-hant/wiki/base-ref/)，以後每個新[工作區](/zh-hant/wiki/workspace/)預設都從它分出來（[Your first 3-agent session](https://orca.dev/docs/first-session)）。",
+        "加好以後它就在側邊欄裡了。側邊欄預設按專案分組：最上面一層是專案，展開是你正在用的工作區，要開新的，點專案名稱旁邊的 **+**（[Worktrees](https://orca.dev/docs/model/worktrees#sidebar-layout)）。如果你加的是一個大資料夾，裡面裝著好幾個 Git 存放庫，Orca 可以把選取的存放庫分開匯入，也可以把它們歸成一個專案群組放在一起，這是官方 [Worktrees](https://orca.dev/docs/model/worktrees) 一頁後半講的內容，剛開始用不到。"
+      ],
+      "myths": [
+        "「把專案加進 Orca，檔案就被搬到別處去了。」沒有搬。官方的說法是讓 Orca「指向」你電腦上的那個資料夾，它還在原來的地方；之後建的每個工作區，是 Orca 在它自己管的目錄下另放的一份副本（[Your first 3-agent session](https://orca.dev/docs/first-session)）。",
+        "「每做一件新的事，都要重新加一次專案。」不用。專案只加一次，之後每件事是在它下面建立一個新工作區（[Your first 3-agent session](https://orca.dev/docs/first-session)）。"
+      ]
+    },
+    "git": {
+      "title": "Git 和分支",
+      "one": "Git 是替資料夾記錄歷史的工具：每次提交存下一個版本，分支是同一個專案裡一條平行的歷史線；Orca 的工作區就建在這兩樣東西上面。",
+      "like": "像寫一份重要的東西時用的「另存新檔」。改之前先另存一份「方案二」，在那份上放開手改，原稿一個字不動；改得好就拿它換掉原稿，改壞了刪掉就是了。Git 做的是同一件事，只是不用你滿桌面堆「最終版」「最終版2」，每個版本、每條線它都替你記著。",
+      "here": [
+        "先認三個詞就夠了。被 Git 記著歷史的資料夾叫存放庫。把眼下這批變更存成一個版本、附一句說明，叫提交，以後隨時能回到這個版本。分支是同一個存放庫裡的一條平行線：在分支上改東西，主線不受影響，改好了再合併回去。主線通常叫 `main`；你會常看到的 `origin/main`，指的是放在 GitHub 這類網站上的那份存放庫的主線。",
+        "這些在 Orca 裡你多半不用自己打指令。每個[工作區](/zh-hant/wiki/workspace/)有自己的分支和自己的一份檔案，建的時候 Orca 在背景替你把 Git 的事做了；看[變更比對](/zh-hant/wiki/diff/)、[提交和推送](/zh-hant/wiki/commit-push/)也都有按鈕。不過它沒有把 Git 藏起來另搞一套：官方說每個工作區都是真正的 git worktree，你隨時可以在裡面開個終端機，打 `git status` 看一眼，Orca 下次重新整理就跟上了（[Worktrees](https://orca.dev/docs/model/worktrees#using-plain-git)）。"
+      ],
+      "myths": [
+        "「不會 Git，就用不了 Orca。」日常的操作點按鈕就行，可是提交、分支這幾個詞得懂。官方說得很直白，Orca 是給會看變更、在意提交的人設計的，不是一個不碰程式碼的工具（[What is Orca?](https://orca.dev/docs)）。好在要懂的就是上面那三個詞，用幾次就熟了。",
+        "「代理程式在分支上改壞了，我的主線也跟著壞。」不會。每個工作區有自己的分支和自己的檔案，它改的是那一份（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)）；你沒把這條分支合併回去，主線就還是原來的樣子。"
+      ]
+    },
+    "base-ref": {
+      "title": "基準分支",
+      "one": "基準分支是新工作區預設從哪裡分出來，通常是 origin/main，也就是專案的主線。",
+      "like": "像借同學的筆記抄一份，再接著往下寫。你抄的是哪一天的版本，你的起點就是那天的內容。平時抄的都是全班公認的那份定稿，偶爾也會特意去抄某個同學還沒交上去的那一版，因為你要接著他的往下做。",
+      "here": [
+        "你把一個[專案](/zh-hant/wiki/project/)加進 Orca 的時候，它會讀這個資料夾的 Git 狀態，把預設分支記成基準分支。官方管它叫 base ref，說它是每個新工作區分出來的地方，通常是 `origin/main`，以後想換，可以在這個專案的設定裡改（[Your first 3-agent session](https://orca.dev/docs/first-session)）。",
+        "基準分支只是預設值。每次建立新[工作區](/zh-hant/wiki/workspace/)，都可以在 **建立來源** 那裡單獨挑這一個從哪裡開始：專案的基準分支（最快的一條路）、本機的另一條分支、某一次具體的提交，或者遠端上已有的一條分支，Orca 會替你取下來。從別的分支開始，最常見的用處是那邊有一份還在等人審的變更，你想接著它往下做（[Worktrees](https://orca.dev/docs/model/worktrees#start-from-picker)）。之後看[變更比對](/zh-hant/wiki/diff/)，比的也是這個起點。"
+      ],
+      "myths": [
+        "「基準分支定了，所有工作區都只能從主線開始。」不是。它只管預設從哪裡分；建立新工作區的時候，隨時可以換成別的分支或某一次提交（[Worktrees](https://orca.dev/docs/model/worktrees#start-from-picker)）。",
+        "「origin/main 就是我電腦上的 main。」差一點。`origin/main` 說的是遠端那份存放庫的主線，也就是 GitHub 這類網站上的那一份，和你本機的 `main` 是兩回事。建立新工作區時，Orca 在背景跑的就有一步 `git fetch`，去遠端把新的取回來（[Worktrees](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)）。"
+      ]
+    },
+    "session": {
+      "title": "工作階段",
+      "one": "工作階段是一個代理程式在一個工作區的一個終端機裡執行的這一回；Orca 一直替你盯著它是在忙、在等你，還是已經停了。",
+      "like": "像打一通電話。撥出去，說著話，對方說「我弄好了，你看看」，然後掛斷。掛了也不要緊，照著通話紀錄還能再打回去。Orca 就像一部會同時亮好幾條線的電話，哪條線在通話、哪條線上的人正等你開口，都有燈。",
+      "here": [
+        "官方的定義很短：一個命令列代理程式，跑在一個[工作區](/zh-hant/wiki/workspace/)的一個終端機裡，就是一個工作階段。它走四步：你從下拉選單裡選一個代理程式，Orca 把它啟動起來；它工作，狀態跟著變；它從忙變成閒的那一刻，Orca 發一條「做完了」的[通知](/zh-hant/wiki/notifications/)；最後程式結束（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#session-lifecycle)）。這一路上它在哪一步，都寫在[狀態圖示](/zh-hant/wiki/status/)上。",
+        "結束不等於沒了。代理程式不管是正常結束還是當掉了，分頁上都會出現一個 **重新啟動**，點一下，同一個代理程式就在同一個資料夾裡又起來了（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#restart-chip)）。隔了幾天想接著聊，就去右側欄的[工作階段歷史](/zh-hant/wiki/session-history/)：那裡列著各個代理程式留在磁碟上的對話紀錄，挑一條讓它恢復，Orca 會開一個新終端機，回到原來的資料夾，接上原來那段對話（[Agent session history](https://orca.dev/docs/agents/session-history)）。"
+      ],
+      "myths": [
+        "「代理程式結束了，剛才聊的就全沒了。」沒有丟。對話紀錄是各個代理程式自己存在磁碟上的，Orca 的工作階段歷史面板讀的就是這些，找到那一條就能接著聊（[Agent session history](https://orca.dev/docs/agents/session-history)）。",
+        "「一個工作區裡只能有一個工作階段。」可以有好幾個。官方說每個工作區有自己的一組代理程式終端機（[Worktrees](https://orca.dev/docs/model/worktrees#the-model)），再開一個代理程式分頁，就是又一個工作階段。只是它們改的是同一份檔案，想讓兩個代理程式互不打擾，還是各開一個工作區。"
+      ]
+    },
+    "status": {
+      "title": "狀態圖示",
+      "one": "狀態圖示是分頁和側邊欄上的小記號，讓你不用一個個點進去，就知道每個代理程式在忙、在等你、做完了，還是出了問題。",
+      "like": "像自助洗衣店裡的一排洗衣機。你不用蹲在哪一台前面盯著滾筒，掃一眼面板上的燈就知道：這台還在轉，那台洗完了，角落那台停在半路等人來處理。開著幾個代理程式的時候，側邊欄就是那一排燈。",
+      "here": [
+        "代理程式的分頁和側邊欄裡工作區那一行，用的是同一套記號，一共六種，下面的表裡都有（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#state-indicators)）。其中最該留意的是琥珀色的問號：==它的意思是代理程式停下來了，在等你核准一件事或者回答一個問題==，你不去看，它就一直停在那裡。側邊欄上「需要你」的計數，數的就是這個問號。",
+        "Orca 怎麼知道這些？官方說是從終端機的標題和代理程式自己發出的訊號裡讀出來的，Claude Code、Codex 和另外幾種代理程式都會發。所以要是一個分頁上什麼記號都沒有，多半是 Orca 不認識裡面跑的程式。官方的建議是從選代理程式的下拉選單啟動它，不要自己手打指令（[Agents & sessions](https://orca.dev/docs/model/agents-sessions)）。代理程式從忙變成閒的那一刻，Orca 還會發一條[通知](/zh-hant/wiki/notifications/)，人不在螢幕前也知道。"
+      ],
+      "listTitle": "六種記號",
+      "listHead": [
+        "看到的",
+        "意思"
+      ],
+      "list": [
+        [
+          "轉圈",
+          "在忙，正在工作"
+        ],
+        [
+          "琥珀色問號",
+          "在等你：要你核准，或者有問題問你"
+        ],
+        [
+          "綠色勾號，或者側邊欄上的綠點",
+          "做完了。側邊欄上的綠點也可能是工作階段還開著、只是暫時沒動靜"
+        ],
+        [
+          "紅點",
+          "卡住了、被打斷了，或者失敗了"
+        ],
+        [
+          "灰點",
+          "閒著"
+        ],
+        [
+          "什麼都沒有",
+          "普通終端機，裡面不是 Orca 認識的代理程式"
+        ]
+      ],
+      "myths": [
+        "「變綠了，就是任務做對了。」綠色只說明它停手了，沒說它做得對不對。對不對要你自己看：開啟[變更比對](/zh-hant/wiki/diff/)，看它到底動了哪些地方（[Your first 3-agent session](https://orca.dev/docs/first-session)）。",
+        "「分頁上沒有圖示，說明代理程式掛了。」不是。出了問題是紅點；什麼都沒有，是 Orca 把它當成了普通終端機，沒認出裡面的代理程式（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#state-indicators)）。"
+      ]
+    },
+    "chat-terminal": {
+      "title": "聊天介面和終端機",
+      "one": "同一個代理程式有兩種檢視方式：聊天介面只給你看對話，終端機把它印出的每一行都原樣給你；兩種都是正式支援的，可以依代理程式分別選擇。",
+      "like": "像一家餐廳裡的兩種座位。坐用餐區，菜做好了端上來，你只管吃；坐開放式廚房前的吧台，師傅切菜、翻鍋、擦爐台，每個動作都在你眼前。菜是同一個廚房做的，差別只在你想看到多少。",
+      "here": [
+        "聊天介面長得像聊天軟體：上面是對話紀錄，下面是輸入框，還有幾樣代理程式的控制項。終端機就是代理程式本來的樣子，Orca 的終端機和 VS Code 用的是同一種（[Terminal](https://orca.dev/docs/terminal)）。官方是這樣分的：聊天介面給你看對話，包括訊息、它用了哪些工具、圖片和檔案連結；終端機給你看它印出的一切，連每一行狀態都在。聊天介面人人可用，第一次裝 Orca 時，引導流程裡預先選好的就是它；早就在用的人，升級以後會保留原來的選擇。想換的話，到 **設定 ▸ 代理程式**，在 **已安裝** 清單裡支援聊天的代理程式那一行，有 **聊天** 和 **CLI** 兩個選項，選 **CLI** 就是以後都開在終端機裡（[Chat UI](https://orca.dev/docs/agents/native-chat#choose-chat-or-cli)）。",
+        "聊到一半想換一種檢視方式也行。在開著的代理程式分頁上按右鍵：聊天分頁上有 **在終端機中繼續**，終端機分頁上有 **在聊天中繼續**。在[工作階段歷史](/zh-hant/wiki/session-history/)裡，對應的是 **在新聊天中恢復** 和 **在新終端機中恢復**，它們會開一個新分頁，帶著這段對話的一份副本，原來的那份不動。官方也提醒，這幾個動作要看代理程式、看那段對話、看它跑在哪台機器上，不是每個工作階段都有（[Chat UI](https://orca.dev/docs/agents/native-chat#continue-a-conversation-in-chat-or-the-terminal)）。"
+      ],
+      "myths": [
+        "「聊天介面是給新手的簡化版，真正做事還是得用終端機。」官方的原話是兩種都完整支援。聊天介面的輸入框裡打 `/` 能用斜線指令和技能，能換模型，主機支援的話還能附上檔案和圖片；終端機的長處是什麼都不省略（[Chat UI](https://orca.dev/docs/agents/native-chat#composer)）。挑你看著舒服的那個。",
+        "「在設定裡把某個代理程式改成聊天，正開著的那個終端機工作階段也會跟著變。」不會。官方寫明了改這個選項不會轉換已經開著的工作階段，它只管之後新開的（[Chat UI](https://orca.dev/docs/agents/native-chat)）。想把眼前這段對話換過去，用上面說的 **在聊天中繼續**。"
+      ]
+    },
+    "permission-mode": {
+      "title": "權限模式",
+      "one": "權限模式管的是代理程式動手之前要不要先問你；Orca 預設讓它不問就做，想讓它先問，可以在設定裡改。",
+      "like": "像請師傅來家裡修水管。你可以說「該換的零件直接換，不用一樣樣問我」，也可以說「動哪裡之前先跟我說一聲」。前一種快，後一種穩。還有一點別忘了：你請他修的是廚房，可是家裡別的房間的門並沒有因此鎖上。",
+      "here": [
+        "先說預設是什麼。Orca 啟動每個它支援的代理程式時，都預先帶上了那個代理程式「不用問就做」的啟動參數，例如 Claude 的 `--dangerously-skip-permissions`、Codex 的 `--dangerously-bypass-approvals-and-sandbox`。官方的想法是讓代理程式在自己的[工作區](/zh-hant/wiki/workspace/)裡一路做下去，不用每跑一條指令就停下來等你點頭（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#launch-defaults)）。可是官方在列出各家代理程式的那一頁寫了提醒：==工作區是一份隔離的副本，不是安全沙箱==，代理程式仍然碰得到它那個處理程序能碰到的檔案和網路；除非你是有意信任這個代理程式和這件事，否則建議改成先問（[Supported agents](https://orca.dev/docs/agents/supported)）。",
+        "改的地方在 **設定 ▸ 代理程式**。現在的介面上這一項叫 **權限**，早一點的設定裡叫 **代理程式權限**，以你螢幕上的為準。官方文件把兩個選項叫 Yolo 和 Manual，App 裡沒有這兩個名字：**完整存取權** 就是預設的不問就做（文件說的 Yolo），**各代理程式自身的設定**（文件說的 Manual）是 Orca 不再替它加那個參數，代理程式照它自己的規矩來，通常就是動手前先問你。**請求核准** 只有叫 **權限** 的那一版才有，選了它，代理程式在做還沒被允許的改動和指令之前會先問你。選單裡還有一項 **替我核准**，介面上的說明是代你審核核准請求。後面這兩項官方文件還沒寫到，用之前以介面為準。只想改某一個代理程式，就展開它那一行改啟動參數，旁邊有按鈕可以恢復成出廠的樣子（[Agents & sessions](https://orca.dev/docs/model/agents-sessions#launch-defaults)）。"
+      ],
+      "myths": [
+        "「代理程式只在自己的工作區裡工作，所以讓它不問就做也沒什麼風險。」工作區防的是幾個代理程式互相改亂檔案，防不了別的。官方說得很清楚，它不是安全沙箱，代理程式碰得到的檔案和網路不止這個資料夾（[Supported agents](https://orca.dev/docs/agents/supported)）。練習用的空專案可以放手讓它做，放著要緊東西的專案，先改成問你。",
+        "「把總開關改了，所有代理程式馬上都會先問我。」有兩個例外。這個開關只管之後新啟動的代理程式，已經在跑的不受影響；另外，你單獨改過啟動參數或環境變數的那個代理程式，Orca 不去動它，免得把你自己寫的指令蓋掉（[Supported agents](https://orca.dev/docs/agents/supported#permissions-default)）。"
+      ]
+    },
+    "tabs-panes": {
+      "title": "分頁和分割畫面",
+      "one": "一個分頁裝一樣東西（終端機、檔案、網頁、變更比對），分割畫面是把視窗切成幾塊同時看；每個工作區都記著自己的那套擺法。",
+      "like": "像一張攤開的書桌。左邊是正在寫的作業，右邊攤著課本，上角壓著一張待辦清單，三樣東西一抬眼都看得到，不用收起一樣才能看另一樣。換一門功課就換一張桌子；等你回到原來那張，東西還在上次放的位置，連翻到第幾頁都沒動。",
+      "here": [
+        "官方的說法是，一個分頁只裝一樣東西：一個終端機、一個開啟的檔案、一個瀏覽器、一份[變更比對](/zh-hant/wiki/diff/)，或者一個 PR。想同時看兩樣，就抓住一個分頁往一塊區域的邊上拖：拖到右邊緣，左右分開；拖到下邊緣，上下分開。分出來的還能再分，所以可以左邊放代理程式的終端機，右上放變更比對，右下放[內建瀏覽器](/zh-hant/wiki/browser/)，三樣同時在眼前（[Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#split-panes)）。終端機分頁還有一種分法，是在分頁裡面再分：它的選單裡有 **向右分割終端機** 和 **向下分割終端機**。",
+        "分好以後，分界線停在你放的地方，拉大拉小視窗也不會把版面打亂。更省心的是，==每個工作區有自己的一套分頁和分割畫面，切換工作區時整套一起換==，瀏覽器、終端機、變更比對都回到你離開時的樣子（[Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#tab-groups-across-worktrees)）。分頁多了，可以用按鍵切換：新裝的 Orca 預設是 `Cmd+Shift+]` 和 `Cmd+Shift+[` 切到下一個、上一個（Windows 和 Linux 把 `Cmd` 換成 `Ctrl`），`Ctrl+Tab` 回到剛才用過的那個，想改就到 **設定 ▸ 快速鍵**。"
+      ],
+      "myths": [
+        "「分割一次畫面，就是又開了一個代理程式。」不是。分割畫面是把已經開著的分頁拖到邊上，換個地方擺，裡面跑的東西還是原來那個（[Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#split-panes)）。想多一個代理程式，是另開一個代理程式分頁，或者另建一個[工作區](/zh-hant/wiki/workspace/)。",
+        "「在這個工作區裡擺好的分割畫面，切到別的工作區再回來就亂了。」不會。官方寫的是每個工作區擁有自己的分頁版面，分界線的位置也依工作區存著，切回來就是你離開時的樣子（[Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits#pinned-boundaries)）。"
+      ]
+    },
+    "jump-palette": {
+      "title": "跳轉面板",
+      "one": "跳轉面板是按 Cmd+K（Windows、Linux 是 Ctrl+K）彈出來的搜尋框，打幾個字再按 Enter，人就到了你要的那個工作區或分頁。",
+      "like": "像在手機通訊錄裡找人。存了三百個號碼，你不會從第一個往下翻，而是在搜尋框裡打一兩個字，名字就出來了。還沒打字的時候，最上面排的是最近聯絡過的幾位，多半你要找的就在裡面。",
+      "here": [
+        "官方說得很實在：工作區多到一隻手數不過來以後，最慢的那一步就成了「我要的那個在哪裡」。按 `Cmd+K`（Windows、Linux 是 `Ctrl+K`；早些時候裝的 Orca 還是 `Cmd+J` 和 `Ctrl+Shift+J`），或者點側邊欄頂上的 **搜尋**，面板就出來了。什麼都不打的時候，最上面是 **最近的聊天和終端機**，最多六條，等你回話的排最前，然後是做完的、閒著的，每條帶著和分頁上一樣的[狀態圖示](/zh-hant/wiki/status/)，按 `Cmd+1` 到 `Cmd+6`（Windows、Linux 是 `Ctrl+1` 到 `Ctrl+6`）直接過去；再往下是最近用過的工作區。開始打字以後，它會在所有[工作區](/zh-hant/wiki/workspace/)和開啟的分頁裡一起找，連 PR 的標題和編號（例如 `#123`）也認得（[Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)）。",
+        "結果太多的時候，在面板裡按 `Tab`，可以只看某一台機器或某幾個專案的；這個篩選是暫時的，面板一關就還原。要是打的名字哪個工作區都對不上，面板還會多出一行，用你打的這幾個字建立一個新工作區；有對得上的結果時，按 Enter 仍然是跳過去，不會誤建。Orca 裡另外還有兩個搜尋框，找的東西不一樣，下面的表裡放在一起看。幾個快速鍵都能在 **設定 ▸ 快速鍵** 裡改。十來個工作區怎麼來回切換，官方有一篇簡短的 [Jump between 10 worktrees](https://orca.dev/docs/recipes/jump-worktrees)。"
+      ],
+      "listTitle": "三個搜尋框，各找各的",
+      "listHead": [
+        "怎麼開啟",
+        "找什麼"
+      ],
+      "list": [
+        [
+          "`Cmd+K`（Windows、Linux 是 `Ctrl+K`）",
+          "跳轉面板：所有工作區、開啟的分頁、最近的聊天和終端機"
+        ],
+        [
+          "`Cmd+P`（官方文件只寫了 macOS 的按鍵）",
+          "Quick Open：目前這個工作區裡的檔案，選中就在新的編輯器分頁裡開啟"
+        ],
+        [
+          "分頁列上的 **+**",
+          "新分頁的輸入框：開啟的分頁、檔案、網址、代理程式，一個框裡都能找"
+        ]
+      ],
+      "myths": [
+        "「被側邊欄的篩選藏起來的工作區，跳轉面板裡也找不到。」打字就找得到。官方寫明，只是被側邊欄那幾個「隱藏」開關藏起來的工作區，一輸入關鍵字仍然能搜尋到；它保留的是側邊欄目前選的機器和專案範圍，想放寬就按 `Tab` 調整（[Worktrees](https://orca.dev/docs/model/worktrees#sidebar-layout)）。",
+        "「Cmd+K 是用來找檔案的。」找檔案是另一個：`Cmd+P` 的 Quick Open 只在目前工作區裡搜尋檔案。跳轉面板管的是「去哪個工作區、哪個分頁」（[Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open)）。"
+      ]
+    },
+    "shared-paths": {
+      "title": "共用路徑",
+      "one": "共用路徑是你列給 Orca 的一張清單：相依套件、快取、.env 這類不進 Git 的東西，每次建立新工作區時從主資料夾帶過去，不用重裝重設。",
+      "like": "接著影印講義的那個畫面說：影印機只印得出講義上印著的字，夾在原件裡的那張便利貼、別在封面上的一把鑰匙，是印不出來的。共用路徑就是你事先交代的一句話：「每發一份影印本，把這幾樣也帶上。」帶的辦法有兩種，一種是大家共用抽屜裡的那一份，一種是每人各拿一份自己的。",
+      "here": [
+        "新建立的[工作區](/zh-hant/wiki/workspace/)是一份乾淨的副本。乾淨的意思是，只有 Git 記著的檔案在裡面；你特意叫 Git 不要記的那些（裝好的相依套件、快取、寫著本機密碼的 `.env`）都不在，官方的原話是它們會一直缺著，直到你重新弄出來。所以新手常遇到的「新工作區裡網頁打不開」，多半不是哪裡壞了，是這些東西沒跟過來。Orca 給了三種互相補充的辦法，下面的表裡列著（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。第一種在設定裡這個[專案](/zh-hant/wiki/project/)自己的那一頁，叫 **工作樹共用路徑**：把路徑一條條加進去，以後每個新工作區都會從主資料夾帶上它們。",
+        "另外兩種是放在專案根目錄下的兩個檔案，官方建議把它們提交進存放庫，這樣一起做這個專案的人用的是同一套規矩，而密碼這類內容仍然留在不進 Git 的檔案裡。`orca.yaml` 裡的 `worktree.sharedDirectories` 列的是資料夾，一律用連結，適合 `node_modules`、`.cache` 這種又大又能重新產生的；`.worktreeinclude` 一行寫一個路徑，一律複製，適合 `.env` 這種每個工作區該有自己一份的。兩者的差別要記住：==連結是大家共用同一份，在一處改了處處都變；複製是各有一份，互不相干==（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。這些規矩讀的都是主資料夾（你加進 Orca 的那個）裡的版本，而且只在建立新工作區的那一刻生效。"
+      ],
+      "listTitle": "三種辦法",
+      "listHead": [
+        "寫在哪",
+        "帶過去的方式"
+      ],
+      "list": [
+        [
+          "設定裡這個專案的 **工作樹共用路徑**（只管你自己這台電腦）",
+          "檔案或資料夾都行。macOS 上能用 clone 就 clone 出獨立的一份，不能就用連結"
+        ],
+        [
+          "專案根目錄 `orca.yaml` 裡的 `worktree.sharedDirectories`",
+          "只收已經存在、而且不進 Git 的資料夾；一律連結到主資料夾的那一份"
+        ],
+        [
+          "專案根目錄的 `.worktreeinclude`",
+          "不進 Git 的檔案或資料夾，一行一個完整路徑（不認 `*` 這類萬用字元）；一律複製，每個工作區各有一份"
+        ]
+      ],
+      "myths": [
+        "「新工作區裡少了相依套件和 .env，是 Orca 把檔案弄丟了。」沒有丟，它們還在主資料夾裡。新工作區本來就只有 Git 記著的檔案，這是官方寫明的設計；把缺的路徑加進共用路徑，之後新建立的工作區就會帶上（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。",
+        "「帶過去的東西是各管各的，在這個工作區裡改了不影響別處。」要看是哪一種。複製過去的確實各管各的；用連結的那些指向主資料夾的同一份，在哪個工作區裡改，改的都是它（[Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files)）。"
+      ]
+    },
+    "diff": {
+      "title": "變更比對",
+      "one": "變更比對把改之前和改之後擺在一起，讓你一行一行看清代理程式到底動了哪裡；每個工作區都內建一份。",
+      "like": "像請人幫你改一篇稿子，對方沒有重抄一遍交回來，而是直接改在原稿上：劃掉的字還看得見，新添的字寫在旁邊。你不用把新舊兩份從頭到尾對著讀，只看有記號的地方就夠了。",
+      "here": [
+        "英文叫 diff。官方說 Orca 的比對是給認真審查準備的，不是讓你掃一眼就過。它預設拿這個[工作區](/zh-hant/wiki/workspace/)現在的樣子，去和它當初分出來的那個起點比（起點怎麼選，見[基準分支](/zh-hant/wiki/base-ref/)）；想換一個比法，比對的工具列上可以改成和任意一次提交、一條分支或者專案的基準分支比（[Diff viewer](https://orca.dev/docs/review/diff-viewer#scoping)）。開啟的地方在右側邊欄的 **原始碼控制**：點一個檔案看這一個，點 **檢視全部**，所有檔案的變更連成一頁從上往下讀。",
+        "它能比的不只是文字。圖片改了，可以並排看、滑動著看，或者疊在一起看；HTML 檔案在合併的比對裡多一個 **在側邊以 Orca 瀏覽器開啟**，在旁邊分割出一個瀏覽器，直接看網頁現在的樣子。一行太長要橫著拖的時候，開啟 **自動換行**（預設是關的）；變更多的時候，按 `F7` 和 `Shift+F7` 在一處處變更之間跳（[Diff viewer](https://orca.dev/docs/review/diff-viewer)）。看到不對的地方，不用切回去打字描述是第幾行，直接在那一行留一條[批註](/zh-hant/wiki/annotate/)。"
+      ],
+      "myths": [
+        "「它新增的檔案、還沒提交的變更，比對裡看不到。」看得到。官方列的第一項就是合併的比對，已暫存的、沒暫存的、連 Git 還沒開始記的新檔案都算在裡面（[Diff viewer](https://orca.dev/docs/review/diff-viewer#features)）。",
+        "「它都說改好了，比對掃一眼就行。」官方專門寫了一篇怎麼審：每一處變更都問自己三件事，這處變更有沒有必要、是不是已經最小、和檔案裡其他地方的寫法合不合；整份看完，再把意見一起傳回去（[Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff)）。"
+      ]
+    },
+    "annotate": {
+      "title": "批註",
+      "one": "批註是你留在變更比對某一行上的一句意見；把整份變更看完，累積的幾條一次傳回給代理程式，讓它照著改。",
+      "like": "像改一份列印出來的稿子。你拿著筆，在頁邊一處處寫上「這句太長」「這個數字不對」，全部看完，再把整份稿子遞回去。你不會每看到一處就跑去敲一次對方的門，那樣對方剛坐下又得站起來，哪一處都改不踏實。",
+      "here": [
+        "官方把這個功能叫作 Annotate AI Diff。在[變更比對](/zh-hant/wiki/diff/)裡把滑鼠移到某一行，行號旁邊會出現一個 **+**，點它，寫下你的意見（可以用 Markdown），再點 **新增備註**。這條批註就釘在這一行上了；官方說之後比對有變動、這一行挪了位置，批註也會跟著走。你不用抄行號，也不用切到別的視窗去描述「第幾行那個詞」（[Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#leave-a-comment)）。",
+        "整份看完了再傳。比對上方有一個寫著數量的傳送按鈕，比如 **傳送 3 則備註**（視窗窄的時候只剩紙飛機圖示和數字；官方文件裡叫 Send to agent）。點它，Orca 把這些批註連同各自對應的行拼成一則訊息，再讓你在 **傳送備註至** 下面挑這個工作區裡的一個代理程式，或者當場新開一個。為什麼要累積起來一次傳，官方有解釋：==一條一條傳，代理程式會被你帶著來回搖擺；一批傳過去，它想一輪、改一輪，改對的機會高得多==（[Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch)）。有一處和官方文件不一樣：文件說它改完以後批註還釘在原處，現在的 App 是送到代理程式手裡就把它們從行上收走，所以核對時直接看那幾行改成了什麼，沒改對的再留一條新的。"
+      ],
+      "myths": [
+        "「看到一處就傳一條，它改得更快。」反而慢。官方的說法是這樣會讓代理程式來回搖擺，累積成一批能讓意見前後連貫（[Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch)）。寫的時候用完整的句子，官方說這樣效果最好（[Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff)）。",
+        "「傳出去的批註會留在那一行上，等我一條條核對。」官方文件是這麼寫的（[Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#reply-resolve-re-review)），可現在的 App 把批註送到代理程式手裡以後，就從那一行上收走了。核對的辦法是重新開啟比對，看那幾行改成了什麼；沒改對的，再留一條新的傳過去。"
+      ]
+    },
+    "commit-push": {
+      "title": "提交和推送",
+      "one": "提交是把這批變更存成一個版本、附一句說明，推送是把本機的提交傳到 GitHub 這類網站上的存放庫；兩件事在 Orca 裡都是點按鈕。",
+      "like": "像寫信。寫完裝進信封，在封面上寫一句「這封說的是什麼」，這是提交；信封好了，可它還躺在你的抽屜裡。走到郵筒前投進去，這是推送，到這一步對方才收得到。你在抽屜裡積了十封沒投，對方一封也看不到。",
+      "here": [
+        "兩件事都在右側邊欄的 **原始碼控制** 裡做。先「暫存」，也就是勾出這一次要存哪幾個檔案，圖省事就點 **暫存全部**；再寫一句說明，懶得寫可以點 **使用 AI 產生提交訊息**，讓 Orca 照著暫存的變更起草一句；最後點 **提交**，鍵盤上是 `Cmd+Enter`（Windows、Linux 是 `Ctrl+Enter`）。面板底部那個主按鈕會跟著狀態變，該暫存時是暫存，該提交時是提交，再往後是推送，所以多半一路點它就行（[Commit & push from Orca](https://orca.dev/docs/review/commit-push#source-control-panel)）。專案裡要是設了提交前的自動檢查，它會照常跑；沒通過的話，輸出直接顯示在面板裡，失敗詳情裡有 **用 AI 修復**，把失敗的訊息交給代理程式去修。官方特意寫明，交過去的只是一句「請修好」，不會叫它繞過檢查、替你提交或推送。",
+        "提交只存在你這台電腦上。點 **推送**，這條[分支](/zh-hant/wiki/git/)上的提交才傳到遠端的存放庫；分支第一次上傳時，按鈕上寫的是 **發布分支**。有一種情況值得知道：你的分支落後於遠端的時候，==Orca 不會悄悄替你強推過去==。強制推送（拿本機的歷史蓋掉遠端的）只在你改寫過已經推上去的提交時，才作為單獨的一個動作出現在面板上，要你自己明確去點；它用的也是比較穩妥的那種，遠端要是有你沒見過的新提交，它會停下來而不是蓋掉別人的（[Commit & push from Orca](https://orca.dev/docs/review/commit-push#push)）。推送完了，下一步通常是開一個 [PR](/zh-hant/wiki/pull-request/)。"
+      ],
+      "myths": [
+        "「提交了，別人就能看到我的變更了。」還不能。提交是存在本機的一個版本；按官方的說法，推送才把這條分支傳到 `origin`，也就是 GitHub 這類網站上的那份存放庫（[Commit & push from Orca](https://orca.dev/docs/review/commit-push#push)）。",
+        "「推不上去的時候，Orca 會自動強推，把遠端的蓋掉。」不會。官方寫的是它不會悄悄強制推送，也從來不把強制推送當成一般推送失敗後的替補（[Commit & push from Orca](https://orca.dev/docs/review/commit-push#push)）。推送沒成功的時候，先看面板上寫了什麼，再決定怎麼辦。"
+      ]
+    },
+    "pull-request": {
+      "title": "PR",
+      "one": "PR（Pull Request）是在 GitHub 這類網站上提的一份申請：「請把這條分支的變更合併進主線」，合併之前大家可以先看、先討論；在 Orca 裡推送完就能開。",
+      "like": "像社團裡往公告欄上貼通知。你寫好了不是直接貼上去，而是先交給負責的人，附一句「這是下週活動的安排」。對方看了可以提意見，讓你改兩處，點了頭才貼上牆。牆上的公告是主線，你遞上去等著過目的那張紙就是 PR。",
+      "here": [
+        "官方文件把它統稱為 hosted review（放在網站上的審查），因為各家叫法不一樣：GitHub 叫 pull request，GitLab 叫 merge request。先在 **設定 ▸ 整合** 裡把你的存放庫所在的那一家連上，官方說其中 GitHub 支援得最深（[Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider)）。之後的路是這樣的：[提交、推送](/zh-hant/wiki/commit-push/)，然後在 **原始碼控制** 裡點 **建立 PR**，確認要合併進哪條分支、標題、說明，以及要不要先標成草稿。標題和說明可以讓 AI 照著這條分支的變更起草，官方提醒建立之前自己把這幾欄再看一遍（[Commit & push from Orca](https://orca.dev/docs/review/commit-push#open-a-hosted-review)）。",
+        "開出來以後，PR 就和這個[工作區](/zh-hant/wiki/workspace/)連在一起了。側邊欄上看得到它現在是開著、已經合併還是關掉了；GitHub 上的自動檢查、別人的審查意見和評論，都在 Orca 裡的一個 PR 分頁裡開啟，不用切到瀏覽器。檢查沒通過的時候，PR 頁面上有 **修復失敗的檢查**，把失敗的那幾項和連結交給代理程式。對於開著的 GitHub PR，合併按鈕那裡還有 **啟用自動合併**，意思是等檢查和必需的審查都過了，由 GitHub 自己合併進去（[Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#reviews)）。合併以後，這個工作區的事就辦完了；官方的建議是合併了的工作區儘早刪掉（[Jump between 10 worktrees](https://orca.dev/docs/recipes/jump-worktrees)）。"
+      ],
+      "myths": [
+        "「開了 PR，我的變更就已經進主線了。」還沒有。PR 是一份申請，官方說側邊欄會分別顯示它是開著、已合併還是已關閉；要等有人點了合併，或者你開了自動合併、條件都滿足了，變更才進去（[Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#auto-merge)）。",
+        "「專案不在 GitHub 上，這一套就用不了。」能用。GitLab 的 merge request 走的是同一套流程，Bitbucket Cloud 也能直接在 Orca 裡開；Azure DevOps 和 Gitea 上的 PR 也會顯示在側邊欄和檢查面板裡。只是功能深淺不一樣，GitHub 最齊全（[Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider)）。"
+      ]
+    },
+    "browser": {
+      "title": "內建瀏覽器",
+      "one": "內建瀏覽器是裝在 Orca 分頁裡的一個真正的瀏覽器，每個工作區有自己的一組網頁分頁，代理程式做出來的頁面就在它旁邊打開看。",
+      "like": "像裁縫店裡緊挨著縫紉機的試衣間。師傅改完一針，你轉身就能穿上照鏡子，不用抱著衣服跑到街對面去看效果。每位客人還各有一間，你的衣服不會和別人的掛混。",
+      "here": [
+        "官方的說法是，它是一個真正的 Chromium 視窗，網址列、歷史紀錄、開發者工具都有，只是嵌在 Orca 的一塊區域裡。打開一個的辦法是點分頁列上的 **+**，選 **新瀏覽器分頁**。它和外面的瀏覽器最大的不同是：==分頁跟著工作區走==。你在「改報名頁」的[工作區](/zh-hant/wiki/workspace/)裡開著報名頁，切到另一個工作區，看到的是那邊自己的網頁；再切回來，原來的分頁還在，連捲動到哪裡都記著（[Per-worktree browser](https://orca.dev/docs/browser/overview#worktree-scoping)）。平常用得上的幾樣它都有：前進、後退、重新載入，`Cmd+F` 在頁面裡找字；改了樣式卻看不到變化時，在重新載入按鈕上按右鍵選 **強制重新載入**，它會跳過快取重新讀取。想看手機上的樣子，可以給這一個分頁單獨設一個寬高，不用把整個視窗拖窄。",
+        "這個瀏覽器不只你能用。代理程式透過 [Orca CLI](/zh-hant/wiki/orca-cli/) 也能打開網址、點按鈕、填表，官方強調是同一個瀏覽器、同一批分頁，用的就是你眼前這幾個（[Per-worktree browser](https://orca.dev/docs/browser/overview#automation)）。跟著來的是登入身分的問題。瀏覽器可以有好幾個設定檔，在 **設定 ▸ 瀏覽器** 裡點 **新增設定檔** 建立，再在瀏覽器工具列上選擇要用哪個；每個設定檔有自己的 Cookie、本機儲存空間和快取，彼此不互通，還能把 Chrome 或 Edge 裡的 Cookie 匯入進來，只有 Google 的登入不會匯入，要在 Orca 裡直接登入一次（[Browser-use profiles](https://orca.dev/docs/browser/profiles)）。想指著頁面上的某個元素讓代理程式改，用的是[設計模式](/zh-hant/wiki/design-mode/)。"
+      ],
+      "myths": [
+        "「它只是個預覽小視窗，正經看網頁還得開外面的瀏覽器。」官方寫的是一個真正的 Chromium 視窗，有網址列、歷史紀錄和開發者工具，網址列裡打的不是網址時還會用你設的搜尋引擎去搜尋（[Per-worktree browser](https://orca.dev/docs/browser/overview#controls)）。",
+        "「代理程式操作瀏覽器時，用的是一個和我無關的乾淨身分。」不是。官方寫明，代理程式發出的瀏覽器指令沿用目前選中的那個設定檔（[Browser-use profiles](https://orca.dev/docs/browser/profiles#use-a-profile)），你在裡面登入了什麼，它就帶著什麼。所以給它做事用的設定檔裡，只放這件事用得著的登入。"
+      ]
+    },
+    "design-mode": {
+      "title": "設計模式",
+      "one": "設計模式是內建瀏覽器裡「指給它看」的辦法：點一下網頁上的某個元素，Orca 就替你把「是哪一個」告訴代理程式，你只要說想怎麼改。",
+      "like": "像在理髮店裡。你與其費勁形容「耳朵後面再往上一點、靠左的那一撮」，不如抬手指一下。位置指到了，剩下的話就短了：「這裡再短一點。」",
+      "here": [
+        "設計模式是官方文件的叫法（Design Mode）。在 App 裡你找不到叫這個名字的按鈕，它是[內建瀏覽器](/zh-hant/wiki/browser/)工具列上的一個圖示，滑鼠停上去寫著 **標註、擷取或繪圖**；點開有三樣工具，下面的表裡列著。前兩樣的道理是同一個：你在頁面上點中一個元素，滑鼠經過的元素會高亮顯示，點下去 Orca 就把它記下來。按官方的說明，記下來的有這個元素本身和緊挨著它的一小段 HTML，它實際生效的樣式（顏色、字型、間距），一張只截了這個元素的圖，條件具備時還有它在原始檔裡的位置（[Design Mode](https://orca.dev/docs/browser/design-mode#drop-into-chat)）。現在的 App 裡，**註解** 預設傳過去的是頁面網址、點中的是哪個元素和一條找得到它的選擇器，加上你寫的話；HTML 和樣式要在傳送的選單裡勾選 **包含頁面詳細資料** 才帶上。",
+        "官方說這樣快，是因為==不用截圖，不用翻網頁結構，也不用抄選擇器，代理程式拿到的正是一個人幫你看問題時想要的那些東西==。用起來是一個小循環：打開有問題的那一頁，打開這個工具，點中不對勁的元素，寫一句想怎麼改；代理程式去改原始檔，頁面重新載入，你再點一下同一個元素確認，不對就再來一輪，對了就[提交](/zh-hant/wiki/commit-push/)（[Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix)）。官方文件寫的是點中的元素會直接落進代理程式的對話裡；現在的介面上，**擷取** 是複製下來由你貼過去，**註解** 是累積幾條再傳給代理程式，具體以你螢幕上的為準。",
+        "工具列開著的時候，按 `A`、`G`、`D` 在三樣工具之間切換，點最右邊的 × 或者按 `Esc` 收起來。留下的備註在傳送出去之前都能改、能清掉。官方文件還寫了幾件省心的事：沒傳送的文字備註在重新載入頁面、重新啟動 App 以後還在；傳送出去的會從頁面上收走；備註還沒傳送的時候，代理程式可以用 `orca tab annotations` 自己讀到（[Design Mode](https://orca.dev/docs/browser/design-mode)）。關掉還有備註沒傳送的分頁，App 會先問 **要捨棄未傳送的備註嗎？**。"
+      ],
+      "listTitle": "圖示裡的三樣工具",
+      "listHead": [
+        "工具",
+        "做什麼"
+      ],
+      "list": [
+        [
+          "**註解**",
+          "點一個元素，寫一句意見；可以連著點幾處，累積在一起傳給代理程式"
+        ],
+        [
+          "**擷取**",
+          "點一個元素，把它的上下文複製下來，由你貼給代理程式"
+        ],
+        [
+          "**繪製**",
+          "在頁面截圖上畫圈、寫字，做成一張標註過的圖"
+        ]
+      ],
+      "myths": [
+        "「我的 Orca 裡沒有叫設計模式的按鈕，是版本不對。」不是版本的問題。Design Mode 是官方文件裡的名字（[Design Mode](https://orca.dev/docs/browser/design-mode)），App 的介面上它是瀏覽器工具列裡滑鼠停上去寫著 **標註、擷取或繪圖** 的那個圖示。",
+        "「點中了元素，它就知道我想怎麼改。」它只知道你指的是哪一個。官方的步驟裡，點完還有一步是你自己打字說要改成什麼樣，比如「這裡的間距太擠，放寬到和上面的卡片一樣」（[Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix)）。指得準，再加一句說得清，它才改得對。"
+      ]
+    },
+    "notifications": {
+      "title": "通知",
+      "one": "通知是 Orca 來叫你的辦法：代理程式從忙變成閒的那一刻，跳出一條系統通知、響一聲，並在那個工作區上留個記號。",
+      "like": "像美食街給你的那個取餐呼叫器。點完餐你不用站在攤位前盯著廚房，找張桌子坐下，該聊天聊天；它一震動，你就知道那一份好了，起身去拿。同時點了三家也不怕，哪個震動了就去哪家。",
+      "here": [
+        "Orca 能來叫你，是因為它執行的不只是一個終端機視窗，它認得裡面的代理程式。官方的說法是，==它分得清代理程式是真的做完了，還是只是停了一下==，所以你可以一口氣交代三件事，走開，等第一件做完再回來（[Notifications & Inbox](https://orca.dev/docs/notifications)）。代理程式從忙變成閒的那一刻，三樣東西一起出現：系統通知、提示音、工作區上的一個記號。視窗上方還有一個鈴鐺，收集著所有工作區裡你還沒看的通知，點一條就跳到對應的工作區和那個面板；在 macOS 上，Dock 的圖示上也會顯示未讀的數量（[Notifications & Inbox](https://orca.dev/docs/notifications#persistent-bell)）。",
+        "開關在 **設定 ▸ 通知**。**代理程式任務完成** 管「它做完了」，**代理程式需要輸入** 管「它停下來等你」，後面這一種對應的就是[狀態圖示](/zh-hant/wiki/status/)裡那個琥珀色的問號。提示音也可以換成你自己的音訊檔案，讓它和郵件、聊天軟體的聲音分得開（[Notifications & Inbox](https://orca.dev/docs/notifications#custom-sounds)）。離開得久了，通知會累積成一串，這時候看側邊欄裡彙整所有代理程式動態的那個入口更省事，官方叫 Agents feed：誰做完了、誰在等你、它最後說了什麼，都排在一處，還在忙的排在最上面（[Agents feed](https://orca.dev/docs/activity#what-shows-up)）。人不在電腦前的話，配對好的[手機 App](/zh-hant/wiki/mobile/) 會收到同樣的完成通知。"
+      ],
+      "myths": [
+        "「通知響了，就是工作做完、做對了。」它只說明代理程式從忙變成了閒。官方列的動態裡，一輪結束有兩種情況：閒下來了，或者卡在一個問題上等你回答（[Agents feed](https://orca.dev/docs/activity#what-shows-up)）。所以聽到響聲先看一眼它是哪一種；就算是做完了，對不對也要你自己打開[變更比對](/zh-hant/wiki/diff/)看。",
+        "「我離開了半天，錯過的通知就找不回來了。」找得回來。鈴鐺裡留著沒讀的那些，看過又想回頭再處理的，在那條通知上按右鍵可以重新標記成未讀（[Notifications & Inbox](https://orca.dev/docs/notifications#mark-unread)）；Agents feed 本來就是給離開一陣再回來的人準備的（[Agents feed](https://orca.dev/docs/activity#interplay-with-notifications)）。"
+      ]
+    },
+    "mobile": {
+      "title": "手機 App",
+      "one": "手機 App 是和電腦上的 Orca 配對的配套 App（iOS 和 Android，目前是測試版）：在手機上看代理程式的進度、回它一句話、順手做點小的收尾，工作還是在電腦上做。",
+      "like": "像帶對講功能的嬰兒監視器。孩子睡在裡面的房間，你在客廳做別的事，瞄一眼螢幕就知道他醒了沒有，按住按鈕還能隔著牆說一句「媽媽在呢」。孩子並沒有搬到你手裡，他還在那間房裡；監視器只是讓你不用每隔五分鐘推門進去看一次。",
+      "here": [
+        "配對以後，手機上能看到每個工作區裡的代理程式是在忙、做完了，還是在等你，能讀它最近在終端機裡說了什麼、問了什麼；它等你的時候，可以回一句「繼續」「可以」，也可以打一段字、附一張照片，或者點麥克風說。它改了哪些檔案也看得到，小的變更可以直接在手機上暫存、提交，還能往終端機裡打字、建立工作區、執行你存好的快速指令；代理程式做完時手機會收到和電腦上一樣的[通知](/zh-hant/wiki/notifications/)。官方給它的定位很清楚：它有意不做成完整的編輯器，是你那台正開著的電腦的遙控器（[Mobile companion](https://orca.dev/docs/mobile#what-you-can-do-from-mobile)）。iOS 從 App Store 裝，Android 從 Google Play 裝；用不了 Google Play 的手機，可以從 Orca 的下載頁裝安裝檔（[Install Orca Mobile on Android](https://orca.dev/docs/android-apk)）。",
+        "配對從電腦這邊開始：**設定 ▸ 行動版**，在 **配對手機** 下面點 **產生 QR Code**，再到手機 App 裡選 **配對電腦** 去掃描。官方文件寫的還是舊流程（從帳號選單裡拿配對碼），以你螢幕上的為準。連線有兩種：**Orca Relay** 要登入 Orca 帳號；**區域網路** 不用登入，但手機得連得到電腦，比如在同一個網路裡，或者透過 Tailscale 連著（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。配對之前有一件事要想清楚，官方寫得很直白：==配對好的手機能讀工作區裡的檔案、往終端機裡輸入、指揮代理程式==，沒有「唯讀」這一檔（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。所以 QR Code 和配對碼要當密碼看待，只給你自己的手機，手機要設螢幕鎖定。"
+      ],
+      "myths": [
+        "「有了手機 App，電腦就可以關了。」不行。官方說電腦那邊才是準的，你在手機上做的事，都是在那台電腦上發生的。電腦上的 Orca 一關，直連的手機就斷線了，重新打開以後手機會自己連回來（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。想讓工作一直有地方跑，看[在哪台機器上跑](/zh-hant/wiki/ways-to-run/)。",
+        "「不想讓這支手機再連了，在手機上把那台電腦刪掉就行。」不算數。官方寫明，在手機上刪掉儲存的電腦，不能代替在電腦這邊撤銷。要到電腦上 **設定 ▸ 行動版** 的 **配對裝置** 裡把這支手機移除；而且撤銷收不回已經存在手機裡的檔案和截圖（[Mobile companion](https://orca.dev/docs/mobile#pairing)）。"
+      ]
+    },
+    "hibernation": {
+      "title": "休眠",
+      "one": "休眠是 Orca 把做完了、你又沒在看的代理程式終端機悄悄停掉，把記憶體讓出來；等你回到它的分頁，再用同一段對話接上。App 的介面裡它叫「代理程式睡眠」。",
+      "like": "像商場裡的電扶梯。沒人的時候它慢下來、停住，省著電；有人一腳踏上去，它又轉起來，把你送到樓上。你用不著找開關，也不會因為它剛才停過，就被送到別的樓層去。",
+      "here": [
+        "工作區開得多了，閒著的代理程式也會越積越多。每一個都是一個活著的終端機，各佔著一份記憶體，官方說休眠就是為這種情況做的（[Agent hibernation](https://orca.dev/docs/agents/hibernation)）。它還在實驗階段，預設是關的。官方文件叫它 Agent hibernation，App 裡的名字不一樣：到 **設定 ▸ 實驗性** 開啟 **代理程式睡眠**，下面的 **睡眠等待時間** 是它閒多久才睡，預設 30 分鐘，可以設成 1 分鐘到 24 小時（[Agent hibernation](https://orca.dev/docs/agents/hibernation#tuning-the-idle-window)）。Orca 挑誰去睡很小心，官方列的條件要全部成立，其中有：它做完了上一輪、不在等你回話；它的分頁不在螢幕上；做完以後你沒再往裡面打過字；手機上沒人正在操作它；它是一種能接著原來對話恢復的代理程式，例如 Claude、Codex。官方的原話是，==一個終端機只要有一條不符合，就照常開著==（[Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)）。",
+        "醒過來不用你做什麼。切回那個分頁，Orca 就用和[工作階段歷史](/zh-hant/wiki/session-history/)裡恢復時一樣的辦法，把代理程式重新啟動起來，對話、所在的資料夾都接著上次的來（[Agent hibernation](https://orca.dev/docs/agents/hibernation#resuming)）。除了讓 Orca 自己判斷，你也可以在側邊欄裡手動讓一整個工作區 **休眠**，這是把那個工作區整個停下，不是一個個終端機地挑。還有一條限制：只有能恢復對話的那幾種代理程式會被休眠，Cursor CLI、Copilot 這些不在其中，會一直開著（[Agent hibernation](https://orca.dev/docs/agents/hibernation#limitations)）。"
+      ],
+      "myths": [
+        "「開了休眠，代理程式做到一半的工作會被中斷。」不會。被停掉的只有已經做完、又不在等你回話的那些；正在工作的、停下來問你的、你正看著的、手機上正在操作的，都不符合條件（[Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated)）。",
+        "「休眠過的代理程式，回來得把事情從頭再講一遍。」不用，它接的是同一段對話。萬一接不上，例如那份對話紀錄被刪了，終端機會從一個新的提示字元開始，之前的紀錄仍然留在工作階段歷史裡（[Agent hibernation](https://orca.dev/docs/agents/hibernation#resuming)）。"
+      ]
+    },
+    "session-history": {
+      "title": "工作階段歷史",
+      "one": "工作階段歷史是右側欄裡的一個面板，列著各個代理程式留在這台電腦上的對話紀錄；挑一條恢復，就能在原來的資料夾裡接著聊。",
+      "like": "像一個書架，上面每本讀到一半的書裡都夾著書籤。你不用記得上次讀到第幾頁，也不用從第一頁重新翻，哪天想起哪本，抽出來，翻到書籤那一頁接著讀就行。書籤是你讀的時候順手夾的，書架只是把這些書排在一起，讓你找得到。",
+      "here": [
+        "和代理程式聊過的內容，其實一直都在。Claude Code、Codex 這些程式每次對話都會在磁碟上留一份紀錄，官方說 Orca 做的是把這些紀錄掃描一遍，列進右側欄的一個面板（[Agent session history](https://orca.dev/docs/agents/session-history)）。也就是說，==對話紀錄是各個代理程式自己存的，Orca 只是把它們讀出來排在一處==，不用你事先打開什麼。打開右側欄，切到 **代理程式** 分頁，面板的標題是 **代理程式工作階段歷史**。上面有搜尋框，標題、資料夾、分支、模型、對話裡的字都能搜尋；還能選範圍，只看目前工作區的、目前專案的，或是這台電腦上找得到的全部。點開一條，能看到它在哪個資料夾、有多少則訊息、你當初說的第一句話；點擊 **恢復**，Orca 會開一個新終端機，回到那個資料夾，替你把代理程式接回這段對話（[Agent session history](https://orca.dev/docs/agents/session-history#resume-a-session)）。",
+        "它什麼時候派得上用場？正常關閉 Orca 再打開，代理程式本來就還在跑，用不著它（[Session restore](https://orca.dev/docs/model/session-restore#what-gets-restored)）。可電腦重新啟動以後，工作區和分頁的擺法會回來，代理程式的處理程序卻沒了；或是幾天前的一段對話，分頁早就關了。這兩種時候，到工作階段歷史裡找到那一條恢復就行。想換一種檢視方式接著聊，選單裡還有 **在新聊天中恢復** 和 **在新終端機中恢復**，它們帶著這段對話的一份副本開一個新分頁，原來的不動，見[聊天介面和終端機](/zh-hant/wiki/chat-terminal/)。有一條限制：連著遠端機器的工作區可以翻本機的歷史，可是恢復只能在本機的工作區裡做（[Agent session history](https://orca.dev/docs/agents/session-history#scope)）。"
+      ],
+      "myths": [
+        "「要先在 Orca 裡打開記錄功能，以後的對話才會進工作階段歷史。」不用。官方寫的是沒有什麼要額外打開的：代理程式的程式只要寫了對話紀錄，下一次掃描以後它就會出現在面板裡，面板頂端還有一個按鈕可以馬上重新掃描（[Agent session history](https://orca.dev/docs/agents/session-history#where-the-transcripts-come-from)）。",
+        "「恢復，就是把當時那個分頁原樣找回來。」不是。恢復是開一個新的終端機，回到原來的資料夾，替你執行那個代理程式自己的「接著聊」指令；回來的是那段對話，不是當時那個分頁（[Agent session history](https://orca.dev/docs/agents/session-history#resume-a-session)）。"
+      ]
+    },
+    "ways-to-run": {
+      "title": "在哪台機器上跑",
+      "one": "每個工作區都跑在某一台機器上：預設是你面前這台，也可以是另一台你自己管的機器，這時候介面留在你手邊，檔案和代理程式在那邊。",
+      "like": "像列印一份東西。可以用自己桌上那台小印表機，也可以送到走廊盡頭那台又大又快、整天開著的印表機去印。不管選哪台，你都是坐在原位點一下「列印」，差別只是紙從哪裡出來；選了走廊那台，你關了自己的電腦去開會，它照樣把剩下的幾十頁印完。",
+      "here": [
+        "官方開頭就說，Orca 沒有被鎖在你的筆電上，每個工作區都跑在某個地方，一共四種，下面的表裡都有（[Ways to run Orca](https://orca.dev/docs/ways-to-run#at-a-glance)）。多數人一直用的是第一種，什麼都不用設。後面兩種對一般人最有用。SSH 是從這台電腦登入另一台電腦的常用辦法：那台機器本來就開著 SSH 服務的話，把它加進 Orca，建立新工作區時在 **執行於** 裡選它，檔案和代理程式就在那邊，編輯器、變更比對和介面還在你這台，那邊也不用裝 Orca 的 App（[SSH worktrees](https://orca.dev/docs/ssh#use-a-target)）。遠端 Orca 伺服器是另一台開著 Orca 的電腦，專案、工作區、終端機和代理程式都歸它管，你這台只負責顯示和輸入，所以==筆電闔上了，那邊的代理程式照樣跑==。做法是在那台電腦的 **設定 ▸ 遠端 Orca 伺服器** 裡 **共用此電腦**，點擊 **建立連結**，再到這台電腦上 **新增伺服器**，把 **存取連結** 貼進去（[Remote Orca Servers](https://orca.dev/docs/remote-servers)）。這個功能目前是測試版。",
+        "把工作移到另一台機器上，有幾件事要先知道。Orca 預設讓代理程式不問就動手，而工作區不是安全沙箱；它在你眼前工作時你盯得住，在另一台機器上就沒人看著了，要不要先改成問你，見[權限模式](/zh-hant/wiki/permission-mode/)。存取連結等於那台電腦的鑰匙，官方說要當密碼對待，只傳給你要配對的那台裝置；兩台電腦之間走你管得住的私有網路，例如 Tailscale 或家裡的區域網路，不要把 Orca 的連接埠直接轉發到公開網路上（[Remote Orca Servers](https://orca.dev/docs/remote-servers#access-and-security)）。那台機器還得一直醒著、連著網路。怎麼選，官方給了一句話的判斷：對方本來就開著 SSH 服務，用 SSH；對方是一台你平時也在用、裝著 Orca 的電腦，用遠端 Orca 伺服器（[Ways to run Orca](https://orca.dev/docs/ways-to-run#how-to-choose)）。"
+      ],
+      "listTitle": "四種跑法",
+      "listHead": [
+        "跑在哪裡",
+        "是什麼，適合什麼時候"
+      ],
+      "list": [
+        [
+          "本機",
+          "檔案和代理程式都在你面前這台電腦上。裝好就是這樣，多數人平時用的就是它"
+        ],
+        [
+          "SSH 主機",
+          "一台開著 SSH 服務的機器，例如租來的 Linux 主機。代理程式在那邊跑，介面留在你這台，那邊不用裝 Orca 的 App"
+        ],
+        [
+          "遠端 Orca 伺服器",
+          "一台一直開著 Orca 的電腦，專案、工作區和代理程式都歸它管。筆電闔上了照樣跑，手機也能連到同一處。測試版"
+        ],
+        [
+          "雲端虛擬機",
+          "替每個工作區臨時開一個環境，用完就銷毀，用的是你自己的雲端服務帳號。要先在設定的實驗性功能裡開啟"
+        ]
+      ],
+      "myths": [
+        "「想在遠端跑，得先向 Orca 買一台伺服器。」Orca 不賣主機。官方寫明，遠端的幾種跑法用的永遠是你自己管的機器和你自己的雲端帳號，費用也是你和那家服務商之間的事（[Ways to run Orca](https://orca.dev/docs/ways-to-run#at-a-glance)）。",
+        "「我在筆電上登入過 Claude Code，遠端那台就能直接用了。」不能。代理程式要在工作的那台機器上裝好、登入好，官方的原話是筆電上的登入不會自動帶過去（[Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where)）。遠端那邊說找不到代理程式，多半就是這個原因。"
+      ]
+    },
+    "automation": {
+      "title": "自動化",
+      "one": "自動化是一句提示詞加一個時間表：時間一到，Orca 自己開一個代理程式去執行這句話，不用你動手打開工作區。",
+      "like": "像替陽台上的花裝了一個定時澆水器。定好每天早上七點澆兩分鐘，以後你睡懶覺、出遠門，它都照常澆。也正因為時間到的時候你不在旁邊，裝好的第一天，你會先手動開一次，看看水量是不是合適，水管有沒有對準花盆，再放心交給它。",
+      "here": [
+        "有些事是重複的：每週一看看兩份履歷裡的日期對不對得上，每天傍晚總結一下今天改了什麼。官方說自動化就是給這類反覆要做的整理、檢查和維護用的，讓它們不用你每次動手去開工作區（[Scheduled automations](https://orca.dev/docs/cli/automations)）。時間表可以是每小時、每天、每個工作日、每週，也可以寫更細的規則。每條自動化還要定在哪裡執行：給它一個專案，或是指定一個已有的[工作區](/zh-hant/wiki/workspace/)，讓它每次都在那裡面做（[Scheduled automations](https://orca.dev/docs/cli/automations#choose-where-runs-happen)）。官方那一頁是按命令列寫的，因為自動化屬於 [Orca CLI](/zh-hant/wiki/orca-cli/) 的一部分；不打指令也行，側邊欄的 **自動化** 頁面列著所有的時間表，每條在哪台機器上、最近一次跑得怎麼樣，都在表裡。",
+        "它和平時讓代理程式做事只差一點：時間到的時候你不在場。Orca 預設又讓代理程式不問就動手（見[權限模式](/zh-hant/wiki/permission-mode/)），所以起步要穩。官方的建議是，==第一條自動化先建立成停用的==，把提示詞和目標調好（[Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation)），然後點擊 **立即執行** 手動跑一次看結果，滿意了再啟用（[Scheduled automations](https://orca.dev/docs/cli/automations#run-on-demand)）。本站再加一條自己的建議：頭幾條先寫成唯讀的，讓它「列出來」「總結一下」，別一上來就讓它改檔案。另外，一條自動化存在哪台機器上，就由哪台機器時間到了去執行（[Scheduled automations](https://orca.dev/docs/cli/automations#manage-automations-across-hosts)）。"
+      ],
+      "myths": [
+        "「排定好時間，它就一定會準時執行。」不一定。自動化可以帶一個預檢指令，條件不符合時這一次會被跳過；它要用的那台 SSH 主機沒連上的時候，也會被跳過（[SSH worktrees](https://orca.dev/docs/ssh#advanced-connection-options)）。每一次是成功、失敗還是跳過，執行紀錄裡都寫著（[Scheduled automations](https://orca.dev/docs/cli/automations#precheck-before-a-scheduled-run)）。",
+        "「想知道提示詞寫得對不對，只能等到下一個時間點。」不用等，點擊 **立即執行** 馬上跑一次。官方特意說明，手動執行會繞過預檢，為的就是讓你能隨時試（[Scheduled automations](https://orca.dev/docs/cli/automations#run-on-demand)）。"
+      ]
+    },
+    "bot": {
+      "title": "Bot",
+      "one": "Bot 是一個有名字、有記憶、有固定任務的代理程式：它住在某一台電腦的一個資料夾裡，用你在那台電腦上登入好的 Claude Code、Codex 或其他支援的代理程式工作，你在 Orca 裡、在 Slack 這類地方，或是透過排程都能呼叫它。",
+      "like": "像小店裡請的一位店員。他有名字，記得老顧客的習慣，電話打到店裡他就接，辦完了回個話，拿不準的留著等你決定。不過他用的是你的收銀台、蓋的是你的店章，誰有資格派工作給他得由你決定；而且店門開著他才在，店一關，打來的電話只能先記在留言本上。",
+      "here": [
+        "官方的介紹是：每個 Bot 有一個名字、一份職責、一份記憶和它的[自動化](/zh-hant/wiki/automation/)，住在一台電腦的一個資料夾裡。它從自己的聊天、Slack、Linear、GitHub 或排程接任務，在你的電腦上執行，在你問它的地方回覆，需要你拿主意的時候，就在 Orca 裡等你（[Bots quickstart](https://orca.dev/docs/bots)）。建立一個，是在側邊欄的 **Bots** 一欄點 **+**，選 **新機器人**。要改程式碼的工作，它會交給一個開在新[工作區](/zh-hant/wiki/workspace/)裡的代理程式去做，變更會以分支和 [PR](/zh-hant/wiki/pull-request/) 的形式回來，不會動到你手上的那份檔案。官方準備了 24 個範本，多數是先回報看到了什麼，動手之前先問你（[Bot use cases](https://orca.dev/docs/bots/use-cases)）。想讓它從 Slack、GitHub、Linear 接任務，要替它加上連接器；這幾項都會經過 Orca 的雲端轉接，所以要先登入 Orca 帳號（[Bot connectors](https://orca.dev/docs/bots/connectors)）。",
+        "它是本站講到的功能裡觸及範圍最廣的一項，官方專門寫了一頁安全說明，開頭第一句就是：==Bot 替你辦事，用的是你的權限==（[Bot security](https://orca.dev/docs/bots/security)）。這句話具體來說有四點。第一，在它那台電腦上，它碰得到你的檔案、指令和帳號；接了 GitHub 後，它會以你的身分留言和推送。第二，除非你改過聊天的權限設定，Bot 的新對話預設是 **完整存取權**，不停下來問就執行指令、修改檔案；要讓別人也呼叫得了它，或是讓它讀取外面來的郵件、訊息之前，官方建議先在它的設定裡改成 **請求核准**。有的代理程式沒有這個選項，它們的 Bot 只能是完整存取權，官方的辦法是換一個有這個選項的，例如 Claude Code 或 Codex。第三，預設只有你能呼叫它，**誰可以提問** 裡是 **僅你自己**；加進去的人用的是你的權限、你的電腦，官方的原話是只加那些你放心讓對方坐到你鍵盤前的人。第四，它那台電腦得醒著、連著網路，它才會工作。",
+        "不知道讓它做什麼，可以從範本開始：建立時選 **瀏覽範本**，官方說 Orca 內建 24 個，例如列出做完了還沒人看過的代理程式工作、每天整理一遍等你回覆的事。範本內建的排程一開始是關閉的，要你告訴它看哪裡、再親手開啟（[Bot use cases](https://orca.dev/docs/bots/use-cases)）。要改程式碼的工作，Bot 不會在你自己那份檔案裡修改，而是交給一個工作者：一個在自己新[工作區](/zh-hant/wiki/workspace/)裡執行的 Claude Code 或 Codex，列在側邊欄這個 Bot 的下面，變更會以分支和 PR 的形式回來。要讓別人從 Slack、GitHub、Linear 呼叫它，在它的 **連接器** 分頁裡新增；Slack、GitHub、Linear 和 Webhook 都經過 Orca Cloud，要先登入 Orca 帳號（[Bot connectors](https://orca.dev/docs/bots/connectors)）。做法見[從範本建立 Bot](/zh-hant/howto/bot-templates/)和[讓別人在 Slack 裡呼叫你的 Bot](/zh-hant/howto/bot-connectors/)。它接手的每件事會記成一則待辦事項，哪件在等你一眼就看得到，見[看懂 Bot 的待辦事項](/zh-hant/howto/bot-items/)；手上有好幾個專案，見[一個 Bot 管好幾件事](/zh-hant/howto/bot-many-projects/)。"
+      ],
+      "myths": [
+        "「Bot 執行在 Orca 的雲端上，我闔上電腦它也在工作。」不是。Bot 在它住的那台電腦上工作，那台電腦醒著、連著網路才行；從 Slack、GitHub、Linear 來的請求最多替你保留一天，等電腦回來再處理。**保持電腦處於喚醒狀態** 這個設定能讓電腦不因閒置而進入睡眠，可是 Mac 闔上蓋子照樣會睡著。官方的建議是，想讓它隨叫隨到，就把它放在一台和 Orca 配對好、一直開著的伺服器上（[Bots quickstart](https://orca.dev/docs/bots)）。",
+        "「Orca 給 Bot 訂了規矩，例如郵件只起草不寄出，所以它不會越界。」規矩分兩種。有的是 Orca 強制執行的，例如誰能呼叫它，每個請求送到你電腦之前都要先核對一遍名單。有的只是交代給 Bot 的話，例如只起草不寄出、把別人寫的郵件和訊息當成資料而不是指令，官方說這類規矩模型會照著做，但沒辦法強迫它做到，這些設定沒有哪一條是保證；別人寫的內容裡可能藏著想帶偏它的話，模型還是有可能被騙（[Bot security](https://orca.dev/docs/bots/security)）。"
+      ]
+    },
+    "orchestration": {
+      "title": "編排",
+      "one": "編排是讓一個代理程式擔任協調者：把一件大事拆成幾個任務，派給幾個各做各的代理程式，再收回它們的完成報告、回答它們的問題。",
+      "like": "像一家人準備一頓大餐，有一個人拿著清單分工：你洗菜，他燉湯，湯好了才能下麵條，所以麵條排在後頭。誰做完了過來說一聲，拿不準放多少鹽的，先來問拿清單的人，不要各自去敲客人的門。拿清單的人自己不一定下廚，他管的是每件事都有人做、做完了有人知道。",
+      "here": [
+        "官方把編排叫作 Orca 裡有條理的多代理程式這一層，裡面有幾樣東西（[Orchestration](https://orca.dev/docs/cli/orchestration#core-model)）。先有一個 Run，可以理解成這整件事的名冊，加上協調者的收件匣。大事拆成一個個任務，每個任務有自己的說明、相依關係和狀態，等著的、可以派的、已派出的、完成的、失敗的、卡住的，全都記著。任務派給一個受協調者照看的代理程式，它可以就在目前的[工作區](/zh-hant/wiki/workspace/)裡執行，也可以在新開的一個工作區裡執行。做完了，它向協調者報告一次，成功還是沒做成都要說；有問題，它問的是協調者，不是在自己的終端機裡跳出提示等人路過。協調者還能設一道「決定關卡」，一個任務要等某個問題有了答案才往下走。這些都是靠 [Orca CLI](/zh-hant/wiki/orca-cli/) 的指令做的，指令由代理程式去輸入，你要做的是跟協調者把事情說清楚。",
+        "什麼時候才用得上？官方給了三個條件：==需要分清楚誰負責哪一件、追蹤每件做完了沒，或者幾件事之間有先後相依關係==（[Orchestration](https://orca.dev/docs/cli/orchestration)）。只是想讓同一件事由三個代理程式各做一遍，挑最好的，那是開三個工作區就能做的事，用不著編排（[Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents)）。編排目前是實驗功能，要先在 **設定 ▸ 實驗性** 裡開啟。它也不是派出去就不用管：被派出去的代理程式停在一個需要核准的提示上時，官方寫明只有人能點選允許，協調者能做的是先忙別的事，或是附上理由拒絕，讓它換條路走（[Orchestration](https://orca.dev/docs/cli/orchestration#preferred-supervised-loop)）。Orca 預設讓代理程式不問就動手，一次派出去好幾個的時候，這件事更要先想清楚，見[權限模式](/zh-hant/wiki/permission-mode/)。"
+      ],
+      "myths": [
+        "「想讓幾個代理程式同時工作，得先學會編排。」不用。幾個代理程式各自待在自己的工作區裡同時工作，是 Orca 最基本的用法，自己開幾個工作區就行（[Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents)）。編排多出來的是有人分工、有人記帳、有先後順序。",
+        "「有了協調者，要核准的事它都會替我點。」預設不會，只有人能允許。設定裡有一個開關可以讓協調者也來核准被派出去的代理程式的權限提示，不過開啟以後你仍然看得到允許和拒絕，誰先回答就算誰的（[Orchestration](https://orca.dev/docs/cli/orchestration#preferred-supervised-loop)）。"
+      ]
+    },
+    "orca-cli": {
+      "title": "Orca CLI",
+      "one": "Orca CLI 是命令列裡的 `orca` 指令（Linux 上叫 `orca-ide`）：你在 Orca 裡用滑鼠點選的事，腳本和代理程式用它也能做。",
+      "like": "像一家餐廳，除了在櫃檯前開口點餐，桌上還放著一張可以勾選的點菜單。嘴上說的和單子上勾的是同一份菜單，送進的是同一個廚房，端出來的菜沒有差別。單子是給不方便到櫃檯前開口的人準備的；在 Orca 這裡，那位客人多半是代理程式，因為它沒有手去點按鈕。",
+      "here": [
+        "官方的定義是：用來從任何一個命令列視窗指揮一個正在執行的 Orca。建立與檢視工作區、讀取終端機裡的內容、往終端機送出指令、開啟檔案和變更比對、操作[內建瀏覽器](/zh-hant/wiki/browser/)、管理定時的[自動化](/zh-hant/wiki/automation/)，都有對應的指令（[Orca CLI overview](https://orca.dev/docs/cli/overview)）。它會隨桌面 App 一起裝好，要用的話到 **設定 ▸ 一般** 裡的 Orca CLI 那一項把它註冊好，然後輸入 `orca status --json`，有回應就說明它連上了開著的 Orca（[Orca CLI reference](https://orca.dev/docs/cli/reference#verify-the-runtime)）。Linux 上這個指令叫 `orca-ide`，因為許多 Linux 桌面內建的螢幕閱讀器也叫 Orca，已經佔用了 `orca` 這個名字；不過在 Orca 自己的終端機裡，直接輸入 `orca` 也行（[Install](https://orca.dev/docs/install#linux)）。",
+        "其實輸入這些指令的多半不是你，而是代理程式。Orca 準備了幾份「技能」說明，裝進代理程式以後，它就知道什麼時候該用 Orca、怎麼用。這份說明故意寫得很短，只告訴代理程式去向正在執行的 CLI 取得完整用法。官方解釋了為什麼這樣做：==指令的細節放在程式裡，就不會和 App 的版本對不上==（[Skills registry & MCP](https://orca.dev/docs/cli/skills#hybrid-stubs-vs-the-live-guide)）。App 更新帶來新版技能的時候，Orca 會提示你，更新時只會動到它自己那份、沒被你改過的副本（[Skills registry & MCP](https://orca.dev/docs/cli/skills#keep-skills-up-to-date)）。[編排](/zh-hant/wiki/orchestration/)就建立在這套指令上面。也要記得，裝了技能的代理程式能自己開工作區、開終端機、啟動其他代理程式，它觸及的範圍比原來大了；要不要讓它不問就做，還是由[權限模式](/zh-hant/wiki/permission-mode/)決定。"
+      ],
+      "myths": [
+        "「CLI 是給會寫腳本的人用的，跟我沒關係。」你可以一條指令都不輸入。官方的概覽一開頭講的就是怎麼替代理程式裝上對應的技能，讓它來呼叫這些指令（[Orca CLI overview](https://orca.dev/docs/cli/overview)）；自動化和編排也都是靠它辦到的。知道有這麼一樣東西，就夠了。",
+        "「在 Linux 上查到電腦裡有 `orca` 這個指令，就說明 Orca CLI 裝好了。」不一定。官方特別提醒，在 GNOME 桌面上查 `orca` 確實會查到，但查到的是那個螢幕閱讀器，不是 Orca。在自己的終端機裡請用 `orca-ide` 來確認（[Orca CLI reference](https://orca.dev/docs/cli/reference#verify-the-runtime)）。"
+      ]
+    }
+  }
+}

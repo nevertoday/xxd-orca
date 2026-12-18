@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: phone
+step: 6
+time: Diez minutos
+for: No estás frente a la computadora y un agente se detuvo a esperar una frase tuya
+tldr: Empareja la app móvil con tu computadora para ver en el teléfono si los agentes están trabajando o esperándote, y para responder. Si pierdes el teléfono, revócalo desde la computadora.
+description: Ver el progreso y responder con la app móvil de Orca. Qué app instalar, cómo generar el código QR en la computadora, cómo elegir entre los dos tipos de conexión, cómo emparejar y responder desde el teléfono; qué entregas al emparejar y cómo revocar un teléfono; y qué hacer cuando no puede conectarse, falla el emparejamiento o pide una actualización.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Últimamente alguien ha estado llevando mucho a su padre al hospital. Antes de salir, le pide a un agente (una IA que edita archivos por sí sola, como Claude Code o Codex) que convierta todo un año de facturas de servicios de la casa en una sola tabla. Sentado en el pasillo esperando a que los llamen, está intranquilo: ¿cuánto habrá avanzado? En realidad se detuvo al tercer minuto para preguntar «hay dos facturas iguales de marzo, ¿con cuál me quedo?», y la computadora está en casa, adonde no volverá hasta la noche. Después de esta página, una pregunta así podrás responderla desde tu teléfono.
+
+<p><mark>El teléfono no es otro Orca. Es un control remoto para la computadora de casa: el trabajo se sigue haciendo ahí, y tú echas un vistazo y respondes desde el teléfono.</mark></p>
+
+## Cuándo te hará falta
+
+La tarea va a tardar bastante y no puedes quedarte frente a la computadora. La <Term k="手机 App" text="app móvil" /> de Orca está disponible para iOS y Android, y la documentación la marca como beta. Una vez emparejada, muestra si el agente de cada <Term k="工作区" text="espacio de trabajo" /> está trabajando, ya terminó o te está esperando, te deja leer lo último que dijo y responderle cuando espera, y recibe las mismas alertas de «terminado» que llegan al escritorio. La computadora tiene que quedarse encendida, con Orca en ejecución.
+
+## Cómo hacerlo
+
+1. Instala la app en tu teléfono. La versión para iOS está en el App Store y la de Android en Google Play, y ambos enlaces aparecen en la página oficial [Mobile companion](https://orca.dev/docs/mobile). Para teléfonos Android sin Google Play, la documentación tiene una página aparte sobre [instalar el APK](https://orca.dev/docs/android-apk).
+2. En la computadora, abre **Ajustes ▸ Móvil**, busca **Vincular un teléfono** y elige cómo conectarte. **Orca Relay** llega a la computadora desde cualquier red y requiere iniciar sesión en una cuenta de Orca. **LAN** no necesita cuenta, pero el teléfono tiene que estar en el mismo Wi-Fi que la computadora o conectado mediante Tailscale. Si vas camino al hospital, elige la primera opción.
+3. Haz clic en **Generar código QR**.
+4. En la app móvil, elige **Emparejar un equipo** y escanea la pantalla. Si no puedes escanearlo, copia el código de emparejamiento de la computadora y elige **Pegar código** en el teléfono.
+
+Una vez conectado, el teléfono muestra la lista de tus espacios de trabajo con su estado. Abre el que te está esperando, lee qué preguntó y responde. Los ejemplos de la documentación son respuestas cortas como `continue` y `yes`, y también puedes escribir un mensaje más largo, adjuntar una foto o tocar el micrófono y dictar. Los agentes compatibles también pueden abrirse en el teléfono con una vista estilo chat, que resulta más fácil de leer que un terminal.
+
+<Callout type="warn">
+Emparejar le entrega las llaves a ese teléfono. La documentación aclara que un teléfono emparejado puede leer archivos del espacio de trabajo, escribir en los terminales y controlar a los agentes en esa computadora, así como en las máquinas remotas conectadas a través de ella. No existe un nivel de solo lectura ni una forma de abrir acceso únicamente a un proyecto. Así que trata el código QR y el código de emparejamiento como si fueran una contraseña: úsalos únicamente en tu propio teléfono, no le envíes a nadie capturas de pantalla de ellos y mantén el bloqueo de pantalla activado. La documentación también advierte que las alertas enviadas al teléfono pueden contener texto del proyecto y del agente.
+</Callout>
+
+## Cómo confirmar que funcionó
+
+De vuelta en la computadora, en **Ajustes ▸ Móvil**, tu teléfono debería aparecer debajo de **Dispositivos emparejados**. Luego haz una prueba real: encárgale a un agente una tarea en la que vaya a detenerse a preguntar algo, aléjate de la computadora y toma el teléfono. Si puedes ver su pregunta y responderle, ya está todo listo.
+
+## Si pierdes o cambias el teléfono
+
+En la computadora, ve a **Dispositivos emparejados** dentro de **Ajustes ▸ Móvil**, revoca ese teléfono (el botón dice **Revocar dispositivo**) y asegúrate de que se haya completado. Si el teléfono estaba emparejado con varias computadoras, hazlo en cada una. Al revocarlo, se quita la autorización del teléfono en esa computadora y se cierran sus conexiones. La documentación deja claros tres puntos. Quitar la computadora de la lista del teléfono no equivale a revocarlo; eso tiene que hacerse en la computadora. Si una computadora está sin conexión o su limpieza todavía no termina, no hay garantía de que la revocación surta efecto de inmediato, y la documentación aconseja restringir el acceso a la red de esa computadora hasta confirmarlo. Además, revocar tampoco borra los archivos o capturas que ya se hayan guardado en el teléfono, así que un teléfono perdido sigue necesitando que lo bloquees o borres con las herramientas propias del sistema. Si crees que alguien vio un código de emparejamiento, genera uno nuevo y revisa la lista de dispositivos emparejados. Consulta la página oficial [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#pairing).
+
+## ¿Te atascaste?
+
+<Q q="Mi teléfono no logra conectarse a la computadora.">
+<p>Asegúrate de que la computadora esté encendida y de que Orca esté abierto. Cerrar Orca en la computadora desconecta un teléfono conectado directamente, y el teléfono se reconecta solo cuando vuelves a abrir Orca. Si emparejaste por <strong>LAN</strong>, el teléfono y la computadora tienen que estar en la misma red.</p>
+</Q>
+<Q q="Falla el emparejamiento.">
+<p>La documentación enumera tres causas. Con <strong>Orca Relay</strong>, primero hay que iniciar sesión en la computadora. Con <strong>LAN</strong>, el teléfono tiene que poder alcanzar la dirección de la computadora. Y si el código QR caducó, genera uno nuevo. Un código de emparejamiento generado en la computadora para un teléfono es válido durante diez minutos.</p>
+</Q>
+<Q q="El teléfono dice que hay que actualizar la app móvil o actualizar Orca en la computadora.">
+<p>El teléfono y la computadora hablan mediante un protocolo con versiones, y cuando alguno de los dos queda demasiado antiguo, el teléfono no se conecta a esa computadora. Actualiza el lado que te indique y luego refresca la conexión. Si con eso no basta, quita la computadora en el teléfono y vuelve a emparejar.</p>
+</Q>
+
+«Quédate con la de mayor importe», enviado desde el pasillo. Para saber qué más conviene tener en cuenta sobre la computadora mientras no estás, consulta el [paso 6 de la guía completa](/es/guide/6-away/).

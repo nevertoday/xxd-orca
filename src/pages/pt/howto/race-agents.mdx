@@ -1,0 +1,72 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: race-agents
+step: 1
+time: 15 minutos
+for: Você quer que vários agentes tentem a mesma tarefa cada um do seu jeito, sem que as edições acabem misturadas
+tldr: Abra três espaços de trabalho, coloque um agente diferente em cada um, cole o mesmo prompt, compare os três resultados lado a lado e fique com o melhor.
+description: A jogada que o início rápido oficial ensina. Crie três espaços de trabalho a partir do mesmo ponto de partida, inicie um agente diferente em cada um e cole o mesmo prompt; observe os ícones de status na barra lateral enquanto eles trabalham; leia cada diff, fique com um e exclua os outros dois junto com suas branches; por que isso é melhor do que tentar um depois do outro.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Depois desta página, você vai ter três respostas para a mesma tarefa, cada uma vinda de um <Term k="智能体" text="agente" /> diferente (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex), sem que um atrapalhe o outro, e você fica com uma delas.
+
+Alguém que está procurando emprego tem um arquivo chamado “about-me.md” na pasta do currículo. Já faz uma semana que ele reescreve o parágrafo de abertura e ainda não gostou: parece texto pronto e não diz nada sobre quem ele é. Ele tem três agentes instalados e quer uma versão de cada um. Mas, se todos os três editarem o mesmo arquivo, cada um sobrescreve o anterior e ele acaba ficando com uma única versão.
+
+<p><mark>Cada um dos três agentes ganha o seu próprio <Term k="工作区" text="espaço de trabalho" /> e trabalha a partir do mesmo prompt separadamente, então você fica com três resultados completos em vez de um resultado reescrito três vezes.</mark></p>
+
+A documentação chama isso de “race” e descreve como o que o Orca faz de melhor. Veja [Race three agents on the same task](https://orca.dev/docs/recipes/parallel-agents).
+
+## Como fazer
+
+Antes de começar, todos os três agentes precisam estar instalados e com login feito no seu computador. Com dois também funciona. Os passos são os mesmos, só com um espaço de trabalho a menos.
+
+1. Clique em **+** ao lado do nome do <Term k="项目" text="projeto" /> na barra lateral e crie o primeiro espaço de trabalho com um nome fácil de reconhecer, como “about-me-1”. Deixe o ponto de partida como está para que os três partam do mesmo lugar. Assim, todos trabalham a partir do mesmo rascunho.
+2. Escolha o primeiro agente no seletor e clique em **Criar**.
+3. Faça isso mais duas vezes, com os nomes “about-me-2” e “about-me-3” e um agente diferente em cada uma.
+4. Entre em cada um dos três espaços de trabalho e cole o mesmo prompt:
+
+<Copy id="race-intro" code="O parágrafo de abertura de about-me.md parece texto pronto. Por favor, reescreva esse parágrafo em menos de 80 palavras para que quem ler saiba o que eu já fiz e quais são os meus pontos fortes. Altere apenas esse parágrafo e deixe o resto como está. Quando terminar, me diga por que você o escreveu desse jeito." />
+
+<Callout type="warn">
+Você acabou de soltar três agentes de uma vez. Por padrão, o Orca deixa que eles ajam sem perguntar, e um espaço de trabalho separa apenas os arquivos do projeto. Nas palavras da própria documentação, ele não é um sandbox de segurança. Para uma pasta de prática, isso é exatamente o ideal. Se a pasta tiver coisas que você não pode perder, restrinja as permissões primeiro com [Fazer o agente perguntar antes de agir](/pt/howto/ask-first/) e só depois comece.
+</Callout>
+
+## Enquanto eles trabalham
+
+Não precisa ficar clicando entre três janelas. Cada linha de espaço de trabalho na barra lateral traz um <Term k="状态图标" text="ícone de status" />: um círculo girando significa trabalhando, um ponto de interrogação âmbar significa que está esperando a sua resposta e verde significa pronto. Veja a página oficial [State indicators](https://orca.dev/docs/model/agents-sessions#state-indicators). Confira o que ficar verde primeiro. Quando vir um ponto de interrogação, entre no espaço de trabalho e responda, senão ele vai esperar para sempre.
+
+Para alternar entre os três, clicar na barra lateral já basta. Se parecer lento, aperte `Cmd+K` (`Ctrl+K` no Windows / Linux) e digite um nome para pular até lá. Veja [Pular para qualquer espaço de trabalho com um atalho](/pt/howto/jump-around/).
+
+## Escolha um, fique com ele, exclua os outros dois
+
+Quando todos os três tiverem parado, abra o <Term k="改动对比" text="diff" /> de cada um, que mostra o antes e o depois juntos. Como fazer isso está no [passo 4 do guia completo](/pt/guide/4-review/).
+
+A documentação explica por que isso compensa de um jeito que vale guardar: agentes diferentes cometem erros diferentes. Onde todos os três escreveram a mesma coisa, provavelmente está certo. Onde seguiram caminhos diferentes, você encontrou a parte difícil da tarefa, e essa parte merece que você pense nela com mais cuidado.
+
+Essa jogada não sai barata: três agentes consomem o triplo do limite, e você lê três resultados. A conta @CopperForgeAI no X, em um longo [guia sobre o Orca em chinês](https://x.com/CopperForgeAI/status/2108830306014998719), guarda isso para tarefas em que uma alteração errada sai caro e entrega edições pequenas para um agente só. Em outro relato, Ramón Chancay [passou a mesma tarefa para quatro agentes](https://www.ramonchancay.me/blog/orca-parallel-coding-agent-fleet): dois mexeram em arquivos que não deviam, um travou no meio do caminho e um fez tudo certinho. Essa é a vantagem de ter um espaço de trabalho por agente. Você exclui as tentativas ruins e os seus arquivos originais nunca foram tocados.
+
+Escolha o que chegou mais perto. Se já estiver quase lá, deixe uma <Term k="批注" text="anotação" /> nas alterações dele e peça para tentar de novo, como em [Deixar uma nota na linha exata que ele mudou](/pt/howto/annotate-diff/). Quando aprovar, guarde o resultado nesse espaço de trabalho, como em [Fazer commit, push e abrir um PR](/pt/howto/commit-push/).
+
+Os outros dois espaços de trabalho podem ir embora. A documentação descreve a exclusão como um clique que leva a pasta e a <Term k="分支" text="branch" /> juntas, então, se uma versão descartada tiver uma frase que você gostaria de guardar, <u>copie a frase primeiro, depois exclua</u>.
+
+## Confira se funcionou
+
+Dos três espaços de trabalho que você criou, só o que você escolheu continua na barra lateral. O “about-me.md” dele abre com o novo parágrafo, e todos os outros parágrafos continuam como estavam.
+
+## Travou?
+
+<Q q="Um já terminou faz tempo e os outros dois continuam girando.">
+<p>Você não precisa esperar por todos eles. Leia o que terminou agora, e os outros dois seguem rodando em segundo plano sem interferir nele. Se um deles estiver girando há muito tempo sem nada para mostrar, clique para abrir e leia a última coisa que ele disse. Talvez ele esteja fazendo uma pergunta e você não tenha percebido o ícone.</p>
+</Q>
+<Q q="Duas versões têm uma frase boa cada. Quero aproveitar as duas.">
+<p>Escolha uma como base, copie da outra a frase de que gostou, cole para o agente no espaço de trabalho base e diga onde ela deve entrar. Os arquivos de espaços de trabalho diferentes ficam separados, então o jeito mais simples é levar a frase até lá por conta própria.</p>
+</Q>
+<Q q="Em um espaço de trabalho novo, o agente já diz logo de cara que está faltando alguma coisa e não consegue rodar.">
+<p>Um espaço de trabalho novo é uma cópia limpa, e arquivos que nunca foram entregues ao Git não vêm junto. Editar um único documento raramente esbarra nisso. Se o projeto precisar de dependências instaladas para rodar, veja <a href="/pt/howto/missing-files/">Novo espaço de trabalho sem dependências e .env</a>.</p>
+</Q>
+
+Uma tarefa, três respostas, uma escolhida para guardar: essa é a rotina que o início rápido oficial ensina. O que é um espaço de trabalho de verdade está no [passo 1 do guia completo](/pt/guide/1-workspaces/).

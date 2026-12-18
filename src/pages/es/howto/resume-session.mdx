@@ -1,0 +1,58 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: resume-session
+step: 6
+time: 5 minutos
+for: Lo que acordaste ayer con un agente no aparece por ningún lado cuando hoy abres la computadora
+tldr: Encuentra la conversación de ayer en el historial de sesiones de la barra lateral derecha, haz clic una vez y sigue con un agente que todavía recuerda dónde la dejaste.
+description: Qué vuelve por sí solo al abrir Orca de nuevo y qué no; buscar una conversación anterior en Historial de sesiones de agentes por ámbito y palabra clave; Reanudar en nueva pestaña; continuar una conversación de terminal en la interfaz de chat o al revés; qué hacer cuando no aparece o el botón no se puede pulsar.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Al terminar esta página podrás traer de vuelta la conversación que dejaste a medias con un <Term k="智能体" text="agente" /> (una IA que edita archivos por sí sola, como Claude Code o Codex) y seguir adelante, sin tener que explicar otra vez todo el contexto.
+
+Alguien está escribiendo un pequeño libro sobre la vieja calle donde creció. Anoche estuvo más de una hora intercambiando ideas con un agente y dejaron decidido el orden de nueve capítulos: cuál empieza con las tiendas, cuál se reserva para la gente. Durante la noche la computadora instaló una actualización del sistema y se reinició. Esta mañana Orca se abre con todas sus pestañas, pero el agente que había dentro desapareció, y al parecer esa conversación también.
+
+<p><mark>La conversación no se perdió: el agente guarda cada conversación en tu computadora, Orca las lista en el <Term k="会话历史" text="historial de sesiones" /> de la barra lateral derecha, y al elegir la correcta vuelves directo a ella.</mark></p>
+
+## Primero: qué vuelve por sí solo
+
+Después de cerrar y volver a abrir de forma normal, no tienes que hacer nada. La página oficial [Session restore](https://orca.dev/docs/model/session-restore) explica que los agentes siguen ejecutándose en segundo plano tras un cierre normal, y al volver a abrir recuperas cada <Term k="工作区" text="espacio de trabajo" />, sus pestañas, sus paneles divididos y el texto que pasó por los terminales, hasta la misma pestaña que estabas mirando.
+
+Lo que rompe la cadena es que se detenga toda la máquina: un reinicio, una actualización del sistema o un corte de luz. La distribución y el último texto del terminal siguen volviendo, pero el programa del agente en sí desaparece. Eso fue lo que le pasó a nuestra escritora, y ese es el momento de ir al historial de sesiones para recuperar la conversación.
+
+## Encuentra la conversación y retómala
+
+1. Abre la barra lateral derecha y cambia a **Agentes**. El título del panel es **Historial de sesiones de agentes**.
+2. Mira el ámbito en la parte superior: **Workspace** lista solo las conversaciones del espacio de trabajo actual, **Proyecto** abarca todo el <Term k="项目" text="proyecto" /> y **Todo** muestra cada conversación encontrada en esta computadora. Empieza por **Workspace** y amplíalo si no encuentras nada.
+3. Escribe algunas palabras que recuerdes en el cuadro de búsqueda. La documentación dice que busca coincidencias en el título, la carpeta, la <Term k="分支" text="rama" />, el modelo y fragmentos de la conversación, así que basta con algo como «capítulo tres» o «tiendas».
+4. Haz clic en la fila para abrirla. Verás lo primero que dijiste en esa conversación y los últimos turnos, suficiente para asegurarte de que es la que buscas.
+5. Haz clic en **Reanudar en nueva pestaña**. Orca abre un nuevo terminal en la carpeta donde estabas e inicia el agente con su propio comando de «continuar desde la última vez».
+
+La documentación llama a este botón Resume. En la app actual el nombre es más largo, así que guíate por tu pantalla. La documentación también menciona que puedes arrastrar la fila directamente al espacio de trabajo.
+
+Si prefieres seguir en el otro tipo de vista, el menú de la fila tiene **Reanudar en un nuevo chat** y **Reanudar en un nuevo terminal**: la primera opción lleva una conversación de terminal a la <Term k="聊天界面" text="interfaz de chat" />, y la segunda hace lo contrario. Las dos abren una pestaña nueva con una copia de la conversación y dejan intacta la original. La documentación aclara que dependen del agente y de la conversación guardada, así que no aparecen en todas las filas. Consulta [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+## Comprueba que funcionó
+
+En la pestaña nueva, en cuanto arranque el agente, verás la conversación anterior. Si quieres asegurarte, pregúntale:
+
+<Copy id="resume-check" code="Sigamos desde donde lo dejamos ayer. No toques ningún archivo todavía. Muéstrame el orden de los capítulos que acordamos para que pueda confirmarlo antes de seguir escribiendo." />
+
+Si sabe responderte, ya estás de vuelta. No hay ningún interruptor que activar para este panel: la documentación explica que lee los registros de conversación que cada agente ya guarda en tu computadora. Consulta [Agent session history](https://orca.dev/docs/agents/session-history).
+
+## ¿Te atascaste?
+
+<Q q="La conversación de ayer no aparece en la lista.">
+<p>Cambia el ámbito de <strong>Workspace</strong> a <strong>Todo</strong> y vuelve a buscar. ¿Sigue sin salir nada? Abre las opciones de vista junto al cuadro de búsqueda y comprueba si ese agente está desactivado ahí, o si <strong>Ocultar sesiones vacías</strong> la está escondiendo. También puedes hacer clic en <strong>Actualizar historial de sesiones</strong> en la parte superior del panel para que Orca vuelva a escanear.</p>
+</Q>
+<Q q="El botón de reanudar no se puede pulsar.">
+<p>Comprueba si el espacio de trabajo actual se ejecuta en otra computadora. La documentación explica que un espacio de trabajo remoto puede consultar el historial local, pero reanudar solo funciona desde un espacio de trabajo local, y el propio panel te lo indica. Cambia a un espacio de trabajo local y vuelve a hacer clic.</p>
+</Q>
+<Q q="Orca me pide que detenga primero al agente original.">
+<p>Un agente que sigue ejecutándose en el terminal todavía mantiene abierta esa conversación. Según la documentación, en ese caso Orca te pide que lo detengas o salgas de él antes de continuar desde el historial de sesiones. No cerrará ese terminal por la fuerza por ti.</p>
+</Q>
+
+Recuperar una conversación es tarea del historial de sesiones, y un cierre y reapertura normales no requieren nada de tu parte. Para mantener a un agente trabajando mientras estás lejos del escritorio, consulta el [paso 6 de la guía completa](/es/guide/6-away/).

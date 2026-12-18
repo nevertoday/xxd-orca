@@ -1,0 +1,126 @@
+{
+  "before": {
+    "title": "Vor der Installation",
+    "items": [
+      [
+        "Ich kann nicht programmieren. Kann ich Orca nutzen?",
+        "Ja, aber mach dir zuerst klar, für wen es entwickelt wurde. Die Doku sagt es ganz direkt: Orca ist für Menschen gedacht, die bereits beruflich Code schreiben und KI als Hebel nutzen wollen, und es setzt voraus, dass du Diffs liest und Wert auf Commits legst; wenn du ein Werkzeug suchst, das Code nie anfasst, ist es nicht das richtige. Auf dieser Website gilt: Du musst selbst keinen Code schreiben, solltest aber bereit sein, dir anzusehen, was ein Agent geändert hat, bevor du es behältst, und darfst keine Angst vor Ordnern oder einem Terminal haben. Der sicherste Einstieg ist ein leeres Übungsprojekt, und genau so macht es [Lektion 1](/de/start/1-first-agent/). Der offizielle Wortlaut steht unter [What is Orca?](https://orca.dev/docs)."
+      ],
+      [
+        "Ist Orca kostenlos? Wofür zahle ich eigentlich?",
+        "Orca selbst kostet nichts. Im offiziellen Repository steht, dass es kostenlos und Open Source unter der MIT-Lizenz ist. Was Geld kostet, sind die Agenten, die die Arbeit erledigen: Für Claude Code, Codex und die anderen brauchst du deine eigenen Abos, und Orca startet sie nur. Preise und Limits schaust du daher beim jeweiligen Anbieter nach; auf dieser Seite stehen keine Zahlen. Und wenn Agenten auf anderen Rechnern laufen sollen, sind das deine eigenen Computer oder Cloud-Konten, denn die Doku sagt klar und deutlich, dass Orca kein Hosting verkauft. Siehe [What is Orca?](https://orca.dev/docs) und [Ways to run Orca](https://orca.dev/docs/ways-to-run)."
+      ],
+      [
+        "Bringt Orca eine KI mit? Welche Agenten funktionieren damit?",
+        "Nein. ==Orca ist selbst keine KI; es startet die Agenten, die du bereits installiert hast und bei denen du angemeldet bist== (KIs, die selbst Dateien bearbeiten, wie Claude Code oder Codex). Laut Doku kann es jeden Kommandozeilen-Agenten ausführen, und eine Auswahl davon ist bereits vorkonfiguriert, sodass du sie mit einem Klick in der Agenten-Auswahl startest; die Liste mit Links zur Installationsanleitung des jeweiligen Anbieters steht unter [Supported agents](https://orca.dev/docs/agents/supported). Die Liste ändert sich schnell, verlass dich also auf diese Seite; wie du einen Agenten auswählst und als Standard festlegst, steht in [Schritt 2 der vollständigen Anleitung](/de/guide/2-agents/)."
+      ],
+      [
+        "Auf welchen Systemen läuft es? Kann ich es auf dem Smartphone nutzen?",
+        "Auf dem Computer läuft es unter macOS, Windows und Linux, bei macOS sowohl für Apple Silicon als auch für Intel; die Downloads findest du auf der offiziellen Seite [Install](https://orca.dev/docs/install). Für iOS und Android gibt es Smartphone-Apps, allerdings als Begleiter zur Desktop-App: Das Smartphone wird mit Orca auf deinem Computer gekoppelt, damit du nach deinen Agenten sehen und ihnen antworten kannst, während weiterhin der Computer die Arbeit erledigt. Die Doku kennzeichnet die mobile App als Beta. Siehe [Mobile](https://orca.dev/docs/mobile) und auf dieser Website [Stand prüfen und vom Smartphone antworten](/de/howto/phone/)."
+      ],
+      [
+        "Ich nutze Claude Code oder Codex schon im Terminal. Was bringt mir Orca zusätzlich?",
+        "Der Agent ist derselbe; was Orca hinzufügt, ist, dass du mehrere gleichzeitig laufen lassen kannst, ohne dass sie sich in die Quere kommen. Im Terminal passt ein Ordner immer nur zu einem Agenten gleichzeitig. Orca gibt jeder Aufgabe eine eigene Kopie des Projekts (auf dieser Website heißt sie Arbeitsbereich; dahinter steckt ein Git-Worktree) mit einem eigenen Agenten darin, zeigt in der Seitenleiste, wer beschäftigt ist, wer auf dich wartet und wer fertig ist, und lässt dich die Änderungen eines fertigen Auftrags Zeile für Zeile lesen, bevor du entscheidest, ob du sie behältst. Wenn du nie mehr als einen gleichzeitig brauchst, ist es völlig in Ordnung, im Terminal zu bleiben. Siehe [Schritt 0 der vollständigen Anleitung](/de/guide/0-what/) und die offizielle Seite [What is Orca?](https://orca.dev/docs)."
+      ],
+      [
+        "Sammelt Orca meinen Code oder meine Gespräche?",
+        "Laut der Doku nein. Was Orca erfasst, sind anonyme Nutzungsdaten: Ereignisse unter einer zufälligen, auf deinem Computer gespeicherten ID, zum Beispiel das Öffnen der App, wie du ein Projekt hinzugefügt oder einen Arbeitsbereich erstellt hast, welche Agenten du nutzt samt täglicher Gesamtzahl ihrer Tokens und groben Fehlerkategorien, zusammen mit Angaben wie der Version und dem Betriebssystem. Die Doku zählt auf, was niemals gesendet wird: Dateiinhalte, Prompts, Ausgaben von Agenten und Terminal, Repository-Namen, Branch-Namen, URLs, Pfade und Commit-Nachrichten; außerdem werden weder Konto noch E-Mail-Adresse oder IP-Adresse erfasst. Zum Deaktivieren schalte **Anonyme Nutzungsdaten teilen** unter **Einstellungen ▸ Datenschutz & Telemetrie** aus oder setz die Umgebungsvariable `DO_NOT_TRACK=1`. Achte dabei auf einen Unterschied: Was du an einen Agenten sendest, geht an den Anbieter dieses Agenten; das bleibt zwischen dir und diesem Anbieter und gehört nicht zu Orcas Telemetrie. Der vollständige Text steht unter [Privacy & Telemetry](https://orca.dev/docs/telemetry)."
+      ],
+      [
+        "Für wen ist Orca nichts?",
+        "Für drei Gruppen bringt es wenig. @CopperForgeAI nutzt Orca intensiv und zählt sie in einem ausführlichen [chinesischsprachigen Orca-Leitfaden](https://x.com/CopperForgeAI/status/2108830306014998719) auf: Menschen, die immer nur den Agenten eines einzigen Anbieters für eine Aufgabe nach der anderen verwenden, denn dafür reicht die eigene App dieses Anbieters; Menschen, deren Computer wenig Arbeitsspeicher hat, weil jeder laufende Agent seinen Teil beansprucht; und Teams, die ein Werkzeug auf einer festen Version halten müssen und Updates nicht mitmachen können, weil Orca häufig neue Versionen veröffentlicht und sich Button-Namen ändern. Die offizielle Doku sagt etwas Ähnliches: Es ist für Leute gebaut, die schon mit Agenten arbeiten und mehrere gleichzeitig wollen. Siehe [What is Orca?](https://orca.dev/docs). Wenn du unsicher bist, geh zuerst [Lektion 1](/de/start/1-first-agent/) mit einem einzelnen Agenten durch und entscheide dann, ob du mehrere laufen lassen willst."
+      ]
+    ]
+  },
+  "start": {
+    "title": "Erste Schritte",
+    "items": [
+      [
+        "Ich habe einen Agenten ausgewählt und er startet nicht. Was jetzt?",
+        "Such die Ursache nicht zuerst in Orca. Öffne ein ganz normales Terminal und führ den Befehl dieses Agenten direkt aus. Die Faustregel der Doku lautet: Schlägt er auch dort fehl, liegt ein Installations- oder Anmeldeproblem beim Agenten selbst vor und nicht bei Orca; installier ihn also so, wie es in seiner eigenen Doku steht, und melde dich einmal an. Läuft er im Terminal, prüf, ob Orca ihn findet: Schau unter **Einstellungen ▸ Agenten** nach, ob er erkannt wurde. Nachdem sich ein Agent beendet hat, zeigt sein Tab einen kleinen Button zum Neustarten, auch den lohnt es sich anzuklicken. Siehe [Troubleshooting](https://orca.dev/docs/troubleshooting)."
+      ],
+      [
+        "Muss ich erst Git lernen?",
+        "Nein. Lern jedes Wort einfach dann, wenn es vorkommt. Git ist ein Werkzeug, das den Verlauf eines Ordners speichert, und Orcas Arbeitsbereiche bauen darauf auf; Git muss also auf deinem Computer installiert sein, aber die Befehle musst du nicht selbst eintippen. Wenn du ein Projekt anlegst, richtet Orca den Ordner für dich mit Git ein, und das Speichern einer Version kannst du einfach dem Agenten auftragen. Die Doku sagt auch, dass Orca Git nicht ersetzt; jeder Arbeitsbereich ist ein echter Git-Worktree, sodass du jederzeit selbst Git-Befehle ausführen kannst, wenn du willst. Die drei Einstiegslektionen erklären jedes Git-Wort, sobald es vorkommt, starte also einfach mit [Lektion 1](/de/start/1-first-agent/)."
+      ],
+      [
+        "Mein Ordner ist kein Git-Repository. Kann ich ihn zu Orca hinzufügen?",
+        "Ja, auf zwei Wegen. Der eine ist, neu anzufangen: Wähl im Menü **Projekt hinzufügen** den Punkt **Neues Projekt erstellen…**, dann legt Orca einen neuen Ordner an, um den sich Git kümmert; leg deine Dateien hinein und lass einen Agenten übernehmen, genau diesen Weg geht [Lektion 1](/de/start/1-first-agent/). Der andere ist, ihn so zu öffnen, wie er ist: Wenn du mit **Ordner durchsuchen…** einen Ordner auswählst, der kein Git-Repository ist, sagt dir Orca das und bietet einen Button **Als Ordner öffnen** an. Den Kompromiss nennt die App direkt in dieser Meldung: Du bekommst den Editor, das Terminal und die Suche, aber Git-basierte Funktionen stehen nicht zur Verfügung. Im Hintergrund ist ein Arbeitsbereich ein Git-Worktree; wenn also mehrere Agenten jeweils an ihrer eigenen Kopie arbeiten sollen, nimm den ersten Weg."
+      ],
+      [
+        "Agenten handeln standardmäßig ohne nachzufragen. Ist das sicher, und wie ändere ich das?",
+        "Das ist der Einfachheit halber so voreingestellt, und ob es sicher ist, hängt davon ab, wo du den Agenten arbeiten lässt. Orca startet jeden Agenten bereits mit dessen Flag zum Überspringen der Bestätigung; die Doku warnt außerdem, dass ein Arbeitsbereich eine getrennte Kopie und keine Sicherheits-Sandbox ist, der Agent also weiterhin auf alle Dateien und Netzwerke zugreifen kann, die sein Prozess erreicht. Üb deshalb in einem leeren Projekt, und ändere bei einem Ordner mit Dingen, die du auf keinen Fall verlieren darfst, zuerst die Einstellung: Geh zu **Einstellungen ▸ Agenten**, such **Berechtigungen** und stell von **Vollzugriff** auf **Genehmigung anfordern** um (falls dein Bildschirm diese Auswahl nicht bietet, nimm die Option, die in der Kurzanleitung steht). Die Änderung gilt nur für Agenten, die danach gestartet werden. Die Schritte stehen in [Einen Agenten vorher fragen lassen](/de/howto/ask-first/), und der offizielle Hinweis findet sich unter [Supported agents](https://orca.dev/docs/agents/supported)."
+      ],
+      [
+        "Warum fehlen meine Abhängigkeiten und .env in einem neuen Arbeitsbereich?",
+        "Sie sind nicht verloren gegangen; sie sollten gar nicht erst mitkommen. Die Doku beschreibt es so: Ein neuer Arbeitsbereich ist eine saubere Kopie, die nur die Dateien enthält, die Git verfolgt. Abhängigkeiten, Caches und Dinge wie `.env`, die absichtlich aus Git herausgehalten werden, müssen also gesondert übernommen werden. Orca bietet drei Wege: Trag die Pfade, die für dieses Projekt gemeinsam genutzt werden sollen, in den Einstellungen ein, liste die zu teilenden Ordner in der `orca.yaml` des Projekts auf, oder leg im Hauptordner des Projekts eine Datei `.worktreeinclude` an, die alle Dateien nennt, die in jeden Arbeitsbereich kopiert werden sollen. Welche Methode passt und wie du sie schreibst, steht in [In einem neuen Arbeitsbereich fehlen Abhängigkeiten und .env](/de/howto/missing-files/) und auf der offiziellen Seite [Worktrees](https://orca.dev/docs/model/worktrees)."
+      ],
+      [
+        "Die Oberfläche ist nicht in meiner Sprache. Wie stelle ich sie um?",
+        "Öffne **Einstellungen ▸ Darstellung ▸ Sprache** und wähl deine Sprache aus der Liste. Ist die Oberfläche gerade in einer Sprache, die du nicht lesen kannst, such den Einstellungsbereich für Farbschema und Zoom; die Sprachliste selbst zeigt jede Sprache in ihrer eigenen Schrift. Die deutschen Seiten dieser Website verwenden die Button-Namen der deutschen Oberfläche, sodass die Namen auf der Seite zu deinem Bildschirm passen, sobald Orca auf Deutsch eingestellt ist."
+      ]
+    ]
+  },
+  "daily": {
+    "title": "Im Alltag",
+    "items": [
+      [
+        "Wenn ich Orca beende, laufen meine Agenten dann weiter?",
+        "Bei einem normalen Beenden ja. Laut Dokumentation hält ein Hintergrunddienst die Agenten-Prozesse am Laufen, sodass weder das Schließen des Fensters noch ein normales Beenden unterbricht, was Claude Code, Codex und die anderen gerade tun. Wenn du Orca das nächste Mal öffnest, verbindet es sich wieder mit denselben Prozessen, inklusive aller Terminal-Ausgaben, die währenddessen dazugekommen sind. Dasselbe gilt für einen Neustart nach einem automatischen Update und sogar für einen Absturz der App selbst. Um auch die Agenten zu stoppen, nutz im Menü **Vollständig beenden**, wobei du vorher zur Bestätigung gefragt wirst. Ein Fall lässt sich nicht retten: Wenn der gesamte Computer neu startet oder der Strom ausfällt, sind die Prozesse weg. Arbeitsbereiche, Tabs und die letzte Terminal-Ausgabe kommen trotzdem wieder, und du startest die Agenten neu. Siehe [Session restore](https://orca.dev/docs/model/session-restore#when-restore-runs)."
+      ],
+      [
+        "Was passiert mit den Agenten, wenn mein Computer in den Ruhezustand geht?",
+        "Verlass dich nicht darauf, dass die Arbeit auf einem Computer im Ruhezustand weiterläuft. Was Orca tun kann, ist den Computer gar nicht erst in den Ruhezustand gehen zu lassen: Unter **Einstellungen ▸ Agenten** gibt es **Computer wach halten**. Die Einstellung hält den Computer entweder immer wach oder nur, solange ein Agent arbeitet, oder sie ist aus (siehe die offizielle Seite [Settings](https://orca.dev/docs/settings)). Die App selbst weist unter dieser Einstellung darauf hin, dass ein Mac trotzdem in den Ruhezustand geht, wenn du den Deckel zuklappst. Wenn der Laptop zugeklappt werden muss und die Arbeit nicht unterbrochen werden darf, lautet die Antwort der Dokumentation, die Agenten auf einem anderen Computer laufen zu lassen, der eingeschaltet bleibt; siehe [Agenten auf einem anderen Computer laufen lassen](/de/howto/remote-machine/)."
+      ],
+      [
+        "Orca wird langsam und braucht viel Arbeitsspeicher. Was kann ich tun?",
+        "Schließ alles, was du nicht brauchst. Die offizielle Seite zur Fehlerbehebung nennt zwei Tipps: Schließ Arbeitsbereiche, in denen du gerade nicht arbeitest, weil jeder davon Datei-Überwachungsprozesse aktiv hält, und schließ unnötige Browser-Tabs, da geteilte Bereiche mit vielen Browser-Tabs am meisten Arbeitsspeicher verbrauchen. Wenn du viele Arbeitsbereiche offen lässt, kannst du außerdem unter **Einstellungen ▸ Experimentell** die Option **Agenten-Ruhezustand** aktivieren. Sie hält Agenten an, die fertig sind und länger unberührt bleiben, und setzt sie fort, sobald du zu ihrem Tab zurückkehrst (die Funktion ist experimentell und standardmäßig ausgeschaltet). Die Schritte stehen in [Wenn Orca langsam wird oder viel Arbeitsspeicher braucht](/de/howto/slow-memory/) und [Untätige Agenten in den Ruhezustand versetzen](/de/howto/sleep-agents/); die offiziellen Seiten sind [Troubleshooting](https://orca.dev/docs/troubleshooting) und [Agent hibernation](https://orca.dev/docs/agents/hibernation)."
+      ],
+      [
+        "Wie viele Agenten kann ich gleichzeitig laufen lassen?",
+        "Die Dokumentation nennt kein Maximum; die eigentlichen Grenzen liegen auf deiner Seite. Die eine ist der Computer: Laut Dokumentation ist jeder geöffnete Agent ein aktives Terminal, das eine Modellsitzung im Arbeitsspeicher hält, und bei Dutzenden Arbeitsbereichen summieren sich selbst die untätigen. Die andere ist dein Abo: Agenten laufen über deine eigenen Konten. Je mehr du gleichzeitig startest, desto schneller verbrauchst du das Kontingent, das dir der jeweilige Anbieter einräumt. Orca kann diese Zahl nicht ändern, sondern sie dir nur anzeigen; siehe [Sehen, wie viel von deinem Limit übrig ist](/de/howto/usage-limits/). Fang mit zwei oder drei an. Wichtig ist vor allem, dass du den Überblick behältst."
+      ],
+      [
+        "Wie aktualisiere ich? Kann ich zurück, wenn mir eine neue Version nicht gefällt?",
+        "Standardmäßig musst du nichts tun: Orca aktualisiert sich selbst und folgt dem stabilen Kanal. Um von Hand zu prüfen, klick im Bereich für Updates unter **Einstellungen ▸ Allgemein** oder im Menü „Hilfe“ auf **Nach Updates suchen**. Und ja, du kannst zurückgehen: Laut Dokumentation bleiben ältere Versionen auf der GitHub-Seite [Releases](https://github.com/stablyai/orca/releases) verfügbar, und Orca erzwingt beim Zurückwechseln kein Downgrade deiner Arbeitsbereichsdaten. Linux unterscheidet sich in einem Punkt: Eine Installation über `.deb` oder `.rpm` aktualisiert sich nicht selbst, daher zeigt dir Orca den Installationsbefehl an, den du selbst ausführen musst. Siehe [Install](https://orca.dev/docs/install#updates)."
+      ],
+      [
+        "An Orca selbst ist etwas kaputt. Wo melde ich das?",
+        "Melde es dem Orca-Team, nicht dieser Website. Die Dokumentation nennt drei Wege: **Feedback senden** direkt in der App, wo du Screenshots anhängen kannst (im Menü **Hilfe** mit dem Fragezeichen ganz unten in der Arbeitsbereichs-Seitenleiste, nicht in der Desktop-Menüleiste); [Issues](https://github.com/stablyai/orca/issues) auf GitHub für Fehler und Funktionswünsche; sowie den offiziellen Discord für Hilfe in Echtzeit. Bei Fehlern, die sich schwer nachstellen lassen, bittet dich das Team, Logs anzuhängen. Orca schreibt sie in den Ordner `logs` in seinem Benutzerdaten-Ordner: `~/Library/Application Support/Orca/logs` unter macOS, `%APPDATA%\\Orca\\logs` unter Windows und `~/.config/Orca/logs` unter Linux. Schau dir Screenshots und Logs vor dem Abschicken kurz an, damit keine Schlüssel oder privaten Projektinhalte mitgeschickt werden. Siehe [Troubleshooting](https://orca.dev/docs/troubleshooting#reporting-issues)."
+      ],
+      [
+        "Geht die Arbeit mit mehr Agenten schneller?",
+        "Nicht unbedingt. Es hängt davon ab, ob du mit dem Prüfen hinterherkommst. Agenten schreiben schneller, als Menschen lesen, sodass umso mehr Änderungen auf dich warten, je mehr Agenten du laufen lässt. Auf X bringt @CopperForgeAI es in einem langen [chinesischsprachigen Orca-Leitfaden](https://x.com/CopperForgeAI/status/2108830306014998719) direkt auf den Punkt: Die durch paralleles Arbeiten gesparte Zeit zahlt man beim Prüfen wieder zurück, und verlässliche Daten, die zeigen, dass fünf Agenten um ein Vielfaches schneller machen, habe @CopperForgeAI noch nicht gesehen. Auch die Nutzung wird pro Agent abgerechnet, drei Agenten verbrauchen also drei Anteile. Mehrere laufen zu lassen lohnt sich bei Aufgaben, die sich sauber aufteilen lassen und nicht voneinander abhängen, oder bei Aufgaben, bei denen eine falsche Änderung teuer ist und du mehrere Antworten zum Vergleichen willst. Siehe [Drei Agenten an derselben Aufgabe gegeneinander antreten lassen](/de/howto/race-agents/). Solange du dir noch nicht sicher bist, was du eigentlich willst, besprich es zuerst mit einem einzigen Agenten."
+      ],
+      [
+        "Ich will nur schnell etwas fragen. Brauche ich dafür einen Arbeitsbereich?",
+        "Nein. Orca hat einen eigenen Arbeitsbereich namens **Schwebender Arbeitsbereich**, der zu keinem Projekt gehört. Darin kannst du Terminals, Agenten, Webseiten und Notizen öffnen und ihn anschließend wieder ausblenden, ohne den Arbeitsbereich zu stören, in dem du gerade bist. `Cmd+Option+A` (`Ctrl+Alt+A` unter Windows und Linux) öffnet und schließt ihn. Wenn nichts passiert, prüf, ob unter **Einstellungen ▸ Schwebender Arbeitsbereich** die Option **Schwebenden Arbeitsbereich aktivieren** eingeschaltet ist. Für alles, was Dateien eines Projekts ändert, geh zurück in den Arbeitsbereich dieses Projekts. Siehe die offizielle Seite [Settings](https://orca.dev/docs/settings#floating-workspace)."
+      ],
+      [
+        "Wie schicke ich jemandem einen Link zu einer Seite oder einem Dokument, das ich erstellt habe?",
+        "Öffne die Webseite oder Markdown-Datei und klick auf **Als Artefakt teilen**. Orca gibt dir einen Link, und die andere Person braucht kein Orca, um ihn zu öffnen. Du musst bei einem Orca-Konto angemeldet sein, und die Datei darf höchstens 10 MiB groß sein. Denk zuerst an eines: Der Link ist öffentlich, und wer ihn hat, kann ihn öffnen. Lass unveröffentlichte Entwürfe, Kundenmaterial und persönliche Daten anderer Leute draußen. Was du geteilt hast, kannst du auf der Seite **Artefakte** in der Seitenleiste löschen. Außerdem ist **Veröffentlichung öffentlicher Artefakt-Links erlauben** bei Neuinstallationen standardmäßig eingeschaltet, und solange es an ist, können auch Agenten für dich veröffentlichen. Wenn dir das nicht recht ist, schalte es unter **Einstellungen ▸ Artefakte** aus. Bereits geteilte Links bleiben online, bis du sie löschst. Siehe die offizielle Seite [Settings](https://orca.dev/docs/settings#artifacts)."
+      ]
+    ]
+  },
+  "site": {
+    "title": "Über diese Website",
+    "items": [
+      [
+        "Ist diese Website offiziell?",
+        "Nein. Es ist eine quelloffene, inoffizielle Lernseite ohne Verbindung zu dem Team, das Orca entwickelt, und sie spricht auch nicht in dessen Namen. Orca ist Open-Source-Software von stablyai unter der MIT-Lizenz; die [Website](https://orca.dev), die [offizielle Dokumentation](https://orca.dev/docs) und das [Code-Repository](https://github.com/stablyai/orca) stammen von ihnen. Wo sich diese Website und die offiziellen Quellen bei Funktionen, Limits oder Nutzung unterscheiden, gelten die offiziellen Angaben."
+      ],
+      [
+        "Kann ich mich auf das verlassen, was hier steht? Gegen welche Version wurde es geprüft?",
+        "Jede Sachangabe über Orca muss sich bis zur offiziellen Dokumentation zurückverfolgen lassen; wir formulieren sie in eigenen Worten neu und verlinken die jeweilige Seite, und was die Dokumentation nicht sagt, sagt auch diese Website nicht. Button- und Menünamen werden nicht aus der Dokumentation abgeschrieben. Sie stammen aus den Oberflächentexten im Orca-Quellcode und werden Seite für Seite per Skript geprüft, da die Dokumentation der App stellenweise hinterherhinkt. Der aktuelle Inhalt wurde gegen das Orca-Repository mit Stand 2026-11-28 (die im Repository hinterlegte Version ist 1.4.214) und die offizielle Dokumentation desselben Tages geprüft. Die Version, die deine App anzeigt, stimmt vielleicht nicht mit dieser Zahl überein, weil Release-Kanäle getrennt nummeriert werden."
+      ],
+      [
+        "Etwas hier passt nicht zu meinem Orca. Was soll ich tun?",
+        "Höchstwahrscheinlich hat sich Orca inzwischen weiterentwickelt. Es erscheinen sehr häufig neue Versionen, Buttons werden umbenannt und Einstellungen wandern an eine andere Stelle, und diese Website kann nur in Abständen nachgezogen werden. Richte dich zuerst nach deinem Bildschirm: Wenn sich ein Name geändert hat, such das Bedienelement anhand seiner Funktion; wenn eine Funktion verschwunden ist, schau in die [offizielle Dokumentation](https://orca.dev/docs). Sag uns danach bitte Bescheid: Jede Seite endet mit einem Feedback-Link, der dich zur [Issues-Seite](https://github.com/nevertoday/xxd-orca/issues) im Repository dieser Website führt. Schreib dazu, um welche Seite es geht, welche Orca-Version du nutzt und was auf deinem Bildschirm tatsächlich steht, dann können wir es korrigieren."
+      ],
+      [
+        "Gibt es Orca in meiner Sprache? Gibt es diese Website auch in anderen Sprachen?",
+        "Orcas Oberfläche gibt es in elf Sprachen: English, 简体中文, 繁體中文, 日本語, 한국어, Español, Português, Français, Deutsch, Русский und Türkçe. Du wechselst sie unter **Einstellungen ▸ Darstellung ▸ Sprache**, und die mobile App bietet dieselbe Auswahl. Die offizielle Dokumentation ist vorerst nur auf Englisch verfügbar. Diese Website gibt es in zehn Sprachen: 简体中文, 繁體中文, English, 日本語, 한국어, Deutsch, Français, Español, Português und Русский. Du wechselst sie über das Sprachmenü in der oberen Leiste. Jede Fassung hat denselben Inhalt, und die Button-Namen folgen der Orca-Oberfläche in der jeweiligen Sprache. Die chinesischen und englischen Seiten sind die Originale, die anderen acht sind daraus übersetzt. Wenn sich etwas seltsam liest, gilt die englische Seite."
+      ]
+    ]
+  }
+}

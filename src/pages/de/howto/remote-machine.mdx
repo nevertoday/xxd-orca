@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: remote-machine
+step: 7
+time: 20 Minuten
+for: Du musst deinen Laptop zuklappen und mitnehmen, aber die Aufgabe, die du einem Agenten gegeben hast, ist noch nicht fertig
+tldr: Lass Projekte und Agenten auf einem dauerhaft eingeschalteten Computer liegen, während dein Laptop nur zuschaut und steuert, damit das Zuklappen die Arbeit nicht stoppt.
+description: Der offiziell empfohlene Weg über Desktop-App plus Tailscale, um einen dauerhaft eingeschalteten Computer zu einem entfernten Orca-Server zu machen; was jeder Computer macht; einen Zugriffslink auf dem Server erstellen; den Server auf deinem Laptop hinzufügen; prüfen, ob er verbunden ist; und die Regeln für den Zugriffslink und den Port.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Nach dieser Seite arbeitet dein <Term k="智能体" text="Agent" /> (eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex) auf einem anderen Computer, der eingeschaltet bleibt, sodass du deinen Laptop zuklappen und gehen kannst, ohne dass die Arbeit stoppt.
+
+Eine Freelancerin verwandelt für einen Auftrag ein vierzigseitiges Schulungshandbuch Kapitel für Kapitel in Webseiten, und der Agent ist bei Kapitel fünfzehn angekommen. Um drei Uhr muss sie mit dem Laptop zu einem anderen Kundentermin. Der Deckel geht zu, der Agent bleibt mit ihm stehen, und heute Abend wartet sie wieder. Dabei ist der Desktop-Rechner in ihrem Studio den ganzen Tag an und hat nichts zu tun.
+
+<p><mark>Lass die Arbeit auf dem Computer laufen, der eingeschaltet bleibt, und nutz den Laptop wie ein Fenster zum Zuschauen und Steuern: Schließt du das Fenster, arbeiten die Leute im Raum einfach weiter.</mark></p>
+
+## Was jeder Computer macht
+
+Die Funktion heißt <Term k="远程 Orca 服务器" text="entfernter Orca-Server" />, und die Doku beschreibt genau, wer was übernimmt. Der Computer, der stehen bleibt (im Folgenden der „Server“, auch wenn es ein ganz normaler Computer ist), behält die Projekte, <Term k="工作区" text="Arbeitsbereiche" />, Terminals und Agenten. Der Laptop, den du mitnimmst, zeigt nur die Oberfläche an und sendet deine Eingaben. Siehe die offizielle Seite [Remote Orca Servers](https://orca.dev/docs/remote-servers#what-runs-where).
+
+Vorher müssen also drei Dinge stehen. Erstens Orca, auf beiden Computern installiert und auf dem neuesten Stand. Zweitens dein Agent und Git, auf dem Server installiert und angemeldet; die Doku weist darauf hin, dass eine Anmeldung auf deinem Laptop nicht übernommen wird. Drittens ein Netzwerkweg, den nur du nutzen kannst. Die Doku empfiehlt [Tailscale](https://tailscale.com/): Installier es auf beiden Computern, meld beide im selben privaten Netzwerk an (dort heißt das „Tailnet“), und schon finden sie sich gegenseitig. Für die Installation richte dich nach der Website von Tailscale.
+
+Im Folgenden geht es um den Weg, den die Doku empfiehlt, komplett in der Desktop-App und ganz ohne Befehle. Läuft auf dem anderen Rechner bereits ein <Term k="SSH" text="SSH" />-Server (der Standardweg zur Anmeldung auf einem anderen Computer), etwa auf einem gemieteten Linux-Rechner, passt ein anderer Weg besser; den offiziellen Vergleich findest du auf [Ways to run Orca](https://orca.dev/docs/ways-to-run).
+
+## Zugriffslink auf dem Server erstellen
+
+Setz dich an den Computer, der stehen bleibt:
+
+1. Öffne **Einstellungen ▸ Entfernte Orca-Server**.
+2. Such die Zeile **Diesen Computer freigeben** und klick daneben auf **Teilen**. Wenn es schon Links gibt, steht auf dem Button **Verwalten**.
+3. Wähl unter **Wer den Link öffnet** die Option **Anderes Gerät**.
+4. Wähl bei **Adresse** die Tailscale-Adresse aus. Sie beginnt meistens mit `100.`.
+5. Klick auf **Link erstellen** und kopier den angezeigten **Zugriffslink**.
+
+<Callout type="warn" title="Dieser Link ist der Schlüssel zu diesem Computer">
+<ul>
+<li>Die Doku sagt, du sollst ihn wie ein Passwort behandeln und nur dem Gerät geben, das du wirklich koppeln willst. Die App schreibt es in diesem Dialog selbst: Alle Personen mit dem Link können auf diesem Computer Befehle unter deinem Benutzerkonto ausführen, bis du den Link widerrufst.</li>
+<li>Jedes gekoppelte Gerät bekommt eine eigene Freigabe, und du kannst jede einzeln zurückziehen: Klick in <strong>Diesen Computer freigeben</strong> unter <strong>Aktive Links</strong> auf <strong>Widerrufen</strong>, und das Gerät, das ihn nutzt, wird sofort getrennt.</li>
+<li>Leite den Port von Orca nicht direkt ins öffentliche Internet weiter. Halt beide Computer in einem privaten Netzwerk wie Tailscale oder in einem lokalen Netzwerk, dem du vertraust. Und wähl nicht <code>127.0.0.1</code> als Adresse, weil diese nur auf dem Server selbst funktioniert.</li>
+<li>Agenten auf dem Server verhalten sich wie gewohnt: Standardmäßig handeln sie ohne Rückfrage, und ein Arbeitsbereich ist eine isolierte Kopie, keine Sicherheits-Sandbox. Diesmal sitzt du nicht vor diesem Computer; wenn sie also vorher fragen sollen, schau unter <a href="/de/howto/ask-first/">Einen Agenten vorher fragen lassen</a>.</li>
+<li>Entfernte Orca-Server sind noch in der Beta-Phase.</li>
+</ul>
+</Callout>
+
+## Server auf dem Laptop hinzufügen
+
+Zurück an dem Computer, den du mitnimmst:
+
+1. Öffne auch hier **Einstellungen ▸ Entfernte Orca-Server** und klick auf **Server hinzufügen**.
+2. Füg den Link bei **Zugriffslink** ein. **Name** ist optional; nimm etwas, das du wiedererkennst, zum Beispiel „Studio-Desktop“.
+3. Klick auf **Server hinzufügen**. Wenn dort **Getrennt** steht, klick auf **Verbinden**.
+
+## Prüfen, ob es funktioniert hat
+
+Sobald in der Zeile des Servers **Verbunden** steht, bist du startklar. Ab dann wählst du ihn oder eines seiner Projekte aus und nutzt Orca genau wie immer: Terminals, Agenten, Dateien und Arbeitsbereiche liegen alle auf jenem Computer. Auch das Projekt muss dort liegen, und am einfachsten setzt du dich an den Server und fügst das Projekt zuerst in seinem Orca hinzu.
+
+Die Doku ergänzt noch einen Punkt: Durch das Hinzufügen eines Servers landen künftige Projekte nicht automatisch auf ihm. Wenn neue Projekte standardmäßig auf dem Server geöffnet werden sollen, öffne auf derselben Seite das Menü in der Zeile des Servers und wähl **Neue Projekte hier öffnen**.
+
+Der echte Test ist, den Deckel einmal zuzuklappen. Gib einem Agenten in einem Projekt auf dem Server etwas zu tun, das ein paar Minuten dauert, klapp den Laptop zu und öffne ihn etwas später wieder. Laut Dokumentation landest du nach dem erneuten Verbinden wieder im selben Arbeitsbereich und Tab, und der Agent hat zwischendurch nicht angehalten. Das gilt, solange der Server wach und online ist und Orca dort noch läuft.
+
+## Kommst du nicht weiter?
+
+<Q q="In der Liste unter „Adresse“ gibt es keinen Tailscale-Eintrag.">
+
+Prüf zuerst, ob Tailscale auf dem Server verbunden ist, und klick dann auf den Aktualisieren-Button neben **Adresse**. Beide Computer müssen im selben Tailnet angemeldet sein, und eine Tailscale-Adresse beginnt normalerweise mit `100.`. Siehe den offiziellen Abschnitt [Troubleshooting](https://orca.dev/docs/remote-servers#troubleshooting).
+
+</Q>
+<Q q="Auf dem Laptop bleibt der Server auf „Getrennt“.">
+
+Die Dokumentation rät, der Reihe nach drei Dinge zu prüfen: Der Server-Computer ist wach, Orca läuft dort noch, und Tailscale zeigt beide Geräte als online an. Meldet die Zeile inkompatible Versionen, aktualisier Orca auf beiden Computern.
+
+</Q>
+<Q q="Die Verbindung steht, aber der Server meldet, dass er den Agenten nicht findet.">
+
+Der Agent muss auch auf dem Server installiert und dort angemeldet sein. Wie die Dokumentation erklärt, nutzen entfernte Sitzungen die eigene Umgebung und die Anmeldungen des Servers, nicht die des Laptops. Setz dich an jenen Computer, installier den Agenten so, wie es in seiner eigenen Doku steht, meld dich einmal an und probier es erneut.
+
+</Q>
+
+Die Arbeit läuft jetzt auf dem Computer, der eingeschaltet bleibt, und der Laptop ist nur noch dein Fenster dorthin. Wie dieser Weg und die anderen drei die Reichweite eines Agenten erweitern und worauf du bei jedem achten solltest, steht in Schritt 7 der vollständigen Anleitung: [Weiterführendes: entfernte Rechner, Orchestrierung, Automatisierungen und Bots](/de/guide/7-further/).

@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: clean-up
+step: 1
+time: 10 Minuten
+for: Die Aufgabe ist erledigt, und ein Dutzend Arbeitsbereiche, die du nicht mehr brauchst, liegt noch in der Seitenleiste
+tldr: Stell sicher, dass die gewünschten Änderungen gesichert sind, wähl mehrere Arbeitsbereiche aus und lösch sie zusammen. Und lern, wie du die Branches prüfst, die Git für dich zurückhält.
+description: Was beim Löschen eines Arbeitsbereichs entfernt wird, Ordner und Branch zusammen, wobei auch nicht committete Änderungen verschwinden; zuerst den Bestätigungsdialog lesen; mit Cmd oder Shift mehrere auswählen und auf einmal löschen; in der Ressourcenverwaltung im Tab Bereinigung nach Größe und Status auswählen; was mit Branches zu tun ist, die Git nicht löschen will; Filter und Ruhezustand, wenn du einfach eine ruhigere Seitenleiste willst.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Nach dieser Seite bleibt in der Seitenleiste nur noch das, woran du gerade arbeitest, und du weißt sicher, dass kein gelöschter <Term k="工作区" text="Arbeitsbereich" /> etwas mitgenommen hat, das du behalten wolltest.
+
+Die Willkommensveranstaltung des Clubs war letzte Woche. Ein Mitglied, das ehrenamtlich für die Anmeldeseite zuständig war, hat unterwegs ein Dutzend Arbeitsbereiche oder mehr geöffnet: Uhrzeit ändern, Plakat austauschen, ein Feld für Ernährungshinweise hinzufügen, drei Farbschemata ausprobieren. Die Veranstaltung ist vorbei und die Anmeldung geschlossen, aber all diese Arbeitsbereiche liegen noch immer in der Seitenleiste, und die Aufgaben für das neue Semester verteilen sich dazwischen.
+
+<p><mark>Aufräumen hat zwei Schritte: Sichere zuerst die Änderungen, die du behalten willst, und lösch erst dann. Beim Löschen eines Arbeitsbereichs verschwinden sein Ordner und sein <Term k="分支" text="Branch" /> zusammen, und Änderungen, die du nicht gesichert hast, warten nicht auf dich.</mark></p>
+
+## Vor dem Löschen in drei Gruppen sortieren
+
+Laut Doku entfernt das Löschen eines Arbeitsbereichs sowohl seinen Ordner als auch seinen Branch, nachdem du es bestätigt hast. Siehe [Worktrees](https://orca.dev/docs/model/worktrees). Sortiere das Dutzend also zuerst auf drei Stapel:
+
+- <strong>Bereits gesichert</strong>: Die Änderungen sind in einen <Term k="提交" text="Commit" /> geflossen und wurden in die Hauptlinie zusammengeführt. Diese kannst du bedenkenlos löschen. Die Arbeit liegt in der Hauptlinie.
+- <strong>Ausprobiert und verworfen</strong>: zum Beispiel die beiden Farbschemata, die es nicht geworden sind. Sobald du sicher bist, dass du sie nicht brauchst, lösch sie.
+- <strong>Noch nicht gesichert</strong>: Darin stecken Änderungen, die du behalten möchtest, aber sie sind noch nicht committet, oder sie sind zwar committet, aber noch nicht in die Hauptlinie zusammengeführt. Lösch sie noch nicht. Sichere sie zuerst mit [Committen, pushen und einen PR öffnen](/de/howto/commit-push/) und komm dann zurück.
+
+<Callout type="warn">
+Nicht committete Änderungen gibt es nur im Ordner dieses Arbeitsbereichs. Verschwindet der Ordner, sind sie weg und lassen sich nicht zurückholen. Wenn im Bestätigungsdialog steht, dass nicht committete Änderungen verloren gehen, halt inne, brich ab und schau dir erst an, worum es geht.
+</Callout>
+
+## Einzeln oder mehrere auf einmal
+
+Um einen Arbeitsbereich einzeln zu löschen, klick in der Seitenleiste mit der rechten Maustaste darauf und wähl **Löschen**. Oder fahr mit dem Mauszeiger darüber und drück `Cmd+Shift+Backspace` (unter Windows / Linux `Ctrl+Shift+Backspace`). In beiden Fällen erscheint zuerst der Bestätigungsdialog.
+
+Um mehrere zu löschen, halt `Cmd` (unter Windows / Linux `Ctrl`) gedrückt und klick sie einzeln an, oder halt `Shift` gedrückt und klick den ersten und letzten einer Reihe an. Mach dann auf irgendeinem der markierten Einträge einen Rechtsklick, und die Aktion gilt für alle zusammen. In der Doku steht das alles unter [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout).
+
+Der Hauptarbeitsbereich eines <Term k="项目" text="Projekts" /> (der Ordner, den du zuerst hinzugefügt hast) lässt sich nicht löschen. Das Menü weist darauf hin, und du kannst ihn einfach lassen, wie er ist.
+
+## Wenn es zu viele zum Unterscheiden sind
+
+Wenn die Namen in Eile vergeben wurden und dir die Seitenleiste allein nicht mehr verrät, was wozu gehört, öffne die **Ressourcenverwaltung** in der Statusleiste, wechsle in den Tab **Bereinigung** und wähl **Bereinigen** in der Zeile **Arbeitsbereiche**. Laut Doku führt diese Liste alle Arbeitsbereiche an einem Ort zusammen und zeigt zu jedem den Status, wann er zuletzt aktiv war, wie viel Speicherplatz er belegt, seinen Git-Stand sowie ein verknüpftes Review wie einen <Term k="PR" text="PR" />. Du kannst suchen, filtern und sortieren und anhaken, was weg soll, sobald du dir alles in Ruhe angesehen hast. Siehe [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
+
+## Die Branches, die Git für dich behält
+
+Nachdem du mehrere auf einmal gelöscht hast, erscheint manchmal ein Hinweis, dass ein paar lokale Branches behalten wurden. Dahinter steckt Git, das etwas für dich zurückhält: Auf einem Branch liegen vielleicht noch Commits, die es nie in die Hauptlinie geschafft haben. Git weigert sich, ihn zu löschen, und Orca behält den Branch. Klick im Hinweis auf den Button zum Prüfen, hak die an, die du wirklich nicht mehr willst, und erzwinge das Löschen. Lass die zweifelhaften ohne Haken, dann bleiben sie im Projekt. Wichtig zu wissen: <u>Behalten werden nur der Branch und seine Commits, und der Ordner des Arbeitsbereichs kommt nicht zurück</u>. Siehe in der offiziellen Doku [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches).
+
+## Wenn es nur ruhiger sein soll
+
+Manche Arbeitsbereiche sollen bleiben, und du möchtest sie nur gerade nicht sehen. Das Filtermenü oben in der Seitenleiste hat ein paar Schalter, etwa **Ruhende Arbeitsbereiche ausblenden**, mit denen sich eine ganze Kategorie aus dem Blickfeld räumen lässt. Ausgeblendete Arbeitsbereiche sind nicht gelöscht, und wenn du einen Namen eintippst, findest du sie trotzdem noch. Wie du untätige Arbeitsbereiche in den Ruhezustand versetzt, steht unter [Untätige Agenten in den Ruhezustand versetzen](/de/howto/sleep-agents/).
+
+## Prüfen, ob es geklappt hat
+
+Was in der Seitenleiste übrig bleibt, ist das, woran du noch arbeitest, und die Anmeldeseite im Hauptarbeitsbereich enthält alle gewünschten Änderungen. Die Doku ergänzt noch einen Satz über Gewohnheiten: Lösch zusammengeführte Arbeitsbereiche frühzeitig, denn Dutzende davon liegen zu lassen bremst nur die <Term k="跳转面板" text="Jump Palette" /> aus.
+
+## Kommst du nicht weiter?
+
+<Q q="Nach dem Löschen ist mir eingefallen, dass da noch etwas drin war, das ich behalten wollte.">
+<p>Das hängt davon ab, zu welcher Gruppe es gehörte. Committet und in die Hauptlinie zusammengeführt: Es liegt in der Hauptlinie, nichts ist verloren. Committet, aber nie zusammengeführt: Falls Git den Branch behalten hat, sind die Commits noch darauf; öffne also den Hinweis, schau nach und hak ihn nicht zum erzwungenen Löschen an. Nie committet: Es ist zusammen mit dem Ordner weg.</p>
+</Q>
+<Q q="Ein Arbeitsbereich ist aus der Seitenleiste verschwunden, aber ich habe ihn nicht gelöscht.">
+<p>Wahrscheinlich blendet ihn ein Filter aus. Eine Zahl auf der Filter-Schaltfläche bedeutet, dass Filter aktiv sind, und <strong>Zurücksetzen</strong> bringt alles zurück.</p>
+</Q>
+<Q q="Neben „Löschen“ hat das Rechtsklick-Menü auch „In Ruhezustand versetzen“, und die Doku erwähnt außerdem das Archivieren. Was soll ich nehmen?">
+<p>Das hängt davon ab, was du vorhast. <strong>Löschen</strong> heißt, dass du fertig bist, und Ordner und Branch verschwinden beide. <strong>In Ruhezustand versetzen</strong> schließt alles, was in diesem Arbeitsbereich geöffnet ist, um Arbeitsspeicher und Prozessor zu entlasten, und alles bleibt erhalten. Was das Archivieren angeht, richte dich nach dem Menü auf deinem eigenen Bildschirm: Wenn es im Rechtsklick-Menü dieser Version fehlt, nimmst du die beiden Optionen oben.</p>
+</Q>
+
+Nach dem Aufräumen zeigt die Seitenleiste wieder nur die Arbeit, die gerade ansteht. Das ganze Leben eines Arbeitsbereichs, vom Erstellen bis zum Löschen, steht in [Schritt 1 der vollständigen Anleitung](/de/guide/1-workspaces/).

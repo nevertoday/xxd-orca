@@ -13,7 +13,13 @@
   - 数据：`nav.js` 各条目的 `en: {}`；Wiki 在 `src/data/wiki/a.js`、`b.js`、`c.js`，英文在同名的 `.en.js`；`faq.js` 和 `faq.en.js`（结构和条数要和中文一致）；`figs.js` 各图的 `en`；界面文字在 `src/data/ui.js` 的 zh / en 两份。
   - 改完数据或界面文字，跑 `node scripts/l10n.mjs export`，更新英文模板 `src/l10n/en/`（以后加语言时交给翻译的就是它）。
   - 强调：每页最多一处 `<mark>`（这页最要紧的一句），`<u>` 只给照做会失败的坑；英文页放在对应的那句上。
-- **现在只有中文和英文。** 多语言的机器都留着（`src/l10n/load.js` 的 `L10N_LANGS`、`nav.js` 的 `LANGS`、`scripts/l10n*.mjs`）。要加语言，照 xxd-keyboard-maestro 的 `docs/MAINTAINING.md`「另外 8 种语言」和 `docs/TRANSLATE.md` 做：先加语言代码，`node scripts/l10n.mjs pages` 生成页面外壳，Gemini 从英文翻、Claude 对照英文审。Orca 的界面自己有中、日、韩、西、葡、法、德、俄、土等语言（`src/renderer/src/i18n/locales/`），那种语言的页面里，按钮名照那种语言的界面写。
+- **另外 8 种语言（繁體中文、日、韩、德、法、西、葡、俄）** 2026-12-18 起都是全站：界面文字、导航、Wiki、常见问题、图示、新手入门、完整教程和 How-to 都有本语言版。语言清单在 `nav.js` 的 `LANGS`（`full: true` 是全站）和 `src/l10n/load.js` 的 `L10N_LANGS`；语言菜单里原来的「中文」改叫「简体中文」。
+  - 怎么翻的：Gemini 4 Hydrogen XHigh（`agy -p … --model gemini-4-hydrogen-xhigh`）一次一个文件，照 `docs/TRANSLATE.md`、`docs/l10n/glossary/<语言>.md`（术语表，每种语言翻别的之前先定）和 `docs/l10n/labels/<语言>.md`（按钮名对照表）翻；每个文件翻完跑 `l10n check` 和 `check-ui-labels`，没过的把报错交回给它改。然后每种语言三位 Claude 审读（数据、新手入门加完整教程、How-to）对照原文通读，直接改。
+  - **繁體中文（`zh-hant`，网址 `/zh-hant/`）从简体中文原文转**，不是从英文翻；英文只当结构的参照。用词按台湾的说法。`l10n check` 对它不查「有汉字」，查有没有留着只有简体才用的字。`<Term k>` 的键仍是简体。
+  - **按钮名照那种语言的 Orca 界面写**：Orca 自己有这 8 种语言的界面。`node scripts/orca-labels.mjs --ref v<版本>` 除了 `tools/orca-labels.json`（现在带 `langs`，每种语言一份；那种语言没翻的键用英文补），还生成 `docs/l10n/labels/<语言>.md`：英文页里加粗写到的每个名字，在中文界面和那种语言的界面里叫什么。`check-ui-labels` 对这 8 种语言只认那种语言的界面和 macOS 的三个系统名字；`src/l10n/<语言>/wiki.json`、`faq.json` 也查。日、韩、繁中每一处加粗都算名字，其余语言大写开头的加粗才算。Orca 升级改了按钮名：重新生成，`npm run check` 会报出 8 种语言里要改的地方。
+  - 查不到的：写在 `<strong>` 里的界面文字（比如用量弹窗里的状态）和带数字的名字（「发送 3 条备注」）脚本不认，审读时人工对过界面文件，以后改到要再对。韩语里 `**+**` 后面紧跟助词渲染不出来，写成 `<strong>+</strong>`。
+  - 英文改了以后：`node scripts/l10n.mjs export`，按 `git diff src/l10n/en` 和改过的 `src/pages/en/` 重翻对应的那几处，8 种一起改；中文改了，繁体跟着改。
+  - 审读留下、还没定的：韩语桌面端「创建 PR」按钮实际是 `PR 만들기`（页面写的是界面文件里有的 `PR 생성`）；法语界面自己混用 jumeler / appairer；西语、葡语 设置 ▸ 智能体 里「已安装」那一栏的写法没有在 App 里点过；德语 How-to 标题「Einen Agenten vorher fragen lassen」有歧义。README 仍只有中文和英文两份。
 
 ```bash
 npm install

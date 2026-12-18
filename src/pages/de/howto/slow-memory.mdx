@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: slow-memory
+step: 6
+time: Zehn Minuten
+for: Nach einem Tag Nutzung beginnen Tippen und Wechseln in Orca zu ruckeln
+tldr: Schließ die Arbeitsbereiche und Browser-Tabs, die du nicht brauchst, lass untätige Agenten in den Ruhezustand gehen und schau dann in der Ressourcenverwaltung nach, was am meisten verbraucht. Wenn es immer noch langsam ist, sende Feedback mit den Logs.
+description: Was du tun kannst, wenn Orca langsam wird oder viel Arbeitsspeicher braucht, in der Reihenfolge der offiziellen Dokumentation. Warum ungenutzte Arbeitsbereiche und Browser-Tabs Ressourcen kosten, wie du Agenten in den Ruhezustand versetzt, was die Ressourcenverwaltung in der Statusleiste zeigt, wo du Arbeitsbereiche aufräumst, der Windows-Fall, bei dem Arbeitsspeicher ohne erkennbare App verschwindet, und wo die Logs liegen sowie wo du Probleme meldest.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Eine Autorin überarbeitet seit dem Morgen ein langes Manuskript, mit einem <Term k="工作区" text="Arbeitsbereich" /> pro Kapitel. Gegen Ende des Tages sind es neun, und in drei davon nimmt ein Browser die Hälfte des geteilten Bildschirms ein, um die gesetzten Seiten anzuzeigen. Wenn sie am frühen Abend eine Zeile ins Eingabefeld tippt, erscheinen die Buchstaben nur stoßweise, und der Wechsel zwischen Arbeitsbereichen dauert ein, zwei Sekunden. Nach dieser Seite weißt du, wo du zuerst nachschaust, wenn Orca langsam wird, und in welcher Reihenfolge du aufräumst.
+
+<p><mark>Wenn Orca langsam wird, liegt es meistens daran, dass zu vieles gleichzeitig offen liegt: Jeder geöffnete Arbeitsbereich, jeder Browser-Tab und jeder untätige Agent behält seinen eigenen Teil für sich.</mark></p>
+
+## Wann du das brauchst
+
+Beim Öffnen lief alles rund, doch im Lauf des Tages wird es immer langsamer, oder dein System warnt, dass der Arbeitsspeicher fast voll ist. Diese Seite zeigt nur die Schritte aus der offiziellen Dokumentation. Alles läuft darauf hinaus, wegzuräumen, was du gerade nicht nutzt, und Befehle musst du dafür nicht eintippen.
+
+## So geht es
+
+Geh in dieser Reihenfolge vor und probier nach jedem Schritt kurz zu tippen. Sobald wieder alles flüssig läuft, kannst du aufhören.
+
+1. <strong>Schließ Arbeitsbereiche, die du gerade nicht brauchst.</strong> Das steht in der Dokumentation an erster Stelle, und als Grund nennt sie, dass in jedem Arbeitsbereich etwas mitläuft, das dessen Dateien auf Änderungen überwacht. Fertige Arbeitsbereiche entfernst du wie unter [Fertige Arbeitsbereiche aufräumen](/de/howto/clean-up/) beschrieben. Möchtest du einen behalten, klick ihn in der Seitenleiste mit der rechten Maustaste an und wähl **In Ruhezustand versetzen**. Seine geöffneten Bereiche schließen sich und geben Arbeitsspeicher und Prozessor wieder frei.
+2. <strong>Schließ Browser-Tabs, die du nicht brauchst.</strong> Laut Dokumentation verbrauchen geteilte Bereiche mit vielen Browser-Tabs am meisten Arbeitsspeicher. Von den drei Vorschauen im Beispiel sieht sich die Autorin gerade nur eine an; die anderen beiden lassen sich schließen und bei Bedarf wieder öffnen.
+3. <strong>Lass untätige Agenten in den Ruhezustand gehen.</strong> Ein Agent (eine KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex), der fertig ist, aber geöffnet bleibt, hält seine Sitzung weiter im Arbeitsspeicher. Aktiviere **Agenten-Ruhezustand** unter **Einstellungen ▸ Experimentell**. Die Einzelheiten stehen unter [Untätige Agenten in den Ruhezustand versetzen](/de/howto/sleep-agents/).
+4. <strong>Schau nach, was am meisten verbraucht.</strong> In der Statusleiste am unteren Fensterrand findest du die **Ressourcenverwaltung**, die Prozessor, Arbeitsspeicher und offene Sitzungen anzeigt. Falls sie in der Statusleiste fehlt, schalte sie unter **Einstellungen ▸ Darstellung** ein. Dort gibt es außerdem den Tab **Bereinigung**, wo **Bereinigen** in der Zeile **Arbeitsbereiche** jeden Arbeitsbereich in einer Tabelle samt letzter Aktivität, Größe und eventuellen noch nicht committeten Änderungen auflistet, sodass du alles klar vor dir siehst, bevor du auswählst, was weg soll.
+
+<Callout type="warn">
+Die Ressourcenverwaltung kann auch ein Terminal beenden. Die Dokumentation warnt, dass beim Beenden auch der gespeicherte Verlauf entfernt wird, genau wie beim Schließen des Tabs. Wenn du nicht erkennst, zu wem ein Terminal gehört, lass es hier in Ruhe und schau zuerst in seinem eigenen Tab nach.
+</Callout>
+
+Die offiziellen Erklärungen verteilen sich auf drei Seiten: [Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting), [Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) und [Terminal](https://orca.dev/docs/terminal).
+
+## So prüfst du, ob es geklappt hat
+
+Geh zurück an die Stelle, an der es geruckelt hat, und tipp eine Zeile ein. Die Buchstaben sollten mit deinen Fingern mithalten. Öffne dann in der Statusleiste wieder die **Ressourcenverwaltung**: Der Wert für den Arbeitsspeicher ist niedriger als vor dem Aufräumen, und in der Liste stehen nur noch Arbeitsbereiche, die du erkennst und wirklich nutzt.
+
+## Kommst du nicht weiter?
+
+<Q q="Ich nutze Windows. Der Arbeitsspeicher wird immer weniger, aber der Task-Manager zeigt keine App, die ihn verbraucht.">
+<p>Die offizielle Dokumentation behandelt genau diesen Fall. Wenn ein Treiber auf dem System fehlerhaft ist (das eine bekannte Beispiel ist ein Treiber für integrierte AMD-Grafik), werden beendete Prozesse nicht mehr freigegeben, und da Orca nun einmal viele kurzlebige Prozesse startet, bekommt es oft die Schuld dafür. Wie du das prüfst, welche Treiberversionen betroffen sind und wie du sie ersetzt, steht im Windows-Abschnitt der offiziellen Seite <a href="https://orca.dev/docs/troubleshooting">Troubleshooting & FAQ</a>. Die Dokumentation weist außerdem darauf hin, dass du „Neu starten“ und nicht „Herunterfahren“ brauchst, um den Arbeitsspeicher zurückzubekommen.</p>
+</Q>
+<Q q="Ich habe alles aufgeräumt und es ist immer noch langsam.">
+<p>Dann lohnt es sich, dem Entwicklerteam Bescheid zu geben. Laut Dokumentation schreibt Orca seine Logs in den Ordner <code>logs</code> in seinem Benutzerdaten-Ordner (<code>~/Library/Application Support/Orca/logs</code> unter macOS, <code>%APPDATA%\Orca\logs</code> unter Windows, <code>~/.config/Orca/logs</code> unter Linux), und du solltest sie anhängen, wenn du ein Problem meldest. Melden kannst du es mit <strong>Feedback senden</strong> (im App-Menü <strong>Hilfe</strong> mit dem Fragezeichen ganz unten in der Arbeitsbereichs-Seitenleiste, nicht in der Desktop-Menüleiste; dort lassen sich Screenshots direkt einfügen) oder auf Orcas <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a>. Prüf vor dem Absenden, ob Screenshots und Logs etwas enthalten, das nicht öffentlich werden soll.</p>
+</Q>
+<Q q="Wenn ich einen Arbeitsbereich in den Ruhezustand versetze, geht dann meine Arbeit darin verloren?">
+<p>Alle Dateien sind noch da, und deine Änderungen auch. Laut Dokumentation bewahrt ein manueller Ruhezustand die Aufzeichnungen abgeschlossener und unterbrochener Gespräche auf. Wenn du den Arbeitsbereich wieder öffnest, setzen Agenten, die fortsetzen können, genau bei demselben Gespräch an.</p>
+</Q>
+
+Wenn alles langsam wird, installier Orca nicht vorschnell neu. Räum zuerst weg, was offen herumliegt. Was Orca sonst noch für dich im Blick behält, während du nicht am Computer bist, steht in Schritt 6 der vollständigen Anleitung: [Wenn du nicht am Schreibtisch sitzt](/de/guide/6-away/).

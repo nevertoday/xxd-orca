@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 2
+tldr: Öffne zwei weitere Arbeitsbereiche und lass zwei Agenten gleichzeitig deine Visitenkarte ergänzen. Versteh Ladesymbol, Fragezeichen und grünen Punkt und spring mit einem Tastenkürzel zwischen ihnen hin und her
+description: "Einsteiger-Lektion 2: Öffne zwei Arbeitsbereiche für das Visitenkarten-Projekt. Ein Agent ergänzt einen Dark Mode, während ein anderer einen kurzen Abschnitt „Drei Dinge, die ich gerade mache“ hinzufügt, beide gleichzeitig und ohne sich in die Quere zu kommen. Lern Statussymbole, Benachrichtigungen und das Sprung-Tastenkürzel kennen."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Die Visitenkarte ist da, und schon fallen dir zwei weitere Wünsche ein: ein Dark Mode und ein kurzer Abschnitt namens „Drei Dinge, die ich gerade mache“. Mit nur einem Agenten müsstest du erst das eine verlangen, warten, bis er fertig ist, und dann das zweite in Auftrag geben. In den paar Minuten, in denen er arbeitet, kannst du nur warten.
+
+Was wäre also, wenn du im selben Ordner einen zweiten Agenten startest und beide loslegen lässt? Genau da fängt der Ärger an. Beide Aufgaben bearbeiten `index.html`. Kaum hat der eine Agent ein paar Zeilen geschrieben, speichert der andere die Datei wieder so, wie er sie zuletzt gesehen hat, und am Ende weißt du weder, wessen Stand übrig geblieben ist, noch, was verloren ging.
+
+<Fig id="l2-collide" />
+
+## Eine Aufgabe, eine Kopie
+
+Orcas Antwort ist ganz einfach: <mark><strong>Eine Aufgabe, ein Arbeitsbereich. Jeder Agent ändert seine eigene Kopie, und keiner kann die des anderen anfassen.</strong></mark>
+
+Ein <Term k="工作区" text="Arbeitsbereich" /> ist eine eigene Kopie deines Projekts für eine einzelne Aufgabe, mit einem eigenen Ordner. Dahinter steckt ein Git-Worktree (ein zusätzlicher Arbeitsordner für dasselbe Git-Repository). Jeder Arbeitsbereich hat außerdem seinen eigenen <Term k="分支" text="Branch" />, eine parallele Verlaufslinie im selben Projekt, sodass nichts, was du dort änderst, die Hauptlinie berührt ([offizielle Seite](https://orca.dev/docs/model/worktrees)). Die Kopie stammt aus dem gespeicherten Stand, deshalb endete die letzte Lektion mit einem Commit. Ohne diesen Schritt wäre ein neuer Arbeitsbereich leer.
+
+<Quiz q="Zwei Agenten, jeder in seinem eigenen Arbeitsbereich, bearbeiten beide index.html. Was passiert?" options={["Wer zuletzt speichert, überschreibt den anderen", "Jeder ändert seine eigene Kopie, und sie beeinflussen sich nicht gegenseitig", "Orca blockiert den zweiten und lässt ihn warten"]} answer={2} why="Jeder Arbeitsbereich ist eine eigene Kopie, also sind die beiden index.html-Dateien zwei verschiedene Dateien. Ob du die Änderungen behältst und welche davon, entscheidest du in der nächsten Lektion." />
+
+## Ersten Arbeitsbereich öffnen: Dark Mode
+
+1. Oben in der Seitenleiste gibt es ein Plus-Symbol. Fahr mit der Maus darüber, dann erscheint **Neuer Arbeitsbereich**. Klick darauf. Der Dialog, der sich öffnet, trägt den Titel **Worktree erstellen**. In der Oberfläche von Orca bedeuten „Worktree“ und „Arbeitsbereich“ dasselbe.
+2. Bei **Projekt** sollte bereits `my-card` stehen. Falls nicht, wähl es aus.
+3. Trag in das Feld unter **Erstellen aus** einen Namen für diesen Arbeitsbereich ein: `dark-mode`.
+4. Bei **Agent [optional]** steht der Standard-Agent, den du in der letzten Lektion ausgewählt hast. Lass ihn so.
+5. Klick auf **Erstellen**.
+
+Der Dialog schließt sich sofort, und das Kopieren läuft im Hintergrund. In der Seitenleiste erscheint unter `my-card` eine neue Zeile namens `dark-mode`. Sobald alles bereit ist, wartet der Agent darin schon auf dich ([offizielle Seite](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Sag ihm:
+
+<Copy id="l2-dark" code={"Füg dieser Visitenkarte einen Dark Mode hinzu. Setz oben rechts einen kleinen Button ein, der zwischen Hell und Dunkel umschaltet, und merk dir meine Auswahl für das nächste Öffnen der Seite. Ändere nur index.html."} />
+
+## Nicht warten, gleich den zweiten öffnen
+
+Er ist jetzt beschäftigt. Du musst ihm nicht zusehen. Geh dieselben fünf Schritte noch einmal durch, mit einem Unterschied: Lass das Namensfeld diesmal leer. Wenn du einem Arbeitsbereich keinen Namen gibst, benennt Orca ihn nach einem Meerestier ([offizielle Seite](https://orca.dev/docs/first-session)). Schau nach, welches du bekommst. Dann gib ihm in diesem neuen Arbeitsbereich die zweite Aufgabe:
+
+<Copy id="l2-three" code={"Unter der Visitenkarte hätte ich gern noch einen kurzen Abschnitt mit der Überschrift „Drei Dinge, die ich gerade mache“. Zähl drei Punkte auf, jeweils in einem Satz. Den Inhalt kannst du dir vorerst ausdenken, und halt den Stil passend zum Teil darüber."} />
+
+Jetzt arbeiten zwei Agenten gleichzeitig, jeder in seiner eigenen Kopie.
+
+## Die kleinen Zeichen in der Seitenleiste verstehen
+
+Du kannst nicht beide gleichzeitig im Blick behalten, und das musst du auch gar nicht. Vor jeder Arbeitsbereichs-Zeile in der Seitenleiste steht ein <Term k="状态图标" text="Statussymbol" />. Laut Dokumentation bedeuten die Zeichen Folgendes ([offizielle Seite](https://orca.dev/docs/model/agents-sessions#state-indicators)):
+
+- Ein Ladesymbol: Er arbeitet.
+- Ein bernsteinfarbenes Fragezeichen: Er wartet auf dich, entweder auf eine Freigabe oder mit einer Frage.
+- Ein grüner Punkt: Er ist fertig.
+- Ein roter Punkt: Er steckt fest, wurde unterbrochen oder ist fehlgeschlagen.
+- Ein grauer Punkt: Er ist im Leerlauf.
+
+Es gibt also nur zwei Zeichen, bei denen du reagieren musst. Ein Fragezeichen braucht deine Antwort, und ein grüner Punkt heißt, dass ein Ergebnis bereitliegt, das du dir ansehen kannst. In der übrigen Zeit lässt du sie einfach machen.
+
+Sobald ein Agent vom Arbeiten in den Leerlauf wechselt, meldet sich Orca auch bei dir: mit einer Systembenachrichtigung, einem Ton und einer Markierung an diesem Arbeitsbereich. Die Glocke oben im Fenster sammelt alle ungelesenen Benachrichtigungen, und ein Klick auf eine davon bringt dich direkt zum passenden Arbeitsbereich ([offizielle Seite](https://orca.dev/docs/notifications)). Du kannst also wirklich etwas anderes erledigen und warten, bis du gerufen wirst.
+
+<Fig id="l2-status" />
+
+## Mit einem Tastenkürzel hin und her springen
+
+Natürlich klappt auch das Klicken in der Seitenleiste, aber sobald du mehr Arbeitsbereiche hast, bist du mit der Tastatur schneller. Drück `Cmd+K` unter macOS oder `Ctrl+K` unter Windows und Linux. (Falls du Orca schon länger nutzt, sind es vielleicht noch `Cmd+J` und `Ctrl+Shift+J`.) Das Suchfeld, das sich öffnet, ist die <Term k="跳转面板" text="Jump Palette" />. Tipp `dark` ein, drück Enter, und schon bist du im Arbeitsbereich `dark-mode`. Drück das Tastenkürzel noch einmal, tipp die ersten Buchstaben des anderen Namens ein, und du bist wieder zurück ([offizielle Seite](https://orca.dev/docs/model/quick-open)).
+
+Jeder Arbeitsbereich merkt sich seine eigenen Tabs und seine Fensteraufteilung. Wenn du zu ihm wechselst, sieht alles wieder so aus, wie du es verlassen hast ([offizielle Seite](https://orca.dev/docs/model/tabs-panes-splits)). Sobald beide Zeilen einen grünen Punkt zeigen, schau dir beide Ergebnisse genauso an wie in der letzten Lektion: Klick in der rechten Seitenleiste in der **Dateiübersicht** mit der rechten Maustaste auf `index.html` und wähl **Im Orca-Browser öffnen**.
+
+<Callout type="ok">
+Drei Orte, drei verschiedene Visitenkarten. Die in `dark-mode` hat einen Button zum Umschalten auf Dunkel. Die im Meerestier-Arbeitsbereich hat „Drei Dinge, die ich gerade mache“. Und in der Zeile, die unter `my-card` schon vorher da war, also in der Kopie aus der letzten Lektion, sieht die Visitenkarte genauso aus wie vorher. Kein Wort hat sich geändert.
+</Callout>
+
+So sieht „jeder macht sein eigenes Ding“ aus, wenn man es mit eigenen Augen sieht. Beide Änderungen sind vorerst nur Vorschläge. Noch zählt keine davon.
+
+<strong>Nur zum Spaß (optional)</strong>: Wo du gerade warmgelaufen bist, öffne einen dritten Arbeitsbereich, lass auch dort den Namen leer und bitte den Agenten, die Visitenkarte in Farben neu zu gestalten, die dir gefallen. Schau nach, welches Meerestier du diesmal bekommst, und hüpf dann mit der Jump Palette zwischen allen dreien hin und her. Wenn du das überspringst, hat das keinen Einfluss auf die nächste Lektion.
+
+<Checkpoint id="lesson-2" items={["In der Seitenleiste stehen zwei neue Arbeitsbereiche unter my-card, jeder mit einem Agenten", "Ich kann sagen, was das Ladesymbol, das bernsteinfarbene Fragezeichen und der grüne Punkt bedeuten", "Ich bin mit dem Tastenkürzel zwischen den beiden Arbeitsbereichen hin- und hergesprungen", "Ich habe in jedem der beiden Arbeitsbereiche eine andere Visitenkarte gesehen, und das Original hat sich nicht verändert"]} />
+
+In dieser Lektion haben zwei Agenten zwei Aufgaben gleichzeitig erledigt, keiner ist dem anderen in die Quere gekommen, und du musstest bei keinem von beiden danebensitzen. Aber wenn sie „fertig“ sagen: Welche Zeilen haben sie eigentlich angefasst, und haben sie nebenbei noch etwas anderes geändert? In der nächsten Lektion öffnest du den Diff (den Vorher-nachher-Vergleich deiner Änderungen), liest ihn Zeile für Zeile, behältst, was dir gefällt, und löschst, was du nicht brauchst.
+
+## Wenn etwas nicht stimmt
+
+<Q q="Der neue Arbeitsbereich wurde erstellt, aber es ist keine Visitenkarte darin.">
+
+Die Kopie stammt aus dem gespeicherten Stand, höchstwahrscheinlich hat also der Commit am Ende der letzten Lektion nicht geklappt. Geh zurück zu der Zeile, die unter `my-card` schon vorher da war, sag dem Agenten noch einmal, er soll „diese Version in Git committen“, warte, bis er den Commit bestätigt, und leg einen neuen Arbeitsbereich an. Den leeren kannst du erst einmal liegen lassen. In der nächsten Lektion siehst du, wie man ihn löscht.
+
+</Q>
+<Q q="Ich habe auf Erstellen geklickt, und die Zeile bleibt bei der Vorbereitung hängen oder zeigt einen Fehler.">
+
+Der Tab des neuen Arbeitsbereichs zeigt, wie weit die Einrichtung ist. Falls sie fehlschlägt, nennt er dir den Grund und bietet einen neuen Versuch an ([offizielle Seite](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background)). Eine Ursache, die auf der offiziellen Seite zur Fehlerbehebung genannt wird, ist ein Name, der mit einem vorhandenen kollidiert. Probier es dann noch einmal mit einem anderen Namen ([offizielle Seite zur Fehlerbehebung](https://orca.dev/docs/troubleshooting)).
+
+</Q>
+<Q q="Eine Zeile in der Seitenleiste hat gar kein Zeichen.">
+
+Kein Zeichen bedeutet, dass in diesem Tab kein Agent läuft, den Orca erkennt. Es ist ein ganz normales Terminal. Die Dokumentation empfiehlt, den Agenten über die Agenten-Auswahl von Orca zu starten und nicht selbst seinen Befehl in ein Terminal einzutippen ([offizielle Seite](https://orca.dev/docs/model/agents-sessions)).
+
+</Q>
+<Q q="Er ist eindeutig fertig, aber ich habe keine Benachrichtigung bekommen.">
+
+Prüf zuerst, ob dein System Orca erlaubt, Benachrichtigungen zu senden, und schau dann in den Benachrichtigungseinstellungen von Orca nach, ob dort eine Kategorie ausgeschaltet ist. Die Schritt-für-Schritt-Anleitung findest du unter [Benachrichtigt werden, wenn ein Agent fertig ist](/de/howto/notify-done/).
+
+</Q>
+<Q q="Ich habe das Tastenkürzel gedrückt, aber es öffnet sich kein Suchfeld.">
+
+Das Tastenkürzel wurde vielleicht geändert, oder eine andere App verwendet es bereits. Oben in der Seitenleiste gibt es den Button **Suchen**, der dieselbe Jump Palette öffnet. Wie du andere Tasten auswählst, steht unter [Mit einem Tastenkürzel zu jedem Arbeitsbereich springen](/de/howto/jump-around/).
+
+</Q>
+<Q q="Verbrauchen zwei gleichzeitig mein Limit schneller?">
+
+Jeder Agent nutzt das Limit deines eigenen Abos, daher verbrauchen zwei gleichzeitig es natürlich schneller. Wie du nachsiehst, was noch übrig ist, erfährst du unter [Sehen, wie viel von deinem Limit übrig ist](/de/howto/usage-limits/). Die genauen Regeln findest du auf der Website des jeweiligen Anbieters.
+
+</Q>

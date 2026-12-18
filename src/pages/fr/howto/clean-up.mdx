@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: clean-up
+step: 1
+time: 10 minutes
+for: La tâche est terminée et une douzaine d'espaces de travail devenus inutiles restent encore dans la barre latérale
+tldr: Assurez-vous que les modifications à garder sont bien conservées, sélectionnez plusieurs espaces de travail pour les supprimer ensemble, et sachez comment passer en revue les branches que Git garde pour vous.
+description: Ce que retire la suppression d'un espace de travail, à la fois le dossier et la branche, avec la perte des modifications sans commit ; lire d'abord la boîte de confirmation ; sélectionner plusieurs éléments avec Cmd ou Shift et tout supprimer d'un coup ; choisir selon la taille et l'état dans l'onglet Nettoyage du Gestionnaire de ressources ; que faire des branches que Git refuse de supprimer ; filtres et mise en veille quand vous voulez simplement une barre latérale plus calme.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Après cette page, la barre latérale ne contient plus que ce sur quoi vous travaillez encore, et vous savez qu'aucun <Term k="工作区" text="espace de travail" /> supprimé n'a emporté quoi que ce soit que vous vouliez garder.
+
+L'événement d'accueil du club a eu lieu la semaine dernière. La personne bénévole chargée de la page d'inscription a ouvert en chemin une bonne douzaine d'espaces de travail : changer l'horaire, remplacer l'affiche, ajouter un champ pour les régimes alimentaires, essayer trois palettes de couleurs. L'événement est terminé et les inscriptions sont closes, mais tous ces espaces de travail sont encore dans la barre latérale, mêlés aux tâches du nouveau trimestre.
+
+<p><mark>Le ménage se fait en deux temps : gardez d'abord les modifications que vous voulez conserver, puis supprimez. Supprimer un espace de travail efface son dossier et sa <Term k="分支" text="branche" /> ensemble, et les modifications que vous n'avez pas gardées ne vous attendront pas.</mark></p>
+
+## Avant de supprimer, triez en trois catégories
+
+La documentation indique que supprimer un espace de travail efface à la fois son dossier et sa branche, après vous avoir demandé confirmation. Voir [Worktrees](https://orca.dev/docs/model/worktrees). Commencez donc par répartir la douzaine en trois tas :
+
+- <strong>Déjà conservés</strong> : les modifications ont fait l'objet d'un <Term k="提交" text="commit" /> et ont été fusionnées dans la ligne principale. Vous pouvez les supprimer sans crainte : le travail est déjà dans la ligne principale.
+- <strong>Essayés puis écartés</strong> : par exemple, les deux palettes de couleurs qui n'ont pas été retenues. Dès que vous avez la certitude de ne plus en vouloir, supprimez-les.
+- <strong>Pas encore conservés</strong> : il reste des modifications que vous voulez garder, encore sans commit, ou bien déjà intégrées dans un commit mais pas encore fusionnées dans la ligne principale. Ne supprimez pas encore. Mettez-les d'abord à l'abri avec [Faire un commit, un push et ouvrir une PR](/fr/howto/commit-push/), puis revenez ici.
+
+<Callout type="warn">
+Les modifications sans commit n'existent que dans le dossier de cet espace de travail. Quand le dossier disparaît, elles disparaissent aussi et ne peuvent pas être récupérées. Si la boîte de dialogue de confirmation indique que des modifications sans commit seront perdues, arrêtez-vous, annulez et allez voir ce qu'elles contiennent.
+</Callout>
+
+## Un par un, ou plusieurs d'un coup
+
+Pour en supprimer un seul, faites un clic droit sur l'espace de travail dans la barre latérale et choisissez **Supprimer**. Vous pouvez aussi le survoler et appuyer sur `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` sous Windows / Linux). Dans les deux cas, la boîte de confirmation s'affiche d'abord.
+
+Pour en supprimer plusieurs, maintenez `Cmd` (`Ctrl` sous Windows / Linux) en cliquant sur chacun, ou maintenez `Shift` et cliquez sur le premier puis sur le dernier d'une série. Faites ensuite un clic droit sur n'importe lequel des éléments sélectionnés, et l'action s'applique à tous. La documentation détaille tout cela sous [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout).
+
+L'espace de travail principal d'un <Term k="项目" text="projet" /> (le dossier que vous avez ajouté en premier) ne peut pas être supprimé. Le menu l'indique, laissez-le simplement tel quel.
+
+## Quand il y en a trop pour les distinguer
+
+Lorsque les noms ont été choisis à la hâte et que la barre latérale seule ne permet plus de savoir lequel est lequel, ouvrez le **Gestionnaire de ressources** dans la barre d'état, allez dans son onglet **Nettoyage** et choisissez **Nettoyer** sur la ligne **Espaces de travail**. D'après la documentation, cette liste réunit tous vos espaces de travail au même endroit et affiche pour chacun son état, sa dernière activité, l'espace disque qu'il occupe, sa situation Git ainsi que toute relecture associée, comme une <Term k="PR" text="PR" />. Vous pouvez rechercher, filtrer et trier, puis cocher ce qu'il faut retirer après avoir bien vérifié. Voir [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
+
+## Les branches que Git garde pour vous
+
+Après en avoir supprimé plusieurs d'un coup, un message apparaît parfois pour indiquer que quelques branches locales ont été conservées. C'est Git qui vous protège : une branche contient peut-être encore des commits qui n'ont jamais rejoint la ligne principale, Git refuse alors de la supprimer, et Orca la garde. Cliquez sur le bouton du message pour les examiner, cochez celles dont vous ne voulez vraiment plus et forcez leur suppression. Laissez les cas douteux décochés et ils resteront dans le projet. Ce qu'il faut retenir : <u>seuls la branche et ses commits sont conservés, le dossier de l'espace de travail ne revient pas</u>. Voir la page officielle [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches).
+
+## Quand vous voulez juste plus de calme
+
+Certains espaces de travail doivent rester, vous préférez simplement ne pas les voir pour l'instant. Le menu de filtrage en haut de la barre latérale propose quelques options, comme **Masquer les espaces en veille**, qui mettent toute une catégorie hors de vue. Les espaces de travail masqués ne sont pas supprimés, et saisir un nom permet toujours de les retrouver. Pour mettre les agents inactifs en veille, voir [Mettre en veille les agents inactifs](/fr/howto/sleep-agents/).
+
+## Vérifier que cela a fonctionné
+
+Ce qui reste dans la barre latérale correspond à votre travail en cours, et la page d'inscription dans l'espace de travail principal contient bien toutes les modifications attendues. La documentation ajoute un conseil pratique : supprimez tôt les espaces de travail fusionnés, car en laisser des dizaines en place ne fait que ralentir la <Term k="跳转面板" text="palette d'accès rapide" /> (« Jump Palette »).
+
+## Un blocage ?
+
+<Q q="Après avoir supprimé, j'ai pensé à quelque chose là-dedans que je voulais encore garder.">
+<p>Tout dépend de quel cas il s'agit. Commit fait et fusionné dans la ligne principale : c'est dans la ligne principale, rien n'est perdu. Commit fait mais jamais fusionné : si Git a conservé la branche, les commits sont toujours dessus, ouvrez donc le message pour vérifier et ne la cochez pas pour forcer la suppression. Aucun commit : c'est parti avec le dossier.</p>
+</Q>
+<Q q="Un espace de travail a disparu de la barre latérale, et je ne l'ai pas supprimé.">
+<p>Un filtre le masque probablement. Un chiffre sur le bouton de filtrage indique que des filtres sont actifs, et cliquer sur <strong>Effacer</strong> fait tout revenir.</p>
+</Q>
+<Q q="En plus de Supprimer, le menu du clic droit propose Mettre en veille, et la documentation mentionne aussi archiver. Lequel choisir ?">
+<p>Tout dépend de ce que vous voulez faire. <strong>Supprimer</strong> signifie que vous avez terminé : le dossier et la branche disparaissent tous les deux. <strong>Mettre en veille</strong> ferme ce qui est ouvert dans cet espace de travail pour libérer de la mémoire et du processeur, tout en gardant tout intact. Pour l'archivage, fiez-vous au menu affiché à votre écran : si votre version ne le propose pas dans le clic droit, utilisez les deux options ci-dessus.</p>
+</Q>
+
+Une fois le ménage fait, la barre latérale ne montre plus que le travail en cours. Toute la vie d'un espace de travail, de sa création à sa suppression, est expliquée à [l'étape 1 du guide complet](/fr/guide/1-workspaces/).

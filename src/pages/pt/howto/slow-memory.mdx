@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: slow-memory
+step: 6
+time: Dez minutos
+for: Depois de um dia de uso, digitar e alternar no Orca começa a engasgar
+tldr: Feche os espaços de trabalho e as abas do navegador que você não está usando, deixe os agentes ociosos em suspensão e depois confira o Gerenciador de Recursos para ver o que está consumindo mais. Se continuar lento, envie feedback com os logs.
+description: O que fazer quando o Orca fica lento ou consome muita memória, na ordem indicada pela documentação oficial. Por que espaços de trabalho e abas do navegador sem uso consomem recursos, como deixar agentes em suspensão, o que o Gerenciador de Recursos na barra de status mostra, onde limpar espaços de trabalho, o caso do Windows em que a memória some sem nenhum app culpado e onde ficam os logs e onde enviar o relato.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Uma escritora está revisando um manuscrito longo desde a manhã, com um <Term k="工作区" text="espaço de trabalho" /> por capítulo. No fim do dia já são nove, e três deles estão com metade da tela dividida para um navegador exibindo a prévia das páginas diagramadas. No começo da noite, quando ela digita uma linha na caixa de texto, as letras saem aos trancos, e alternar entre os espaços de trabalho leva um ou dois segundos. Depois desta página, você sabe onde olhar primeiro quando o Orca fica lento e em que ordem organizar tudo.
+
+<p><mark>A lentidão geralmente vem de deixar coisa demais espalhada: cada espaço de trabalho aberto, cada aba do navegador e cada agente ocioso ocupa a sua própria parte.</mark></p>
+
+## Quando você precisa disso
+
+Estava tudo bem quando você abriu e foi ficando mais lento ao longo do dia, ou o sistema avisa que a memória está quase cheia. Esta página cobre apenas o que a documentação oficial sugere. Tudo se resume a guardar o que você não está usando, e não há comandos para digitar.
+
+## Como fazer
+
+Siga esta ordem e tente digitar depois de cada passo. Assim que voltar a ficar fluido, você pode parar.
+
+1. <strong>Feche os espaços de trabalho que você não está usando agora.</strong> Este é o primeiro item na documentação, e o motivo dado é que cada espaço de trabalho mantém algo monitorando as alterações nos arquivos dele. Remova os que já terminaram como descrito em [Organizar espaços de trabalho concluídos](/pt/howto/clean-up/). Para os que você quiser manter, clique com o botão direito no espaço de trabalho na barra lateral e escolha **Suspender**. Os painéis abertos dele se fecham, liberando memória e CPU.
+2. <strong>Feche as abas do navegador de que você não precisa.</strong> A documentação diz que layouts divididos com muitas abas do navegador são os que mais consomem memória. Dessas três prévias, ela só está olhando para uma, então as outras duas podem ser fechadas e abertas de novo quando precisar.
+3. <strong>Deixe os agentes ociosos em suspensão.</strong> Um agente (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) que já terminou, mas continua aberto, ainda mantém a sessão dele na memória. Ative **Suspensão do agente** em **Configurações ▸ Experimental**. Os detalhes estão em [Deixar agentes ociosos em suspensão](/pt/howto/sleep-agents/).
+4. <strong>Veja o que está consumindo mais.</strong> A barra de status na parte inferior da janela tem o **Gerenciador de Recursos**, que mostra CPU, memória e sessões abertas. Se ele não estiver na barra de status, ative-o em **Configurações ▸ Aparência**. Ele também tem uma aba **Limpeza**, em que **Limpar**, na linha **Workspaces**, lista todos os espaços de trabalho em uma tabela mostrando a atividade recente, o tamanho e se há alterações sem commit, para você enxergar com clareza antes de escolher o que remover.
+
+<Callout type="warn">
+O Gerenciador de Recursos também pode encerrar um terminal. A documentação avisa que encerrar um deles também remove o histórico salvo, o mesmo que fechar a aba dele. Se você não conseguir saber de quem é o terminal, deixe-o quieto aqui e vá olhar na aba dele primeiro.
+</Callout>
+
+As explicações oficiais estão divididas em três páginas: [Troubleshooting & FAQ](https://orca.dev/docs/troubleshooting), [Worktrees](https://orca.dev/docs/model/worktrees#resource-manager-cleanup) e [Terminal](https://orca.dev/docs/terminal).
+
+## Como confirmar que funcionou
+
+Volte ao lugar em que estava engasgando e digite uma linha. As letras devem acompanhar as suas mãos. Depois abra o **Gerenciador de Recursos** na barra de status outra vez: o uso de memória está menor do que antes de você organizar tudo, e o que sobrou na lista são espaços de trabalho que você reconhece e está usando.
+
+## Travou?
+
+<Q q="Estou no Windows. A memória continua diminuindo, mas o Gerenciador de Tarefas não mostra nenhum app usando essa memória.">
+<p>A documentação oficial trata especificamente desse caso. Quando há um driver com defeito no sistema (o único exemplo conhecido é um driver de gráficos integrados da AMD), os processos encerrados nunca são liberados e, como o Orca inicia muitos processos de curta duração, ele acaba levando a culpa. Como verificar, quais versões do driver são afetadas e como substituí-las estão na seção de Windows da página oficial <a href="https://orca.dev/docs/troubleshooting">Troubleshooting & FAQ</a>. A documentação também observa que é preciso usar Reiniciar, e não Desligar, para recuperar a memória.</p>
+</Q>
+<Q q="Já organizei tudo e continua lento.">
+<p>Então vale a pena avisar a equipe de desenvolvimento. A documentação diz que o Orca grava os logs na pasta <code>logs</code> dentro da própria pasta de dados de usuário (<code>~/Library/Application Support/Orca/logs</code> no macOS, <code>%APPDATA%\Orca\logs</code> no Windows, <code>~/.config/Orca/logs</code> no Linux) e orienta anexá-los quando você relatar um problema. Você pode relatar usando <strong>Enviar Feedback</strong>, que fica no menu <strong>Ajuda</strong> (ponto de interrogação) dentro do app, na parte inferior da barra lateral de espaços de trabalho, não na barra de menus do computador, e aceita capturas de tela coladas, ou pelo <a href="https://github.com/stablyai/orca/issues">GitHub Issues</a> do Orca. Antes de enviar, confira nas capturas de tela e nos logs se há algo que você não quer tornar público.</p>
+</Q>
+<Q q="Se eu suspender um espaço de trabalho, perco o trabalho que está nele?">
+<p>Os arquivos continuam todos lá, e as alterações também. Segundo a documentação, a suspensão manual mantém os registros das conversas concluídas e interrompidas, então, quando você reabrir o espaço de trabalho, os agentes que conseguem retomar continuam da mesma conversa.</p>
+</Q>
+
+Quando tudo ficar lento, não saia correndo para reinstalar. Guarde primeiro o que está espalhado. Para ver do que mais o Orca cuida enquanto você está longe do computador, confira o [passo 6 do guia completo](/pt/guide/6-away/).

@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: ask-first
+step: 2
+time: 5 Minuten
+for: Im Ordner liegen Dinge, die du nicht verlieren darfst, und ein Agent soll nicht ohne ein Wort loslegen
+tldr: Tausch Orcas Standardeinstellung „Vollzugriff“ gegen eine Option aus, die vorher fragt, damit neu gestartete Agenten vor dem Handeln anhalten und auf dein Okay warten.
+description: In den Berechtigungseinstellungen unter Einstellungen ▸ Agenten von „Vollzugriff“ auf „Genehmigung anfordern“, „Genehmigen lassen“ oder „Eigene Einstellungen je Agent“ wechseln; wie die App selbst die einzelnen Optionen beschreibt; die Änderung gilt nur für neu gestartete Agenten; Agenten mit eigenen Startparametern folgen ihr nicht; ein Arbeitsbereich ist keine Sicherheits-Sandbox.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Nach dieser Seite hält ein neu gestarteter <Term k="智能体" text="Agent" /> (eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex) erst einmal an und fragt nach, bevor er Dateien ändert oder Befehle ausführt, statt es dir erst hinterher zu sagen.
+
+Eine Mutter hat Familienfotos aus über zehn Jahren in einer Liste gesammelt: welches Jahr, wo, wer auf dem Bild ist, eine Zeile pro Foto. Das hat mehrere Wochenenden gedauert. Jetzt möchte sie die Liste von einem Agenten nach Jahren aufteilen lassen. Dann hört sie, dass Orca Agenten standardmäßig „handeln lässt, ohne zu fragen“, und wird unruhig. Was, wenn er ein paar Zeilen für Duplikate hält und sie einfach löscht?
+
+<p><mark>Ob ein Agent vorher fragt, kannst du in den Einstellungen festlegen. Standardmäßig fragt Orca nicht nach. Wenn dir dabei nicht wohl ist, stell das um, bevor der Agent mit der Arbeit beginnt.</mark></p>
+
+## Was der Standard ist und warum du ihn ändern solltest
+
+Die Dokumentation sagt es ganz offen: Wenn Orca einen der unterstützten Agenten startet, hängt es automatisch dessen Schalter zum Überspringen der Berechtigungsabfrage an, damit der Agent nicht bei jedem Befehl auf deine Bestätigung warten muss. Siehe [Permissions default](https://orca.dev/docs/agents/supported#permissions-default).
+
+Ganz oben auf derselben Seite steht eine Warnung: Ein <Term k="工作区" text="Arbeitsbereich" /> ist eine isolierte Projektkopie (ein eigener Checkout), keine Sicherheits-Sandbox, und der Agent erreicht weiterhin die Dateien und das Netzwerk, die auch sein Prozess erreichen kann. Deshalb empfiehlt die offizielle Dokumentation, die vollautomatische Einstellung wegzulassen, solange du nicht sowohl dem Agenten als auch der Aufgabe wirklich vertraust.
+
+## So änderst du es
+
+1. Öffne **Einstellungen ▸ Agenten**.
+2. Such nach **Berechtigungen**. Manche Versionen nennen die Einstellung **Agentenberechtigungen**, es ist aber derselbe Punkt. Im Menü daneben steht aktuell **Vollzugriff**.
+3. Öffne das Menü und wähl eine andere Option.
+
+Richte dich nach den Auswahlmöglichkeiten auf deinem eigenen Bildschirm. Die Beschreibung hinter jedem Punkt entspricht dem Wortlaut der App selbst:
+
+- **Genehmigung anfordern**: Fragt vor Bearbeitungen oder Befehlen nach, die ihm noch nicht erlaubt sind. Diese Option gibt es nur in der neueren Ansicht.
+- **Genehmigen lassen**: Prüft Genehmigungsanfragen für dich, und unterstützte Agenten genehmigen sichere Aktionen selbstständig. Das wird nicht von jedem Agenten unterstützt.
+- **Vollzugriff**: Fragt vor Bearbeitungen oder Befehlen nie nach. Das ist der Standard, und in der Doku heißt er Yolo.
+- **Eigene Einstellungen je Agent**: Orca fügt keinerlei Schalter hinzu, und ob der Agent fragt, hängt von seiner eigenen Konfiguration ab. In der Doku heißt das Manual.
+
+Damit er vorher fragt, wähl **Genehmigung anfordern**, falls vorhanden. Wenn es diesen Punkt bei dir nicht gibt, wähl **Eigene Einstellungen je Agent**, was auch die Dokumentation empfiehlt. <u>Laut Dokumentation werden diese Schalter nur auf neu gestartete Agenten angewendet, sodass sich ein bereits laufender Agent nicht ändert</u>: Öffne nach dem Umstellen einen neuen Agenten-Tab oder leg einen neuen Arbeitsbereich an und gib die Aufgabe diesem neuen Agenten.
+
+## Prüfen, ob es funktioniert hat
+
+Starte einen neuen Agenten an einem Ort, an dem nichts Wichtiges kaputtgehen kann, und gib ihm eine kleine Aufgabe, bei der eine Datei angefasst wird:
+
+<Copy id="ask-first-test" code="Erstelle in diesem Ordner eine Datei namens test.txt mit einer einzigen Zeile, in der „Hallo“ steht. Lass alle anderen Dateien in Ruhe." />
+
+Wenn er anhält und auf dich wartet, erscheint am Tab und in der Seitenleiste ein bernsteinfarbenes Fragezeichen, was in der Dokumentation als „wartet auf dich“ beschrieben wird. Klick hinein, genehmige oder lehne ab, und erst dann macht er weiter. Welche Aktionen genau eine Rückfrage auslösen, legen die eigenen Regeln dieses Agenten fest; richte dich also nach seiner offiziellen Dokumentation.
+
+<Callout type="warn">
+Vorher gefragt zu werden ist nicht dasselbe wie eine feste Mauer. Ein Arbeitsbereich hält nur die Projektdateien auseinander, und auch mit strengeren Berechtigungen ist er keine Sicherheits-Sandbox. Bewahre eine eigene Kopie von allem, was du nicht verlieren darfst, an einem anderen Ort auf. Keine Einstellung hier ersetzt das.
+</Callout>
+
+## Wann du vor dem Genehmigen noch einmal nachfragen solltest
+
+Sobald er vorher fragt, kannst du in das gegenteilige Problem laufen: Er fragt so oft, dass du einfach überall auf Ja klickst. Phil, der einen [langen chinesischen Beitrag über Orca](https://x.com/lhfflb/status/2133174616017498620) geschrieben hat, hält bei drei Signalen an. Schon eines davon reicht:
+
+- Er will eine große Menge Dinge auf einmal aufräumen oder die Struktur des gesamten Ordners ändern.
+- Die Änderung berührt einen anderen Bot oder etwas, das nach Zeitplan läuft.
+- Du hast zwei Runden hintereinander nur mit „okay“, „klar“ oder „weiter“ geantwortet und könntest selbst nicht sagen, was er gerade ändert.
+
+Um anzuhalten, brauchst du kein technisches Wissen. Drei Fragen reichen, und sie kosten weniger als eine Minute:
+
+<Copy id="ask-first-sync" code="Halt kurz an und fass keine Dateien an. Erklär mir drei Dinge in Worten, die ich verstehe: warum diese Änderung nötig ist, was du garantiert in Ruhe lässt und wie es aussieht, wenn du fertig bist. Mach erst weiter, wenn ich Ja sage." />
+
+## Kommst du nicht weiter?
+
+<Q q="Ich habe es geändert, und ein Agent handelt trotzdem noch ohne zu fragen.">
+<p>Prüf zuerst, ob er schon vor der Änderung lief: Die Einstellung gilt nur für neu gestartete Agenten. Wenn ein neu gestarteter ebenfalls nicht fragt, hast du diesem Agenten wahrscheinlich eigene Startparameter gegeben. Laut Dokumentation lässt der globale Schalter jeden Agenten unberührt, dessen Parameter oder Umgebung du selbst angepasst hast, damit deine eigene Einrichtung nicht überschrieben wird. Klapp seine Zeile unter <strong>Einstellungen ▸ Agenten</strong> auf und schau dir seine Parameter an.</p>
+</Q>
+<Q q="In meinem Menü gibt es kein „Genehmigung anfordern“.">
+<p>Das ist die ältere Ansicht mit nur drei Auswahlmöglichkeiten. Wähl <strong>Eigene Einstellungen je Agent</strong>: Orca hängt dann den Schalter zum Überspringen der Bestätigung nicht mehr an, und ob der Agent fragt, richtet sich wieder nach seiner eigenen Konfiguration. Wie du den jeweiligen Agenten einstellst, steht in dessen eigener Dokumentation.</p>
+</Q>
+<Q q="Ich möchte, dass nur ein bestimmter Agent vorher fragt und die anderen so bleiben wie bisher.">
+<p>Unterhalb der globalen Auswahl kannst du einen einzelnen Agenten abweichend einstellen. Wie es in der Dokumentation heißt: Klapp die Zeile dieses Agenten unter <strong>Einstellungen ▸ Agenten</strong> auf und bearbeite seine Standardparameter. Orca merkt sich diese Abweichung und verwendet sie bei jedem späteren Start.</p>
+</Q>
+
+Mit strengeren Berechtigungen siehst du jeden Schritt direkt, während er passiert. Wie du anschließend Zeile für Zeile liest, was er geändert hat, steht in Schritt 4 der vollständigen Anleitung: [Änderungen prüfen und dann committen](/de/guide/4-review/).

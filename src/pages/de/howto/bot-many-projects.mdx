@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-many-projects
+step: 7
+time: 15 Minuten
+for: Du hast pro Projekt einen Bot erstellt, und beim fünften hast du vergessen, welcher was macht
+tldr: Starte mit einem Bot für mehrere gleichartige Projekte, lass ihn aufsagen, worum er sich kümmert, und spalte erst dann einen eigenen ab, wenn eine Aufgabe wirklich gewachsen ist.
+description: Bots nach langfristigen Aufgabenfeldern aufteilen, nicht nach Projekten; zunächst gemeinsam starten und erst teilen, wenn zwei von vier Bedingungen zutreffen; dem Bot eine Übersicht geben und sie von ihm aufsagen lassen; der Home-Chat fürs Gesamtbild und Nebenchats für einzelne Aufgaben; ein Projekt zuerst selbst sauber hinbekommen, bevor du den Arbeitsbereich mit „An Bot übergeben…“ weitergibst.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Nach dieser Seite weißt du, wie viele <Term k="Bot" text="Bots" /> deine Arbeit braucht, und du hast einen, der dir genau sagen kann, welche Ordner er betreut.
+
+Eine Lehrerin hat gelernt, Bots zu erstellen, und jedem Ordner einen eigenen gegeben: je einen für die Arbeitsblätter zweier Kurse, einen für die Seite der Nachmittags-AG und noch einen für die Wiederholung zum Schuljahresende. Einen Monat später gibt es zwei, mit denen sie nie spricht, und ihr bevorzugtes Format für Arbeitsblätter musste sie jedem einzelnen von vorn erklären.
+
+<p><mark>Teile Bots nach langfristigen Aufgaben auf, nicht nach Projekten. Gib ähnliche Projekte zuerst demselben Bot, damit er das, was er lernt, ein zweites Mal anwenden kann.</mark></p>
+
+## Erst bündeln, teilen wenn es wächst
+
+Dieser Ansatz stammt aus Phils [langem chinesischen Beitrag über Orca](https://x.com/lhfflb/status/2133174616017498620). Phil hat zehn Bots im Einsatz und betrachtet jeden wie eine Abteilungsleitung: eine Leitung für ein langfristiges Aufgabenfeld, mit mehreren Projekten darunter. Die Empfehlung lautet sechs bis acht, und nicht mehr als zehn.
+
+Wann lohnt sich ein weiterer Bot? Phil nennt vier Bedingungen und <strong>teilt erst auf, wenn zwei davon erfüllt sind</strong>:
+
+- Die Arbeit läuft ein halbes Jahr oder länger.
+- Für sie gelten eigene Regeln darüber, was nicht angerührt werden darf, anders als beim Rest.
+- Sie umfasst mehrere Aufgaben, die oft nach Zeitplan laufen.
+- Du brauchst sie jeden Tag, sodass sie einen festen Platz in der Seitenleiste verdient.
+
+Nach diesem Maßstab bilden die vier Ordner der Lehrerin ein einziges Aufgabenfeld. Alles gehört zur Unterrichtsvorbereitung, nutzt dasselbe Format und ist zu denselben Zeiten aktuell. Ein Bot reicht völlig.
+
+## Lass ihn aufsagen, was er betreut
+
+Wenn ein Bot mehrere Ordner hat, besteht die Gefahr, dass er einen mit dem anderen verwechselt. Phils Lösung ist eine Übersicht, die dir der Bot vorlesen kann:
+
+<Copy id="bot-many-roster" code="Ab sofort betreust du diese vier Ordner: [[Arbeitsblätter 7. Klasse, Arbeitsblätter 8. Klasse, Nachmittags-AG, Abschlusswiederholung]]. Sie liegen alle in meinem Ordner Dokumente. Schau dir kurz an, was jeweils darin liegt, ohne irgendeine Datei zu ändern. Führe dann in deinem Gedächtnis eine Übersicht mit drei Angaben zu jedem Ordner: wie er heißt, in welchem Ordner er liegt und wofür er gedacht ist. Wenn du fertig bist, lies sie mir vor." />
+
+<Reply code={"Erledigt. Ich habe mir die vier Ordner nur angesehen und nichts geändert.\n\n· Arbeitsblätter 7. Klasse: Dokumente/Arbeitsblätter 7. Klasse, eins pro Woche, bisher 12 Stück\n· Arbeitsblätter 8. Klasse: Dokumente/Arbeitsblätter 8. Klasse, eins pro Woche, bisher 9 Stück\n· Nachmittags-AG: Dokumente/Nachmittags-AG, eine Seite mit den Aktivitäten und eine Mitgliederliste\n· Abschlusswiederholung: Dokumente/Abschlusswiederholung, bisher nur eine Gliederung\n\nIn der 7. und 8. Klasse gibt es jeweils eine Datei namens „Woche 3“. Wenn du Woche 3 sagst, frage ich zuerst nach der Klasse."} />
+
+Eine Übersicht ist für Dinge gedacht, die sich selten ändern. <u>Lass den aktuellen Stand dort weg.</u> Der Stand veraltet schnell und hat seinen eigenen Platz: Siehe [Den Überblick behalten, was ein Bot gerade tut](/de/howto/bot-items/).
+
+Das Gedächtnis ist eine ganz normale Datei im Ordner des Bots namens `MEMORY.md`, die du selbst öffnen und bearbeiten kannst. Frag ihn ab und zu „Was betreust du?“ und korrigiere eine falsche Antwort sofort. Das ist viel günstiger, als später festzustellen, dass er die falsche Datei geändert hat.
+
+## Gesamtbild in Home, Einzelaufgaben nebenbei
+
+Jeder Bot hat einen **Home**-Chat, in dem seine Automatisierungen und die Anfragen anderer Leute ankommen. Um ein einzelnes Projekt im Detail zu besprechen, klick in seiner Tab-Leiste auf **+** und starte einen **Nebenchat**. Laut Dokumentation wird das, was er lernt, in seinem Gedächtnis gespeichert, sodass du in einem neuen Chat nicht alles noch einmal von vorn erklären musst.
+
+Die Lehrerin entscheidet in Home, welchen Kurs sie diese Woche zuerst vorbereitet. Um das Arbeitsblatt für Woche 3 der 8. Klasse zu überarbeiten, öffnet sie einen Nebenchat, und wenn es fertig ist, muss sie in diesen Chat nie wieder hineinschauen.
+
+## Erst selbst richtig machen, dann übergeben
+
+Wirf einem Bot keine brandneue Arbeit zu. Phils Reihenfolge ist: Erstelle selbst erst ein gutes Ergebnis in dem Projekt, damit du weißt, wie „gut“ aussieht, und übergib es dann. Wenn die Arbeit schon in einem <Term k="工作区" text="Arbeitsbereich" /> läuft, kannst du das Ganze direkt übergeben:
+
+1. Klick in der Seitenleiste mit der rechten Maustaste auf den Arbeitsbereich und wähl **An Bot übergeben…**.
+2. Wähl einen Bot aus, oder wähl **Neuer Bot…**, um dafür einen eigenen anzulegen.
+3. Schreib unter „Was soll er damit tun?“ das Ziel in einem Satz auf. Das ist optional, erspart dem Bot aber das Raten.
+4. Klick auf **Übergeben**.
+
+Der Arbeitsbereich wandert unter diesen Bot. Seine <Term k="智能体" text="Agenten" /> halten nicht an. Sie machen weiter und arbeiten von nun an für den Bot. Um den Arbeitsbereich zurückzuholen, verschiebst du ihn über sein eigenes Menü wieder heraus. Bei Projekten, die als einfacher Ordner geöffnet wurden, gibt es diese Option nicht, trag den Ordner also in die Übersicht ein.
+
+<Callout type="warn">
+Jeder zusätzliche Ordner ist eine weitere Stelle, an der ein Bot das Falsche ändern kann. Er arbeitet mit deinen Rechten, und seine neuen Gespräche handeln standardmäßig, ohne nachzufragen. Bevor er mehrere Projekte betreut, stell ihn in seinen Einstellungen auf <strong>Genehmigung anfordern</strong> um. Die Schritte stehen unter <a href="/de/howto/first-bot/">Deinen ersten Bot erstellen</a>.
+</Callout>
+
+## Prüfen, ob es geklappt hat
+
+Starte einen neuen Nebenchat und frag nur: „Welche Ordner betreust du, und wofür ist jeder einzelne da?“ Wenn er alle vier richtig nennt, ohne auf euer früheres Gespräch zurückzugreifen, hat er die Übersicht behalten. Mach es danach wie Phil: Nutze zwei davon drei Tage lang im Alltag, und nimm den Rest erst dazu, wenn nichts durcheinandergeraten ist.
+
+## Kommst du nicht weiter?
+
+<Q q="Er hat zwei Projekte durcheinandergebracht.">
+
+Frag ihn zuerst, warum. Meistens gibt es in beiden eine Datei mit demselben Namen. Schreib den Unterschied in die Übersicht, zum Beispiel „Wenn ich Woche 3 sage, frag nach der Klasse“. Passiert das immer wieder, sind diese beiden reif für eine Trennung.
+
+</Q>
+<Q q="Ich habe schon einen Haufen Bots. Wie lege ich sie wieder zusammen?">
+
+Such dir einen aus, den du behältst, und lass ihn die Ordner der anderen in seine Übersicht aufnehmen. Lies dir dann bei denen, die du auflöst, **Seele und Gedächtnis** durch und übernimm alle Regeln, die sich zu behalten lohnen. Lösch die alten Bots erst, wenn der übrig gebliebene alles aufsagen kann.
+
+</Q>
+<Q q="Sein Gedächtnis wächst immer weiter, und manches darin ist veraltet.">
+
+Sag ihm, welche Zeile nicht mehr stimmt, und lass ihn das korrigieren. Laut Dokumentation räumt ein Bot auf Basis von Claude Code oder Codex sein Gedächtnis standardmäßig in der Nacht nach einem Tag mit neuen Chats selbst auf, und du siehst, was er geändert hat.
+
+</Q>
+
+Fang mit einem an. Wenn er rund läuft, denk über den zweiten nach. Alle vier Wege für die nächsten Schritte findest du in [Schritt 7 der vollständigen Anleitung](/de/guide/7-further/).

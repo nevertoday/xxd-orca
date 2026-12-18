@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 /** 有翻译文件的语言（中文、英文是源语言，不在这里） */
 // v1 只有中文和英文。加一种语言：这里加上代码，nav.js 的 LANGS 加一行，再照 docs/MAINTAINING.md 翻。
-export const L10N_LANGS = [];
+export const L10N_LANGS = ["zh-hant", "ja", "ko", "es", "pt", "fr", "de", "ru"];
 export const L10N_DIR = join(process.cwd(), "src/l10n");
 
 const cache = new Map();

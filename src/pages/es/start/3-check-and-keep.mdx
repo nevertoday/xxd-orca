@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 3
+tldr: Abre el diff para ver exactamente qué líneas tocó, deja una nota en una línea y envíasela de vuelta, haz commit cuando estés conforme y elimina el espacio de trabajo que no necesites
+description: "Lección 3 para principiantes: abre el diff en cada uno de tus dos espacios de trabajo y lee línea por línea lo que cambió el agente. Deja una nota en una línea y envíasela de vuelta, haz un commit por tu cuenta y luego elimina un espacio de trabajo que no necesites."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Los dos agentes dicen que terminaron. Abriste ambas tarjetas y se ven bien. Pero «se ve bien» y «sé qué cambió» son dos cosas distintas. ¿El que añadió el modo oscuro también retocó tu línea de presentación de paso? ¿El que añadió las «tres cosas» tocó los datos de contacto de arriba? Nada de eso se nota con solo mirar la página.
+
+Por eso el último paso al trabajar con un agente siempre es tuyo: <mark><strong>el «ya terminé» no cuenta hasta que hayas leído el diff y hayas hecho clic en commit. Solo entonces queda guardado.</strong></mark> Esta lección recorre ese último paso una vez: mirar, dar comentarios, conservarlo y luego quitar lo que no necesites.
+
+No es desconfianza. Jinjing Liang, cofundadora de Orca, contó [una experiencia suya](https://x.com/JinjingLiang/status/2086949881772703745): antes de salir le pidió a un agente que corrigiera un problema. Primero dijo que llevaba un 90 % completado, y un día y medio después dijo un 40 %. El informe de avance de un agente es su propia estimación. El diff es lo que realmente cambió.
+
+## Abre el diff y mira qué tocó en realidad
+
+Ve primero al espacio de trabajo que añadió las «tres cosas» (presiona `Cmd+K` o `Ctrl+K` y escribe las primeras letras de su nombre). En la barra lateral derecha, haz clic en **Control de código fuente**. Debajo de **Cambios** verás los archivos que tocó este agente. Debería haber solo uno, `index.html`. Si aparecen otros archivos, eso es justo el tipo de cosas que quieres saber.
+
+Haz clic en `index.html` y a un lado se abrirá el <Term k="改动对比" text="diff" />: el antes y el después mostrados juntos, en verde las líneas que añadió y en rojo las que quitó. El diff de cada espacio de trabajo se compara con su punto de partida ([página oficial](https://orca.dev/docs/review/diff-viewer)), así que solo ves lo que hizo este agente, nunca mezclado con lo del otro. Cuando hay muchos archivos, haz clic en **Ver todo** para leer todos los cambios en una sola página.
+
+Recórrelo de arriba abajo. El bloque verde debería ser la nueva sección «Tres cosas que estoy haciendo últimamente». Si las líneas de arriba (tu nombre, tu presentación y tus datos de contacto) no tienen color, no las tocó.
+
+## Deja una nota en esa línea
+
+Supongamos que el título te parece demasiado largo y los tres puntos tienen palabras de más. No hace falta volver a la conversación para intentar describir «ese título de la sección de abajo». Señala la línea y dilo ahí:
+
+1. Pasa el cursor sobre la línea del título. Aparecerá un **+** junto al número de línea. Haz clic en él.
+2. Escribe tus comentarios en el cuadro pequeño y luego haz clic en **Agregar nota**:
+
+<Copy id="l3-note" code={"Cambia el título a «Últimamente». Recorta cada uno de los tres puntos a ocho palabras o menos y no toques nada más."} />
+
+Esa <Term k="批注" text="nota" /> ya quedó fijada en esa línea. Si quieres otros cambios, sigue dejando notas en esas líneas y todavía no las envíes. La documentación recomienda reunirlas en un solo lote: enviadas una por una hacen que el agente vaya de un lado a otro, mientras que un lote completo le da una ronda de análisis y una ronda de edición, y es más probable que quede bien ([página oficial](https://orca.dev/docs/review/annotate-ai-diff)).
+
+Cuando termines, encima del diff hay un botón que muestra la cantidad, por ejemplo **Enviar 1 nota** (en una ventana estrecha se reduce a un icono de avión de papel y el número). Haz clic en él. Si el menú primero te pregunta qué notas enviar, elige **Todas las notas no enviadas** y luego, debajo de **Enviar notas a**, elige el agente de este espacio de trabajo. Orca reúne tus notas, cada una con la línea que le corresponde, en un solo mensaje y se lo entrega.
+
+La fila en la barra lateral vuelve a girar. Cuando vuelva a mostrar un punto verde, mira el diff una vez más. La línea del título cambió. La nota que enviaste ya no está en esa línea (en cuanto se entrega al agente, Orca la quita), así que revisa la línea misma frente a lo que pediste.
+
+<Fig id="l3-review" />
+
+<Quiz q="El agente dice que terminó. En el diff notas que también cambió una línea que nunca le pediste tocar. ¿Qué es lo mejor que puedes hacer?" options={["Hacer commit ahora y ocuparte de eso en otro momento", "Dejar una nota en esa línea y enviársela de vuelta para que lo deshaga", "Eliminar todo el espacio de trabajo y empezar de nuevo"]} answer={2} why="El diff te dejó ver esa línea, y una nota te permite señalarla y hablar sobre ella. Hacer commit significa que lo aprobaste, y eliminarlo todo tira a la basura las partes que sí hizo bien. Decir qué está mal, justo donde está mal, es lo que menos trabajo da." />
+
+## ¿Te convence? Haz commit por tu cuenta
+
+En cuanto no tengas nada más que decir, consérvalo. Sin salir de **Control de código fuente**:
+
+1. El botón de abajo ahora dice **Hacer stage de todo**. Haz clic en él. Hacer stage significa «estos son los archivos que voy a guardar esta vez». Cuando cambiaron varias cosas en una carpeta, puedes elegir solo algunas.
+2. En el cuadro para el mensaje de commit, escribe una línea que diga qué hace esta versión, por ejemplo `Agregar la sección «Últimamente»`.
+3. El botón ahora dice **Commit**. Haz clic en él.
+
+Es la misma acción que en la lección 1 le pediste al agente que hiciera por ti, y ahora ya sabes hacerla por tu cuenta. Después del <Term k="提交" text="commit" />, la lista debajo de **Cambios** queda vacía y esta versión se guarda en la rama propia del espacio de trabajo, adonde siempre puedes volver ([página oficial](https://orca.dev/docs/review/commit-push)).
+
+Después salta al espacio de trabajo `dark-mode` y lee su diff de la misma manera.
+
+## Elimina lo que no necesites
+
+Después de leer ambos, seguro hay uno que quieres menos. Úsalo para practicar cómo eliminar: haz clic derecho sobre ese espacio de trabajo en la barra lateral y elige **Eliminar**. Orca pregunta primero, y el cuadro de diálogo detalla qué desaparecerá: la carpeta del espacio de trabajo junto con cualquier cambio que contenga sin commit, y también su rama si esa rama ya fue fusionada ([página oficial](https://orca.dev/docs/model/worktrees)). Comprueba que el nombre sea el que quieres y luego confirma. Si después aparece un aviso diciendo que la rama se conservó, no tienes que hacer nada: esa rama tiene commits que nunca se fusionaron, así que Orca la guarda por ti.
+
+<Callout type="warn">
+<u>Haz commit de los cambios que quieras conservar antes de eliminar un espacio de trabajo.</u> Los cambios sin commit solo existen en esa carpeta. Cuando la carpeta desaparece, se van con ella y no hay forma de recuperarlos.
+</Callout>
+
+La fila desaparece de la barra lateral, y `my-card` y el otro espacio de trabajo no se ven afectados en absoluto. Quita uno cada vez que termines una tarea y tu barra lateral no seguirá creciendo.
+
+Una última aclaración para terminar: la versión con la que te quedaste vive ahora en la rama propia de ese espacio de trabajo, y la tarjeta en la copia original de `my-card` sigue siendo la primera versión. Traerla de vuelta a la línea principal se llama fusionar. El camino habitual es hacer <Term k="推送" text="push" /> a GitHub y abrir un <Term k="PR" text="PR" /> (Pull Request, una propuesta en GitHub para revisar e integrar cambios), lo cual cubre el [paso 4](/es/guide/4-review/) de la guía completa.
+
+<strong>Solo por diversión (opcional)</strong>: para ver la tarjeta fusionada ahora mismo, vuelve a la fila que ya estaba debajo de `my-card` y dile al agente de ahí «fusiona aquí la rama tal» (el nombre de la rama aparece en la parte superior del panel Control de código fuente de ese espacio de trabajo). Luego recarga la página de la tarjeta.
+
+<Checkpoint id="lesson-3" items={["Vi en el diff qué líneas añadió el agente y si tocó algo más", "Dejé una nota en una línea, la envié de vuelta y el agente hizo el cambio", "Hice clic en Commit por mi cuenta y guardé un conjunto de cambios", "Eliminé un espacio de trabajo que no necesitaba y sé que los cambios sin commit desaparecen con él"]} />
+
+Con esto terminan las tres lecciones. Hiciste que un agente construyera algo, que dos trabajaran a la vez sin estorbarse y luego revisaste sus resultados por tu cuenta: mirar, dar comentarios, conservar y limpiar. Esos cuatro pasos, más el «di lo que quieres» previo, forman todo el esqueleto de trabajo en Orca, y en un proyecto real funciona igual. Para entender mejor los espacios de trabajo, lee el [paso 1](/es/guide/1-workspaces/) de la guía completa. Ninguna de las demás funciones urge. Vuelve a consultarlas cuando las necesites.
+
+## Si algo no cuadra
+
+<Q q="Control de código fuente está vacío y no hay nada debajo de Cambios.">
+
+Primero comprueba que estás en el lugar correcto. Quieres los dos espacios de trabajo que creaste en la lección anterior, no la fila original debajo de `my-card`. Si estás en el lugar correcto, es posible que el agente haya hecho commit de su propio trabajo al terminar. En ese caso sus cambios aparecen debajo de **Commits en la rama**, y puedes abrirlos de la misma manera.
+
+</Q>
+<Q q="El agente hizo cambios, pero el diff sigue mostrando el estado anterior.">
+
+La solución oficial es hacer clic en el icono de actualizar en la barra de herramientas del diff para que Orca vuelva a leer el espacio de trabajo ([página oficial de solución de problemas](https://orca.dev/docs/troubleshooting)). Si no encuentras ese icono, cierra la pestaña del diff, vuelve a **Control de código fuente** y haz clic otra vez en el archivo.
+
+</Q>
+<Q q="No aparece ningún + junto al número de línea cuando paso el cursor.">
+
+Pasa el cursor sobre una línea dentro del diff mismo, no sobre la lista de archivos. También hay una forma con el teclado: haz clic en la línea para colocar ahí el cursor y luego presiona `Cmd+Shift+A` en macOS o `Ctrl+Shift+A` en Windows y Linux ([lista oficial de atajos](https://orca.dev/docs/settings)).
+
+</Q>
+<Q q="Al enviar las notas, me pide abrir primero el terminal del agente en este espacio de trabajo.">
+
+Ahora mismo no hay ningún agente abierto en este espacio de trabajo, así que no hay nadie para recibir las notas. Haz clic en el **+** de la barra de pestañas para abrir tu agente y vuelve a enviar. O elige uno debajo de **Nuevo agente** en el menú de envío, y Orca inicia uno nuevo para recibir el lote.
+
+</Q>
+<Q q="El botón de commit está en gris.">
+
+Lo más probable es que todavía no haya nada en stage, o que el cuadro del mensaje esté vacío. Haz clic en **Hacer stage de todo**, escribe un mensaje de una línea y ya podrás hacer clic en el botón.
+
+</Q>
+<Q q="Al eliminar, dice que se perderán los cambios sin commit o que Git no pudo eliminarlo.">
+
+Te está recordando que dentro hay trabajo sin commit. Si quieres conservarlo, cancela y haz commit primero. Sigue adelante solo si no te cabe duda de que no lo quieres: cuando Git se niega por esos cambios, el botón pasa a decir **Forzar eliminación**, y al hacer clic borra para siempre los cambios junto con el espacio de trabajo.
+
+</Q>
+<Q q="Quiero quedarme con los dos, así que no hay nada que eliminar.">
+
+Entonces haz commit en ambos y no elimines ninguno. Un espacio de trabajo que se queda ahí no hace daño. Para limpiar los que ya terminaste más adelante, consulta [Limpiar los espacios de trabajo terminados](/es/howto/clean-up/).
+
+</Q>

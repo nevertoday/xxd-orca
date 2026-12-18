@@ -1,0 +1,79 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 6
+need: Haber terminado las tres lecciones para principiantes y saber poner a trabajar a un agente en un espacio de trabajo
+tldr: Orca te avisa cuando un agente termina o te necesita, y desde tu teléfono puedes ver el progreso y responder. Los agentes inactivos se suspenden, y todo sigue ahí cuando sales y vuelves a abrir.
+description: Usar Orca cuando no estás frente a la computadora. Las notificaciones y el resumen de agentes que terminan o te esperan; qué puede hacer la app móvil, cómo funciona el emparejamiento y qué entregas al hacerlo; cómo se suspenden los agentes inactivos; qué sobrevive al salir o reiniciar y qué no; cómo encontrar conversaciones anteriores; y las formas habituales de atascarse.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Alguien cuida a su madre mientras está enferma, y casi todos los días eso significa acompañarla al hospital. En casa hay una carpeta con más de cuarenta recetas que ella fue guardando a lo largo de los años. Algunas traen cantidades, otras solo dicen «un poco de sal» y no hay dos con el mismo formato. Hoy, antes de salir, le pide a un agente (una IA que edita archivos por sí sola, como Claude Code o Codex) que las ordene:
+
+<Copy id="g6-ask" title="Lo que pidió antes de salir" code={`Pon todas las recetas de esta carpeta en un mismo formato: nombre, porciones, ingredientes con cantidades y pasos. Donde el original no dé una cantidad, no la inventes. Márcalo como «por confirmar» y dame al final una lista con esos casos.`} />
+
+Luego cierra la puerta y se va. En la sala de espera no puede evitar preguntarse: ¿ya habrá terminado? ¿O se detuvo cinco minutos después de salir para hacer una pregunta y lleva esperando desde entonces?
+
+<p><mark><strong>No tienes que quedarte vigilándolo. Orca distingue un agente que ya terminó de uno que te está esperando, y te avisa cuando eso ocurre. Estés donde estés, respondes desde ahí.</strong></mark></p>
+
+## Te avisa cuando termina o te espera
+
+Orca no solo está ejecutando una ventana de terminal. Sabe si el agente que lleva dentro está trabajando o quedó inactivo. En el instante en que un agente pasa de estar trabajando a quedar inactivo, Orca envía una <Term k="通知" text="notificación" />: aparece una notificación del sistema, se reproduce un sonido y el <Term k="工作区" text="espacio de trabajo" /> recibe una marca. También hay una campana en la parte superior de la ventana que reúne las notificaciones sin leer de todos los espacios de trabajo, y al hacer clic en una te lleva al espacio de trabajo y al panel correspondientes. En macOS, el número de avisos sin leer también aparece en el icono de Orca del Dock. Consulta la página oficial [Notifications & Inbox](https://orca.dev/docs/notifications).
+
+Los interruptores están en **Ajustes ▸ Notificaciones**. **Tarea del agente completada** cubre «ya terminó». **El agente necesita tu respuesta** cubre «quiere tu aprobación o tiene una pregunta», que es justo el caso que el hombre de la sala de espera teme perderse. El how-to [Recibir un aviso cuando termine un agente](/es/howto/notify-done/) explica estos ajustes.
+
+Después de pasar mucho tiempo fuera, puede que vuelvas y te encuentres con un montón de notificaciones. La barra lateral de Orca también tiene un lugar que reúne lo que ha estado haciendo cada agente, que la documentación llama Agents feed: quién terminó, quién espera una respuesta y qué fue lo último que dijo cada uno, en orden cronológico y con los que siguen trabajando arriba. Echar un vistazo ahí es mucho más rápido que ir abriendo los espacios de trabajo uno por uno. Consulta la página oficial [Agents feed](https://orca.dev/docs/activity).
+
+## Revisa y responde desde tu teléfono
+
+Las notificaciones suenan en la computadora, lo cual en el hospital no sirve de mucho. Orca tiene una <Term k="手机 App" text="app móvil" /> (para iOS y Android, en versión beta). Una vez que la emparejas con tu computadora, puedes:
+
+- ver si el agente de cada espacio de trabajo está trabajando, terminó o te espera, y recibir los mismos avisos de finalización que llegan al escritorio;
+- leer lo último que dijo o preguntó;
+- responder cuando te esté esperando, con un «continúa» o un «sí» rápido, un mensaje más largo, una foto o dictando por voz;
+- ver qué archivos cambió y hacer commit de cambios pequeños directamente desde el teléfono.
+
+La documentación deja claro lo que es: no un editor completo, sino un control remoto para la computadora que ya tienes encendida. El trabajo se sigue haciendo en la computadora. El teléfono sirve sobre todo para mirar y responder.
+
+El emparejamiento empieza en la computadora. Abre **Ajustes ▸ Móvil**, haz clic en **Generar código QR** bajo **Vincular un teléfono**, luego elige **Emparejar un equipo** en la app móvil y escanea el código. Hay dos maneras de conectar. **Orca Relay** llega a la computadora desde cualquier red y requiere iniciar sesión en una cuenta de Orca. **LAN** no necesita cuenta, pero el teléfono tiene que estar en el mismo Wi-Fi que la computadora o conectado mediante Tailscale. La versión paso a paso está en el how-to [Ver el progreso y responder desde el teléfono](/es/howto/phone/), y la página oficial es [Mobile companion](https://orca.dev/docs/mobile).
+
+<Callout type="warn">
+Emparejar le entrega las llaves a ese teléfono. La documentación aclara que un teléfono emparejado puede leer archivos del espacio de trabajo, escribir en los terminales y controlar a los agentes, y no existe un nivel de solo lectura. Así que trata el código QR y el código de emparejamiento como si fueran una contraseña: úsalos únicamente en tu propio teléfono y mantén el bloqueo de pantalla activado. Si pierdes el teléfono o lo cambias por otro, revócalo en la computadora dentro de <strong>Dispositivos emparejados</strong> en <strong>Ajustes ▸ Móvil</strong>. Borrar la computadora de la lista en el teléfono no cuenta.
+</Callout>
+
+## Los agentes inactivos se suspenden, y todo sigue ahí al reiniciar
+
+Mientras no estás, Orca se ocupa de dos cosas más en la computadora.
+
+Una es la memoria. Cada agente abierto ocupa algo de memoria aunque esté inactivo, y con suficientes espacios de trabajo la computadora acaba yendo lenta. La <Term k="休眠" text="hibernación" /> (que la app llama **Suspensión de agentes**) permite que Orca detenga en silencio a los agentes que ya terminaron y que no estás mirando. Cuando vuelves a hacer clic en esa pestaña, retoma la misma conversación sin que tengas que presionar nada. La función es experimental y viene desactivada por defecto. Activa **Suspensión de agentes** en **Ajustes ▸ Experimental**. **Suspender después de** define cuánto tiempo queda inactivo un agente antes de suspenderse, 30 minutos por defecto. Los agentes que esperan tu respuesta, los que estás mirando o los que se están manejando desde un teléfono nunca se detienen. También puedes hacerlo a mano y **Suspender** un espacio de trabajo entero desde la barra lateral. Consulta la página oficial [Agent hibernation](https://orca.dev/docs/agents/hibernation) y el how-to [Dejar que los agentes inactivos se suspendan](/es/howto/sleep-agents/).
+
+La otra es «¿lo perderé si cierro la app?». Si sales de Orca de la forma normal (`Cmd+Q` en macOS), los agentes no se detienen. Siguen ejecutándose en segundo plano y, cuando vuelves a abrir Orca, reaparecen tus espacios de trabajo, tus pestañas, la distribución de paneles divididos y el historial del terminal, incluido lo que los agentes mostraron mientras Orca estaba cerrado. Lo mismo ocurre si Orca se reinicia para actualizarse, o incluso si se cierra de golpe por un fallo. Consulta la página oficial [Session restore](https://orca.dev/docs/model/session-restore).
+
+<u>Pero si la computadora se apaga o se reinicia, los agentes que estaban en marcha sí se detienen de verdad.</u> Al arrancar de nuevo, los espacios de trabajo y la disposición de la ventana vuelven, pero hay que volver a iniciar los agentes. Así que si quieres que el trabajo siga mientras estás fuera, la computadora tiene que quedarse encendida. El ajuste **Mantener la computadora activa** evita que la computadora entre en reposo por inactividad mientras trabajan los agentes, aunque la documentación advierte en las [páginas de Bots](https://orca.dev/docs/bots) que un Mac sigue entrando en reposo cuando cierras la tapa. Para detener los agentes en segundo plano junto con la app, usa **Salir por completo** en el menú.
+
+<Quiz q="Sales de Orca de la forma normal mientras un agente va por la mitad de una tarea. ¿Qué pasa con él?" options={["Se detiene de inmediato y lo que llevaba hecho se pierde", "Sigue trabajando en segundo plano y se vuelve a conectar cuando abres Orca otra vez", "Se congela y vuelve a empezar desde el principio cuando abres Orca"]} answer={2} why="Salir de forma normal solo cierra la ventana. <strong>Un proceso en segundo plano mantiene a los agentes ejecutándose</strong>, e incluso se conserva lo que mostraron mientras Orca estuvo cerrado. Lo que sí los detiene es apagar o reiniciar la computadora, o elegir «Salir por completo»." />
+
+Incluso si llega a cortarse, todavía puedes recuperar lo que hablaron. La pestaña **Agentes** de la barra lateral derecha guarda tu <Term k="会话历史" text="historial de sesiones" />: elige una conversación y haz clic en **Reanudar** para seguir adelante. Consulta el how-to [Retomar la conversación de ayer](/es/howto/resume-session/).
+
+Así que de eso trata este paso: una vez que encargas el trabajo, puedes alejarte. Orca se encarga de avisar y tu teléfono te deja responder. A continuación vienen los caminos para [ir más lejos](/es/guide/7-further/).
+
+## ¿Te atascaste?
+
+<Q q="Terminó hace rato y nunca me llegó una notificación.">
+<p>Abre <strong>Ajustes ▸ Notificaciones</strong>, comprueba que el interruptor correspondiente esté activado y haz clic en <strong>Enviar notificación de prueba</strong>. Si la prueba tampoco aparece, lo más probable es que tu sistema no esté permitiendo las notificaciones de Orca. Actívalas para Orca en los ajustes de notificaciones del sistema.</p>
+</Q>
+<Q q="Mi teléfono no logra conectarse a la computadora.">
+<p>Asegúrate de que la computadora esté encendida y de que Orca esté abierto. Cerrar Orca en la computadora desconecta un teléfono conectado directamente, y al volver a abrirlo se reconecta solo. Si emparejaste por <strong>LAN</strong>, el teléfono y la computadora tienen que estar en la misma red. Los códigos QR y los códigos de emparejamiento caducan pasado un tiempo, así que genera uno nuevo si el tuyo ya es viejo.</p>
+</Q>
+<Q q="Volví a una pestaña y dice que está durmiendo.">
+<p>Se suspendió automáticamente. Haz clic en ella y se reanuda con la conversación donde la dejaste. Si no logra retomar la conversación anterior, el terminal arranca desde cero y la transcripción previa sigue en el historial de sesiones.</p>
+</Q>
+<Q q="Después de reiniciar la computadora, los agentes desaparecieron.">
+<p>Los espacios de trabajo, las pestañas y la distribución vuelven, pero los procesos de los agentes terminaron con el reinicio. Vuelve a iniciar el agente en su pestaña, o busca la conversación anterior en la pestaña <strong>Agentes</strong> de la barra lateral derecha y haz clic en <strong>Reanudar</strong>.</p>
+</Q>
+
+<Checkpoint id="guide-6" items={["Sé cómo me avisa Orca cuando un agente terminó o me espera, y dónde están los interruptores", "Sé qué puede hacer un teléfono emparejado y cómo revocarlo desde la computadora", "Puedo explicar en qué se diferencian salir de forma normal y reiniciar la computadora para los agentes en ejecución"]} />

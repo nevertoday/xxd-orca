@@ -1,0 +1,51 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: pick-agent
+step: 2
+time: 3 minutos
+for: Todo novo espaço de trabalho faz você procurar o mesmo agente no seletor de novo
+tldr: Defina seu agente habitual como padrão para que todo novo espaço de trabalho já comece com ele, e saiba onde escolher outro de vez em quando.
+description: Defina um agente padrão pela janela de novo espaço de trabalho ou em Configurações ▸ Agentes; escolha outro agente apenas para um espaço de trabalho; inicie um segundo agente dentro de um espaço de trabalho que você já tem; encurte um seletor longo; o que fazer quando o agente que você quer não aparece na lista.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Depois desta página, o seletor de um novo <Term k="工作区" text="espaço de trabalho" /> já mostra o <Term k="智能体" text="agente" /> que você normalmente usa (um agente é uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex), para você não precisar mais ficar procurando por ele.
+
+Uma estudante está escrevendo um relatório de leitura, um arquivo por capítulo. Ela abre um espaço de trabalho para cada tarefa: um para conferir as citações, outro para enxugar o resumo, quatro ou cinco em uma noite. Ela sempre usa só um agente, mas cada novo espaço de trabalho pede para ela escolher de novo, e na terceira vez já começa a cansar.
+
+<p><mark>Você define um agente padrão uma vez e todo novo espaço de trabalho começa por ele, e ter um padrão nunca impede você de escolher outro para uma única tarefa.</mark></p>
+
+## Defina como padrão
+
+A página oficial [Your first 3-agent session](https://orca.dev/docs/first-session) diz que um novo espaço de trabalho já abre com o seu agente padrão selecionado. Há dois lugares para definir isso. Eles fazem a mesma coisa, então use o que estiver mais perto.
+
+O primeiro é a própria janela de novo espaço de trabalho. Clique em **+** ao lado do nome do projeto na barra lateral, abra o seletor de agentes na janela, clique com o botão direito no agente que você quer e escolha **Definir como padrão**. No que já é o padrão, o mesmo menu mostra **Padrão atual**. A página oficial [Worktrees](https://orca.dev/docs/model/worktrees) acrescenta que **Terminal em Branco** pode ser definido como padrão do mesmo jeito, o que serve bem se você preferir começar com um terminal vazio e decidir depois quem chamar.
+
+O segundo fica em **Configurações ▸ Agentes**. Em **Novos agentes**, encontre **Agente padrão** e escolha o que você quer no menu. Para desfazer, volte esse mesmo menu para **Automático**.
+
+## Troque só desta vez
+
+Um padrão não prende você. Clique em outro nome no seletor ao criar um espaço de trabalho e esse espaço de trabalho usa o outro agente. O padrão continua como estava.
+
+Para chamar outro agente dentro de um espaço de trabalho que já está aberto, clique em **+** na barra de abas e digite o nome dele no campo de busca. A documentação explica em [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open) que esse mesmo campo busca abas abertas, arquivos, URLs e agentes. O novo agente abre em uma nova aba e o antigo continua onde está. Colocar dois agentes para fazer a mesma tarefa para você comparar já é outra história, com um espaço de trabalho para cada um. Veja [Colocar três agentes para competir na mesma tarefa](/pt/howto/race-agents/).
+
+## Confira se funcionou
+
+Crie mais um espaço de trabalho: quando a janela abre, o seletor já mostra o agente que você escolheu. De volta em **Configurações ▸ Agentes**, **Agente padrão** agora mostra o nome dele.
+
+Qualquer que seja o agente escolhido, o quanto ele pode fazer continua igual. Por padrão, o Orca deixa todo agente agir sem perguntar, e você muda isso em [Fazer o agente perguntar antes de agir](/pt/howto/ask-first/).
+
+## Travou?
+
+<Q q="O agente que eu quero não está no seletor, ou o terminal diz que o comando não foi encontrado.">
+<p>Ter um nome no seletor não quer dizer que o agente esteja instalado no seu computador. Instale do jeito que o próprio site dele explica, faça login uma vez em qualquer terminal, depois volte e escolha-o. Se ele estiver em um lugar incomum, a solução oficial é expandir a linha dele em <strong>Configurações ▸ Agentes</strong> e colocar o caminho completo até o executável em <strong>Comando</strong>. A lista de agentes está na página oficial <a href="https://orca.dev/docs/agents/supported">Supported agents</a>.</p>
+</Q>
+<Q q="O seletor está longo demais. Eu só uso dois ou três deles.">
+<p>A página oficial <a href="https://orca.dev/docs/settings">Settings</a> diz que você pode ativar ou desativar cada agente detectado em <strong>Configurações ▸ Agentes</strong>, e os desativados deixam de aparecer nos menus de inicialização. Nada é removido do seu computador, e você pode reativar qualquer um depois.</p>
+</Q>
+<Q q="Defini um padrão, mas os espaços de trabalho que eu já tinha abertos não mudaram.">
+<p>O padrão decide quem fica selecionado da próxima vez que você criar algo. Ele não troca um agente que já está rodando. Para trazer outro agente para dentro de um espaço de trabalho aberto, adicione uma aba como explicado em “Troque só desta vez”.</p>
+</Q>
+
+Com o padrão definido, cada novo espaço de trabalho exige um clique a menos. Um bom próximo passo é decidir se ele deve perguntar antes de agir: [Fazer o agente perguntar antes de agir](/pt/howto/ask-first/).

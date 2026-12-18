@@ -1,0 +1,59 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: sleep-agents
+step: 6
+time: Cinco minutos
+for: Tu computadora no tiene mucha memoria y se vuelve lenta cuando abres unos cuantos agentes
+tldr: Activa Suspensión de agentes en los ajustes experimentales. Los agentes que ya terminaron y que nadie está mirando se detienen al cabo de un rato para liberar memoria, y retoman la conversación cuando vuelves.
+description: Dejar que Orca detenga los agentes inactivos para ahorrar memoria. Dónde activar Suspensión de agentes, cómo ajustar Suspender después de, los casos en que un agente nunca se detiene, cómo suspender a mano un espacio de trabajo entero, cómo funciona la reanudación, qué agentes no son compatibles y qué pasa cuando falla la reanudación.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Antes de los exámenes finales, un estudiante abre un <Term k="工作区" text="espacio de trabajo" /> para cada uno de sus cinco cursos, cada uno con un agente (una IA que edita archivos por sí sola, como Claude Code o Codex) preparando un esquema de repaso. Cuatro terminaron hace rato y está ocupado editando el quinto. Pero el portátil que tiene desde hace años va cada vez más lento. El ventilador no para y hasta cambiar de ventana tarda un momento. Después de esta página, los agentes que ya terminaron y que nadie está mirando se detienen solos y ceden su memoria al que estás usando.
+
+<p><mark>Un agente que ya terminó sigue ocupando memoria mientras esté abierto. Dejar que se suspenda no es cerrarlo: la conversación se conserva, y sigue adelante cuando vuelves.</mark></p>
+
+## Cuándo te hará falta
+
+El problema empieza cuando se acumulan los espacios de trabajo. La documentación explica que cada agente inactivo es un terminal en ejecución que mantiene su sesión en memoria, y si hay suficientes todo eso se va sumando. La <Term k="休眠" text="hibernación" /> permite que Orca detenga en silencio esos terminales y retome la misma conversación cuando vuelves a la pestaña. La documentación oficial la llama Agent hibernation, y la interfaz de la app dice «Suspensión de agentes».
+
+## Cómo hacerlo
+
+La función es experimental y viene desactivada por defecto.
+
+1. Abre **Ajustes ▸ Experimental** y activa **Suspensión de agentes**.
+2. **Suspender después de**, justo debajo, indica cuántos minutos debe permanecer inactivo un agente que ya terminó antes de detenerse. El valor predeterminado es de 30 minutos y puede ir de 1 minuto a 24 horas. Pon un tiempo más corto si la memoria anda justa: los agentes se detienen antes, y esperas un momento a que se reanude cada vez que vuelves. Ponlo más largo para tener menos interrupciones y ahorrar menos memoria.
+
+Si no quieres esperar, hazlo a mano: haz clic derecho en un espacio de trabajo en la barra lateral y elige **Suspender**. Todos los paneles abiertos en ese espacio de trabajo se cierran, lo que libera memoria y CPU.
+
+Orca tiene cuidado con qué agentes detiene. Según la documentación, ninguno de estos se detiene automáticamente:
+
+- uno que todavía esté esperando tu respuesta, ya que solo cuenta un agente que de verdad terminó;
+- uno cuya pestaña se esté mostrando en pantalla;
+- uno en el que hayas escrito después de que terminó;
+- uno que se esté controlando desde un teléfono en ese momento;
+- los tipos de agente que no pueden retomar una conversación anterior. La documentación menciona Cursor CLI, Hermes, Copilot y Trae. La lista de los agentes que pueden suspenderse está en la página oficial [Agent hibernation](https://orca.dev/docs/agents/hibernation#what-gets-hibernated).
+
+<Callout type="tip">
+Para verlo funcionar enseguida, pon <strong>Suspender después de</strong> en 1 minuto, deja un agente que ya terminó en segundo plano y vuelve un poco más tarde. Una vez que lo hayas visto, recuerda poner un tiempo con el que estés a gusto.
+</Callout>
+
+## Cómo confirmar que funcionó
+
+Una vez pasado el tiempo que configuraste, vuelve a la pestaña del agente que terminó. Si se detuvo, la pestaña dice **Durmiendo**. Según la documentación, en cuanto regresas, Orca vuelve a iniciarlo con la misma conversación y no hay nada que presionar. Si no se reanuda solo, haz clic en él. Todo lo que dijiste antes sigue ahí y simplemente continúas. Un espacio de trabajo que suspendiste a mano también aparece marcado como **Durmiendo** en la barra lateral. Si te estorban, el menú de filtro de la barra lateral tiene **Ocultar en reposo**.
+
+## ¿Te atascaste?
+
+<Q q="No encuentro Suspensión de agentes en Ajustes.">
+<p>No está en <strong>Ajustes ▸ Agentes</strong>. Está en <strong>Ajustes ▸ Experimental</strong>. La documentación oficial lo llama Agent hibernation, y la app lo llama <strong>Suspensión de agentes</strong>.</p>
+</Q>
+<Q q="Ya pasó el tiempo y ese agente todavía no se suspendió.">
+<p>Repasa la lista de arriba. Las razones habituales son que en realidad está esperando una respuesta tuya, o que su pestaña ha estado en pantalla todo el tiempo, por ejemplo en un panel dividido junto a lo que estás haciendo.</p>
+</Q>
+<Q q="Cuando volví, no recordaba de qué habíamos hablado.">
+<p>La documentación explica que, cuando el agente no puede retomar la conversación anterior, el terminal se abre desde cero, y la transcripción previa queda en el historial de sesiones. Puedes encontrarla en la pestaña <strong>Agentes</strong> de la barra lateral derecha. Consulta <a href="/es/howto/resume-session/">Retomar la conversación de ayer</a>.</p>
+</Q>
+
+Un agente suspendido devuelve su memoria, y despertarlo no cuesta nada. Si la computadora sigue lenta, continúa con [Cuando Orca va lento o consume mucha memoria](/es/howto/slow-memory/).

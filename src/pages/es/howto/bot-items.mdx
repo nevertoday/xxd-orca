@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-items
+step: 7
+time: 10 minutos
+for: Encargaste varias cosas y, dos días después, no recuerdas cuáles terminaron y cuáles te están esperando
+tldr: Lee los elementos en Inicio de un bot. Empieza por «Te necesita», responde dentro del elemento y di qué cuenta como hecho.
+description: Un bot guarda en Inicio un elemento por cada tarea que asume; qué significan los seis estados; mostrar solo los que te necesitan y responder con una opción o un comentario; decir qué cuenta como hecho al encargar algo; cómo vuelve a revisar los elementos en espera; posponer y cambiar a quién está asignado; y qué tareas pequeñas no necesitan elemento.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Al terminar esta página, abrirás Orca por la mañana, mirarás un pequeño apartado y sabrás qué pocas cosas esperan tu decisión. El resto lo puedes dejar como está.
+
+Una traductora independiente le entregó todo su trabajo actual a un <Term k="Bot" text="bot" />. En un manuscrito hay que unificar los nombres, otro está esperando el correo de un cliente y otro necesita una nota de entrega. Dijo las tres cosas en el mismo chat. Dos días después tiene que subir por toda la conversación para recordar que el bot le preguntó algo sobre los nombres y que ella nunca respondió.
+
+Phil, que escribió una [publicación larga en chino sobre Orca](https://x.com/lhfflb/status/2133174616017498620), solía vivir así. Antes de Orca, pasaba los primeros veinte minutos de cada día revisando decenas de conversaciones, y bromeaba con que era guardia de seguridad de salas de chat. Ahora la mañana empieza con dos o tres cosas que necesitan una decisión.
+
+<p><mark>El chat es para hablar, y los elementos son para llevar el seguimiento. Para ver en qué punto está cada cosa y a quién le toca actuar, mira en Inicio del bot, no hacia atrás en el chat.</mark></p>
+
+## De dónde salen los elementos
+
+No los creas tú. Cuando un bot asume algo, lo anota por su cuenta en **Inicio**, y la app lo llama <strong>elemento</strong>. También puedes pedirle varias cosas a la vez: guarda un elemento para cada cosa y sigue cada una hasta el final:
+
+<Copy id="bot-items-ask" code="Tengo tres cosas. Mantenlas por separado. Uno: unifica los nombres del [[capítulo dos]] y hazme una lista con los que tengas dudas para que yo decida. Dos: el cliente enviará un correo entre hoy y mañana para fijar la fecha de entrega. Espera a eso antes de seguir. Tres: escribe una nota de entrega, [[de menos de 200 palabras, diciendo qué partes cambiaron]], y con eso está hecho. Todavía no toques el manuscrito original." />
+
+No te saltes la parte de «y con eso está hecho». El bot anota <strong>qué significa que esté hecho</strong> para cada elemento. Si no se lo dices, lo supone por su cuenta, y cuando su idea no coincida con la tuya verás un elemento marcado como «Hecho» que no es lo que querías.
+
+## Seis estados, y cuál mirar primero
+
+Cada elemento lleva un estado. <strong>Solo el primero te pide algo.</strong> Los demás están ahí para echarles un vistazo:
+
+- **Te necesita**: se detuvo esperando tu respuesta, un inicio de sesión o una aprobación.
+- **En curso**: el bot, o un agente que inició, está trabajando en ello.
+- **En espera**: depende de otra cosa, como la respuesta de alguien o una comprobación que sigue ejecutándose, y se muestra el motivo.
+- **Planificado**: anotado, pero sin empezar.
+- **Hecho** y **Cancelado**: ya terminados.
+
+Cuando haya muchos, elige **Solo los que te necesitan** en el filtro y lo que quede será tu lista para hoy. La descripción oficial está en [Bots quickstart](https://orca.dev/docs/bots#talk-to-it).
+
+## Responde dentro del elemento
+
+Abre un elemento en **Te necesita** y verás su pregunta, por lo general con algunas opciones:
+
+<Reply code={"Un nombre del capítulo dos aparece escrito de dos formas.\n\nEl capítulo uno usa «Eileen» 14 veces. El capítulo dos tiene «Aileen» en 6 lugares. ¿Cuál debe usar todo el libro?\n\n· Eileen en todas partes\n· Aileen en todas partes\n· Déjalo así, le preguntaré al cliente"} />
+
+Elige una opción, o escribe con tus propias palabras en el cuadro de abajo, y el elemento vuelve a **En curso** mientras el bot sigue adelante. Si quieres añadir algo antes de que pregunte, escribe un comentario en el mismo lugar y te responderá debajo de ese elemento.
+
+Es mejor responder dentro del elemento que volver al chat. La pregunta y la respuesta quedan juntas, así que una semana después todavía puedes ver por qué decidiste hacerlo así.
+
+## Pospón las cosas hasta que importen
+
+- <strong>Ahora no</strong>: usa **Posponer** y elige más tarde hoy, mañana, el lunes, en una semana o la hora que tú elijas. Volverá a aparecer entonces.
+- <strong>Esto debería hacerlo otra persona</strong>: cambia **Asignado** dentro del elemento abierto, a ti o a otro bot en la misma computadora. La documentación dice que los enlaces, los comentarios y el estado van con el elemento. Asignarlo a un bot despierta a ese bot, y asignártelo a ti no despierta a nadie.
+- <strong>¿Y si se queda esperando y se olvida?</strong> El bot tiene la instrucción de programar cuándo volverá a revisar antes de marcar algo como **En espera**. Si no lo hizo, Orca de todos modos hace que vuelva a revisarlo a los tres días.
+
+## Qué no necesita un elemento
+
+Phil se guía por el tamaño. Una tarea pequeña que termina en diez minutos se puede pedir y responder en el chat, sin anotar nada. Las cosas que abarcan varios días, dependen de otras personas o necesitan una decisión tuya en el camino sí merecen un elemento.
+
+<Callout type="tip">
+El bot marca los elementos como «Hecho» por su cuenta. Orca sí lo frena primero: no cierra sin más un elemento que todavía tiene un <Term k="PR" text="PR" /> abierto o un agente trabajando. Pero el bot puede cerrarlo de todas formas si da un motivo, así que en los pocos casos que importan, abre <strong>Enlaces</strong> dentro del elemento y comprueba tú el resultado.
+</Callout>
+
+## Comprueba que funcionó
+
+En **Inicio** del bot aparecen tres elementos. El de los nombres está en **Te necesita**, el del correo dice **En espera** con el motivo y el de la nota de entrega está **En curso** o ya terminó. En cuanto respondes sobre los nombres, ese elemento sale de **Te necesita**.
+
+## ¿Te atascaste?
+
+<Q q="Le pedí algo y no apareció ningún elemento en Inicio.">
+
+Puede que haya sido algo lo bastante pequeño como para responderlo al momento, y eso no siempre se registra. Si quieres que haga seguimiento, díselo: «guarda esto como un elemento».
+
+</Q>
+<Q q="Se acumularon demasiados elementos en «Te necesita» y no doy abasto.">
+
+Es probable que te esté preguntando por demasiados detalles pequeños. Dile sobre qué no hace falta que pregunte, por ejemplo: «corrige tú la puntuación y las erratas, y pregúntame solo por nombres y cifras». Una regla así la guarda en su memoria y la sigue de ahí en adelante.
+
+</Q>
+<Q q="El trabajo de un bot se volvió un enredo de cosas sin relación.">
+
+Entonces la cuestión es cómo repartir el trabajo, no cómo añadir elementos. Consulta [Dejar que un bot se encargue de varios proyectos](/es/howto/bot-many-projects/).
+
+</Q>
+
+A partir de ahora, abre Orca, mira **Te necesita**, responde y sigue con tu trabajo. Si todavía no tienes un bot, empieza por [Crear tu primer bot](/es/howto/first-bot/).

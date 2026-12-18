@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 0
+need: Nada. Este passo é só leitura
+tldr: Você consegue dizer o que o Orca é e o que não é. É um app para computador que roda vários agentes ao mesmo tempo, cada tarefa na sua própria cópia do projeto, com agentes e assinaturas que são seus. Você também sabe para quem ele foi feito e se é para você.
+description: O que é o Orca. Um app para computador que roda vários agentes de IA lado a lado, cada tarefa na sua própria cópia do projeto. Ele não é um modelo, não substitui o Git e não é um serviço hospedado. A documentação oficial diz que ele foi feito para quem escreve código, e este site completa o que falta para quem está começando. Sistemas compatíveis, gratuito e de código aberto, e o agente que você mesmo traz.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Numa quinta-feira à tarde, uma freelancer recebe uma mensagem de um cliente com três pedidos: colocar o novo número de telefone no cabeçalho, fazer o formulário de inscrição mostrar algo depois do envio e trocar a imagem grande da página inicial pela desta temporada. Nenhum deles é difícil, e já faz um tempo que ela passa esse tipo de trabalho para uma IA. Só que a IA altera uma coisa de cada vez, então enquanto a IA arruma o telefone, ela espera, depois pede o formulário e espera de novo. Uma vez ela tentou apontar duas janelas de IA para a mesma pasta, e uma delas sobrescreveu um arquivo que a outra tinha acabado de salvar. Desfazer essa confusão levou mais tempo do que teria levado esperar.
+
+As três tarefas não têm nada a ver uma com a outra. Elas só ficam na fila porque dividem a mesma pasta.
+
+<p><mark><strong>O Orca separa essa pasta: cada tarefa ganha sua própria cópia do projeto com um agente trabalhando dentro dela, então várias tarefas avançam ao mesmo tempo e nenhuma toca na outra.</strong></mark></p>
+
+## O que ele é
+
+O Orca é um app que você instala no seu computador. Nas palavras da documentação oficial, ele roda vários <Term k="智能体" text="agentes" /> lado a lado (um agente é uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex), e cada tarefa ganha sua própria cópia, seu próprio terminal de agente e sua própria aba de navegador. Veja a página oficial [What is Orca?](https://orca.dev/docs).
+
+Este site chama essa cópia de <Term k="工作区" text="espaço de trabalho" />. Por trás dela existe um worktree do <Term k="Git" text="Git" />. O Git é uma ferramenta que guarda o histórico de uma pasta, e por enquanto você só precisa saber uma coisa sobre ele: a cópia é mesmo uma pasta separada, então, faça o agente o que fizer lá dentro, os arquivos das outras cópias não mudam. O [passo 1](/pt/guide/1-workspaces/) trata só disso.
+
+Voltando à freelancer. No Orca, ela adiciona a pasta do <Term k="项目" text="projeto" /> do cliente, abre três espaços de trabalho (um para o telefone, um para o formulário e um para a imagem) e entrega cada um a um agente. A barra lateral mostra quem ainda está trabalhando, quem está esperando a resposta dela e quem já terminou. Quando um deles termina, ela abre o <Term k="改动对比" text="diff" />, vê em quais linhas ele mexeu e fica com o resultado se gostar, sem esperar pelos outros dois. A documentação resume o fluxo inteiro como uma corrente: adicionar um projeto, criar um espaço de trabalho, escolher um agente, acompanhar, ler o diff e entregar. Cada uma das outras páginas da documentação olha mais de perto para um desses elos. Veja a página oficial [Your first 3-agent session](https://orca.dev/docs/first-session).
+
+## Abrir vários é fácil. Difícil é o que vem depois
+
+Você pode pensar: não dá para abrir algumas janelas de terminal e rodar vários agentes desse jeito? Dá. @CopperForgeAI, que usa o Orca intensamente, escreve em um longo [guia do Orca em chinês](https://x.com/CopperForgeAI/status/2108830306014998719) que o problema são as quatro coisas que vêm logo depois: a cópia nova fica sem alguns arquivos e não roda; com muitas janelas, você perde a conta de qual está esperando por você; com muitas alterações, você não dá conta de revisar todas; e, com o agente de um único fornecedor, você para quando o limite acaba. Os principais recursos do Orca atacam esses quatro problemas, mais ou menos um para cada, e os próximos passos cobrem todos eles na ordem.
+
+O mesmo guia traz uma dica bem prática para quem está começando: os agentes escrevem mais rápido do que você lê, então quanto mais você rodar ao mesmo tempo, mais coisas ficam esperando sua revisão. Comece com dois ou três. O mais importante é conseguir acompanhar.
+
+## O que ele não é
+
+Há três confusões bem fáceis de fazer, e a documentação já esclarece todas logo na primeira página.
+
+Ele não é um modelo e não vem com um agente. O Orca inicia o agente que você já instalou e conectou à sua conta. O Claude Code, o Codex e os demais exigem a sua própria assinatura, e para ver preços e limites consulte o site de cada fornecedor. O Orca em si é gratuito e de código aberto sob a licença MIT.
+
+Ele não substitui o Git. Todo espaço de trabalho é um worktree real do Git, então você pode abrir um terminal ali e usar o Git do jeito normal sempre que quiser.
+
+Ele não é um serviço na nuvem que hospeda tudo para você. Por padrão, tudo roda no seu próprio computador. Você até pode colocar agentes para trabalhar em outra máquina, mas será uma máquina ou conta na nuvem controlada por você. Isso é assunto do [passo 7](/pt/guide/7-further/).
+
+<Fig id="g0-whose" />
+
+<Quiz q="O agente que faz o trabalho dentro do Orca: de quem ele é?" options={["Vem junto com o Orca e já sai funcionando", "É o que você instalou e conectou à sua conta, e o Orca só o inicia", "Roda nos servidores do Orca e é cobrado por uso"]} answer={2} why="O Orca não é um modelo e não inclui nenhum agente. Ele inicia o Claude Code, o Codex ou outra ferramenta parecida que já esteja instalada e conectada no seu computador, usando a sua própria assinatura." />
+
+## Para quem ele foi feito
+
+Essa parte merece uma resposta direta. A documentação diz que o Orca foi projetado para pessoas que já escrevem código no trabalho e querem usar a IA como alavanca. Ele parte do princípio de que você lê diffs e se importa com cada <Term k="提交" text="commit" />, e, se você procura uma ferramenta sem código (no-code), ele não é uma. Veja a página oficial [Who it's for](https://orca.dev/docs#who-its-for).
+
+Por isso, se você nunca deixou uma IA editar arquivos, o Orca vai jogar um monte de palavras novas na sua frente, e a documentação oficial não vai parar para explicá-las. É essa lacuna que este site preenche. Ele explica o que o Orca dá como certo, como espaços de trabalho, branches e commits, em linguagem simples, com exemplos que qualquer pessoa entende: uma página de cartão pessoal, uma tabela de preços, um monte de anotações de aula. Só tem uma coisa que ninguém pode fazer por você: <strong>olhar o que o agente alterou</strong>. O Orca parte da ideia de que você confere o trabalho, e este site ensina desse jeito também.
+
+A documentação lista as situações em que o Orca mais ajuda: quando você quer três agentes tentando a mesma tarefa para escolher o melhor resultado, quando quer revisar direito as alterações da IA antes de elas irem para o ar, quando já paga pelo Claude Code, pelo Codex ou pelo Cursor CLI e quer um só lugar para comandá-los, ou quando quer agentes rodando em outra máquina. Se você costuma mandar uma IA fazer uma coisa e só depois partir para a próxima, vai tirar menos proveito dele.
+
+## Onde ele roda e o que você precisa
+
+O Orca roda no macOS (Apple Silicon e Intel), no Windows e no Linux, e existe um app complementar para celular (iOS e Android) para você acompanhar o progresso longe do computador. Depois de instalado, ele se atualiza sozinho por padrão, seguindo o canal estável. Os downloads e as observações de cada sistema ficam na página oficial [Install](https://orca.dev/docs/install).
+
+O que você precisa trazer é pelo menos um agente. Segundo a documentação, o Orca consegue iniciar qualquer agente que rode em um terminal, e o seletor já vem com dezenas pré-configurados, incluindo Claude Code, Codex e Cursor CLI. A lista está em [Supported agents](https://orca.dev/docs/agents/supported).
+
+<Callout type="tip">
+Se você ainda não instalou o Orca, não precisa ler todos os oito passos antes. Vá para a [lição 1 para iniciantes](/pt/start/1-first-agent/), passe vinte minutos colocando seu primeiro agente para trabalhar, e esta página vai fazer bem mais sentido quando você voltar.
+</Callout>
+
+Essa é a ideia central deste passo: o Orca serve para várias tarefas avançarem ao mesmo tempo sem uma atrapalhar a outra, e os agentes são seus. O próximo passo mostra o que torna isso possível: o espaço de trabalho.
+
+## Travou?
+
+<Q q="Não sei escrever código. Posso usar?">
+<p>Você pode instalar e usar, mas saiba que ele não foi feito para quem nunca mexe com código, e a própria documentação diz isso. Você não precisa escrever nenhuma linha, mas precisa topar olhar o que o agente alterou, ler a explicação dele e decidir se vai ficar com aquilo. Faça as <a href="/pt/start/1-first-agent/">três lições para iniciantes</a> em um projeto de prática que você não se importe de estragar, e você vai saber se ele combina com você.</p>
+</Q>
+<Q q="Preciso aprender Git primeiro?">
+<p>Não. O Orca cria as cópias e as branches para você, então o trabalho do Git acontece por baixo dos panos. As poucas palavras que você precisa conhecer (branch, commit, push) ganham uma explicação rápida na primeira vez que aparecem neste site, e passar o mouse sobre qualquer palavra com sublinhado pontilhado mostra uma definição de uma linha.</p>
+</Q>
+<Q q="O Orca custa dinheiro?">
+<p>O Orca em si é gratuito e de código aberto (licença MIT). O que custa dinheiro é o agente: Claude Code, Codex e os demais têm cada um sua própria assinatura, e para saber preços e limites consulte o site de cada fornecedor.</p>
+</Q>
+<Q q="Eu uso uma IA para uma coisa de cada vez. Ainda assim vale a pena?">
+<p>Nem tanto. O ponto forte do Orca é fazer coisas ao mesmo tempo: várias tarefas lado a lado, ou a mesma tarefa feita por vários agentes para você escolher. Com uma única tarefa, ele ainda dá uma cópia separada e um lugar para ler as alterações. Se vale a pena instalar por causa disso é algo que você vai conseguir julgar depois da lição 1.</p>
+</Q>
+
+<Checkpoint id="guide-0" items={["Consigo dizer em uma frase o que o Orca faz", "Sei que os agentes e as assinaturas são meus, e que o Orca em si é gratuito e de código aberto", "Sei que a documentação diz que ele foi feito para quem escreve código, e que preciso topar ler as alterações"]} />

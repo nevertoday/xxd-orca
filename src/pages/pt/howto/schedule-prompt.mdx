@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: schedule-prompt
+step: 7
+time: 15 minutos
+for: Tem uma verificação que você deveria fazer toda semana, mas acaba esquecendo na correria
+tldr: Crie uma automação para o Orca iniciar um agente toda segunda-feira de manhã, rodar o prompt que você escreveu e deixar o resultado pronto para você ler.
+description: Como criar sua primeira tarefa agendada na página Automações do Orca; escrever o prompt primeiro só para olhar sem alterar nada, pausar logo depois de criar, testar uma vez com Executar Agora e retomar quando aprovar; o que vai em cada campo, o que acontece com uma execução perdida enquanto o computador estava desligado e como confirmar que foi agendada.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Depois desta página, o Orca passa a iniciar um <Term k="智能体" text="agente" /> (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) toda segunda-feira de manhã, roda o prompt que você escreveu e deixa o resultado ali para você ler.
+
+A página da lista de preços de uma lojinha sempre traz algumas ofertas por tempo limitado, cada uma com uma data de término ao lado. Os prazos passam e ninguém lembra de tirar do ar. No mês passado, alguém que veio comprar apontou para uma oferta que tinha terminado semanas antes. A dona gostaria de conferir toda segunda-feira antes de abrir, mas segunda de manhã é justamente quando ela está mais ocupada.
+
+<p><mark>Uma automação é um prompt combinado com um agendamento; faça a primeira só olhar sem alterar nada, teste uma vez na mão e só então entregue ao agendamento.</mark></p>
+
+## Na hora marcada, você não vai estar lá
+
+O que uma <Term k="自动化" text="automação" /> faz no horário marcado é o mesmo que você faria iniciando um agente e enviando esse prompt para ele. A única diferença é que ninguém está olhando. Além disso, por padrão o Orca inicia os agentes para agir sem perguntar, e um <Term k="工作区" text="espaço de trabalho" /> é uma cópia isolada, não um sandbox de segurança. Por isso, a documentação ensina a criar a primeira automação com cuidado: crie desativada, ajuste o prompt e o alvo, rode uma vez manualmente para ver o resultado e só depois ative. Veja [Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation).
+
+Aquela página oficial mostra como fazer pela linha de comando. Abaixo, a página **Automações** do app para computador faz a mesma coisa, com uma regra extra deste site: escreva o primeiro prompt só para leitura, para que ele faça uma lista sem editar arquivos. Para deixar as permissões mais rígidas também, veja [Fazer o agente perguntar antes de agir](/pt/howto/ask-first/).
+
+Três tipos de tarefa não devem ficar em um agendamento sem ninguém olhando, por melhor que os testes tenham saído: <strong>apagar coisas, publicar coisas e gastar dinheiro</strong>. @Pluvio9yte traça esse mesmo limite em um [tutorial em chinês do Orca para iniciantes](https://x.com/Pluvio9yte/status/2128488283781116005). Peça para o agente listar o que ele apagaria ou publicaria e esperar, e deixe o último clique com você.
+
+## Crie uma verificação de segunda-feira
+
+1. Clique em **Automações** na barra lateral e depois em **Nova Automação**.
+2. Dê um nome fácil de reconhecer, como “Conferir ofertas de segunda”. Em **Projeto**, escolha o que tem a lista de preços e, em **Agente**, o agente que você costuma usar.
+3. O campo **Espaço de trabalho** oferece duas formas de rodar, e o próprio app explica cada uma: **Nova execução** cria um novo espaço de trabalho a partir da <Term k="分支" text="branch" /> selecionada (uma linha paralela de histórico do projeto) a cada vez, e **Worktree** roda no espaço de trabalho que você escolher. Para uma verificação, **Nova execução** resolve.
+4. Em **Prompt**, escreva o que você quer que ele faça:
+
+<Copy id="schedule-prompt-check" code="Percorra a página da lista de preços deste projeto e encontre todas as ofertas que têm uma data de término. Me diga quais já terminaram e quais terminam em até sete dias, com o arquivo e o número da linha de cada uma. Me dê apenas a lista e não altere nenhum arquivo." />
+
+5. Em **Programação**, escolha **Semanalmente** e defina segunda-feira e um horário antes de abrir a loja.
+6. Clique em **Criar**.
+
+Uma linha pequena na parte de baixo da janela avisa que, depois de salva, a automação passa a rodar sozinha até ser pausada. Por isso, clique em **Pausar** assim que ela for criada. Isso equivale ao “desativada enquanto você ajusta” da documentação.
+
+## Rode uma vez por conta própria
+
+Uma automação pausada ainda pode ser executada manualmente. Clique em **Executar Agora**; a documentação diz que esse botão existe justamente para você testar o prompt e o alvo antes de esperar o próximo horário agendado. Quando terminar, abra essa execução no histórico da automação e veja o que voltou:
+
+<Reply code={"Pronto. Não alterei nenhum arquivo.\n\nJá terminaram (2)\n① price-list.html linha 48: 10% de desconto antecipado, terminou no dia 30 do mês passado\n② price-list.html linha 73: segunda unidade pela metade do preço, terminou há três semanas\n\nTerminam em até sete dias (1)\n③ price-list.html linha 91: lanche grátis acima de um valor mínimo, termina neste domingo\n\nAs outras 4 ofertas terminam daqui a mais de um mês."} />
+
+Se a lista não saiu como você queria, por exemplo se ele incluiu ofertas sem data, clique em **Editar**, ajuste o prompt e rode de novo. Quando aprovar, clique em **Retomar**, e o agendamento passa a valer a partir daí.
+
+## Confira se funcionou
+
+De volta à página **Automações**, essa automação não aparece mais como **Pausada**, **Próxima execução** mostra a próxima segunda-feira no horário escolhido e **Última execução** é a que você acabou de iniciar manualmente.
+
+Mais uma coisa decide se ela consegue rodar na hora: <u>uma automação roda no computador em que está salva, então esse computador precisa estar ligado, com o Orca disponível</u>. Se o computador da loja só for ligado às oito e meia, a execução das oito horas é perdida. O editor tem um campo **Tolerância**, e o próprio app explica assim: se o Orca ou esse computador não estava disponível no horário agendado, o Orca executa uma ocorrência perdida quando voltar dentro dessa janela, e as mais antigas são ignoradas. As opções vão de **Sem tolerância** até dois dias, então escolha uma que combine com o horário em que você costuma ligar a máquina.
+
+## Travou?
+
+<Q q="Não aparece Automações na minha barra lateral.">
+
+Ative **Mostrar Botão de Automações** em **Configurações ▸ Automações**, e ele volta para a barra lateral.
+
+</Q>
+<Q q="Chegou a hora e ela não rodou.">
+
+Primeiro veja se ela ainda está **Pausada** e, se estiver, clique em **Retomar**. Depois pense se o computador estava ligado e se o Orca estava aberto naquela hora. Em seguida, abra o histórico de execuções da automação: cada execução diz se terminou, falhou ou foi ignorada, e o motivo. Se o computador costuma ser ligado mais tarde, aumente o prazo de **Tolerância**.
+
+</Q>
+<Q q="O histórico de execuções diz que o agente está esperando por mim.">
+
+Ele parou em algum ponto que precisa da sua resposta. Casos comuns são um agente entrando nessa pasta pela primeira vez e perguntando se você confia nela, ou esperando você aprovar uma ação. Abra essa execução, responda e ele continua.
+
+</Q>
+
+Depois que uma verificação só de leitura rodar bem, você já sabe como as automações se comportam. Mais tarde, quando quiser que uma delas faça alterações, teste primeiro com ela pausada desse mesmo jeito. As automações e os outros três caminhos para ir além estão no [passo 7 do guia completo](/pt/guide/7-further/).

@@ -1,0 +1,51 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: pick-agent
+step: 2
+time: 3 minutos
+for: Cada nuevo espacio de trabajo te obliga a buscar otra vez el mismo agente en el selector
+tldr: Fija tu agente habitual como predeterminado para que cada nuevo espacio de trabajo empiece con él, y ten claro dónde elegir otro de vez en cuando.
+description: Fija un agente predeterminado desde el diálogo de nuevo espacio de trabajo o desde Ajustes ▸ Agentes; elige otro agente solo para un espacio de trabajo; inicia un segundo agente dentro de un espacio de trabajo ya abierto; acorta un selector demasiado largo; qué hacer si el agente que quieres no aparece en la lista.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Después de esta página, el selector de un nuevo <Term k="工作区" text="espacio de trabajo" /> ya muestra el <Term k="智能体" text="agente" /> que usas normalmente (un agente es una IA que edita archivos por sí sola, como Claude Code o Codex), así que ya no tienes que buscarlo.
+
+Una estudiante está escribiendo un informe de lectura, un archivo por capítulo. Abre un espacio de trabajo por tarea: uno para revisar las citas, otro para condensar el resumen, cuatro o cinco en una noche. Nunca usa más que un solo agente, pero cada nuevo espacio de trabajo le pide que lo elija otra vez, y para la tercera ya cansa.
+
+<p><mark>Fijas un agente predeterminado una sola vez y cada nuevo espacio de trabajo empieza con él, y tener uno predeterminado nunca te impide elegir otro para una tarea puntual.</mark></p>
+
+## Fíjalo como predeterminado
+
+La página oficial [Your first 3-agent session](https://orca.dev/docs/first-session) dice que un nuevo espacio de trabajo se abre con tu agente predeterminado ya seleccionado. Hay dos sitios donde configurarlo. Hacen lo mismo, así que usa el que te quede más a mano.
+
+El primero es el propio diálogo de nuevo espacio de trabajo. Haz clic en **+** junto al nombre del proyecto en la barra lateral, abre el selector de agentes en el diálogo, haz clic derecho en el agente que quieres y elige **Establecer como predeterminado**. En el que ya es predeterminado, el mismo menú muestra **Valor predeterminado actual**. La página oficial [Worktrees](https://orca.dev/docs/model/worktrees) añade que **Terminal en blanco** puede fijarse como predeterminado de la misma forma, lo que te viene bien si prefieres empezar con un terminal vacío y decidir después a quién llamar.
+
+El segundo está en **Ajustes ▸ Agentes**. Debajo de **Agentes nuevos**, busca **Agente predeterminado** y elige el que quieras en el menú. Para deshacerlo, vuelve a poner el mismo menú en **Automático**.
+
+## Cambia solo esta vez
+
+Que haya uno predeterminado no te ata. Haz clic en otro nombre del selector al crear un espacio de trabajo y ese espacio de trabajo usará el otro agente. El predeterminado queda tal como estaba.
+
+Para llamar a otro agente dentro de un espacio de trabajo que ya está abierto, haz clic en **+** en la barra de pestañas y escribe su nombre en el campo de búsqueda. La documentación indica que ese único campo busca entre pestañas abiertas, archivos, URL y agentes, en [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open). El nuevo agente se abre en una nueva pestaña y el anterior se queda donde está. Hacer que dos agentes hagan la misma tarea para compararlos es otra historia, con un espacio de trabajo para cada uno. Consulta [Poner a competir a tres agentes en la misma tarea](/es/howto/race-agents/).
+
+## Comprueba que funcionó
+
+Crea otro espacio de trabajo: cuando se abre el diálogo, el selector ya muestra el agente que elegiste. De vuelta en **Ajustes ▸ Agentes**, **Agente predeterminado** muestra ahora su nombre.
+
+Elijas el agente que elijas, hasta dónde puede llegar sigue siendo lo mismo. Por defecto Orca deja que cada agente actúe sin preguntar, y eso se cambia en [Hacer que un agente pregunte antes de actuar](/es/howto/ask-first/).
+
+## ¿Te atascaste?
+
+<Q q="El agente que quiero no aparece en el selector, o el terminal dice que no se encuentra el comando.">
+<p>Que un nombre aparezca en el selector no significa que el agente esté instalado en tu computadora. Instálalo como indica su propio sitio, inicia sesión una vez en cualquier terminal y luego vuelve a elegirlo. Si está en una ruta poco habitual, la solución oficial es desplegar su fila en <strong>Ajustes ▸ Agentes</strong> y poner la ruta completa al ejecutable en <strong>Comando</strong>. La lista de agentes está en la página oficial <a href="https://orca.dev/docs/agents/supported">Supported agents</a>.</p>
+</Q>
+<Q q="El selector es demasiado largo. Solo uso dos o tres.">
+<p>La página oficial <a href="https://orca.dev/docs/settings">Settings</a> dice que puedes activar o desactivar cada agente detectado en <strong>Ajustes ▸ Agentes</strong>, y los desactivados dejan de aparecer en los menús de inicio. No se borra nada de tu computadora, y más adelante puedes volver a activar cualquiera.</p>
+</Q>
+<Q q="Fijé un predeterminado, pero los espacios de trabajo que ya tenía abiertos no cambiaron.">
+<p>El predeterminado decide cuál queda seleccionado la próxima vez que creas algo. No cambia un agente que ya está en ejecución. Para traer a otro agente a un espacio de trabajo abierto, añade una pestaña como se explica en «Cambia solo esta vez».</p>
+</Q>
+
+Con el agente predeterminado ya configurado, cada nuevo espacio de trabajo lleva un clic menos. Un buen siguiente paso es decidir si debe preguntar antes de actuar: [Hacer que un agente pregunte antes de actuar](/es/howto/ask-first/).

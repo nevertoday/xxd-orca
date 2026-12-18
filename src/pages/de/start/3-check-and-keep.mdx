@@ -1,0 +1,114 @@
+---
+layout: ../../../layouts/Lesson.astro
+lesson: 3
+tldr: Den Diff öffnen, genau sehen, welche Zeilen er angefasst hat, an einer Zeile eine Notiz hinterlassen und zurückschicken, committen, wenn du zufrieden bist, und den nicht mehr gebrauchten Arbeitsbereich löschen
+description: "Einsteiger-Lektion 3: Öffne in deinen beiden Arbeitsbereichen den Diff und lies Zeile für Zeile, was der Agent geändert hat. Hinterlass an einer Zeile eine Notiz und schick sie zurück, mach selbst einen Commit und lösch dann einen Arbeitsbereich, den du nicht brauchst."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Beide Agenten melden, dass sie fertig sind. Du hast beide Visitenkarten geöffnet und sie sehen gut aus. Doch „sieht gut aus“ und „ich weiß, was geändert wurde“ sind zwei verschiedene Dinge. Hat der Agent für den Dark Mode bei der Gelegenheit auch deine kurze Vorstellung überarbeitet? Hat der andere für „drei Dinge“ oben die Kontaktdaten angerührt? Auf der fertigen Seite lässt sich nichts davon erkennen.
+
+Deshalb gehört der letzte Schritt bei der Arbeit mit einem Agenten immer dir: <mark><strong>„Fertig“ zählt erst, wenn du den Diff gelesen und auf Committen geklickt hast. Erst dann ist es übernommen.</strong></mark> Diese Lektion geht diesen letzten Schritt einmal durch: hinschauen, Rückmeldung geben, behalten und dann wegräumen, was du nicht brauchst.
+
+Dabei geht es nicht um Misstrauen. Orca-Mitgründerin Jinjing Liang hat [eine eigene Geschichte](https://x.com/JinjingLiang/status/2086949881772703745) dazu erzählt: Bevor sie aus dem Haus ging, bat sie einen Agenten, ein Problem zu beheben. Zunächst meldete er 90 % erledigt, und eineinhalb Tage später sagte er 40 %. Der Fortschrittsbericht eines Agenten ist seine eigene Schätzung. Der Diff zeigt, was er wirklich geändert hat.
+
+## Diff öffnen und sehen, was er angefasst hat
+
+Geh zuerst in den Arbeitsbereich, der „drei Dinge“ hinzugefügt hat (drück `Cmd+K` oder `Ctrl+K` und tipp die ersten Buchstaben seines Namens ein). Klick in der rechten Seitenleiste auf **Quellcodeverwaltung**. Unter **Änderungen** siehst du die Dateien, die dieser Agent angefasst hat. Eigentlich sollte dort nur eine einzige stehen, `index.html`. Tauchen weitere Dateien auf, ist genau das etwas, das du wissen willst.
+
+Klick auf `index.html`, dann öffnet sich daneben der <Term k="改动对比" text="Diff" />: Vorher und Nachher zusammen dargestellt, Grün für hinzugefügte Zeilen und Rot für entfernte Zeilen. Der Diff jedes Arbeitsbereichs vergleicht mit dem Stand, an dem dieser Arbeitsbereich gestartet ist ([offizielle Seite](https://orca.dev/docs/review/diff-viewer)). So siehst du nur, was dieser eine Agent gemacht hat, nie vermischt mit der Arbeit des anderen. Bei vielen Dateien kannst du auf **Alle anzeigen** klicken, um sämtliche Änderungen auf einer Seite zu lesen.
+
+Überflieg ihn von oben nach unten. Der grüne Block sollte der neue Abschnitt „Drei Dinge, die ich gerade mache“ sein. Wenn die Zeilen darüber (dein Name, die kurze Vorstellung und die Kontaktdaten) keine Farbe haben, hat der Agent sie nicht angerührt.
+
+## Eine Notiz an dieser Zeile hinterlassen
+
+Angenommen, die Überschrift wirkt zu lang und die drei Punkte sind zu umständlich formuliert. Dann musst du nicht zurück ins Gespräch wechseln und mühsam „diese Überschrift im Abschnitt unten“ beschreiben. Zeig direkt auf die Zeile und sag es dort:
+
+1. Fahr mit der Maus über die Zeile mit der Überschrift. Neben der Zeilennummer erscheint ein **+**. Klick darauf.
+2. Schreib deine Rückmeldung in das kleine Feld und klick dann auf **Notiz hinzufügen**:
+
+<Copy id="l3-note" code={"Ändere die Überschrift in „Aktuell“. Kürze jeden der drei Punkte auf höchstens acht Wörter und fass alles andere nicht an."} />
+
+Diese <Term k="批注" text="Notiz" /> ist nun an der Zeile angeheftet. Wenn du noch andere Änderungen willst, hinterlass an diesen Zeilen ebenfalls Notizen und schick sie noch nicht ab. Die Doku empfiehlt, sie gebündelt auf einmal zu senden: Einzeln geschickte Notizen lassen den Agenten hin und her schwanken, während ein vollständiges Paket nur eine Denkrunde und eine Bearbeitungsrunde auslöst und eher auf Anhieb passt ([offizielle Seite](https://orca.dev/docs/review/annotate-ai-diff)).
+
+Wenn du fertig bist, siehst du über dem Diff einen Button mit der Anzahl, zum Beispiel **1 Notiz senden** (bei einem schmalen Fenster schrumpft er auf ein Papierflieger-Symbol und die Zahl). Klick darauf. Fragt das Menü zuerst, welche Notizen gesendet werden sollen, wähl **Alle ungesendeten Notizen**, und wähl dann unter **Notizen senden an** den Agenten in diesem Arbeitsbereich. Orca packt deine Notizen jeweils samt zugehöriger Zeile in eine einzige Nachricht und übergibt sie.
+
+Die Zeile in der Seitenleiste zeigt wieder ein Ladesymbol. Sobald dort wieder ein grüner Punkt steht, schau noch einmal in den Diff. Die Zeile mit der Überschrift hat sich geändert. Deine gesendete Notiz steht nicht mehr an dieser Zeile (sobald sie beim Agenten ankommt, räumt Orca sie weg). Prüf also direkt an der Zeile, ob sie zu deinem Wunsch passt.
+
+<Fig id="l3-review" />
+
+<Quiz q="Der Agent sagt, er ist fertig. Im Diff fällt dir auf, dass er auch eine Zeile geändert hat, die er gar nicht anfassen sollte. Was ist der beste Schritt?" options={["Jetzt committen und dich irgendwann später darum kümmern", "An dieser Zeile eine Notiz hinterlassen und zurückschicken, um es rückgängig zu machen", "Den gesamten Arbeitsbereich löschen und von vorn anfangen"]} answer={2} why="Durch den Diff hast du diese Zeile gesehen, und mit einer Notiz zeigst du direkt darauf. Mit einem Commit hättest du die Änderung abgesegnet, und alles zu löschen wirft auch die gelungenen Teile weg. Genau dort zu sagen, was nicht stimmt, macht am wenigsten Arbeit." />
+
+## Zufrieden? Selbst committen
+
+Sobald du nichts mehr anzumerken hast, übernimm den Stand. Bleib dazu in der **Quellcodeverwaltung**:
+
+1. Unten auf dem Button steht jetzt **Alle vormerken**. Klick darauf. Vormerken bedeutet: „Das sind die Dateien, die ich diesmal speichere.“ Wenn sich in einem Ordner mehrere Dinge geändert haben, kannst du auch nur einen Teil davon auswählen.
+2. Schreib in das Feld für die Commit-Nachricht eine Zeile, die sagt, was diese Version tut, zum Beispiel `Abschnitt „Aktuell“ hinzufügen`.
+3. Der Button heißt jetzt **Committen**. Klick darauf.
+
+Das ist derselbe Vorgang, um den du in Lektion 1 noch den Agenten gebeten hast, und jetzt kannst du ihn selbst. Nach dem <Term k="提交" text="Commit" /> ist die Liste unter **Änderungen** leer, und diese Version ist auf dem eigenen Branch dieses Arbeitsbereichs gespeichert, zu dem du jederzeit zurückkehren kannst ([offizielle Seite](https://orca.dev/docs/review/commit-push)).
+
+Spring dann zum Arbeitsbereich `dark-mode` und lies seinen Diff auf dieselbe Weise.
+
+## Löschen, was du nicht brauchst
+
+Nachdem du beide gelesen hast, gefällt dir eine der beiden Varianten vermutlich weniger. Üb damit das Löschen: Klick mit der rechten Maustaste in der Seitenleiste auf diesen Arbeitsbereich und wähl **Löschen**. Orca fragt zuerst nach, und der Dialog zählt genau auf, was verschwindet: der Ordner des Arbeitsbereichs samt allen darin enthaltenen, noch nicht committeten Änderungen, und auch sein Branch, falls dieser bereits gemergt wurde ([offizielle Seite](https://orca.dev/docs/model/worktrees)). Prüf, ob der Name stimmt, und bestätige dann. Erscheint danach eine Meldung, dass der Branch behalten wurde, kannst du das einfach so lassen: Auf diesem Branch liegen Commits, die nie gemergt wurden, also bewahrt Orca ihn für dich auf.
+
+<Callout type="warn">
+<u>Committe Änderungen, die du behalten willst, bevor du einen Arbeitsbereich löschst.</u> Nicht committete Änderungen gibt es nur in diesem Ordner. Verschwindet der Ordner, sind sie mit ihm weg und lassen sich nicht zurückholen.
+</Callout>
+
+Die Zeile verschwindet aus der Seitenleiste, und `my-card` sowie der andere Arbeitsbereich bleiben völlig unberührt. Räum jedes Mal einen weg, wenn eine Aufgabe abgeschlossen ist, dann wächst deine Seitenleiste nicht endlos an.
+
+Noch ein ehrlicher Hinweis zum Schluss: Die behaltene Version liegt jetzt auf dem eigenen Branch dieses Arbeitsbereichs, und die Visitenkarte in der ursprünglichen `my-card`-Kopie ist immer noch die erste Version. Sie wieder in die Hauptlinie zu holen nennt man Mergen. Der übliche Weg ist, sie per <Term k="推送" text="Push" /> (Hochladen) an GitHub zu schicken und einen <Term k="PR" text="PR" /> (Pull Request, eine Anfrage zum Übernehmen der Änderungen) zu öffnen. Genau darum geht es in [Schritt 4](/de/guide/4-review/) der vollständigen Anleitung.
+
+<strong>Nur zum Spaß (optional)</strong>: Wenn du die gemergte Visitenkarte sofort sehen willst, geh zurück zu der Zeile, die schon von Anfang an unter `my-card` stand, und sag dem Agenten dort: „Merge den Branch soundso hier hinein“ (der Name des Branches steht oben im Bereich Quellcodeverwaltung jenes Arbeitsbereichs). Lade danach die Seite der Visitenkarte neu.
+
+<Checkpoint id="lesson-3" items={["Ich habe im Diff gesehen, welche Zeilen der Agent hinzugefügt hat und ob er noch etwas anderes angefasst hat", "Ich habe an einer Zeile eine Notiz hinterlassen, sie zurückgeschickt, und der Agent hat die Änderung umgesetzt", "Ich habe selbst auf Committen geklickt und einen Satz Änderungen behalten", "Ich habe einen nicht benötigten Arbeitsbereich gelöscht und weiß, dass nicht committete Änderungen mit ihm verschwinden"]} />
+
+Das waren alle drei Lektionen. Du hast einen Agenten etwas bauen lassen, zwei gleichzeitig ohne gegenseitige Störung arbeiten lassen und ihre Ergebnisse dann selbst geprüft: hinschauen, Rückmeldung geben, behalten, aufräumen. Diese vier Schritte zusammen mit „sag, was du willst“ davor bilden das gesamte Grundgerüst für die Arbeit in Orca, und bei einem echten Projekt läuft es genauso. Um Arbeitsbereiche noch besser zu verstehen, lies [Schritt 1](/de/guide/1-workspaces/) der vollständigen Anleitung. Keine der anderen Funktionen eilt. Komm einfach zurück und schlag sie nach, wenn du sie brauchst.
+
+## Wenn etwas nicht stimmt
+
+<Q q="Die Quellcodeverwaltung ist leer und unter Änderungen steht nichts.">
+
+Prüf zuerst, ob du an der richtigen Stelle bist. Du brauchst einen der beiden Arbeitsbereiche aus der letzten Lektion, nicht die ursprüngliche Zeile unter `my-card`. Bist du am richtigen Ort, hat der Agent seine Arbeit nach Abschluss vielleicht schon selbst committet. In diesem Fall stehen seine Änderungen unter **Auf Branch committet**, und du kannst sie genauso öffnen.
+
+</Q>
+<Q q="Der Agent hat Änderungen vorgenommen, aber der Diff zeigt noch den alten Stand.">
+
+Die offizielle Lösung lautet, auf das Aktualisieren-Symbol in der Symbolleiste des Diffs zu klicken, damit Orca den Arbeitsbereich neu einliest ([offizielle Seite zur Fehlerbehebung](https://orca.dev/docs/troubleshooting)). Falls du das Symbol nicht findest, schließ den Diff-Tab, geh zurück zu **Quellcodeverwaltung** und klick die Datei erneut an.
+
+</Q>
+<Q q="Beim Überfahren mit der Maus erscheint kein + neben der Zeilennummer.">
+
+Fahr mit der Maus über eine Zeile im Diff selbst, nicht über die Dateiliste. Es geht auch per Tastatur: Klick in die Zeile, um den Cursor dort abzusetzen, und drück dann `Cmd+Shift+A` unter macOS oder `Ctrl+Shift+A` unter Windows und Linux ([offizielle Liste der Tastenkürzel](https://orca.dev/docs/settings)).
+
+</Q>
+<Q q="Beim Senden der Notizen soll ich zuerst das Agenten-Terminal in diesem Arbeitsbereich öffnen.">
+
+In diesem Arbeitsbereich ist gerade kein Agent geöffnet, also ist niemand da, der die Notizen entgegennehmen könnte. Klick auf das **+** in der Tab-Leiste, um deinen Agenten zu öffnen, und sende noch einmal. Oder wähl im Senden-Menü unter **Neuer Agent** einen aus, dann startet Orca einen frischen Agenten für das Paket.
+
+</Q>
+<Q q="Der Commit-Button ist ausgegraut.">
+
+Höchstwahrscheinlich ist noch nichts vorgemerkt, oder das Feld für die Nachricht ist leer. Klick auf **Alle vormerken**, schreib eine einzeilige Nachricht, und der Button lässt sich anklicken.
+
+</Q>
+<Q q="Beim Löschen erscheint der Hinweis, dass nicht committete Änderungen verloren gehen oder Git ihn nicht löschen konnte.">
+
+Das erinnert dich daran, dass darin noch nicht committete Arbeit steckt. Wenn du sie behalten willst, brich ab und committe zuerst. Mach nur weiter, wenn du sicher bist, dass sie weg kann: Weigert sich Git wegen dieser Änderungen, ändert sich der Button zu **Löschen erzwingen**, und ein Klick darauf entfernt die Änderungen zusammen mit dem Arbeitsbereich endgültig.
+
+</Q>
+<Q q="Ich möchte beide behalten, es gibt also nichts zu löschen.">
+
+Dann committe beide und lösch keinen davon. Ein Arbeitsbereich, der einfach stehen bleibt, schadet nicht. Wie du fertige Arbeitsbereiche später aufräumst, steht unter [Fertige Arbeitsbereiche aufräumen](/de/howto/clean-up/).
+
+</Q>

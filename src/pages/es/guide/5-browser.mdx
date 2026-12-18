@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 5
+need: Haber terminado las tres lecciones para principiantes y tener un espacio de trabajo con una página web que puedas abrir
+tldr: Abre la página justo al lado del espacio de trabajo y haz clic en el elemento que está mal para pasárselo al agente, en lugar de describir «ese botón de la derecha».
+description: El navegador integrado de Orca. Cada espacio de trabajo tiene sus propias pestañas de navegador; cómo abrir una, recargarla y verla con ancho de teléfono; hacer clic en un elemento de la página para pasárselo al agente (la documentación lo llama Design Mode); perfiles de navegador e inicios de sesión; y las formas habituales de atascarse.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Una voluntaria se encarga de la página de inscripción de su club. La gente se ha estado quejando: el botón «Enviar» de abajo es gris claro y parece desactivado, y algunas personas dieron por hecho que las inscripciones habían cerrado. Le pide a un agente (una IA que edita archivos por sí sola, como Claude Code o Codex) que haga que el botón destaque más, y el agente le dice que ya está listo.
+
+Cambia a su navegador habitual, busca el archivo y recarga. El botón sigue gris. Lo que se puso azul fue «Ver detalles del evento», arriba de la página. No es de extrañar: la página tiene tres botones, y para decir cuál es «ese botón», tendría que escribir un párrafo sobre su posición, su texto y su color. Y aun así, el agente seguiría adivinando.
+
+<p><mark><strong>Deja que vea la misma página que ves: abre la página justo al lado del espacio de trabajo y, cuando algo esté mal, haz clic encima.</strong></mark></p>
+
+## Cada espacio de trabajo tiene su propio navegador
+
+Orca tiene un <Term k="内置浏览器" text="navegador integrado" />. Es un navegador de verdad con barra de direcciones, botones de atrás y adelante e historial, metido dentro de una pestaña de Orca. Hay dos formas de abrirlo: haz clic en **+** en la barra de pestañas, elige **Nueva pestaña de navegador** y escribe una dirección. O haz clic derecho en el archivo de la página dentro del **Explorador**, en la barra lateral derecha, y elige **Abrir en Orca Browser**.
+
+La gran diferencia frente a un navegador normal es que las pestañas pertenecen al <Term k="工作区" text="espacio de trabajo" />. La voluntaria tiene abierta la página de inscripción en su espacio de trabajo «arreglar el botón». Cuando cambia al espacio de trabajo «reescribir la descripción del evento», ve las pestañas propias de ese espacio de trabajo, y cuando vuelve, la página de inscripción sigue ahí, desplazada hasta el mismo punto. Dos espacios de trabajo, dos conjuntos de cambios, dos vistas de la página, y nunca se mezclan. Consulta la página oficial [Per-worktree browser](https://orca.dev/docs/browser/overview).
+
+Arrastra la pestaña del navegador a un borde de la ventana y quedará junto a la conversación del agente. Ese es el <Term k="分屏" text="panel dividido" /> del [paso 3](/es/guide/3-chat-terminal/). El agente cambia algo, tú haces clic en recargar y ves el resultado. Haz clic derecho en el botón de recargar para ver **Recargar** y **Recarga forzada**. La segunda opción omite la caché, lo que ayuda cuando cambiaste un estilo y no ves la diferencia.
+
+La mayoría de la gente abrirá una página de inscripción en el teléfono. El menú del navegador tiene **Tamaño de la ventana gráfica**, que hace que esta sola pestaña se muestre con el ancho y el alto que elijas, así puedes ver el diseño para teléfono sin encoger toda la ventana.
+
+## Señala en lugar de describir
+
+Volvamos a ese botón gris. La documentación llama a esta función Design Mode, y este sitio la llama <Term k="设计模式" text="modo diseño" />. En la app no vas a encontrar un botón con ese nombre. Es un icono en la barra de herramientas del navegador que, al pasar el cursor, dice **Anotar, capturar o dibujar**. Abre tres herramientas:
+
+- **Anotar**: haz clic en un elemento de la página y escribe qué quieres cambiar. Puedes hacer clic en varios; tus notas se reúnen y van juntas al agente.
+- **Capturar**: haz clic en un elemento para copiar su contexto y luego pégaselo al agente.
+- **Dibujar**: encierra cosas en círculos, traza flechas y escribe sobre una captura de pantalla de la página; luego pégale al agente la imagen marcada.
+
+Mientras esta barra de herramientas esté abierta, presiona `A`, `G` o `D` para cambiar entre las tres, y haz clic en la × del extremo derecho o presiona `Esc` cuando termines.
+
+Lo único que tiene que hacer la voluntaria es elegir **Anotar**, llevar el cursor sobre «Enviar» (los elementos se resaltan al pasar por encima), hacer clic y escribir una frase:
+
+<Copy id="g5-ask" title="Con el botón seleccionado, podrías decir" code={`Este botón es gris claro y la gente piensa que no se puede hacer clic. Ponlo del mismo azul que el título de la página, con texto blanco. No toques los demás botones.`} />
+
+Ya no hace falta decir «abajo» ni «en el centro a la derecha», porque lo que se envía es el elemento que eligió, no una descripción. Lo que lista la documentación para Design Mode es el HTML propio del elemento, los estilos que realmente tiene aplicados (colores, fuentes, espaciado) y una captura recortada a ese elemento. La app actual divide esto en tres herramientas, y lo que incluye cada una no es exactamente lo mismo, así que fíjate en lo que ves antes de enviar. El agente hace el cambio, tú recargas y vuelves a hacer clic en el mismo botón para comprobarlo. Consulta las páginas oficiales [Design Mode](https://orca.dev/docs/browser/design-mode) y [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). La versión paso a paso está en el how-to [Modo diseño: señalar un botón de la página para que lo arregle](/es/howto/design-mode/).
+
+<Callout type="warn">
+Lo que entregas puede incluir texto visible en la página. Si la página de inscripción ya muestra nombres reales y datos de contacto, revisa primero lo que está por enviarse. La propia app también te recuerda que lo revises.
+</Callout>
+
+<Quiz q="Una página tiene tres botones y quieres que el agente cambie solo el del medio. ¿De qué manera es menos probable que se equivoque?" options={["Describir dónde está el botón y cómo se ve", "Seleccionar el botón en el navegador integrado y luego decir qué cambiar", "Copiarle los textos de los tres botones"]} answer={2} why="Por más cuidado que pongas al describirlo, el agente está adivinando a cuál te refieres. <strong>Cuando seleccionas un elemento, lo que recibe es ese elemento</strong>, así que ya no tiene que adivinar de cuál hablas." />
+
+Una cosa más: los agentes también pueden manejar este navegador. A través de <Term k="Orca CLI" text="Orca CLI" />, un agente puede abrir una dirección, hacer clic en botones, completar formularios y tomar capturas de pantalla, en las mismas pestañas que estás viendo.
+
+## Inicios de sesión y perfiles
+
+Algunas páginas solo aparecen después de iniciar sesión. El navegador integrado puede tener varios perfiles, cada uno con sus propios inicios de sesión y caché, separados de los demás. Haz clic en **Agregar perfil** en **Ajustes ▸ Navegador** para crear uno y luego cambia de perfil desde la barra de herramientas del navegador. También puedes importar los inicios de sesión que ya tienes en Chrome o Edge. Los inicios de sesión de Google no se importan, así que tendrás que volver a iniciar sesión en Google dentro de Orca. Consulta la página oficial [Browser-use profiles](https://orca.dev/docs/browser/profiles).
+
+Algo que conviene tener presente: cuando un agente maneja el navegador, usa los inicios de sesión del perfil que esté activo. Así que, en el perfil con el que trabaja un agente, deja solo los inicios de sesión que necesite para su tarea.
+
+De esto trata este paso: no describas una página web con palabras, pon la página misma delante del agente. Lo siguiente es qué hacer [cuando estás lejos del escritorio](/es/guide/6-away/).
+
+## ¿Te atascaste?
+
+<Q q="Dice que ya terminó, pero la página se ve igual.">
+<p>Recarga primero. Si nada cambia, haz clic derecho en el botón de recargar y elige <strong>Recarga forzada</strong>, que omite la caché y vuelve a leer todo. Luego comprueba que estás en el espacio de trabajo donde trabajó el agente: cada espacio de trabajo es una copia aparte, así que la misma página en otro espacio de trabajo no cambiará.</p>
+</Q>
+<Q q="No encuentro ningún botón llamado Design Mode.">
+<p>La app no usa ese nombre; así es como la documentación llama a esta función. Busca en la barra de herramientas del navegador el icono que, al pasar el cursor, dice <strong>Anotar, capturar o dibujar</strong>.</p>
+</Q>
+<Q q="Hago clic en un enlace en el terminal y se abre en mi navegador habitual.">
+<p>Que los enlaces se abran en Orca o en el navegador del sistema es una opción dentro de <strong>Ajustes ▸ Navegador</strong>. Consulta la página oficial <a href="https://orca.dev/docs/browser/overview#link-routing">Link routing</a>.</p>
+</Q>
+<Q q="Cambié de espacio de trabajo y la página que tenía abierta desapareció.">
+<p>No se perdió. Las pestañas del navegador pertenecen al espacio de trabajo, así que vuelve al primer espacio de trabajo y estará justo donde la dejaste.</p>
+</Q>
+
+<Checkpoint id="guide-5" items={["Abrí el navegador integrado en un espacio de trabajo y sé que sus pestañas pertenecen solo a ese espacio de trabajo", "Seleccioné un elemento en una página y se lo pasé al agente con una frase", "Sé que un agente que maneja el navegador usa los inicios de sesión del perfil activo"]} />

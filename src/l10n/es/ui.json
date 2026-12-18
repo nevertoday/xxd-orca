@@ -1,0 +1,267 @@
+{
+  "site": {
+    "brand": "Orca para principiantes",
+    "desc": "Una guía no oficial de Orca: ejecuta varios agentes de IA en una sola ventana, cada uno en su propio espacio de trabajo para que nunca choquen. Desde instalarlo y poner a trabajar a tu primer agente hasta revisar sus cambios y seguir el avance desde tu teléfono, en palabras sencillas.",
+    "skip": "Ir al contenido",
+    "menu": "Abrir menú",
+    "search": "Buscar en la guía",
+    "searchPh": "Busca lecciones, pasos, how-to, términos, preguntas…",
+    "searchEmpty": "No hay resultados. Prueba con otra palabra",
+    "look": "Apariencia",
+    "lang": "Idioma",
+    "repo": "Esta guía en GitHub",
+    "repoMore": "Más: la documentación oficial y el sitio web de Orca",
+    "repoDefault": "Predeterminado",
+    "repos": [
+      [
+        "Esta guía",
+        "El código de esta guía; reporta aquí los problemas"
+      ],
+      [
+        "Documentación de Orca",
+        "La referencia oficial de funciones y funcionamiento"
+      ],
+      [
+        "Sitio web de Orca",
+        "Descargar"
+      ]
+    ],
+    "navLabel": "Navegación del sitio",
+    "start": "Empezar",
+    "home": "Inicio",
+    "lessons": "Para principiantes: tres lecciones",
+    "main": "Guía completa: para entenderlo",
+    "pending": "En preparación",
+    "ref": "Referencia",
+    "howto": "How-to: cómo hacerlo",
+    "wiki": "Wiki: qué es cada cosa",
+    "faq": "Preguntas frecuentes",
+    "toc": "En esta página",
+    "tocLabel": "En esta página",
+    "hintMain": "Guía completa",
+    "hintLesson": "Para principiantes",
+    "hintFaq": "Preguntas frecuentes",
+    "section": "Sección",
+    "docsLink": "documentación oficial",
+    "foot": "Una guía no oficial de Orca, sin relación con el equipo que lo desarrolla. Orca es software de código abierto bajo la licencia MIT. Para funciones y funcionamiento, la {docs} es la referencia. El código fuente y los comentarios sobre esta guía están en {github}.",
+    "appearance": {
+      "group": "Apariencia",
+      "theme": "Tema",
+      "light": "Claro",
+      "dark": "Oscuro",
+      "system": "Sistema",
+      "corners": "Esquinas redondeadas",
+      "cornersDesc": "Si lo desactivas, todas las esquinas quedan rectas",
+      "accent": "Color de acento",
+      "accentDesc": "Se usa en botones, selección y foco"
+    }
+  },
+  "home": {
+    "h1": "Pon varias IA a trabajar a la vez, sin que choquen",
+    "lead": [
+      "Orca es una app de escritorio de código abierto. Toma los agentes de IA que ya usas, como Claude Code o Codex, y ejecuta varios a la vez: cada tarea tiene su propia copia del proyecto, así que ningún agente sobrescribe el trabajo de otro. Ves de un vistazo quién está trabajando, quién te espera y quién ya terminó, y cada cambio se muestra línea por línea. Este sitio es para quienes acaban de empezar a dejar que la IA edite archivos y para quienes ya usan Orca y quieren entenderlo. ",
+      "Esta es una guía no oficial",
+      ", sin relación con el equipo que crea Orca. Para funciones y funcionamiento, la documentación oficial es la referencia."
+    ],
+    "cta": "¿Es tu primera vez? Empieza por la lección 1",
+    "ctaHowto": "¿Ya lo usas? Los how-to",
+    "ctaNote": "Las tres lecciones construyen una misma cosa pequeña: una página con tu tarjeta personal. En la lección 1 un agente la crea, en la lección 2 dos agentes le añaden cosas al mismo tiempo y en la lección 3 revisas su trabajo. No tendrás que escribir código.",
+    "painH": "¿Te suena familiar?",
+    "PAIN": [
+      "Le pides a una IA que cambie una cosa y tarda diez minutos. Lo único que puedes hacer es esperar, con la siguiente tarea atascada detrás.",
+      "Abriste dos ventanas para que dos IA trabajaran a la vez. Editaron el mismo archivo y una borró los cambios de la otra.",
+      "Con cinco o seis ventanas abiertas, vas haciendo clic una por una para ver cuál terminó y cuál está ahí parada esperando tu visto bueno.",
+      "La IA dice que terminó. ¿Qué archivos tocó y qué líneas? No lo tienes claro, así que no te atreves a usarlo.",
+      "Te gustaría que dos IA distintas hicieran un intento cada una para comparar, pero preparar dos carpetas que no se estorben ya es un trabajo aparte.",
+      "Saliste a comer y al volver descubriste que se detuvo a los diez minutos para hacerte una pregunta y lleva esperando desde entonces."
+    ],
+    "lessonsH": "Para empezar, solo necesitas tres lecciones",
+    "lessonsP": "Léelas en orden. Cada una lleva quince o veinte minutos y vas construyendo sobre la marcha. Después de estas tres podrás mantener varios agentes trabajando a la vez y entender lo que te devuelven. Todo lo demás del sitio está para consultarlo cuando lo necesites.",
+    "lessonsLabel": "Para principiantes: 3 lecciones",
+    "lessonDone": "Hecha",
+    "lessonsAllDone": "Terminaste las tres lecciones. Ya sabes mantener varios agentes trabajando a la vez y entender lo que te devuelven. A partir de aquí, consulta lo que vayas necesitando.",
+    "tracksH": "Cuando ya te sientas a gusto",
+    "tracksP": "Después de unos días querrás saber qué pasa por debajo. La guía completa tiene 8 pasos, repartidos a grandes rasgos en tres caminos. Empieza por el que necesites ahora mismo.",
+    "TRACKS": [
+      [
+        "Cómo encaja todo en Orca",
+        "Los espacios de trabajo deciden dónde ocurren los cambios, los agentes son quienes los hacen, y el chat y el terminal son dos formas de hablar con un agente. Entiende esas tres cosas y todo en pantalla tendrá sentido."
+      ],
+      [
+        "Entender lo que te devuelve",
+        "Cómo leer un diff, dejar una nota en la línea exacta y enviársela de vuelta, abrir la página junto al agente para ver si quedó bien y hacer commit cuando estés conforme."
+      ],
+      [
+        "No estar encima, e ir más lejos",
+        "Haz que te avise cuando termine y respóndele desde el teléfono cuando estés fuera. Más adelante, ejecuta agentes en otra máquina, según un horario o como un bot."
+      ]
+    ],
+    "tracksLabel": "Pasos correspondientes en la guía completa",
+    "stepLink": "Paso {n}: {title}",
+    "pending": "En preparación",
+    "fitH": "¿Es para ti?",
+    "yesH": "Sí, si",
+    "noH": "Todavía no, si",
+    "YES": [
+      "Ya usas, o estás a punto de usar, un agente de IA que edita archivos por su cuenta, como Claude Code o Codex",
+      "A menudo quieres hacer dos o tres cosas a la vez en lugar de esperar a que termine una",
+      "Quieres ver exactamente qué cambió la IA antes de decidir si te lo quedas",
+      "No te importa conocer unas pocas palabras de Git: commit, rama, push. Las lecciones para principiantes explican cada una cuando aparece"
+    ],
+    "NO": [
+      "Solo chateas con la IA en una página web y nunca dejas que toque archivos en tu computadora. Orca no tiene nada que aportar",
+      "Quieres una herramienta donde nunca tengas que tratar con archivos de proyecto. La propia documentación oficial lo dice: Orca no es ese tipo de herramienta",
+      "Haces una sola cosa pequeña cada vez y con un agente te basta. Úsalo directamente sin añadir otra capa"
+    ]
+  },
+  "lesson": {
+    "eyebrow": "Para principiantes · lección {n} de {total}",
+    "prog": "Progreso: lección {n} de {total}",
+    "nav": "Lección anterior y siguiente",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "title": "Lección {n}: {title}",
+    "tldr": "En una frase"
+  },
+  "guide": {
+    "head": "Paso {n}: {title}",
+    "eyebrow": "Guía completa · paso {n} de {last}",
+    "prog": "Progreso: paso {n} de {last}",
+    "need": "Necesitas: ",
+    "nav": "Paso anterior y siguiente",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "pending": "Siguiente (en preparación)",
+    "tldr": "En una frase"
+  },
+  "howto": {
+    "tldr": "En una frase",
+    "for": "Para: ",
+    "step": "Guía completa, paso {n}: ",
+    "related": "Artículos relacionados",
+    "more": "Más en «{group}»"
+  },
+  "howtoIndex": {
+    "h": "How-to: cómo hacerlo",
+    "p": "Una tarea por artículo: busca el que encaje con tu situación y síguelo."
+  },
+  "faq": {
+    "h": "Preguntas frecuentes",
+    "p": [
+      "Las preguntas que más surgen cuando la gente empieza a usar Orca. ¿No encuentras la tuya? Abre una en ",
+      ", o presiona ",
+      " para buscar en todo el sitio."
+    ]
+  },
+  "notFound": {
+    "h": "Página no encontrada",
+    "p": [
+      "Puede que el enlace esté mal o que la página haya cambiado de sitio. Presiona ",
+      " para buscar, o vuelve a empezar desde aquí:"
+    ],
+    "home": "Inicio",
+    "step0": "Para principiantes: lección 1",
+    "howto": "How-to",
+    "faq": "Preguntas frecuentes"
+  },
+  "wikiIndex": {
+    "h": "Wiki: qué es cada cosa",
+    "p1": "Cada término de la guía, explicado con palabras sencillas. Todos empiezan con una sola frase; sigue leyendo solo si quieres saber más.",
+    "p2": "¿No quieres leer el artículo completo? Pasa el cursor sobre cualquier palabra con subrayado punteado en la guía para ver una explicación en una frase; haz clic en ella para venir aquí."
+  },
+  "wikiEntry": {
+    "like": "Una analogía",
+    "here": "En Orca",
+    "list": "Lista",
+    "head": [
+      "Nombre",
+      "En palabras sencillas"
+    ],
+    "myths": "Malentendidos comunes",
+    "try": "Pruébalo: ",
+    "step": "Guía completa, paso {n}: ",
+    "see": "Relacionado: ",
+    "sep": ", "
+  },
+  "callout": {
+    "ok": "Deberías ver",
+    "warn": "Atención",
+    "no": "No hagas esto",
+    "tip": "Consejo"
+  },
+  "checkpoint": {
+    "title": "Antes de seguir, comprueba",
+    "done": "Todo marcado. Pasemos al siguiente paso."
+  },
+  "quiz": {
+    "title": "Pregunta rápida",
+    "right": "Correcto. ",
+    "wrong": "Casi, pero no. Prueba con otra."
+  },
+  "copy": {
+    "title": "Copia esto",
+    "copy": "Copiar",
+    "titleSlots": "Cambia las partes con línea discontinua por tus propias palabras y luego cópialo",
+    "slot": "Editable: escribe aquí tus propias palabras"
+  },
+  "progress": {
+    "done": "Hecho",
+    "resume": "Sigue donde lo dejaste: {title}",
+    "next": "A continuación: {title}",
+    "reset": "Borrar mi progreso",
+    "resetSure": "Haz clic otra vez para borrarlo",
+    "resetDone": "Progreso borrado."
+  },
+  "askAgent": {
+    "summary": "¿Te atascaste? Pídele a tu agente que lo revise",
+    "lead": "Pega esto en un agente dentro de Orca. Averiguará hasta dónde llegaste y te dirá qué hacer a continuación.",
+    "title": "Pégaselo a tu agente",
+    "checks": "Cuando esta página esté terminada, todo esto debería cumplirse:",
+    "prompt": "Estoy siguiendo un tutorial de Orca y me atasqué. La página es «{title}»: {url} (si no puedes abrirla, guíate por lo que sigue)\nLo que esta página busca lograr: {tldr}\nTodavía no cambies ningún archivo. Revisa mi proyecto y mi espacio de trabajo tal como están ahora y dime a qué paso llegué, en qué se diferencia del tutorial y qué debo hacer a continuación. Si no puedes saberlo, pregúntame."
+  },
+  "cmd": {
+    "done": "Comando copiado",
+    "label": "Copiar comando: {c}"
+  },
+  "reply": {
+    "title": "Ilustración: más o menos esto es lo que muestra Orca"
+  },
+  "tabs": {
+    "label": "Elegir"
+  },
+  "shot": {
+    "stamp": "Captura de {date}; la interfaz puede haber cambiado desde entonces."
+  },
+  "annot": {
+    "stamp": "Captura de {date}; la página puede haber cambiado desde entonces."
+  },
+  "feedback": {
+    "lead": "¿Algo de esta página no quedó claro o no funcionó como dice?",
+    "gh": "Cuéntalo en GitHub",
+    "faq": [
+      ". O mira antes las ",
+      "preguntas frecuentes",
+      "."
+    ]
+  },
+  "contact": {
+    "h": "Preguntas y comentarios",
+    "p": "¿Te atascaste en un paso, encontraste algo poco claro o tienes una forma de usar Orca que valga la pena compartir? Cuéntalo en GitHub. Las preguntas que más se repiten se incorporan a la guía. Puedes escribir en español.",
+    "faq": [
+      "Antes de preguntar, mira las ",
+      "preguntas frecuentes",
+      ": muchas respuestas ya están ahí."
+    ],
+    "btn": "Pregunta o comenta en GitHub",
+    "x": "El autor está en X",
+    "privacy": "Antes de enviar capturas o texto del terminal, quita claves, tokens, correos de cuentas y cualquier contenido de tu proyecto que no quieras hacer público."
+  },
+  "partial": {
+    "more": "Más (en inglés)",
+    "main": "Guía completa: 8 pasos",
+    "hintMain": "Guía completa (en inglés)",
+    "hintFaq": "Preguntas frecuentes (en inglés)",
+    "ctaHowto": "¿Ya lo usas? Los how-to (en inglés)",
+    "devNote": "Por ahora la guía completa está en inglés (y en chino). Las tres lecciones para principiantes ya están en español."
+  }
+}

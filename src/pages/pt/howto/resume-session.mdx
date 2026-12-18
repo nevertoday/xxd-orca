@@ -1,0 +1,58 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: resume-session
+step: 6
+time: 5 minutos
+for: O que você combinou com um agente ontem não aparece em lugar nenhum quando você abre o computador hoje
+tldr: Encontre a conversa de ontem no histórico de sessões na barra lateral direita, clique uma vez e continue com um agente que ainda lembra onde vocês pararam.
+description: O que volta sozinho quando o Orca reabre e o que não volta; encontrar uma conversa anterior em Histórico de Sessões de Agente por escopo e palavra-chave; Retomar em Nova Aba; continuar uma conversa do terminal na interface de chat ou o contrário; o que fazer quando ela não aparecer ou não der para clicar no botão.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Depois desta página, você consegue trazer de volta a conversa que deixou pela metade com um <Term k="智能体" text="agente" /> (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) e continuar, sem precisar explicar tudo de novo.
+
+Uma pessoa está escrevendo um pequeno livro sobre a rua antiga onde cresceu. Ontem à noite, ela e um agente conversaram por mais de uma hora e definiram a ordem de nove capítulos: qual abre com as lojas, qual fica guardado para as pessoas. Durante a noite, o computador instalou uma atualização do sistema e reiniciou. Hoje de manhã, o Orca abre com todas as abas, mas o agente dentro delas sumiu e, ao que parece, aquela conversa também.
+
+<p><mark>A conversa não se perdeu: o agente salva todas as conversas no seu computador, o Orca as lista no <Term k="会话历史" text="histórico de sessões" /> na barra lateral direita, e escolher a certa coloca você de volta nela.</mark></p>
+
+## Primeiro: o que volta sozinho
+
+Depois de fechar e reabrir o app normalmente, você não precisa fazer nada. A página oficial [Session restore](https://orca.dev/docs/model/session-restore) diz que os agentes continuam rodando em segundo plano depois de uma saída normal, e na próxima abertura voltam cada <Term k="工作区" text="espaço de trabalho" />, suas abas, suas divisões de painel e o texto que rolou nos terminais, até a aba exata que você estava olhando.
+
+O que quebra essa sequência é quando o computador inteiro para: uma reinicialização, uma atualização do sistema, uma queda de energia. A organização da janela e o último texto do terminal ainda voltam, mas o programa do agente em si já não está lá. Foi isso que aconteceu com a nossa escritora, e é nessa hora que você vai ao histórico de sessões para buscar a conversa de volta.
+
+## Encontre e retome a conversa
+
+1. Abra a barra lateral direita e mude para **Agentes**. O título do painel é **Histórico de Sessões de Agente**.
+2. Veja o escopo no topo: **Espaço de Trabalho** lista apenas as conversas do espaço de trabalho atual, **Projeto** abrange todo o <Term k="项目" text="projeto" /> e **Todos** mostra todas as conversas encontradas neste computador. Comece por **Espaço de Trabalho** e amplie se não aparecer nada.
+3. Digite algumas palavras de que você se lembra na caixa de busca. A documentação diz que ela procura no título, na pasta, na <Term k="分支" text="branch" />, no modelo e em trechos da conversa, então algo como “capítulo três” ou “lojas” já resolve.
+4. Clique na linha para abri-la. Você vai ver a primeira coisa que disse naquela conversa e as últimas trocas de mensagens, o bastante para ter certeza de que é ela.
+5. Clique em **Retomar em Nova Aba**. O Orca abre um novo terminal na pasta em que você estava e inicia o agente com o comando próprio dele de “continuar da última vez”.
+
+Na documentação oficial, esse botão é chamado de Resume. Na versão atual do app o nome é mais comprido, então siga o que aparece na sua tela. A documentação também menciona que você pode arrastar a linha direto para o espaço de trabalho.
+
+Se você preferir continuar no outro tipo de visualização, o menu da linha tem **Retomar em novo chat** e **Retomar em novo terminal**: o primeiro traz uma conversa do terminal para a <Term k="聊天界面" text="interface de chat" />, e o segundo faz o caminho inverso. Ambos abrem uma nova aba com uma cópia da conversa e deixam a original intacta. A documentação observa que essas opções dependem do agente e da conversa salva, então nem toda linha as tem. Veja [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+## Confira se funcionou
+
+Na nova aba, assim que o agente iniciar, a conversa anterior fica visível. Se quiser ter certeza, pergunte:
+
+<Copy id="resume-check" code="Vamos continuar de ontem. Ainda não mexa em nenhum arquivo. Me mostre a ordem dos capítulos que combinamos para eu confirmar antes de escrevermos mais." />
+
+Se ele conseguir responder, você está de volta na conversa. Não há nenhuma chave para ligar para este painel funcionar: a documentação diz que ele lê os registros de conversa que cada agente já guarda no seu computador. Veja [Agent session history](https://orca.dev/docs/agents/session-history).
+
+## Travou?
+
+<Q q="A conversa de ontem não está na lista.">
+<p>Mude o escopo de <strong>Espaço de Trabalho</strong> para <strong>Todos</strong> e busque novamente. Ainda nada? Abra as opções de exibição ao lado da caixa de busca e confira se aquele agente está desativado ali, ou se <strong>Ocultar sessões vazias</strong> está escondendo a conversa. Você também pode clicar em <strong>Atualizar Histórico de Sessões</strong> no topo do painel para fazer o Orca escanear de novo.</p>
+</Q>
+<Q q="Não dá para clicar no botão de retomar.">
+<p>Confira se o espaço de trabalho atual roda em outra máquina. A documentação diz que um espaço de trabalho remoto consegue ver o histórico local, mas retomar só funciona a partir de um espaço de trabalho local, e o próprio painel avisa isso. Mude para um espaço de trabalho local e clique novamente.</p>
+</Q>
+<Q q="O Orca pede para eu parar o agente original primeiro.">
+<p>Um agente que ainda está rodando no terminal segue segurando aquela conversa. Segundo a documentação, o Orca pede então que você o pare ou saia dele antes de continuar pelo histórico de sessões. Ele não vai fechar esse terminal à força por você.</p>
+</Q>
+
+Recuperar uma conversa é trabalho do histórico de sessões, e fechar e reabrir normalmente não exige nada de você. Para manter um agente trabalhando enquanto você estiver longe da mesa, veja o [passo 6 do guia completo](/pt/guide/6-away/).

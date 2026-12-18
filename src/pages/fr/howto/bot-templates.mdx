@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-templates
+step: 7
+time: 15 minutes
+for: Vous voulez un bot, mais vous ne savez pas quoi lui confier ni comment formuler votre première demande
+tldr: Créez un bot à partir de l'un des 24 modèles prêts à l'emploi, retenez que ses planifications sont désactivées au départ et apprenez les quatre éléments qu'une bonne première demande précise.
+description: "Créer un bot Orca à partir d'un modèle intégré : où trouver les modèles, comment choisir une première tâche, quoi répondre lors du premier chat, pourquoi la planification ne se lance pas tout de suite, comment les modèles rendent compte avant d'agir, quand chacun des 24 modèles officiels intervient et les quatre éléments à préciser quand vous écrivez votre propre tâche."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Après cette page, vous aurez un <Term k="Bot" text="bot" /> créé à partir d'un modèle : la tâche était déjà rédigée, vous avez activé sa planification vous-même et, chaque matin en semaine, il laisse une liste pour vous dans son chat.
+
+Vous avez ouvert un <Term k="工作区" text="espace de travail" /> pour trois ou quatre tâches, laissé un <Term k="智能体" text="agent" /> travailler dans chacun et, deux jours plus tard, vous ne vous souvenez plus lesquels sont terminés sans que personne ait regardé, ni lesquels ne font plus qu'occuper de la place. Une corvée du genre « passer tout en revue de temps en temps » est exactement le travail d'un bot, et Orca l'a déjà écrit pour vous.
+
+<p><mark>Un modèle est une description de tâche déjà rédigée ; ses planifications sont désactivées au départ, et il ne s'exécute à l'heure prévue qu'une fois que vous lui avez indiqué où regarder et que vous les avez activées vous-même.</mark></p>
+
+Si vous n'avez pas encore créé de bot, lisez d'abord [Créer votre premier bot](/fr/howto/first-bot/). Cette page présente quatre points à connaître avant d'en créer un.
+
+## Ouvrir les modèles
+
+1. Dans la section **Bots** de la barre latérale, cliquez sur **+**, choisissez **Nouveau bot**, puis **Parcourir les modèles**.
+2. D'après la documentation, Orca propose 24 modèles. Commencez par celui qui regarde directement ce qui se passe dans Orca : **Travail non relu**, qui dresse la liste du travail terminé par un agent n'ayant encore ni relecture ni pull request.
+3. Donnez-lui un nom et une image, puis vérifiez sur quel ordinateur et avec quel agent il s'exécute.
+4. Cliquez sur **Créer**. Rien n'est créé tant que vous ne l'avez pas fait.
+
+## Quoi répondre lors du premier chat
+
+D'après la documentation, un modèle arrive avec un rôle précis et, pour certains, des capacités et des planifications. Ses <Term k="自动化" text="automatisations" /> et ses connecteurs ne sont pas branchés à la création. Ils sont configurés lors du premier chat, une fois que vous avez indiqué quel projet ou quel canal utiliser. Quand il vous le demande, répondez simplement :
+
+<Copy id="bot-templates-first" code="Regarde mon projet [[Exercice carte de visite]] dans Orca. Ne supprime rien et n'ouvre pas de pull request à ma place. Dresse simplement la liste de ce qui est terminé et que personne n'a encore examiné." />
+
+<Reply code={"J'ai examiné les espaces de travail sous Exercice carte de visite et je n'ai rien modifié.\n\nDeux sont terminés et n'ont pas été relus :\n1. « Nouvelles couleurs » : l'agent a terminé hier après-midi, 2 fichiers modifiés, aucun commit.\n2. « Ajouter un QR code » : terminé il y a deux jours, commit fait, aucune pull request.\n\nVoulez-vous cette liste tous les matins en semaine à 9 h ? Cette planification est désactivée pour le moment."} />
+
+## Activer la planification
+
+Les planifications d'un modèle sont désactivées au départ. La documentation l'explique ainsi : activez-les depuis le panneau du bot une fois que vous lui avez indiqué quel dépôt ou quel canal utiliser. Ensuite, l'entrée correspondante dans le panneau indique quand aura lieu la prochaine exécution, et vous la mettez en pause au même endroit quand vous n'en voulez plus.
+
+<Callout type="tip" title="Les modèles rendent compte d'abord, puis agissent">
+D'après la documentation, la plupart des modèles signalent ce qu'ils ont trouvé et demandent avant de modifier quoi que ce soit. Ses questions attendent sous <strong>À traiter</strong> dans l'onglet <strong>Home</strong> du bot jusqu'à ce que vous répondiez. Dans le chat, vous pouvez élargir ce qu'il fait de lui-même. Pour voir ce qu'Orca impose et ce qui n'est qu'une simple consigne donnée au bot, lisez la page officielle <a href="https://orca.dev/docs/bots/security">Bot security</a>.
+</Callout>
+
+## Les 24 modèles et quand chacun rend compte
+
+Les horaires ci-dessous sont les valeurs par défaut indiquées dans la page officielle [Bot use cases](https://orca.dev/docs/bots/use-cases) ; vous pouvez les modifier dans le chat une fois le bot créé.
+
+<strong>Vos propres tâches</strong>
+
+- **Travail non relu** : travail terminé par un agent qui n'a encore ni relecture ni pull request. En semaine à 9 h.
+- **Nettoyage des espaces** : espaces de travail terminés ou abandonnés ; supprime uniquement ceux que vous choisissez. Le vendredi à 16 h.
+- **Réponses en attente** : questions qui vous sont adressées sans réponse dans Slack et Linear, et ce que vous avez promis de faire. Tous les jours à 16 h.
+- **Résumé des e-mails** : e-mails qui attendent une réponse de votre part. La documentation précise qu'il n'envoie jamais d'e-mail. En semaine à 9 h et 14 h.
+- **Préparer les réunions** : les issues, pull requests et documents dont parle une réunion. 15 minutes avant chaque réunion.
+
+<strong>Garder un œil sur un petit groupe</strong>
+
+- **Notes du jour** : ce que vous et vos agents avez fait hier et ce qui vient ensuite. En semaine à 9 h.
+- **Point sur les projets** : ce qui a changé, ce qui est bloqué et ce qui attend une décision. Le vendredi à 15 h.
+- **Synthèse des retours** : retours provenant de Slack regroupés par thèmes, avec citations et décomptes. Le lundi à 9 h.
+- **Projet de spécification** : transforme un fil Slack ou un document en une spécification d'une page. Quand vous le demandez.
+
+<strong>Autour d'un dépôt de code</strong>
+
+La page officielle [Bot use cases](https://orca.dev/docs/bots/use-cases) en détaille six étape par étape : analyse de bugs, échecs CI, relecture de pull requests, notes de version, entretien de la documentation et surveillance des déploiements. Les autres sont : réception des signalements de bugs, tri des issues GitHub, tri du support, nettoyage du backlog, mises à jour des dépendances, contrôle de sécurité, préparation à la publication, notes d'incident et passation d'astreinte. La plupart demandent de connecter d'abord GitHub, Slack ou Linear ; consultez [Permettre à d'autres personnes de solliciter votre bot depuis Slack](/fr/howto/bot-connectors/).
+
+## Aucun modèle ne convient : rédigez la première demande
+
+Choisissez **Partir de zéro** et dites-le dans le premier chat. Selon la documentation, une bonne première demande précise quatre éléments :
+
+- <strong>Quand</strong> : une planification, un événement ou simplement « maintenant ».
+- <strong>Quoi faire</strong> : une tâche, en une phrase.
+- <strong>Où rendre compte</strong> : le chat du bot, un canal Slack, ou l'issue ou la pull request sur laquelle il a été sollicité.
+- <strong>Ce qui demande votre accord</strong> : ce qu'il doit vous demander avant d'agir.
+
+<Copy id="bot-templates-own" code="[[Chaque lundi à 9 h]], passe en revue les fichiers ajoutés au dossier « Dossiers clients » la semaine dernière et dis-moi lesquels n'ont pas de personne de contact renseignée. Tu peux simplement me le dire dans ce chat. Ne modifie aucun fichier ; demande-moi avant de toucher à quoi que ce soit." />
+
+## Vérifier que cela a fonctionné
+
+Il figure sous **Bots** dans la barre latérale ; son panneau indique que la planification est activée, avec l'heure de la prochaine exécution ; et quand ce moment arrive avec l'ordinateur éveillé, une nouvelle liste apparaît dans son chat.
+
+## Un blocage ?
+
+<Q q="L'heure est arrivée et il ne s'est pas lancé.">
+
+Vérifiez d'abord si la planification est encore désactivée : les planifications fournies avec un modèle sont désactivées au départ tant que vous ne les activez pas. Vérifiez ensuite l'ordinateur : un bot ne travaille que lorsque son ordinateur est éveillé et en ligne, et il en va de même pour ses planifications. Un Mac se met en veille quand vous fermez le capot.
+
+</Q>
+<Q q="Il dit qu'un élément nécessaire à la tâche n'est pas connecté.">
+
+Beaucoup de modèles lisent des éléments dans GitHub, Slack, Linear ou Google, qu'il faut d'abord ajouter depuis l'onglet **Connecteurs** du bot. Le bot peut aussi vous afficher une carte de connexion dans le chat, et rien n'est connecté tant que vous n'avez pas terminé l'opération. Avant de le faire, lisez [Permettre à d'autres personnes de solliciter votre bot depuis Slack](/fr/howto/bot-connectors/) : cette étape élargit ce que le bot peut atteindre.
+
+</Q>
+<Q q="Le modèle fait presque ce que je veux, mais pas tout à fait.">
+
+Dites-le-lui dans le chat : « uniquement ce projet-ci », « fais-le les lundis et jeudis », « si tu trouves quelque chose, n'y touche pas, demande-moi ». Il retient ce qu'il apprend dans sa mémoire, si bien que l'exécution suivante repart de la version corrigée.
+
+</Q>
+<Q q="J'ai déjà un bot dans une autre application de bots.">
+
+Dans la section **Bots**, cliquez sur **+**, choisissez **Nouveau bot**, puis **Importer depuis une autre app…**. Le nouveau bot lit l'ancien et vous présente un plan : ce qui est repris, ce qui change et ce qui reste de côté. Rien n'est configuré tant que vous n'approuvez pas. D'après la documentation, les automatisations importées arrivent en pause, les fichiers de clés et de connexion sont ignorés, et vous reconnectez chaque service dans Orca. Les détails figurent sur la page officielle [Import a bot](https://orca.dev/docs/bots/import).
+
+</Q>
+
+Vous savez désormais que le rôle d'un bot n'a pas besoin d'être inventé de toutes pièces : parcourez d'abord les modèles, adaptez-en un s'il vous convient et, si aucun ne correspond, précisez vous-même ces quatre éléments. Quand vous voudrez permettre à d'autres personnes de le solliciter aussi, passez à [Permettre à d'autres personnes de solliciter votre bot depuis Slack](/fr/howto/bot-connectors/).

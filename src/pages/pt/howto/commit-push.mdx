@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: commit-push
+step: 4
+time: Dez minutos
+for: O trabalho está pronto para clientes ou colegas de equipe verem, então precisa ser salvo como uma versão e enviado online
+tldr: Em Controle de Código-Fonte, você coloca em stage, faz commit e faz push em sequência, e depois abre um PR que coloca diante da outra pessoa as alterações que você revisou.
+description: Entregar alterações revisadas de dentro do Orca. O que significam stage, commit, push e abrir um PR e onde ficam os botões; por que fazer push precisa de um repositório remoto e abrir um PR precisa do GitHub CLI instalado e com login feito; como confirmar que funcionou; e o que fazer quando um commit falha, um push é recusado ou não é possível acessar o GitHub.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Uma freelancer terminou de atualizar a página de preços de uma cliente. As descrições dos três planos foram reescritas, o rodapé já tem os novos dados de contato e ela leu as alterações linha por linha. A cliente pediu uma única coisa: nada de arquivos zip, envie para o nosso repositório no GitHub e eu dou uma olhada antes de entrar. Mas, por enquanto, as alterações existem apenas em um <Term k="工作区" text="espaço de trabalho" /> no computador dela. Depois desta página, você vai conseguir salvar alterações revisadas como uma versão, enviá-las online e abrir um pedido para a outra pessoa analisar, tudo dentro do Orca e sem digitar nenhum comando do Git.
+
+<p><mark>Cada um dos quatro passos vai um pouco mais longe: o stage escolhe, o commit salva, o push envia e um PR pede para alguém olhar.</mark></p>
+
+## Duas coisas para deixar prontas
+
+Um push precisa ter para onde ir. O projeto precisa contar com um repositório remoto em um site como o GitHub, e o Orca faz push para o que se chama `origin`. Se o projeto foi baixado pelo endereço do repositório que a cliente passou para você, isso já está resolvido.
+
+Para abrir um PR, o Orca também precisa conseguir se conectar a esse site. A documentação diz que o Orca conversa com o GitHub por meio do GitHub CLI no seu computador (uma ferramenta de linha de comando chamada `gh`), então ele precisa estar instalado e com login feito na sua conta. Você pode conferir a conexão em **Configurações ▸ Integrações**, onde também são conectados o GitLab, o Bitbucket e os outros serviços. Este site não detalha a instalação nem o login. Siga as páginas oficiais [Hosted reviews, issues & Actions](https://orca.dev/docs/review/github#connecting-a-provider) e [Troubleshooting GitHub errors](https://orca.dev/docs/github-errors).
+
+## Como fazer
+
+Selecione o espaço de trabalho e abra **Controle de Código-Fonte** na barra lateral direita. Todos os quatro passos acontecem neste mesmo painel.
+
+1. Colocar em <Term k="暂存" text="stage" /> significa escolher os arquivos que você quer guardar desta vez. Em **Alterações**, clique em **Adicionar ao stage** ao lado de um arquivo, ou em **Colocar Tudo em Stage** na parte de baixo se quiser incluir tudo.
+2. Um <Term k="提交" text="commit" /> salva o que você escolheu como uma versão com uma mensagem curta. Escreva uma linha sobre o que mudou, ou clique em **Gerar mensagem de commit com IA** ao lado da caixa se preferir não escrever; depois clique em **Commit**.
+3. Um <Term k="推送" text="push" /> envia seus commits locais para o repositório remoto, que é quando a outra pessoa consegue vê-los. Clique em **Push**. Na primeira vez que esta <Term k="分支" text="branch" /> (uma linha paralela do histórico do projeto, uma por espaço de trabalho) é enviada, o botão mostra **Publicar Branch**.
+4. Um <Term k="PR" text="PR" /> (*Pull Request*) é um pedido no GitHub para juntar as alterações desta branch na linha principal. Clique em **Criar PR**, confirme em qual branch ele vai entrar, o título, a descrição e se é um rascunho; depois envie.
+
+O botão principal na parte de baixo muda conforme a situação. A documentação descreve isso como deixar a próxima ação útil a um clique de distância, então quando você não tiver certeza de em qual passo está, basta ler o que está escrito nele. Veja a página oficial [Commit & push from Orca](https://orca.dev/docs/review/commit-push).
+
+<Callout type="warn">
+Dê mais uma olhada nos arquivos antes de fazer push. Um commit fica só no seu próprio computador, mas depois que você faz push, qualquer pessoa que possa ver esse repositório consegue ver também. Senhas, chaves e dados privados de clientes não devem estar ali.
+</Callout>
+
+## Como confirmar que funcionou
+
+Depois que o PR existir, o espaço de trabalho na barra lateral traz o PR vinculado e o status dele, e a documentação diz que dá para saber por ali se ele ainda está aberto, se já teve merge ou se foi fechado. A linha no topo de **Controle de Código-Fonte** que mostra a branch também traz um link que abre a página do PR no seu navegador. Abra e envie esse endereço para a cliente. As alterações em vermelho e verde que ela quer ver estão todas nessa página.
+
+## Travou?
+
+<Q q="Aparece que o GitHub CLI não está instalado ou não está autenticado.">
+<p>Esse é o segundo item lá do começo desta página. Se ele estiver faltando, a documentação diz para instalar o <code>gh</code>, depois sair completamente do Orca e abri-lo de novo. Se já estiver instalado, mas sem login feito, rode <code>gh auth status</code> em um terminal para ver como está a situação e depois <code>gh auth login</code>. Os detalhes estão na página oficial <a href="https://orca.dev/docs/github-errors">Troubleshooting GitHub errors</a>.</p>
+</Q>
+<Q q="O push foi recusado porque o repositório remoto tem conteúdo mais novo.">
+<p>O mais provável é que a outra pessoa, ou você em outro computador, tenha enviado algo para esta branch. A documentação afirma que o Orca não sobrescreve o remoto à força e em silêncio quando a branch está atrás. O botão principal na parte de baixo passa a mostrar <strong>Pull</strong> ou <strong>Sincronizar</strong>. Traga primeiro o trabalho do outro lado e depois faça push.</p>
+</Q>
+<Q q="Cliquei em Commit e falhou.">
+<p>Alguns projetos rodam verificações automaticamente antes de um commit e recusam o commit se elas não passarem. O Orca mostra o resultado da verificação ali mesmo. Você pode corrigir por conta própria ou clicar em <strong>Corrigir com IA</strong> nos detalhes da falha para entregar isso a um agente (uma IA que edita arquivos por conta própria). A documentação observa que o agente recebe apenas o pedido de consertar o problema, e não de contornar as verificações nem de fazer commit ou push por você.</p>
+</Q>
+
+Você não precisa passar pelos quatro passos todas as vezes. Se quiser só uma versão para você, um commit já basta. Como ler bem as alterações antes de entregá-las está no [passo 4 do guia completo](/pt/guide/4-review/).

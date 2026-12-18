@@ -1,0 +1,105 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 1
+need: Les trois leçons pour débutants terminées, et un projet déjà dans Orca
+tldr: Vous savez ce qu'est un espace de travail (une copie par tâche, avec son propre dossier et sa propre branche), vous savez choisir d'où il part, vous comprenez ce qui se passe pendant sa création, et vous savez le supprimer ainsi que ce qui disparaît avec.
+description: "Espaces de travail : derrière chacun se cache un worktree Git, une copie par tâche avec son propre dossier et sa propre branche ; la référence de base et le point de départ d'un espace de travail ; la création en arrière-plan ; comment les branches sont nommées ; le regroupement et le filtrage dans la barre latérale ; la suppression du dossier et de la branche, et les cas où Git conserve une branche ; cela reste du Git classique."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Copy from "../../../components/Copy.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Le propriétaire d'une petite boutique de quartier tient sa liste de prix sous forme de page web. Ce mois-ci, deux modifications sont nécessaires. Quelques prix ont augmenté et doivent figurer sur la page dès aujourd'hui. Par ailleurs, il trouve depuis un moment que cette liste est trop tassée et veut la réorganiser en colonnes, ce qui demandera des essais, peut-être pendant trois jours.
+
+Faites les deux dans le même dossier, et les ennuis commencent tout de suite. À mi-chemin de la nouvelle mise en page, le rendu est sens dessus dessous, mais les nouveaux prix doivent sortir aujourd'hui. Attendre la fin de la mise en page ? Impossible. Annuler ce qui a déjà été fait sur la mise en page ? Ce serait du travail gâché.
+
+<p><mark><strong>Ouvrez un espace de travail par tâche : chaque espace de travail est une copie complète du projet, avec son propre dossier et sa propre branche, si bien qu'on peut travailler sur les prix et sur la mise en page en même temps, puis garder ce qui est prêt en premier pendant que le reste continue.</strong></mark></p>
+
+## Ce qu'est un espace de travail
+
+Derrière un <Term k="工作区" text="espace de travail" /> se cache un worktree <Term k="Git" text="Git" /> (un dossier de travail séparé pour le même dépôt), et la documentation officielle parle le plus souvent de *worktree*. Git est un outil qui conserve l'historique d'un dossier, et il possède une capacité précieuse ici : il peut déposer plusieurs copies du même <Term k="项目" text="projet" /> sur le disque en même temps, chacune sur sa propre <Term k="分支" text="branche" />. Une branche est une ligne d'historique parallèle dans le même projet, et ce que vous y modifiez laisse la ligne principale tranquille.
+
+La documentation résume ce modèle en quatre points sur la page [Worktrees](https://orca.dev/docs/model/worktrees) :
+
+- Chaque projet a une <Term k="基准分支" text="référence de base" /> (*base ref* en anglais), en général `origin/main`, qui est sa ligne principale.
+- Chaque espace de travail a un point de départ, et la nouvelle copie est créée à partir de l'état du projet à cet endroit.
+- Chaque espace de travail a sa propre branche, ses propres fichiers sur le disque et ses propres terminaux d'agent.
+- Supprimer un espace de travail efface ensemble le dossier et la branche (après vous avoir demandé confirmation).
+
+Comme les fichiers sont séparés, deux <Term k="智能体" text="agents" /> (un agent est une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) peuvent travailler en même temps sans se marcher sur les pieds. Le propriétaire ouvre donc deux espaces de travail, l'un appelé « prix » et l'autre « mise en page », et donne une phrase à chacun :
+
+<Copy id="g1-price" title="À l'agent dans l'espace de travail « prix »" code="Trois prix ont changé sur la liste : le café filtre augmente de 2, le latte augmente de 3 et les scones baissent de 1. Modifie uniquement ces trois chiffres et rien d'autre, pas même un mot, puis relis-moi ces trois lignes." />
+
+<Copy id="g1-layout" title="À l'agent dans l'espace de travail « mise en page »" code="Cette liste de prix est trop tassée. Peux-tu la diviser en trois colonnes (boissons, pâtisseries et produits dérivés) et les empiler en une seule colonne sur téléphone ? Laisse les prix tels quels pour l'instant. Dis-moi comment ouvrir la page quand ce sera fait." />
+
+Un rappel au passage : par défaut, Orca laisse les agents agir sans demander, et un espace de travail ne sépare que les fichiers du projet. Ce n'est pas une barrière de sécurité. Ce qu'un agent a le droit de faire, et comment lui imposer de demander d'abord, est expliqué à [l'étape 2](/fr/guide/2-agents/).
+
+<Fig id="g1-tree" />
+
+<Quiz q="Le propriétaire veut que les prix soient prêts aujourd'hui tout en prenant son temps pour la mise en page. Quelle est la configuration la plus sûre ?" options={["Un seul espace de travail, un agent qui fait les deux", "Deux espaces de travail, un par tâche", "Un seul espace de travail avec deux agents, une tâche chacun"]} answer={2} why="Les deux tâches n'avancent pas au même rythme. Dans les mêmes fichiers, une mise en page inachevée bloque la sortie des prix attendus aujourd'hui. Avec <strong>un espace de travail par tâche</strong>, les fichiers et les branches sont séparés : on peut garder les prix dès qu'ils sont bons, sans toucher à la mise en page." />
+
+## Ce qui se passe quand vous en créez un
+
+Cliquez sur **+** à côté du nom du projet dans la barre latérale pour ouvrir la fenêtre de création d'espace de travail. Vous pouvez laisser le nom vide : Orca lui donnera alors le nom d'une créature marine. Si vous ne changez pas le point de départ, la branche part de la référence de base. Cliquez sur **Créer** et la fenêtre se ferme aussitôt, pour que vous puissiez passer à autre chose.
+
+Le vrai travail continue en arrière-plan : Orca récupère le dernier état du projet puis prépare la copie. Pendant ce temps, la barre latérale affiche une nouvelle ligne avec la progression, et l'onglet de l'espace de travail indique à quelle étape de préparation il en est, puis bascule vers le terminal dès que la copie est prête. Vous pouvez passer sur un autre espace de travail pendant l'attente, ou annuler depuis cet onglet. En cas d'échec, l'erreur s'y affiche avec un bouton pour réessayer. Consultez la section officielle [Creation runs in the background](https://orca.dev/docs/model/worktrees#creation-runs-in-the-background).
+
+Le point de départ n'est pas obligatoirement la ligne principale. La documentation liste quatre choix : la référence de base du projet (la voie rapide), une autre branche locale, un commit précis ou une branche déjà présente sur le dépôt distant. Si le propriétaire veut tester une deuxième palette de couleurs par-dessus la mise en page à moitié terminée, il peut créer un autre espace de travail à partir de cette branche et essayer les deux palettes séparément.
+
+<Callout type="warn">
+Un nouvel espace de travail est une copie <strong>propre</strong> qui ne contient que les fichiers suivis par Git. Tout ce qui n'a jamais été confié à Git, comme les dépendances installées, les caches ou un fichier `.env` contenant les réglages de cette machine, ne suit pas ; certains projets ne démarrent donc pas tout de suite dans un espace de travail tout neuf. Orca propose plusieurs moyens de les apporter. Consultez la fiche pratique [Il manque les dépendances et .env dans un nouvel espace de travail](/fr/howto/missing-files/).
+</Callout>
+
+## Le nom et le nom de branche
+
+Orca déduit le nom de branche du nom que vous donnez à l'espace de travail, et en temps normal vous n'avez pas à vous en soucier. Pour choisir le nom de branche vous-même, dépliez **Avancé** dans la fenêtre et remplissez **Nom de branche**. Au même endroit se trouve **Imbriquer sous**, qui rattache le nouvel espace de travail sous un autre espace de travail du même projet. La documentation précise bien que cela ne modifie que l'organisation de la barre latérale, sans toucher à l'historique ni aux branches Git.
+
+Vous pouvez aussi le renommer plus tard : double-cliquez sur le titre de l'espace de travail dans la barre latérale et saisissez le nouveau nom.
+
+## La barre latérale quand les espaces de travail s'accumulent
+
+Par défaut, la barre latérale regroupe les espaces de travail par projet. Quand ils deviennent nombreux, plusieurs outils aident à s'y retrouver, tous décrits dans la section officielle [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout) :
+
+- Un champ de filtre en haut réduit la liste au fil de la saisie, et le menu de filtrage juste à côté permet de masquer temporairement certaines catégories, comme les espaces de travail en veille ou celui de la ligne principale.
+- Un espace de travail que vous utilisez souvent peut être épinglé en haut de son projet.
+- Faites un clic droit sur un espace de travail pour archiver, mettre en veille ou supprimer. Maintenez `Cmd` (`Ctrl` sous Windows / Linux) tout en cliquant pour en choisir plusieurs, ou maintenez `Shift` pour sélectionner une plage, et l'action du clic droit s'appliquera à toute la sélection.
+
+Pour passer d'un espace à l'autre plus vite, voir la fiche pratique [Aller à n'importe quel espace de travail en un raccourci](/fr/howto/jump-around/).
+
+## Une fois terminé, supprimez-le
+
+La documentation décrit la vie d'un espace de travail en cinq étapes : créer, travailler, relire, livrer, puis archiver ou supprimer. Ne sautez pas la dernière étape, sinon la barre latérale se remplit vite.
+
+La suppression efface le dossier et la branche en même temps, après une boîte de confirmation. En plus du menu clic droit, vous pouvez survoler un espace de travail et appuyer sur `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` sous Windows / Linux), et la confirmation s'affichera tout autant. <u>Mettez donc à l'abri les modifications que vous voulez garder avant de supprimer</u> : comment faire un commit et fusionner vers la ligne principale est expliqué à [l'étape 4](/fr/guide/4-review/).
+
+Dans un cas particulier, Git met quelque chose de côté pour vous protéger. Quand vous supprimez plusieurs espaces de travail d'un coup et qu'une branche contient peut-être encore des commits qui n'ont jamais rejoint la ligne principale, Git refuse de supprimer cette branche ; Orca la conserve donc et affiche un message pour vous demander de vérifier : cochez celles dont vous ne voulez vraiment plus pour forcer leur suppression, et les autres restent dans le projet. Les dossiers ne reviennent pas. Ce qui est conservé, c'est la branche et ses commits. Consultez la section officielle [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches), et pour nettoyer plusieurs espaces d'un coup, la fiche pratique [Faire le ménage dans les espaces de travail terminés](/fr/howto/clean-up/).
+
+## C'est toujours du Git classique
+
+Un espace de travail n'est pas un format inventé par Orca. Chacun est un vrai worktree Git. Vous pouvez y ouvrir un terminal et taper `git status` pour voir où en sont les choses, et toute personne qui connaît Git peut aussi y utiliser n'importe quelle autre commande. Orca en tient compte à son prochain rafraîchissement. À l'inverse, un worktree que vous créez avec Git en dehors d'Orca n'est pas importé tout seul. Il n'apparaît dans la barre latérale qu'une fois que vous choisissez de l'afficher. Consultez la section officielle [Using plain git](https://orca.dev/docs/model/worktrees#using-plain-git).
+
+Cette étape en une phrase : un espace de travail est la copie du projet dédiée à une tâche, créée à partir du point de départ que vous choisissez, puis supprimée avec sa branche quand vous avez fini. À l'étape suivante, place à celui qui travaille à l'intérieur : l'agent.
+
+## Un blocage ?
+
+<Q q="La page ne s'ouvre pas dans un nouvel espace de travail, ou une erreur indique qu'il manque quelque chose.">
+<p>Un nouvel espace de travail ne contient que les fichiers suivis par Git. Les dépendances, les caches et les fichiers comme <code>.env</code> qui n'ont jamais été confiés à Git n'arrivent pas tout seuls. Réglez cela une bonne fois avec <a href="/fr/howto/missing-files/">Il manque les dépendances et .env dans un nouvel espace de travail</a>, et chaque nouvel espace de travail en disposera.</p>
+</Q>
+<Q q="J'ai supprimé un espace de travail. Puis-je récupérer ses modifications ?">
+<p>La suppression efface le dossier et la branche ensemble, c'est pourquoi une boîte de confirmation apparaît. Les modifications pour lesquelles vous avez fait un commit et qui ont été fusionnées dans la ligne principale ne sont pas touchées. Celles qui n'ont jamais fait l'objet d'un commit partent avec le dossier. Si Git a conservé la branche parce qu'elle contenait encore des commits non fusionnés, Orca vous demande de la vérifier : à ce stade, la branche et ses commits sont encore là, mais plus le dossier.</p>
+</Q>
+<Q q="Je ne veux pas partir de la ligne principale, je veux continuer à partir d'une autre branche.">
+<p>Changez le point de départ au moment de créer l'espace de travail : une autre branche locale, un commit précis ou une branche déjà présente sur le dépôt distant. Le cas d'usage cité par la documentation consiste à continuer à travailler par-dessus une modification encore en attente de relecture.</p>
+</Q>
+<Q q="Mon projet n'est qu'un simple dossier. Puis-je quand même ouvrir un espace de travail par tâche ?">
+<p>Vous pouvez en ouvrir, mais ils ne seront pas séparés. Un projet ajouté avec <strong>Ouvrir comme dossier</strong> n'est pas géré par Git, et ses espaces de travail utilisent tous le même dossier : deux agents qui travaillent en même temps peuvent donc toujours se marcher sur les pieds. Pour vraiment les séparer, dotez d'abord le projet de Git : créez-en un avec <strong>Créer un projet…</strong> et placez-y vos fichiers, comme dans <a href="/fr/start/1-first-agent/">la leçon 1 pour débutants</a>.</p>
+</Q>
+<Q q="Un espace de travail n'apparaît plus dans la barre latérale.">
+<p>Un filtre le masque probablement. Si le bouton de filtrage affiche un chiffre, des filtres sont actifs, et les effacer le fait réapparaître. Saisir son nom dans le champ de filtre ou dans la palette d'accès rapide (« Jump Palette ») permet aussi de retrouver les espaces de travail masqués.</p>
+</Q>
+
+<Checkpoint id="guide-1" items={["Je sais expliquer ce qu'est un espace de travail : la copie du projet pour une tâche, avec son propre dossier et sa propre branche", "Je sais qu'un nouvel espace de travail part par défaut de la référence de base, et que je peux choisir un autre point de départ", "Je sais qu'un nouvel espace de travail est une copie propre, donc les fichiers que Git ne suit pas n'y sont pas copiés", "Je sais que supprimer un espace de travail supprime aussi sa branche, donc je conserve d'abord ce que je veux garder"]} />

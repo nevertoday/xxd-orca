@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: drag-files
+step: 3
+time: Cinco minutos
+for: Você tem fotos, capturas de tela ou outros arquivos e quer que um agente trabalhe a partir deles
+tldr: Arraste arquivos para a árvore de arquivos do espaço de trabalho e depois para o terminal ou para o chat do agente. O agente recebe o caminho do arquivo e o lê por conta própria.
+description: Como entregar fotos, capturas de tela e arquivos para um agente no Orca. Soltar na árvore de arquivos copia para o espaço de trabalho, soltar em um terminal cola o caminho onde você digita e soltar na interface de chat anexa à sua mensagem; o que são os pequenos ícones de imagem no topo de um painel depois que você cola uma captura de tela; como confirmar que funcionou; e dúvidas comuns.
+---
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+
+Um pai quer colocar as receitas escritas à mão pela avó na pasta de receitas da família. Ele tirou três fotos do caderno e as deixou na área de trabalho, mas não sabe como “entregar” uma foto a um agente (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex). Quando conversa com uma IA, ele clica em um clipe de papel para enviar. Aqui há um <Term k="终端" text="terminal" />, e nenhum clipe de papel à vista. Depois desta página, você vai conseguir arrastar fotos, capturas de tela e outros arquivos para um agente e fazê-lo trabalhar a partir deles.
+
+<p><mark>O que você arrasta para lá não é o arquivo em si, e sim o caminho: você diz ao agente onde o arquivo está, e ele mesmo abre para olhar.</mark></p>
+
+## Quando você precisa disso
+
+Você quer que o agente trabalhe a partir de algum material, e esse material é um arquivo: uma foto de anotações escritas à mão, uma captura de tela de um erro, uma planilha que alguém enviou para você. Explicar tudo com palavras é lento e detalhes se perdem, então entregue o original.
+
+## Como fazer
+
+Primeiro, coloque os arquivos no <Term k="工作区" text="espaço de trabalho" />, para que o agente sempre consiga encontrá-los depois. Arraste as três fotos da sua área de trabalho (Finder no macOS, Explorador de Arquivos no Windows) para a árvore de arquivos em **Explorador**, na barra lateral direita. A documentação descreve isso como copiar os arquivos para dentro. Clique em uma foto copiada e ela abre no visualizador de imagens do próprio Orca, para você conferir se arrastou as certas.
+
+Depois, entregue os arquivos ao agente. Esteja ele rodando em um terminal ou na <Term k="聊天界面" text="interface de chat" />, o jeito de arrastar é bem parecido, e o resultado muda um pouco:
+
+- <strong>Em um terminal</strong>: solte os arquivos no terminal do agente e o Orca cola os caminhos deles onde você digita. Acrescente o que você quer dizer e aperte Enter.
+- <strong>Na interface de chat</strong>: solte os arquivos no chat e eles ficam anexados à mensagem que você está prestes a enviar. Também há um botão **Anexar arquivo** ao lado da caixa de texto. Pela própria descrição do app, os arquivos são adicionados à sua mensagem como caminhos que o agente consegue ler.
+
+<Copy id="h-drag-ask" title="Com os caminhos colados, você pode continuar assim" code={`A partir destas três fotos, digite as receitas nesta pasta, um arquivo por prato, no mesmo formato das que já estão aqui. Não tente adivinhar palavras que não der para ler. Marque como “ilegível” e me diga no final em qual foto e em qual linha.`} />
+
+Uma captura de tela não precisa ser salva como arquivo antes. Copie uma e cole direto no terminal. A documentação diz que as imagens locais que você cola ou solta aparecem no topo daquele painel: passar o mouse mostra uma miniatura e o caminho, clicar abre a imagem no Orca, e cada painel guarda as quatro mais recentes. Veja as páginas oficiais [Terminal](https://orca.dev/docs/terminal#dropping-files-and-screenshots) e [File explorer & external drag-drop](https://orca.dev/docs/editing/file-explorer#external-drag-drop).
+
+Um cuidado importante: quando você entrega uma captura de tela ou uma foto, o agente consegue ver cada palavra nela. Se a imagem mostrar uma senha, uma chave ou dados pessoais de alguém, recorte essa parte antes.
+
+## Como confirmar que funcionou
+
+Depois de soltar no terminal, um caminho terminado com o nome do arquivo deve aparecer onde você digita, e pequenos ícones de imagem devem ficar visíveis no topo do painel. Depois de soltar no chat, a mensagem deve mostrar os anexos. Quando o agente terminar, abra o [diff](/pt/guide/4-review/). Os novos arquivos de receita estarão listados lá, e você pode compará-los com as fotos para ver se ele copiou alguma coisa errada.
+
+## Travou?
+
+<Q q="Depois de soltar, só apareceu uma linha de texto, sem imagem.">
+<p>É isso mesmo. Soltar em um terminal cola o caminho do arquivo, não a imagem em si. O agente segue o caminho e lê o arquivo.</p>
+</Q>
+<Q q="O espaço de trabalho está em outro computador (SSH). O agente consegue ler um arquivo que eu soltar?">
+<p>Consegue sim. A documentação explica que, nesse caso, o Orca envia o arquivo para aquele computador antes de concluir a ação, então o agente vê um caminho real no disco daquela máquina.</p>
+</Q>
+<Q q="Não quero a fileira de ícones de imagem no topo do painel.">
+<p>Desative <strong>Prévias de imagens coladas e soltas</strong> em <strong>Configurações ▸ Terminal</strong>.</p>
+</Q>
+
+Os arquivos vão para a árvore de arquivos, os caminhos vão para o agente, e ele faz a leitura. Para ver o que muda entre o terminal e a interface de chat, veja o [passo 3 do guia completo](/pt/guide/3-chat-terminal/).

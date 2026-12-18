@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: missing-files
+step: 1
+time: 10 minutos
+for: Tudo funciona na pasta original, mas em um espaço de trabalho novo a página não abre e os comandos dizem que está faltando algo
+tldr: Adicione dois arquivos pequenos ao projeto para dizer ao Orca o que levar para cada novo espaço de trabalho, e os novos não ficam mais sem dependências e .env.
+description: Por que faltam coisas em um espaço de trabalho novo, ou seja, dependências e .env que nunca foram entregues ao Git; três formas de trazê-los, a configuração Caminhos Compartilhados de Worktree, sharedDirectories no orca.yaml (uma cópia compartilhada) e .worktreeinclude (uma cópia própria por espaço de trabalho); a menor versão de cada arquivo; pedir para um agente configurar tudo; as regras são lidas da pasta principal e valem só para espaços de trabalho recém-criados.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Depois desta página, todo <Term k="工作区" text="espaço de trabalho" /> que você criar já roda assim que abre, e você para de encarar um “módulo não encontrado” em vermelho.
+
+O dono de uma loja de esquina tem uma página com a lista de preços que uma pessoa amiga montou para ele. Na pasta original, um comando mostra uma prévia. Hoje ele abriu um novo espaço de trabalho para tentar dar uma coluna própria às sobremesas, e o agente voltou com isto:
+
+<Reply code={"A prévia não inicia: diz que faltam dependências.\nAlém disso, não encontro um arquivo .env nesta pasta. Como isso estava configurado antes?"} />
+
+Ele não mexeu em nada. Como pode estar faltando só porque o espaço de trabalho é novo?
+
+<p><mark>Um novo espaço de trabalho copia apenas os arquivos que o <Term k="Git" text="Git" /> acompanha. Dependências e o `.env` ficam fora do Git de propósito, então não vêm sozinhos, e você avisa o Orca uma vez para trazê-los também.</mark></p>
+
+## O que está faltando
+
+Conheça as duas coisas primeiro. <strong>Dependências</strong> são as partes prontas, escritas por outras pessoas, de que o projeto precisa para rodar. Depois de instaladas, elas costumam ficar em uma pasta com um nome como `node_modules`, que é grande e pode ser reinstalada a qualquer momento, então não vale a pena fazer o Git acompanhá-la. O <strong>`.env`</strong> é um arquivo pequeno com configurações desta máquina, muitas vezes incluindo senhas e chaves que não podem ir a público, por isso também fica fora do Git de propósito.
+
+A página oficial [Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files) diz isso com clareza: um espaço de trabalho novinho é uma cópia limpa, e dependências, caches e segredos locais que ficam em caminhos ignorados pelo Git continuam faltando até que você os recrie.
+
+## Três formas de trazê-los
+
+A documentação oferece três, e elas podem ser combinadas:
+
+1. <strong>Preencha nas configurações do projeto.</strong> Abra Configurações, encontre este <Term k="项目" text="projeto" /> e adicione cada caminho em **Caminhos Compartilhados de Worktree**. Essa é uma configuração pessoal e não vai junto com o projeto.
+2. <strong>Liste as pastas para compartilhar em `orca.yaml`.</strong> Em um espaço de trabalho novo, essa pasta é um link de volta para a pasta principal, então todo mundo usa a mesma cópia. Bom para dependências, que são grandes e podem ser reinstaladas.
+3. <strong>Liste o que copiar em `.worktreeinclude`.</strong> Cada novo espaço de trabalho recebe uma cópia própria, e alterá-la não afeta mais ninguém. Bom para o `.env`, que é pequeno e importante.
+
+Os dois últimos são arquivos de texto na raiz da pasta do projeto. A documentação sugere fazer commit dos dois no Git para que as regras acompanhem o projeto. Os segredos em si continuam apenas nos arquivos ignorados e não vão junto com eles.
+
+A menor versão, seguindo o exemplo da documentação:
+
+```yaml
+# orca.yaml
+worktree:
+  sharedDirectories:
+    - node_modules
+```
+
+```text
+# .worktreeinclude
+.env
+```
+
+A pasta de dependências do seu projeto pode não se chamar `node_modules`, então escreva o nome real dela. No `.worktreeinclude`, vai um caminho por linha, escrito por completo. A documentação diz que padrões curinga com `*` ainda não têm suporte.
+
+## Peça para um agente configurar
+
+Você não precisa escrever esses arquivos por conta própria. É exatamente o tipo de tarefa para entregar a um <Term k="智能体" text="agente" /> (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex). Volte para a <strong>pasta original</strong> do projeto (na barra lateral, esse é o espaço de trabalho principal do projeto) e diga:
+
+<Copy id="missing-setup" code="Os novos espaços de trabalho do Orca para este projeto estão sem dependências e sem o .env. Por favor, veja quais pastas e arquivos aqui são ignorados pelo Git mas necessários em tempo de execução, e então escreva worktree.sharedDirectories em orca.yaml e um .worktreeinclude na raiz do projeto. Compartilhe as pastas grandes de dependências e copie arquivos como .env. Não exiba o que há dentro do .env nem o escreva em nenhum outro lugar. Use apenas o nome do arquivo. Me diga quais linhas você adicionou quando terminar." />
+
+<Callout type="warn">
+Não cole as senhas e chaves do `.env` no que você envia para um agente, e não mande capturas de tela delas para ninguém. Essa configuração precisa só do nome do arquivo, nunca do conteúdo dele.
+</Callout>
+
+## Confira se funcionou
+
+As regras só entram em ação no momento em que um espaço de trabalho é <strong>criado</strong>. Espaços de trabalho que já estão abertos não recebem esses arquivos depois. Então crie um novo e teste: rode a prévia lá de novo e, se a página abrir, os arquivos vieram junto. Você também pode simplesmente perguntar ao agente no novo espaço de trabalho se esta pasta tem um `.env` e a pasta de dependências.
+
+## Travou?
+
+<Q q="Os arquivos foram escritos, mas um novo espaço de trabalho continua sem nada.">
+<p>A documentação lista algumas coisas que precisam bater. As regras e os itens trazidos são lidos da <strong>pasta principal</strong>, aquela que você adicionou ao Orca originalmente, então editar as regras em qualquer outro espaço de trabalho não conta. Cada caminho precisa existir na pasta principal e estar mesmo sendo ignorado pelo Git. <code>sharedDirectories</code> aceita apenas pastas. Para conferir se um caminho está sendo ignorado, o comando que a documentação dá é <code>git check-ignore -- path</code>, e qualquer saída significa sim.</p>
+</Q>
+<Q q="Reinstalei as dependências em um espaço de trabalho e os outros também mudaram.">
+<p>É isso que compartilhar significa: <code>sharedDirectories</code> cria um link para cada espaço de trabalho, e todos olham para a mesma cópia na pasta principal. Se você quer uma cópia por espaço de trabalho, use <code>.worktreeinclude</code>. A documentação destaca que é melhor compartilhar pastas de dependências muito grandes, ou reinstalá-las na criação.</p>
+</Q>
+<Q q="Prefiro não compartilhar. As dependências podem ser instaladas automaticamente em cada novo espaço de trabalho?">
+<p>Sim. O <code>orca.yaml</code> também pode guardar um script de configuração que roda quando um espaço de trabalho é criado. A página oficial <a href="https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files">Worktrees</a> mostra um exemplo do arquivo. Um agente consegue escrever isso para você a partir da mesma página.</p>
+</Q>
+
+Configure isso uma vez e todo novo espaço de trabalho já chega com o que precisa. O motivo de um espaço de trabalho ser uma “cópia limpa” está lá no [passo 1 do guia completo](/pt/guide/1-workspaces/).

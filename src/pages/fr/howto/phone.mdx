@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: phone
+step: 6
+time: Dix minutes
+for: Vous n'êtes pas devant l'ordinateur et un agent s'est arrêté pour attendre une phrase de votre part
+tldr: Jumelez l'application mobile à votre ordinateur pour voir sur votre téléphone si les agents travaillent ou vous attendent, et leur répondre. Si le téléphone est perdu, révoquez-le sur l'ordinateur.
+description: Suivre l'avancement et répondre avec l'application mobile d'Orca. Quelle application installer, comment générer le QR code sur l'ordinateur, comment choisir entre les deux modes de connexion, comment faire le jumelage et répondre sur le téléphone ; ce que le jumelage confie au téléphone et comment révoquer un téléphone ; et quoi faire s'il ne parvient pas à se connecter, si le jumelage échoue ou s'il demande une mise à jour.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+
+Quelqu'un accompagne souvent son père à l'hôpital ces derniers temps. Avant de partir, il demande à un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) de regrouper une année de factures d'eau et d'électricité du foyer dans un seul tableau. Assis dans le couloir à attendre qu'on l'appelle, il est inquiet : où en est l'agent ? En fait, celui-ci s'est arrêté au bout de trois minutes pour demander « il y a deux factures identiques pour mars, laquelle dois-je garder ? », et l'ordinateur est resté à la maison, où il ne rentrera pas avant le soir. Après cette page, vous pourrez répondre à ce genre de question depuis votre téléphone.
+
+<p><mark>Le téléphone n'est pas un deuxième Orca. C'est une télécommande pour l'ordinateur resté à la maison : le travail s'y poursuit, et vous suivez et répondez depuis votre téléphone.</mark></p>
+
+## Quand vous en aurez besoin
+
+La tâche va durer longtemps et vous ne pouvez pas rester devant l'ordinateur. L'<Term k="手机 App" text="application mobile" /> d'Orca existe sur iOS et Android, et la documentation précise qu'elle est en bêta. Une fois jumelée, elle montre si l'agent dans chaque <Term k="工作区" text="espace de travail" /> est en train de travailler, a terminé ou vous attend, vous permet de lire ce qu'il a dit en dernier et de lui répondre quand il attend, et reçoit les mêmes alertes « terminé » que l'ordinateur. L'ordinateur doit rester allumé, avec Orca ouvert.
+
+## Comment faire
+
+1. Installez l'application sur votre téléphone. La version iOS est sur l'App Store et la version Android sur Google Play, et les deux liens figurent sur la page officielle [Mobile companion](https://orca.dev/docs/mobile). Pour les téléphones Android sans Google Play, la documentation consacre une page à part à [l'installation de l'APK](https://orca.dev/docs/android-apk).
+2. Sur l'ordinateur, ouvrez **Paramètres ▸ Mobile**, repérez **Jumeler un téléphone** et choisissez le mode de connexion. **Orca Relay** joint l'ordinateur depuis n'importe quel réseau et demande de vous connecter à un compte Orca. **LAN** ne demande aucun compte, mais le téléphone doit être sur le même Wi-Fi que l'ordinateur ou connecté via Tailscale. Si vous partez à l'hôpital, choisissez le premier.
+3. Cliquez sur **Générer le QR code**.
+4. Dans l'application mobile, choisissez **Appairer un ordinateur** et scannez l'écran. Si vous ne pouvez pas scanner, copiez le code de jumelage depuis l'ordinateur et choisissez **Coller le code** sur le téléphone.
+
+Une fois la connexion établie, le téléphone liste vos espaces de travail avec leur statut. Ouvrez celui qui attend, lisez ce qu'il a demandé et répondez. La documentation donne comme exemples des réponses courtes telles que `continue` et `yes`, et vous pouvez aussi saisir un message plus long, joindre une photo ou appuyer sur le micro pour dicter. Les agents pris en charge peuvent aussi s'ouvrir dans une vue façon chat sur le téléphone, plus facile à lire qu'un terminal.
+
+<Callout type="warn">
+Le jumelage remet les clés à ce téléphone. La documentation précise qu'un téléphone jumelé peut lire les fichiers des espaces de travail, saisir du texte dans les terminaux et piloter les agents sur cet ordinateur, ainsi que sur les machines distantes qui y sont connectées. Il n'existe aucun niveau en lecture seule et aucun moyen de n'ouvrir l'accès qu'à un seul projet. Traitez donc le QR code et le code de jumelage comme un mot de passe : ne les utilisez que sur votre propre téléphone, n'en envoyez de capture d'écran à personne et gardez un verrouillage d'écran actif sur le téléphone. La documentation avertit également que les alertes envoyées au téléphone peuvent contenir du texte issu du projet et de l'agent.
+</Callout>
+
+## Comment vérifier que cela a fonctionné
+
+De retour sur l'ordinateur, sous **Paramètres ▸ Mobile**, votre téléphone doit figurer sous **Appareils appairés**. Faites ensuite un essai en conditions réelles : confiez à un agent une tâche sur laquelle il va s'arrêter pour vous interroger, éloignez-vous de l'ordinateur et prenez votre téléphone. Si vous voyez sa question et pouvez y répondre, c'est bon.
+
+## Si le téléphone est perdu ou remplacé
+
+Sur l'ordinateur, allez dans **Appareils appairés** sous **Paramètres ▸ Mobile**, révoquez ce téléphone (le bouton s'appelle **Révoquer l'appareil**) et assurez-vous que l'opération a bien abouti. Si le téléphone était jumelé à plusieurs ordinateurs, faites-le sur chacun d'eux. La révocation retire l'autorisation du téléphone sur cet ordinateur et ferme ses connexions. La documentation insiste sur trois points. Supprimer l'ordinateur de la liste sur le téléphone ne vaut pas révocation : celle-ci doit se faire sur l'ordinateur. Si un ordinateur est hors ligne ou que son nettoyage n'est pas terminé, rien ne garantit que la révocation prenne effet tout de suite, et la documentation conseille de restreindre l'accès réseau de cet ordinateur tant que cela n'est pas confirmé. Enfin, la révocation n'efface pas les fichiers ni les captures d'écran déjà enregistrés sur le téléphone ; un téléphone perdu doit donc toujours être verrouillé ou effacé avec les outils propres à son système. Si vous pensez que quelqu'un a vu un code de jumelage, générez-en un nouveau et passez en revue la liste des appareils appairés. Consultez la page officielle [Revoke a phone or respond to a lost device](https://orca.dev/docs/mobile#pairing).
+
+## Un blocage ?
+
+<Q q="Mon téléphone n'arrive pas à joindre l'ordinateur.">
+<p>Vérifiez que l'ordinateur est allumé et qu'Orca est ouvert. Fermer Orca sur l'ordinateur coupe un téléphone connecté directement, et le téléphone se reconnecte tout seul quand vous rouvrez Orca. Si vous avez effectué le jumelage via <strong>LAN</strong>, le téléphone et l'ordinateur doivent être sur le même réseau.</p>
+</Q>
+<Q q="Le jumelage échoue.">
+<p>La documentation indique trois causes. Avec <strong>Orca Relay</strong>, l'ordinateur doit d'abord être connecté à un compte. Avec <strong>LAN</strong>, le téléphone doit pouvoir joindre l'adresse de l'ordinateur. Et si le QR code a expiré, générez-en un nouveau. Un code de jumelage généré sur l'ordinateur pour un téléphone est valable dix minutes.</p>
+</Q>
+<Q q="Le téléphone demande de mettre à jour l'application mobile, ou de mettre à jour Orca sur l'ordinateur.">
+<p>Le téléphone et l'ordinateur utilisent un protocole versionné : si l'un des deux est trop ancien, le téléphone refuse de se connecter à cet ordinateur. Mettez à jour le côté qu'il indique, puis actualisez la connexion. Si cela ne suffit pas, supprimez l'ordinateur sur le téléphone et recommencez le jumelage.</p>
+</Q>
+
+« Garde celle dont le montant est le plus élevé », envoyé depuis le couloir. Pour le reste de ce qu'il faut savoir sur l'ordinateur pendant votre absence, consultez [l'étape 6 du guide complet](/fr/guide/6-away/).

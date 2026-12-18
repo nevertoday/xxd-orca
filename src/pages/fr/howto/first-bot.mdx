@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: first-bot
+step: 7
+time: 20 minutes
+for: Chaque fois que quelqu'un pose le même genre de question, vous devez fouiller vous-même dans ces quelques mêmes fichiers
+tldr: Créez un bot avec un nom et une mémoire, confiez-lui une petite tâche en lecture seule, comprenez ce que signifie « À traiter », puis faites-le travailler selon un horaire.
+description: Créer votre premier bot en partant de zéro ; en quoi il diffère d'un agent ordinaire ; quatre mises en garde officielles à connaître avant de commencer (il agit avec vos accès, les nouvelles conversations démarrent en Accès complet, vous êtes par défaut la seule personne à pouvoir le solliciter, son ordinateur doit rester éveillé) ; lui confier une première tâche en lecture seule dans le chat ; ce qu'est À traiter ; lui fixer un horaire ; et où lire les détails sur les connecteurs.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Après cette page, vous aurez un <Term k="Bot" text="bot" /> qui porte un nom : demandez-lui comment un événement est organisé, il parcourt le dossier et vous répond, et une fois par semaine, il résume tout seul la semaine à venir.
+
+Un bénévole qui gère les événements d'un club garde dans un même dossier un planning, un plan des lieux et un tour de rôle des bénévoles. Quelques jours avant chaque événement, les questions arrivent : à quelle heure on se retrouve samedi, à quelle porte, qui apporte la feuille d'émargement. À chaque fois, il rouvre les trois fichiers.
+
+<p><mark>Un bot est un agent doté d'un nom, d'une mémoire et d'un rôle permanent ; il lit vos fichiers à votre place, mais avec vos accès, alors confiez-lui d'abord une tâche en lecture seule.</mark></p>
+
+## En quoi il diffère d'un agent ordinaire
+
+Un <Term k="智能体" text="agent" /> ordinaire (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) se lance et s'utilise une seule fois. Un bot, lui, reste en place. D'après la documentation, chaque bot possède un nom, un rôle, une mémoire et des <Term k="自动化" text="automatisations" />, et vit dans un dossier sur un ordinateur ; ses tâches peuvent venir de son chat, de Slack, de Linear, de GitHub ou d'une planification. Consultez [Bots quickstart](https://orca.dev/docs/bots).
+
+Il n'apporte pas sa propre IA. Le travail reste effectué par l'agent que vous avez installé et connecté sur cet ordinateur, si bien que ce que fait le bot est décompté de cet abonnement. Pour le chat et les planifications seuls, vous n'avez pas besoin de vous connecter à un compte Orca. La documentation précise aussi qu'un bot qui tourne avec Claude Code ou Codex effectue deux petites tâches tout seul : toutes les quelques heures en journée, il jette un œil à ce qui vous attend (en lecture seule), et la nuit, il met de l'ordre dans sa mémoire. Ces deux tâches comptent aussi dans votre abonnement, et vous pouvez les ajuster ou les désactiver sous **Tour d’horizon** et **Entretien de la mémoire** dans ses paramètres.
+
+<Callout type="warn" title="Quatre points que la documentation tient à vous signaler d'abord">
+<ul>
+<li><strong>Il agit avec vos accès.</strong> Sur son ordinateur, il peut accéder à vos fichiers, à vos commandes et à vos comptes.</li>
+<li><strong>Les nouvelles conversations agissent sans demander.</strong> Sauf si vous avez réglé autre chose, les nouvelles conversations d'un bot démarrent en <strong>Accès complet</strong> : il ne s'arrête pas pour demander avant d'exécuter des commandes ou de modifier des fichiers. Pour qu'il demande d'abord, passez-le sur <strong>Demander l’approbation</strong> dans ses paramètres ; certains agents ne disposent d'aucun mode d'approbation, et leurs bots tournent donc toujours en accès complet.</li>
+<li><strong>Par défaut, vous êtes la seule personne à pouvoir le solliciter.</strong> <strong>Qui peut solliciter le bot</strong> commence sur <strong>Vous seul</strong>. Ajouter quelqu'un lui permet d'agir avec vos accès, sur votre ordinateur, et la documentation le dit avec ses propres mots : n'ajoutez que des personnes à qui vous feriez confiance devant votre clavier.</li>
+<li><strong>Son ordinateur doit être éveillé et en ligne.</strong> Quand l'ordinateur se met en veille, le bot ne fait rien.</li>
+</ul>
+Tout cela provient de la page officielle <a href="https://orca.dev/docs/bots/security">Bot security</a>, qu'il vaut la peine de lire en entier avant d'ajouter d'autres personnes ou de laisser entrer des messages de l'extérieur.
+</Callout>
+
+## En créer un
+
+1. Dans la section **Bots** de la barre latérale, cliquez sur **+**, choisissez **Nouveau bot**, puis **Partir de zéro**. Pour partir d'une tâche prête à l'emploi, choisissez plutôt **Parcourir les modèles** ; consultez [Créer un bot à partir d'un modèle](/fr/howto/bot-templates/).
+2. Donnez-lui un nom et choisissez une image.
+3. Dans le champ qui indique « Qui il est et ce qu'il fait », décrivez son rôle en une phrase. Vous pouvez passer cette étape et le lui dire dans le chat dans un instant.
+4. Vérifiez sur quel ordinateur il tourne et quel agent il utilise, et modifiez-les ici s'ils ne conviennent pas. Un bot reste sur l'ordinateur sur lequel vous le créez.
+5. Cliquez sur **Créer**. La documentation précise que rien n'est créé tant que vous ne l'avez pas fait.
+
+## Lui confier une première petite tâche
+
+Un bot créé en partant de zéro vous salue et vous demande par quoi commencer. Répondez par une vraie petite tâche, et dites clairement qu'il doit seulement regarder :
+
+<Copy id="first-bot-job" code="Tout ce qui concerne l'événement de printemps se trouve dans le dossier Événement de printemps dans mes Documents : un planning, un plan des lieux et un tour de rôle des bénévoles. Désormais, quand on me demandera comment l'événement est organisé, je te le demanderai. Pour l'instant, ne modifie aucun fichier. Dis-moi juste à quelle heure on se retrouve ce samedi, où, et qui apporte la feuille d'émargement." />
+
+La documentation décrit ce qui se passe ensuite : il regarde ce dont la tâche a besoin, en réalise une petite partie tout de suite et vous la montre, puis note à quoi il sert. Ce qu'il apprend rejoint sa mémoire, si bien que vous pourrez ensuite ouvrir un nouveau chat pour chaque tâche sans avoir à tout réexpliquer.
+
+<Reply code={"J'ai lu les trois fichiers dans Événement de printemps et je n'ai rien modifié.\n\nCe samedi : rendez-vous à 9 h 00 à la porte est. C'est la première personne indiquée sous samedi dans le tour de rôle qui a la feuille d'émargement.\n\nUn détail ne concorde pas : le planning indique un rendez-vous à 9 h 00, et le plan des lieux indique que les portes ouvrent à 9 h 30. Lequel dois-je suivre ?"} />
+
+## Comprendre « À traiter »
+
+Comme dans la réponse ci-dessus, lorsqu'un bot a besoin d'une décision de votre part, d'une connexion ou d'une approbation, il le dit, et la demande attend aussi sous **À traiter** dans son onglet **Home** jusqu'à ce que vous répondiez. Vous pouvez choisir l'une des réponses qu'il propose ou répondre avec vos propres mots. Une fois que vous lui aurez confié plus que quelques tâches, consultez [Suivre ce que fait un bot](/fr/howto/bot-items/).
+
+## Lui fixer un horaire
+
+Inutile d'aller sur une autre page. Dites-le dans le chat :
+
+<Copy id="first-bot-schedule" code="[[Chaque vendredi à 17 h]] à partir de maintenant, écris-moi un court paragraphe sur l'organisation des événements de la semaine suivante, et liste tout point sur lequel deux des fichiers divergent. Toujours en lecture seule, aucune modification de fichier." />
+
+Il met en place une automatisation pour vous et vous indique où elle tourne et où vont les résultats. L'automatisation apparaît dans le panneau du bot, où vous pouvez la mettre en pause ou la reprendre.
+
+## Quand il doit modifier du code
+
+La tâche de cette page ne fait que lire. Une fois que vous le laissez modifier du code, la documentation indique qu'un bot ne modifie pas votre propre copie des fichiers. Il confie le travail à un worker : une session Claude Code ou Codex dans son propre nouvel <Term k="工作区" text="espace de travail" />. Les workers apparaissent sous le bot dans la barre latérale ; sélectionnez-en un et vous arrivez dans cet espace de travail avec l'éditeur, le terminal et le navigateur, et ses pull requests reviennent vers le bot pour que vous les relisiez comme n'importe quelle autre.
+
+De plus, dans n'importe quel chat d'Orca, vous pouvez taper `@` pour mentionner un bot et l'inviter dans la conversation.
+
+## Vérifier que cela a fonctionné
+
+Son nom figure sous **Bots** dans la barre latérale ; il a répondu à votre question en lisant les fichiers ; et son panneau liste l'automatisation du vendredi avec l'heure de la prochaine exécution.
+
+Pour permettre à d'autres personnes de le solliciter depuis Slack, GitHub ou Linear, ajoutez ces services depuis l'onglet **Connecteurs** du bot ; ils nécessitent d'abord de vous connecter à un compte Orca. Cela élargit encore sa portée ; les trois points à régler d'abord et chaque étape se trouvent dans [Permettre à d'autres personnes de solliciter votre bot depuis Slack](/fr/howto/bot-connectors/).
+
+## Un blocage ?
+
+<Q q="Il n'y a pas du tout de section Bots dans ma barre latérale.">
+
+Les bots sont activés par défaut. Si vous ne voyez pas la section, activez **Activer les bots** sous **Paramètres ▸ Bots**. La documentation précise que désactiver cette option ne fait que masquer les bots et arrêter les nouveaux messages ainsi que les exécutions d'automatisations ; leurs dossiers, leur mémoire et leurs chats restent à leur place.
+
+</Q>
+<Q q="L'exécution du vendredi n'a pas eu lieu, ou il n'a plus rien fait après que j'ai fermé l'ordinateur portable.">
+
+Un bot ne travaille que tant que son ordinateur est éveillé et en ligne. Orca dispose du réglage **Empêcher la mise en veille de l'ordinateur**, qui évite qu'il ne s'endorme pour cause d'inactivité pendant que des agents travaillent, mais la documentation indique aussi qu'un Mac se met tout de même en veille lorsque vous fermez le capot. Pour garder un bot joignable, la documentation conseille de le faire tourner sur un serveur appairé qui reste éveillé ; consultez [Faire tourner des agents sur un autre ordinateur](/fr/howto/remote-machine/).
+
+</Q>
+<Q q="Je veux qu'il me demande avant de faire quoi que ce soit.">
+
+Dans les paramètres de ce bot, passez l'autorisation pour les nouvelles conversations sur **Demander l’approbation**. Deux choses à savoir : les conversations déjà ouvertes gardent l'autorisation qu'elles avaient, et seules les nouvelles suivent ce changement ; de plus, certains agents n'ont pas de mode d'approbation, si bien que leurs bots tournent toujours en **Accès complet**. La documentation conseille de choisir un agent qui en dispose, comme Claude Code ou Codex, si vous avez besoin d'approbations.
+
+</Q>
+
+Vous avez maintenant un assistant doté d'un nom et d'une mémoire qui ne fait que lire pour l'instant et ne répond qu'à vous. Avant de le laisser modifier des choses ou de laisser d'autres personnes le solliciter, relisez ces quatre points. Si vous avez aussi d'autres projets, ne vous précipitez pas pour créer un deuxième bot ; consultez d'abord [Confier plusieurs projets à un même bot](/fr/howto/bot-many-projects/). Des quatre voies pour aller plus loin, les bots sont celle qui va le plus loin, et la carte complète se trouve à [l'étape 7 du guide complet](/fr/guide/7-further/).

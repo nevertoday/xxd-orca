@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: usage-limits
+step: 2
+time: 3 minutos
+for: Um agente para no meio da tarefa, e só então você descobre que o limite da sua assinatura acabou
+tldr: Dê uma olhada na barra de status para ver quanto do limite de cada agente já foi usado e quando ele é redefinido, para você saber como está antes de começar uma tarefa grande.
+description: O uso de quais agentes o Orca mostra na barra de status; abrir o painel Uso para ver quanto cada fornecedor já usou e quanto tempo falta para a redefinição; as visualizações Detalhado e Compacto; escolher usado ou restante em Aparência; o aviso ao chegar a 80 por cento; o que significam as mensagens curtas quando uma linha não tem números.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Depois desta página, você vai conseguir conferir se ainda resta limite suficiente antes de passar uma tarefa grande para um <Term k="智能体" text="agente" /> (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex).
+
+Um freelancer está diagramando um manual de produto de sessenta páginas para um cliente. Às três da tarde, o agente para na página quarenta. Ele acha que travou e espera dez minutos até entender o que aconteceu: o limite deste período acabou e só volta daqui a algumas horas, e as páginas precisam ser entregues hoje à noite. Se soubesse antes de começar que só sobrava um pouquinho, teria feito primeiro os capítulos mais importantes.
+
+<p><mark>O limite é definido pela sua assinatura com o fornecedor do agente e o Orca não consegue mudá-lo, mas ele consulta os números para você e coloca na barra de status quanto foi usado e quanto tempo falta para ser redefinido.</mark></p>
+
+## Quais agentes o Orca consulta
+
+A página oficial [Usage & rate-limit tracking](https://orca.dev/docs/agents/usage-tracking) lista Claude Code, Codex, Gemini, Antigravity, OpenCode Go, Kimi Code, MiniMax, Grok, Cursor e GLM Coding Plan. O uso do Antigravity é lido rodando `agy -p /usage`, que exige `agy` 1.1.11 ou mais recente. Ele aparece por padrão sempre que `agy` está instalado, e você pode ocultá-lo no menu da barra de status.
+
+O Orca consulta os servidores de cada fornecedor pela rede, usando o login que o agente já tem e, em alguns casos, uma credencial que você adiciona nas configurações do Orca. Então, na maior parte do tempo, depois que você fizer login em um terminal, os números já aparecem aqui. Como cada fornecedor calcula seus limites e como os planos variam está no site de cada um deles, e este site não informa números.
+
+## Como ler
+
+A barra de status na parte inferior da janela tem uma pequena seção de uso. Ela mostra em que ponto a conta atual está dentro do plano. Assim que você passa de 80 por cento de um limite, aparece ali uma pequena marca de aviso, o que a documentação explica como uma forma de você saber antes que um agente pare.
+
+Para ver mais detalhes, clique nessa seção para abrir o painel flutuante **Uso**:
+
+- Uma linha por fornecedor, mostrando o plano, quanto tempo falta para a redefinição mais próxima e quanto de cada janela de tempo já foi usado. As janelas que a documentação cita são de 5 horas, diária e semanal, e quais delas se aplicam depende de cada fornecedor.
+- O fornecedor mais apertado fica no topo da lista, então a primeira linha é a que você deve ler.
+- O painel tem duas visualizações, **Detalhado** e **Compacto**: a primeira lista todas as janelas com barra e porcentagem, e a segunda mantém apenas a janela mais apertada de cada fornecedor.
+- Um controle de atualização no topo do painel busca os números novamente.
+
+Você escolhe se os números mostram o quanto foi usado ou o quanto ainda resta: em **Configurações ▸ Aparência**, encontre **Porcentagens de uso** e escolha **Usado** ou **Restante**. Se “20% restantes” lembra você de ir mais devagar melhor do que “80% usado”, escolha a segunda opção.
+
+Se você salvou mais de uma conta no Orca, a barra de status mostra sempre a conta ativa, e as outras aparecem com seu próprio uso no alternador de contas. O que é a troca de contas e como configurá-la está na página oficial [Settings](https://orca.dev/docs/settings).
+
+## Confira se funcionou
+
+Abra o painel: o fornecedor que você usa tem uma linha com números e barras, e os valores vêm atualizados depois que você clica no controle de atualização. Daqui em diante, dê uma olhada na barra de status antes de uma tarefa grande. Sem marca de aviso e com a redefinição ainda longe, pode seguir em frente. Se a marca já estiver lá, divida a tarefa em partes menores e faça primeiro a mais importante.
+
+## Travou?
+
+<Q q="A linha do meu fornecedor não tem números, só uma mensagem curta.">
+<p>A documentação lista algumas. <strong>Carregando uso…</strong> significa que ainda está buscando, então espere um momento. <strong>não conectado</strong> significa que esse agente não está conectado neste computador, então faça login uma vez pelo terminal como o site dele descreve. <strong>Uso indisponível</strong> e <strong>Nenhum dado de uso</strong> significam que não foi possível ler nada agora, então tente atualizar um pouco mais tarde. Algumas linhas mostram, em vez disso, o próprio erro do fornecedor.</p>
+</Q>
+<Q q="Prefiro que o Orca não consulte os servidores do Claude por mim.">
+<p>Você pode desativar isso. A documentação diz que a seção do Claude em <strong>Configurações ▸ Contas de Provedores de IA</strong> tem <strong>Consulta de uso do Claude</strong>, ativada por padrão. Com ela desativada, o Orca para de enviar esses pedidos e passa a usar as porcentagens de cinco horas e semanais que o Claude Code informa no terminal, então não há leitura até que uma sessão no terminal tenha informado uma.</p>
+</Q>
+<Q q="Não aparece nenhuma seção de uso na minha barra de status.">
+<p>Primeiro confirme se o seu agente está na lista acima e conectado. Os itens exibidos na barra de status podem ser ajustados em <strong>Configurações ▸ Aparência</strong>, então confira se o uso não foi ocultado lá.</p>
+</Q>
+
+Conferir o limite serve para se planejar antes, não para tentar extrair mais uso. De quem é o agente e do que o Orca cuida para você está no [passo 2 do guia completo](/pt/guide/2-agents/).

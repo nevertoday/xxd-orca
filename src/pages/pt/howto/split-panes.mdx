@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: split-panes
+step: 3
+time: 5 minutos
+for: O agente trabalha em uma aba e a página está em outra, e ficar alternando entre elas cansa
+tldr: Arraste uma aba para a borda de um painel e a janela se divide, deixando o agente, o diff e a página web visíveis ao mesmo tempo.
+description: Arraste uma aba para a borda direita ou inferior de um painel para abrir um novo painel; as divisões podem ser aninhadas, por exemplo, o agente à esquerda, o diff no alto à direita e a página embaixo à direita; uma aba de terminal também pode se dividir por dentro; as posições das divisórias são lembradas por espaço de trabalho e continuam lá quando você volta; como mover uma aba de volta depois de soltar no lugar errado.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Depois desta página, sua janela fica dividida em painéis: um em que o <Term k="智能体" text="agente" /> (uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) está trabalhando, um mostrando o que ele mudou e um mostrando como ficou a página pronta, tudo visível ao mesmo tempo.
+
+Uma professora pediu a um agente para editar a página do horário de aulas da turma: trocar de lugar as duas aulas da tarde de quarta-feira e deixar o texto um pouco maior para os pais conseguirem ler no celular. O agente vai imprimindo linha após linha em uma aba, a página está aberta em outra e, a cada meio minuto, ela muda de aba para ver se algo mudou e depois volta para ver o que ele disse. Na décima troca, ela se pergunta se não daria para deixar tudo na tela de uma vez.
+
+<p><mark>As abas podem ser arrastadas: solte uma na borda de um painel e um novo painel se abre ali. Isso é um <Term k="分屏" text="painel dividido" />.</mark></p>
+
+## Três palavras primeiro
+
+A página oficial [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits) explica assim: uma aba guarda uma única coisa, que pode ser um <Term k="终端" text="terminal" />, um arquivo, uma página web ou um <Term k="改动对比" text="diff" />. Várias abas em sequência formam um grupo de abas. Uma janela pode ter vários grupos, cada um na sua própria área, e essa área é um painel. Então, colocar as coisas lado a lado significa arrastar uma aba para fora do grupo dela para que ganhe uma área própria.
+
+## Como arrastar
+
+Deixe as três coisas abertas primeiro. A aba do agente já está lá. A página abre no <Term k="内置浏览器" text="navegador integrado" />, explicado no [passo 5 do guia completo](/pt/guide/5-browser/). Como abrir o diff está no [passo 4 do guia completo](/pt/guide/4-review/). Nesse momento, todas ficam na mesma fileira de abas.
+
+1. Clique e segure a aba da página, arraste até a <strong>borda direita</strong> do painel e solte. A janela se divide entre esquerda e direita, com o agente à esquerda e a página à direita.
+2. Agora segure a aba do diff, arraste até a <strong>borda inferior</strong> do painel da direita e solte. O lado direito se divide entre cima e baixo.
+
+A documentação diz que as divisões podem ser aninhadas, e o exemplo que ela dá é exatamente essa organização: o terminal do agente à esquerda, o diff no alto à direita e o navegador embaixo à direita. Qual dos dois vai em cima depende de qual você olha mais.
+
+A divisória entre dois painéis pode ser movida, então empurre-a para o lado quando um dos lados precisar de mais espaço. Uma barra colorida na aba mostra qual painel está ativo.
+
+Os terminais têm um jeito mais fácil que não precisa arrastar: clique com o botão direito na aba do terminal, abra **Dividir terminal** e escolha **Dividir terminal à direita** ou **Dividir terminal para baixo**, e um segundo terminal aparece dentro da mesma aba. A documentação acrescenta que o cabeçalho de um painel de terminal tem um botão para dividir à direita. Isso é prático quando você quer acompanhar o agente e digitar um `git status` rápido por conta própria.
+
+## Confira se funcionou
+
+Três painéis ficam visíveis ao mesmo tempo, cada um com as suas próprias abas. Peça mais uma alteração ao agente e você consegue vê-lo falar à esquerda sem precisar trocar, com os dois painéis da direita à vista o tempo todo.
+
+Tente mais uma coisa: mude para outro <Term k="工作区" text="espaço de trabalho" /> e volte. A organização deve estar exatamente como você deixou. Nas palavras da documentação, cada espaço de trabalho tem a sua própria organização de abas, as posições das divisórias são salvas por espaço de trabalho e redimensionar a janela não bagunça nada. Saia do Orca e abra de novo, e as divisões também voltam. Veja a página oficial [Session restore](https://orca.dev/docs/model/session-restore).
+
+## Travou?
+
+<Q q="Arrastei a aba para lá, mas ela se juntou às outras abas em vez de abrir um novo painel.">
+<p>O lugar onde você solta decide o que acontece. Soltar sobre as abas de outro grupo move a aba para esse grupo. Soltar na borda direita ou inferior de um painel cria uma divisão. Arraste de novo e mire mais perto da borda desta vez.</p>
+</Q>
+<Q q="Dividi demais e quero colocar uma aba de volta.">
+<p>Arraste a aba para cima das abas do grupo onde você quer deixá-la e solte, e ela vai para lá. Arrastar dentro de um mesmo grupo muda a posição dela dentro desse grupo.</p>
+</Q>
+<Q q="Organizei este espaço de trabalho, mas outro espaço de trabalho está em um único painel grande de novo.">
+<p>A organização pertence ao espaço de trabalho. Ela não é global. Cada espaço de trabalho tem uma tarefa diferente e guarda o seu próprio arranjo, então um novo espaço de trabalho precisa ser organizado uma vez e, depois disso, ele lembra.</p>
+</Q>
+
+Com a janela dividida, você consegue acompanhar o agente e o resultado juntos, sem ficar trocando de aba. Como escolher entre a visualização de chat e o terminal está no [passo 3 do guia completo](/pt/guide/3-chat-terminal/).

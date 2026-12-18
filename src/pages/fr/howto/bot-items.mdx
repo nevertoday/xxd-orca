@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-items
+step: 7
+time: 10 minutes
+for: Vous avez confié plusieurs tâches, et deux jours plus tard vous ne savez plus lesquelles sont terminées et lesquelles vous attendent
+tldr: Lisez les éléments dans l'onglet Home d'un bot. Commencez par À traiter, répondez dans l'élément et précisez ce qui compte comme terminé.
+description: Un bot conserve un élément dans son onglet Home pour chaque tâche qu'il prend en charge ; ce que signifient les six statuts ; n'afficher que ceux qui attendent votre attention et répondre par une option ou un commentaire ; préciser ce qui compte comme terminé lorsque vous confiez une tâche ; comment les éléments en attente sont réexaminés ; mettre en attente et changer de responsable ; et quelles petites tâches n'ont pas besoin d'élément.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Après cette page, vous ouvrirez Orca le matin, vous regarderez une seule petite zone, et vous verrez les quelques tâches qui attendent votre décision. Vous pouvez laisser le reste de côté.
+
+Une traductrice indépendante a confié tout son travail en cours à un <Term k="Bot" text="bot" />. Sur un manuscrit, il faut harmoniser les noms ; un autre attend l'e-mail d'un client, et un troisième a besoin d'une note de livraison. Elle a tout demandé dans le même chat. Deux jours plus tard, elle doit remonter toute la conversation pour se souvenir que le bot lui avait posé une question sur les noms, et qu'elle n'a jamais répondu.
+
+Phil, qui a écrit un [long billet en chinois sur Orca](https://x.com/lhfflb/status/2133174616017498620), vivait ainsi auparavant. Avant Orca, Phil passait les vingt premières minutes de chaque journée à parcourir des dizaines de conversations, et se décrivait en plaisantant comme le vigile de salons de discussion. Désormais, la matinée commence avec deux ou trois tâches qui demandent une décision.
+
+<p><mark>Le chat sert à parler, et les éléments servent à faire le suivi. Pour voir où en est chaque tâche et qui doit agir, regardez l'onglet Home du bot, sans remonter le chat.</mark></p>
+
+## D'où viennent les éléments
+
+Ce n'est pas à vous de les créer. Lorsqu'un bot prend une tâche en charge, il l'enregistre tout seul dans son onglet **Home**, et l'application appelle cela un <strong>élément</strong>. Vous pouvez aussi lui demander plusieurs choses à la fois : il garde un élément pour chaque tâche et suit chacune jusqu'au bout :
+
+<Copy id="bot-items-ask" code="J'ai trois tâches. Garde-les bien séparées. Un : harmonise les noms dans [[le chapitre deux]], et liste ceux dont tu doutes pour que je tranche. Deux : le client doit envoyer un e-mail d'ici un jour ou deux pour fixer la date de livraison. Attends ce message avant d'aller plus loin. Trois : rédige une note de livraison, [[en moins de 200 mots, en précisant quelles parties ont changé]], et celle-là est terminée. Ne touche pas encore au manuscrit original." />
+
+Ne sautez pas la partie « et celle-là est terminée ». Un bot note <strong>ce que « terminé » veut dire</strong> pour chaque élément. Si vous ne le précisez pas, il devine, et lorsque son idée diffère de la vôtre, vous vous retrouvez avec un élément marqué « Terminé » qui n'est pas ce que vous vouliez.
+
+## Six statuts, et un seul à regarder d'abord
+
+Chaque élément porte un statut. <strong>Seul le premier vous demande quelque chose.</strong> Les autres sont là pour un simple coup d'œil :
+
+- **À traiter** : il s'est arrêté pour attendre votre réponse, une connexion ou une approbation.
+- **En cours** : le bot, ou un agent qu'il a lancé, travaille dessus.
+- **En attente** : il dépend d'autre chose, comme la réponse de quelqu'un ou une vérification encore en cours, et la raison est affichée.
+- **Planifié** : noté, pas encore commencé.
+- **Terminé** et **Annulé** : c'est clos.
+
+Quand il y en a beaucoup, choisissez **À traiter uniquement** dans le filtre, et ce qui reste forme votre liste pour aujourd'hui. La description officielle se trouve dans [Bots quickstart](https://orca.dev/docs/bots#talk-to-it).
+
+## Répondre dans l'élément
+
+Ouvrez un élément sous **À traiter** et vous verrez sa question, le plus souvent accompagnée de quelques options :
+
+<Reply code={"Un nom du chapitre deux est orthographié de deux façons.\n\nLe chapitre un utilise « Eileen », 14 fois. Le chapitre deux contient « Aileen » à 6 endroits. Lequel faut-il garder pour tout le livre ?\n\n· Eileen partout\n· Aileen partout\n· Laisser tel quel, je demanderai au client"} />
+
+Choisissez une option, ou écrivez avec vos propres mots dans le champ ci-dessous, et l'élément repasse en **En cours** pendant que le bot continue. Si vous voulez ajouter quelque chose avant qu'il ne pose une question, écrivez un commentaire au même endroit, et il vous répondra sous cet élément.
+
+Répondre dans l'élément vaut mieux que de revenir dans le chat. La question et la réponse restent ensemble, si bien qu'une semaine plus tard vous voyez encore pourquoi vous avez décidé ainsi.
+
+## Reporter jusqu'au bon moment
+
+- <strong>Pas maintenant</strong> : utilisez **Mettre en attente** et choisissez plus tard aujourd'hui, demain, lundi, dans une semaine ou une heure de votre choix. L'élément reviendra à ce moment-là.
+- <strong>Quelqu'un d'autre doit s'en charger</strong> : changez le **Responsable** dans l'élément ouvert, pour vous le confier ou le passer à un autre bot sur le même ordinateur. La documentation indique que les liens, les commentaires et le statut suivent. L'attribuer à un bot le réveille, tandis que vous l'attribuer ne réveille personne.
+- <strong>Et s'il attend et finit par oublier ?</strong> Le bot a pour consigne de prévoir quand il vérifiera de nouveau avant de passer un élément à **En attente**. S'il ne l'a pas fait, Orca le fait tout de même revenir vérifier au bout de trois jours.
+
+## Ce qui n'a pas besoin d'élément
+
+Phil juge selon la taille. Une petite tâche bouclée en dix minutes peut être demandée et réglée dans le chat, sans rien enregistrer. Les tâches qui s'étalent sur plusieurs jours, dépendent d'autres personnes ou demandent une décision de votre part en cours de route méritent un élément.
+
+<Callout type="tip">
+Le bot passe lui-même les éléments à « Terminé ». Orca le retient toutefois d'abord : il ne laisse pas le bot fermer simplement un élément qui a encore une <Term k="PR" text="PR" /> ouverte ou un agent au travail. Mais le bot peut malgré tout le fermer en donnant une raison, alors pour les quelques tâches qui comptent vraiment, ouvrez <strong>Liens</strong> dans l'élément et vérifiez le résultat vous-même.
+</Callout>
+
+## Vérifier que cela a fonctionné
+
+L'onglet **Home** du bot affiche trois éléments. Celui sur les noms se trouve sous **À traiter**, celui pour l'e-mail indique **En attente** avec la raison, et la note de livraison est **En cours** ou déjà terminée. Dès que vous répondez au sujet des noms, cet élément quitte **À traiter**.
+
+## Un blocage ?
+
+<Q q="J'ai demandé quelque chose et aucun élément n'est apparu sur Home.">
+
+La tâche était peut-être assez petite pour être réglée sur-le-champ, et celles-là ne sont pas toujours enregistrées. Si vous voulez qu'elle soit suivie, dites-le clairement : « garde ceci comme un élément ».
+
+</Q>
+<Q q="Les éléments sous À traiter s'accumulent et je n'arrive plus à suivre.">
+
+Il vous interroge probablement sur trop de petits détails. Dites-lui ce qu'il n'a pas besoin de demander, par exemple « corrige toi-même la ponctuation et les fautes de frappe, et ne me demande que pour les noms et les chiffres ». Il retient ce genre de règle dans sa mémoire et l'applique par la suite.
+
+</Q>
+<Q q="Le travail d'un seul bot est devenu un fouillis de tâches sans lien entre elles.">
+
+La question est alors de savoir comment répartir le travail, et non comment ajouter des éléments. Consultez [Confier plusieurs projets à un même bot](/fr/howto/bot-many-projects/).
+
+</Q>
+
+Désormais, ouvrez Orca, regardez **À traiter**, répondez et poursuivez votre propre travail. Si vous n'avez pas encore de bot, commencez par [Créer votre premier bot](/fr/howto/first-bot/).

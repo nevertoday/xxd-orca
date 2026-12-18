@@ -1,0 +1,79 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 6
+need: Die drei Einsteiger-Lektionen abgeschlossen, und du kannst einen Agenten in einem Arbeitsbereich arbeiten lassen
+tldr: Orca benachrichtigt dich, wenn ein Agent fertig ist oder dich braucht, und über dein Smartphone kannst du den Stand prüfen und antworten. Untätige Agenten gehen in den Ruhezustand, und nach dem Beenden und erneuten Öffnen ist alles noch da.
+description: So nutzt du Orca, wenn du nicht am Computer sitzt. Benachrichtigungen und der Feed für Agenten, die fertig sind oder auf dich warten; was die mobile App kann, wie die Kopplung funktioniert und was du damit übergibst; untätige Agenten im Ruhezustand; was ein Beenden oder einen Neustart übersteht und was nicht; frühere Gespräche wiederfinden; und typische Stellen, an denen es hakt.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Jemand kümmert sich um seine kranke Mutter und begleitet sie an den meisten Tagen ins Krankenhaus. Zu Hause gibt es einen Ordner mit gut vierzig Rezepten, die sie über die Jahre gesammelt hat. Manche nennen Mengenangaben, in anderen steht nur „etwas Salz“, und keine zwei sind gleich aufgebaut. Bevor er heute das Haus verlässt, bittet er einen Agenten (eine KI, die Dateien selbstständig bearbeitet, wie Claude Code oder Codex), sie zu ordnen:
+
+<Copy id="g6-ask" title="Was er vor dem Losgehen aufgetragen hat" code={`Bring jedes Rezept in diesem Ordner in ein einheitliches Format: Name, Portionen, Zutaten mit Mengenangaben, Zubereitungsschritte. Wo im Original keine Menge steht, denk dir keine aus. Markiere es mit „noch zu bestätigen“ und gib mir am Ende eine Liste davon.`} />
+
+Dann zieht er die Tür hinter sich zu. Im Wartebereich fragt er sich unwillkürlich: Ist der Agent fertig? Oder hat er fünf Minuten nach dem Losgehen angehalten, um eine Frage zu stellen, und wartet seitdem?
+
+<p><mark><strong>Du musst nicht zuschauen. Orca kann einen fertigen Agenten von einem unterscheiden, der auf dich wartet, und benachrichtigt dich dann. Wo auch immer du gerade bist, antwortest du direkt von dort.</strong></mark></p>
+
+## Orca meldet sich, wenn ein Agent fertig ist oder wartet
+
+In Orca läuft nicht einfach nur ein Terminalfenster. Es weiß, ob der Agent darin gerade arbeitet oder untätig geworden ist. Sobald ein Agent vom Arbeiten in den Leerlauf wechselt, sendet Orca eine <Term k="通知" text="Benachrichtigung" />: Eine Systembenachrichtigung erscheint, ein Ton ertönt und der <Term k="工作区" text="Arbeitsbereich" /> bekommt eine Markierung. Oben im Fenster sitzt außerdem eine Glocke, die ungelesene Benachrichtigungen aus allen Arbeitsbereichen sammelt. Klickst du eine an, springst du direkt zum passenden Arbeitsbereich und Fensterbereich. Unter macOS erscheint die Anzahl ungelesener Benachrichtigungen auch am Dock-Symbol von Orca. Siehe die offizielle Seite [Notifications & Inbox](https://orca.dev/docs/notifications).
+
+Die Schalter dafür findest du unter **Einstellungen ▸ Benachrichtigungen**. **Agentenaufgabe abgeschlossen** steht für „Er ist fertig“. **Agent benötigt Eingabe** steht für „Er möchte deine Zustimmung oder hat eine Frage“, und genau das will der Mann im Wartebereich auf keinen Fall verpassen. Wie du die Einstellungen anpasst, zeigt die Kurzanleitung [Benachrichtigt werden, wenn ein Agent fertig ist](/de/howto/notify-done/).
+
+Wenn du länger weg warst, wartet bei deiner Rückkehr vielleicht ein ganzer Stapel Benachrichtigungen auf dich. In der Seitenleiste von Orca gibt es aber auch eine zentrale Stelle, an der alles zusammenläuft, was die Agenten getan haben. Die Doku nennt sie den Agents feed: wer fertig ist, wer auf eine Antwort wartet und was jeder zuletzt gesagt hat, zeitlich sortiert, mit den noch aktiven Agenten ganz oben. Ein Blick dorthin ist viel bequemer, als einen Arbeitsbereich nach dem anderen zu öffnen. Siehe die offizielle Seite [Agents feed](https://orca.dev/docs/activity).
+
+## Stand prüfen und vom Smartphone antworten
+
+Benachrichtigungen ertönen auf dem Computer, was im Krankenhaus wenig hilft. Orca hat aber eine <Term k="手机 App" text="mobile App" /> (für iOS und Android, noch in der Beta). Sobald sie mit deinem Computer gekoppelt ist, kannst du:
+
+- sehen, ob der Agent in jedem Arbeitsbereich gerade arbeitet, fertig ist oder auf dich wartet, und dieselben Benachrichtigungen beim Abschluss erhalten wie auf dem Desktop;
+- nachlesen, was er zuletzt gesagt oder gefragt hat;
+- antworten, wenn er wartet, etwa mit einem schnellen „weiter“ oder „ja“, einer längeren Nachricht, einem Foto oder per Diktat;
+- sehen, welche Dateien er geändert hat, und kleine Änderungen direkt vom Smartphone aus committen.
+
+Die Doku beschreibt klar, wofür sie gedacht ist: nicht als vollwertiger Editor, sondern als Fernbedienung für den Computer, der bei dir ohnehin läuft. Die eigentliche Arbeit passiert weiterhin auf dem Computer. Das Smartphone ist vor allem zum Nachsehen und Antworten da.
+
+Die Kopplung beginnt am Computer. Öffne **Einstellungen ▸ Mobil**, klick unter **Smartphone koppeln** auf **QR-Code generieren**, wähl dann in der mobilen App **Computer koppeln** und scann den Code. Es gibt zwei Verbindungswege. **Orca Relay** erreicht den Computer aus jedem Netzwerk und setzt voraus, dass du dich bei einem Orca-Konto anmeldest. **LAN** kommt ohne Konto aus, aber das Smartphone muss sich im selben WLAN wie der Computer befinden oder über Tailscale verbunden sein. Die Schritt-für-Schritt-Anleitung findest du in der Kurzanleitung [Stand prüfen und vom Smartphone antworten](/de/howto/phone/), und die offizielle Seite ist [Mobile companion](https://orca.dev/docs/mobile).
+
+<Callout type="warn">
+Mit der Kopplung übergibst du diesem Smartphone die Schlüssel. In der Doku steht ausdrücklich, dass ein gekoppeltes Smartphone Arbeitsbereichsdateien lesen, in Terminals tippen und Agenten steuern kann; eine Stufe „nur lesen“ gibt es nicht. Behandle QR-Code und Kopplungscode deshalb wie ein Passwort, verwende sie nur auf deinem eigenen Smartphone und richte dort eine Bildschirmsperre ein. Wenn das Smartphone verloren geht oder ersetzt wird, widerrufe den Zugriff auf dem Computer unter <strong>Gekoppelte Geräte</strong> in <strong>Einstellungen ▸ Mobil</strong>. Den Computer nur auf dem Smartphone aus der Liste zu löschen reicht nicht.
+</Callout>
+
+## Untätige Agenten ruhen, und nach einem Neustart ist alles noch da
+
+Während du weg bist, kümmert sich Orca auf dem Computer noch um zwei weitere Dinge.
+
+Das eine ist der Arbeitsspeicher. Jeder geöffnete Agent belegt auch dann etwas Arbeitsspeicher, wenn er untätig ist, und bei genügend Arbeitsbereichen wird der Computer langsam. Durch den <Term k="休眠" text="Ruhezustand" /> hält Orca Agenten im Hintergrund still an, die fertig sind und die du dir gerade nicht ansiehst. Wenn du wieder auf diesen Tab klickst, nimmt Orca dasselbe Gespräch wieder auf, ohne dass du etwas drücken musst. Die Funktion ist experimentell und standardmäßig ausgeschaltet. Aktiviere **Agenten-Ruhezustand** unter **Einstellungen ▸ Experimentell**. **Ruhezustand nach** legt fest, wie lange ein Agent untätig bleibt, bevor er in den Ruhezustand geht, standardmäßig 30 Minuten. Agenten, die auf deine Antwort warten, die du gerade ansiehst oder die vom Smartphone aus gesteuert werden, werden nie angehalten. Du kannst das auch von Hand machen und für einen ganzen Arbeitsbereich in der Seitenleiste **In Ruhezustand versetzen** wählen. Siehe die offizielle Seite [Agent hibernation](https://orca.dev/docs/agents/hibernation) und die Kurzanleitung [Untätige Agenten in den Ruhezustand versetzen](/de/howto/sleep-agents/).
+
+Das andere Thema ist: „Geht etwas verloren, wenn ich die App schließe?“ Wenn du Orca auf normalem Weg beendest (unter macOS mit `Cmd+Q`), stoppen die Agenten nicht. Sie laufen im Hintergrund weiter, und sobald du Orca wieder öffnest, sind deine Arbeitsbereiche, Tabs, die Anordnung der geteilten Bereiche und der bisherige Terminal-Verlauf wieder da, samt allem, was die Agenten ausgegeben haben, während Orca geschlossen war. Dasselbe gilt, wenn Orca für ein Update neu startet oder sogar abstürzt. Siehe die offizielle Seite [Session restore](https://orca.dev/docs/model/session-restore).
+
+<u>Sobald der Computer jedoch heruntergefahren oder neu gestartet wird, bleiben laufende Agenten wirklich stehen.</u> Nach dem Hochfahren sind die Arbeitsbereiche und das Fensterlayout wieder da, aber die Agenten müssen neu gestartet werden. Wenn die Arbeit weiterlaufen soll, während du unterwegs bist, muss der Computer also eingeschaltet bleiben. Die Einstellung **Computer wach halten** verhindert, dass der Computer bei Untätigkeit in den Ruhezustand geht, solange Agenten arbeiten, auch wenn die Doku auf den [Bots-Seiten](https://orca.dev/docs/bots) darauf hinweist, dass ein Mac beim Zuklappen trotzdem in den Ruhezustand wechselt. Um die Agenten im Hintergrund zusammen mit der App zu beenden, wähl im Menü **Vollständig beenden**.
+
+<Quiz q="Du beendest Orca auf normalem Weg, während ein Agent mitten in einer Aufgabe steckt. Was passiert mit ihm?" options={["Er hält sofort an und seine bisherige Arbeit ist weg", "Er arbeitet im Hintergrund weiter und dockt wieder an, sobald du Orca neu öffnest", "Er friert ein und fängt von vorn an, wenn du Orca wieder öffnest"]} answer={2} why="Ein normales Beenden schließt nur das Fenster. <strong>Ein Hintergrundprozess hält die Agenten am Laufen</strong>, und sogar ihre Ausgaben während der Zeit, in der Orca geschlossen war, bleiben erhalten. Gestoppt werden sie nur durch das Herunterfahren oder Neustarten des Computers oder wenn du „Vollständig beenden“ wählst." />
+
+Selbst wenn ein Agent doch einmal gestoppt wird, lässt sich alles wiederfinden, was ihr miteinander besprochen habt. Der Tab **Agenten** in der rechten Seitenleiste enthält deinen <Term k="会话历史" text="Sitzungsverlauf" />: Wähl ein Gespräch aus und klick auf **Fortsetzen**, um weiterzumachen. Siehe die Kurzanleitung [Ein Gespräch von gestern fortsetzen](/de/howto/resume-session/).
+
+Das war also dieser Schritt: Sobald die Arbeit übergeben ist, kannst du weggehen. Orca meldet sich bei dir, und mit dem Smartphone kannst du antworten. Als Nächstes geht es um [Weiterführendes](/de/guide/7-further/).
+
+## Kommst du nicht weiter?
+
+<Q q="Der Agent ist längst fertig, aber ich habe keine Benachrichtigung bekommen.">
+<p>Öffne <strong>Einstellungen ▸ Benachrichtigungen</strong>, prüfe, ob der passende Schalter eingeschaltet ist, und klick dann auf <strong>Testbenachrichtigung senden</strong>. Wenn auch der Test nicht erscheint, erlaubt dein System wahrscheinlich keine Benachrichtigungen von Orca. Schalte sie in den Benachrichtigungseinstellungen des Systems für Orca ein.</p>
+</Q>
+<Q q="Mein Smartphone erreicht den Computer nicht.">
+<p>Vergewissere dich, dass der Computer eingeschaltet ist und Orca läuft. Wenn du Orca auf dem Computer schließt, verliert ein direkt verbundenes Smartphone die Verbindung; öffnest du es wieder, verbindet es sich von selbst neu. Wenn du über <strong>LAN</strong> gekoppelt hast, müssen sich Smartphone und Computer im selben Netzwerk befinden. QR-Codes und Kopplungscodes laufen nach einer Weile ab; generiere also einen neuen, falls deiner schon älter ist.</p>
+</Q>
+<Q q="Ich komme zu einem Tab zurück und dort steht „Im Ruhezustand“.">
+<p>Er wurde in den Ruhezustand versetzt. Klick darauf, und er setzt das Gespräch genau dort fort, wo er aufgehört hat. Falls er das alte Gespräch nicht wieder aufnehmen kann, startet das Terminal neu, und das bisherige Protokoll liegt weiterhin im Sitzungsverlauf.</p>
+</Q>
+<Q q="Nach einem Neustart des Computers sind die Agenten weg.">
+<p>Die Arbeitsbereiche, Tabs und das Layout kommen zurück, aber die Agentenprozesse wurden beim Neustart beendet. Starte den Agenten in seinem Tab neu oder suche das frühere Gespräch im Tab <strong>Agenten</strong> der rechten Seitenleiste und klick auf <strong>Fortsetzen</strong>.</p>
+</Q>
+
+<Checkpoint id="guide-6" items={["Ich weiß, wie Orca mir mitteilt, dass ein Agent fertig ist oder wartet, und wo die Schalter dafür sind", "Ich weiß, was ein gekoppeltes Smartphone tun kann und wie ich den Zugriff eines Smartphones auf dem Computer widerrufe", "Ich kann erklären, worin sich ein normales Beenden und ein Computer-Neustart für laufende Agenten unterscheiden"]} />

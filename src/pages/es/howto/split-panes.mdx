@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: split-panes
+step: 3
+time: 5 minutos
+for: El agente trabaja en una pestaña y la página está en otra, y cambiar entre ellas todo el tiempo te agota
+tldr: Arrastra una pestaña al borde de un panel y la ventana se divide, así que el agente, el diff y la página web quedan visibles a la vez.
+description: Arrastrar una pestaña al borde derecho o inferior de un panel para abrir un nuevo panel; las divisiones se anidan, por ejemplo con el agente a la izquierda, el diff arriba a la derecha y la página abajo a la derecha; una pestaña de terminal también puede dividirse por dentro; la posición de los bordes se recuerda por espacio de trabajo y sigue ahí cuando vuelves; cómo devolver una pestaña después de soltarla donde no era.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Después de esta página, tu ventana queda dividida en paneles: uno donde trabaja el <Term k="智能体" text="agente" /> (una IA que edita archivos por sí sola, como Claude Code o Codex), otro que muestra qué cambió y otro donde ves cómo quedó la página terminada, todo a la vista al mismo tiempo.
+
+Una profesora le pidió a un agente que editara la página del horario de su clase: intercambiar las dos clases del miércoles por la tarde y agrandar un poco el texto para que los padres puedan leerlo en el teléfono. El agente va imprimiendo línea tras línea en una pestaña, la página está abierta en otra y, cada medio minuto, ella cambia de pestaña para ver si cambió algo y luego vuelve para leer qué dijo. Al décimo cambio se pregunta si no habría forma de ponerlo todo a la vista de una vez.
+
+<p><mark>Las pestañas se pueden arrastrar: suelta una en el borde de un panel y allí se abre un panel nuevo. Eso es un <Term k="分屏" text="panel dividido" />.</mark></p>
+
+## Primero, tres palabras
+
+La página oficial [Tabs, panes & split layouts](https://orca.dev/docs/model/tabs-panes-splits) lo explica así: una pestaña contiene una sola cosa, que puede ser un <Term k="终端" text="terminal" />, un archivo, una página web o un <Term k="改动对比" text="diff" />. Varias pestañas seguidas forman un grupo de pestañas. Una ventana puede tener varios grupos, cada uno en su propia área, y esa área es un panel. Así que poner las cosas lado a lado significa arrastrar una pestaña fuera de su grupo para que tenga su propia área.
+
+## Cómo arrastrar
+
+Primero ten abiertas las tres cosas. La pestaña del agente ya está ahí. La página se abre en el <Term k="内置浏览器" text="navegador integrado" />, que se explica en el [paso 5 de la guía completa](/es/guide/5-browser/). Cómo abrir el diff está en el [paso 4 de la guía completa](/es/guide/4-review/). En este punto todas están en la misma fila de pestañas.
+
+1. Mantén presionada la pestaña de la página, arrástrala hasta el <strong>borde derecho</strong> del panel y suéltala. La ventana se divide en izquierda y derecha: el agente a la izquierda y la página a la derecha.
+2. Ahora mantén presionada la pestaña del diff, arrástrala hasta el <strong>borde inferior</strong> del panel de la derecha y suéltala. El lado derecho se divide en arriba y abajo.
+
+La documentación dice que las divisiones se anidan, y el ejemplo que da es precisamente esta distribución: el terminal del agente a la izquierda, el diff arriba a la derecha y el navegador abajo a la derecha. Cuál de los dos queda arriba depende de cuál mires más.
+
+La línea divisoria entre dos paneles se puede mover, así que empújala cuando un lado necesite más espacio. Una barra de color en la pestaña muestra cuál es el panel activo.
+
+Los terminales tienen una forma más sencilla que no requiere arrastrar: haz clic derecho en la pestaña del terminal, abre **Dividir terminal** y elige **Dividir terminal a la derecha** o **Dividir terminal hacia abajo**, y aparecerá un segundo terminal dentro de la misma pestaña. La documentación añade que el encabezado de un panel de terminal tiene un botón para dividir a la derecha. Viene muy bien cuando quieres seguir lo que hace el agente y escribir un `git status` rápido por tu cuenta.
+
+## Comprueba que funcionó
+
+Se ven tres paneles a la vez, cada uno con sus propias pestañas. Pídele otro cambio al agente y podrás verlo hablar a la izquierda sin cambiar de pestaña, con los dos paneles de la derecha a la vista todo el tiempo.
+
+Prueba una cosa más: cambia a otro <Term k="工作区" text="espacio de trabajo" /> y vuelve. La distribución debería estar exactamente como la dejaste. En palabras de la documentación, cada espacio de trabajo tiene su propia distribución de pestañas, las posiciones de las líneas divisorias se guardan por espacio de trabajo y cambiar el tamaño de la ventana no las desordena. Sal de Orca y vuelve a abrirlo, y los paneles divididos también vuelven. Consulta la página oficial [Session restore](https://orca.dev/docs/model/session-restore).
+
+## ¿Te atascaste?
+
+<Q q="Arrastré la pestaña, pero se unió a las otras pestañas en lugar de abrir un panel nuevo.">
+<p>El lugar donde sueltas decide qué pasa. Si la sueltas sobre las pestañas de otro grupo, la pestaña se mueve a ese grupo. Si la sueltas en el borde derecho o inferior de un panel, se crea una división. Arrástrala de nuevo y esta vez apunta más cerca del borde.</p>
+</Q>
+<Q q="Dividí demasiado y quiero devolver una pestaña a su sitio.">
+<p>Arrástrala sobre las pestañas del grupo donde la quieres y suéltala, y se moverá allí. Arrastrar dentro de un mismo grupo cambia su posición dentro de ese grupo.</p>
+</Q>
+<Q q="Acomodé este espacio de trabajo, pero otro espacio de trabajo vuelve a ser un solo panel grande.">
+<p>La distribución pertenece al espacio de trabajo. No es global. Cada espacio de trabajo tiene una tarea distinta y conserva su propia disposición, así que un espacio de trabajo nuevo necesita que lo acomodes una vez, y después la recuerda.</p>
+</Q>
+
+Con la ventana dividida puedes ver al agente y el resultado al mismo tiempo sin andar cambiando de pestaña. Cómo elegir entre la vista de chat y el terminal está en el [paso 3 de la guía completa](/es/guide/3-chat-terminal/).

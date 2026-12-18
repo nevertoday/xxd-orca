@@ -1,0 +1,90 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-items
+step: 7
+time: 10 minutos
+for: Você passou várias tarefas e, dois dias depois, não lembra quais terminaram e quais estão esperando por você
+tldr: Entenda os itens no Início de um bot. Comece por Precisa de você, responda dentro do item e diga o que conta como concluído.
+description: Um bot mantém um item no Início dele para cada tarefa que assume; o que significam os seis status; como mostrar só os que precisam de você e responder com uma opção ou um comentário; como dizer o que conta como concluído ao passar uma tarefa; como os itens em espera voltam a ser verificados; como adiar e trocar o responsável; e quais tarefas pequenas não precisam de item.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Depois desta página, você vai abrir o Orca de manhã, olhar só uma pequena área e já saber quais poucas coisas estão esperando a sua decisão. O resto você pode deixar para lá.
+
+Uma tradutora freelancer passou todo o trabalho atual para um <Term k="Bot" text="bot" />. Um manuscrito precisa ter os nomes padronizados, outro está esperando um e-mail de cliente e outro precisa de uma nota de entrega. Ela pediu tudo no mesmo chat. Dois dias depois, precisa rolar a conversa inteira para cima para lembrar que o bot perguntou algo sobre os nomes e que ela nunca respondeu.
+
+Phil, que escreveu um [longo post em chinês sobre o Orca](https://x.com/lhfflb/status/2133174616017498620), já viveu assim. Antes do Orca, Phil passava os primeiros vinte minutos de todo dia percorrendo dezenas de conversas e brincava dizendo que trabalhava como segurança de salas de chat. Hoje a manhã começa com duas ou três coisas que precisam de decisão.
+
+<p><mark>O chat serve para conversar, e os itens servem para acompanhar o andamento. Para saber em que pé está cada coisa e de quem é a vez, olhe o Início do bot, e não o histórico do chat.</mark></p>
+
+## De onde vêm os itens
+
+Não é você quem cria. Quando um bot assume algo, ele mesmo registra no próprio **Início**, e o app chama isso de <strong>item</strong>. Você também pode falar várias coisas de uma vez, e ele mantém um item para cada uma e acompanha cada uma até o fim:
+
+<Copy id="bot-items-ask" code="Tenho três tarefas. Mantenha cada uma separada. Primeira: padronize os nomes no [[capítulo dois]] e liste qualquer um em que ficar em dúvida para eu decidir. Segunda: quem contratou vai mandar um e-mail nos próximos dias para fechar a data de entrega. Espere isso antes de avançar. Terceira: escreva uma nota de entrega, [[com menos de 200 palavras, dizendo quais partes mudaram]], e com isso essa já fica concluída. Ainda não mexa no manuscrito original." />
+
+Não pule a parte do “e com isso essa já fica concluída”. Um bot anota <strong>o que significa concluído</strong> para cada item. Se você não disser, ele tenta adivinhar e, quando o palpite dele for diferente do seu, você vai encontrar um item marcado como Concluído que não era o que você queria.
+
+## Seis status, e um para olhar primeiro
+
+Todo item tem um status. <strong>Só o primeiro pede alguma coisa de você.</strong> Os outros servem só para dar uma olhada:
+
+- **Precisa de você**: ele parou esperando uma resposta sua, um login ou uma aprovação.
+- **Em andamento**: o bot, ou um agente que ele iniciou, está trabalhando nisso.
+- **Aguardando**: depende de outra coisa, como a resposta de alguém ou uma verificação que ainda está rodando, e o motivo aparece ali.
+- **Planejado**: anotado, ainda não começou.
+- **Concluído** e **Cancelado**: encerrados.
+
+Quando houver muitos, escolha **Somente Precisa de você** no filtro, e o que sobrar é a sua lista de hoje. A descrição oficial está em [Bots quickstart](https://orca.dev/docs/bots#talk-to-it).
+
+## Responda dentro do item
+
+Abra um item em **Precisa de você** e você verá a pergunta dele, geralmente com algumas opções:
+
+<Reply code={"Um nome no capítulo dois aparece escrito de dois jeitos.\n\nO capítulo um usa “Eileen” 14 vezes. O capítulo dois traz “Aileen” em 6 trechos. Qual deles o livro inteiro deve usar?\n\n· Eileen em tudo\n· Aileen em tudo\n· Deixe assim, vou perguntar para quem contratou"} />
+
+Escolha uma opção, ou escreva com suas palavras na caixa abaixo, e o item volta para **Em andamento** enquanto o bot continua. Se você quiser acrescentar algo antes que ele pergunte, deixe um comentário no mesmo lugar, e ele responde dentro desse item.
+
+Responder dentro do item é bem melhor do que voltar para o chat. A pergunta e a resposta ficam juntas, então uma semana depois você ainda consegue ver por que decidiu daquele jeito.
+
+## Deixe para quando importar
+
+- <strong>Agora não</strong>: use **Adiar** e escolha mais tarde hoje, amanhã, segunda-feira, em uma semana ou um horário seu. Quando chegar a hora, ele volta.
+- <strong>Outra pessoa deve fazer isso</strong>: mude o **Responsável** no item aberto para você ou para outro bot no mesmo computador. A documentação diz que os links, os comentários e o status vão junto. Atribuir a um bot acorda esse bot, e atribuir a você não acorda ninguém.
+- <strong>E se ficar esperando e ele esquecer?</strong> O bot é orientado a agendar quando vai olhar de novo antes de marcar algo como **Aguardando**. Se não agendar, o Orca ainda assim faz ele voltar para conferir depois de três dias.
+
+## O que não precisa de item
+
+Phil decide pelo tamanho. Uma tarefa pequena que se resolve em dez minutos pode ser pedida e respondida no chat, sem registrar nada. Coisas que levam vários dias, dependem de outras pessoas ou exigem uma decisão sua no meio do caminho valem um item.
+
+<Callout type="tip">
+É o próprio bot que marca os itens como Concluído. O Orca até segura antes: não deixa simplesmente fechar um item que ainda tenha um <Term k="PR" text="PR" /> aberto ou um agente trabalhando. Mas o bot ainda consegue fechar dando um motivo, então, nos poucos itens que importam mais, abra os <strong>Links</strong> do item e confira o resultado por conta própria.
+</Callout>
+
+## Confira se funcionou
+
+O **Início** do bot mostra três itens. O dos nomes fica em **Precisa de você**, o do e-mail mostra **Aguardando** com o motivo, e o da nota de entrega está **Em andamento** ou já terminou. Depois que você responder sobre os nomes, esse item sai de **Precisa de você**.
+
+## Travou?
+
+<Q q="Pedi uma coisa e nenhum item apareceu no Início.">
+
+Pode ter sido pequeno o bastante para responder na hora, e coisas assim nem sempre ficam registradas. Se quiser acompanhar, diga direto: “registre isso como um item”.
+
+</Q>
+<Q q="Os itens em Precisa de você acumularam e não consigo acompanhar.">
+
+Provavelmente ele está perguntando sobre coisas pequenas demais. Diga o que não precisa perguntar, por exemplo: “corrija pontuação e erros de digitação por conta própria e só me pergunte sobre nomes e números”. Ele guarda uma regra assim na memória e segue essa regra dali em diante.
+
+</Q>
+<Q q="O trabalho de um bot virou uma mistura de coisas sem relação.">
+
+Aí a questão passa a ser como dividir o trabalho, e não como adicionar itens. Veja [Deixar um bot cuidar de vários projetos](/pt/howto/bot-many-projects/).
+
+</Q>
+
+Daqui em diante, abra o Orca, olhe **Precisa de você**, responda e siga com o seu próprio trabalho. Se você ainda não tem um bot, comece por [Criar seu primeiro bot](/pt/howto/first-bot/).

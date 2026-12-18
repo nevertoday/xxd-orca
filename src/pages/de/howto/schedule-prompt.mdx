@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: schedule-prompt
+step: 7
+time: 15 Minuten
+for: Es gibt eine Prüfung, die du jede Woche erledigen solltest, und sobald viel los ist, bleibt sie liegen
+tldr: Erstelle eine Automatisierung, damit Orca jeden Montagmorgen einen Agenten startet, den von dir geschriebenen Prompt ausführt und das Ergebnis zum Nachlesen für dich bereithält.
+description: Deine erste zeitgesteuerte Aufgabe auf der Seite „Automatisierungen“ in Orca anlegen; den Prompt zuerst so schreiben, dass er nur nachschaut und nichts ändert, sie direkt nach dem Erstellen pausieren, einmal mit „Jetzt ausführen“ testen und fortsetzen, sobald du zufrieden bist; was in welches Feld gehört, was mit einer Ausführung passiert, die verpasst wurde, während der Computer aus war, und wie du überprüfst, ob der Zeitplan steht.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Nach dieser Seite startet Orca jeden Montagmorgen einen <Term k="智能体" text="Agenten" /> (eine KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex), führt den Prompt aus, den du geschrieben hast, und lässt das Ergebnis dort zum Nachlesen liegen.
+
+Auf der Preislisten-Seite eines kleinen Ladens stehen immer ein paar zeitlich begrenzte Angebote, jeweils mit einem Enddatum daneben. Die Daten verstreichen, und niemand denkt daran, sie herunterzunehmen. Letzten Monat zeigte jemand aus der Kundschaft auf ein Angebot, das schon Wochen vorher abgelaufen war. Die Inhaberin möchte deshalb jeden Montag vor der Öffnung nachsehen, doch ausgerechnet am Montagmorgen hat sie am meisten zu tun.
+
+<p><mark>Eine Automatisierung ist ein Prompt plus ein Zeitplan; lass die erste nur nachschauen, ohne etwas zu ändern, probier sie einmal von Hand aus, und überlass sie erst danach dem Zeitplan.</mark></p>
+
+## Wenn es so weit ist, bist du nicht dabei
+
+Was eine <Term k="自动化" text="Automatisierung" /> nach Zeitplan macht, ist genau das, was du auch selbst tun würdest, wenn du einen Agenten startest und ihm diesen Prompt schickst. Der einzige Unterschied ist, dass niemand zuschaut. Und Orca startet Agenten standardmäßig so, dass sie ohne Rückfrage handeln, während ein <Term k="工作区" text="Arbeitsbereich" /> nur eine isolierte Kopie ist und keine Sicherheits-Sandbox. Deshalb erklärt die Dokumentation die erste Automatisierung auf die vorsichtige Art: deaktiviert anlegen, Prompt und Ziel feinjustieren, einmal von Hand ausführen, um das Ergebnis zu sehen, und sie erst dann aktivieren. Siehe [Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation).
+
+Diese offizielle Seite arbeitet über die Kommandozeile. Unten erledigt die Seite **Automatisierungen** in der Desktop-App genau dieselbe Aufgabe, mit einer zusätzlichen Regel dieser Website: Schreib den ersten Prompt so, dass er nur liest, also eine Liste erstellt und keine Dateien bearbeitet. Wie du zusätzlich die Berechtigungen enger fasst, steht unter [Einen Agenten vorher fragen lassen](/de/howto/ask-first/).
+
+Drei Arten von Aufgaben gehören nicht in einen unbeaufsichtigten Zeitplan, egal wie gut die Testläufe klappen: <strong>Dinge löschen, Dinge veröffentlichen und Geld ausgeben</strong>. @Pluvio9yte zieht in einer [chinesischen Einsteiger-Anleitung für Orca](https://x.com/Pluvio9yte/status/2128488283781116005) genau dieselbe Grenze. Lass den Agenten auflisten, was er löschen oder veröffentlichen würde, und warten, damit der letzte Klick deiner bleibt.
+
+## Eine Montagsprüfung anlegen
+
+1. Klick in der Seitenleiste auf **Automatisierungen** und dann auf **Neue Automatisierung**.
+2. Gib ihr einen Namen, den du wiedererkennst, zum Beispiel „Angebotsprüfung am Montag“. Wähl bei **Projekt** das Projekt mit der Preisliste und bei **Agent** den Agenten, den du normalerweise nutzt.
+3. Das Feld **Arbeitsbereich** bietet zwei Möglichkeiten für den Ablauf, und die App erklärt sie selbst: **Neue Ausführung** legt jedes Mal einen frischen Arbeitsbereich vom ausgewählten <Term k="分支" text="Branch" /> (einer parallelen Verlaufslinie des Projekts) an, und **Worktree** läuft in dem Arbeitsbereich, den du auswählst. Für eine Prüfung reicht **Neue Ausführung** völlig aus.
+4. Schreib unter **Prompt**, was erledigt werden soll:
+
+<Copy id="schedule-prompt-check" code="Geh die Preislisten-Seite in diesem Projekt durch und finde jedes Angebot mit einem Enddatum. Sag mir, welche bereits abgelaufen sind und welche innerhalb von sieben Tagen enden, jeweils mit Datei und Zeilennummer. Gib mir nur eine Liste aus und ändere keine Datei." />
+
+5. Wähl bei **Zeitplan** die Option **Wöchentlich** und stell dann Montag sowie eine Uhrzeit vor der Öffnung ein.
+6. Klick auf **Erstellen**.
+
+Eine kleine Zeile am unteren Rand des Dialogs weist dich darauf hin, dass sie nach dem Speichern automatisch läuft, bis du sie pausierst. Klick also direkt nach dem Erstellen auf **Pausieren**. Das entspricht dem „deaktiviert, während du sie abstimmst“ aus der Dokumentation.
+
+## Einmal selbst ausführen
+
+Eine pausierte Automatisierung lässt sich trotzdem von Hand starten. Klick auf **Jetzt ausführen**; laut Dokumentation ist diese Schaltfläche genau dafür da, Prompt und Ziel zu prüfen, ohne auf den nächsten geplanten Zeitpunkt warten zu müssen. Wenn sie fertig ist, öffne diesen Durchlauf im Ausführungsverlauf der Automatisierung und schau dir an, was zurückgekommen ist:
+
+<Reply code={"Fertig. Ich habe keine Dateien geändert.\n\nBereits abgelaufen (2)\n① price-list.html Zeile 48: 10 % Frühbucherrabatt, abgelaufen am 30. des letzten Monats\n② price-list.html Zeile 73: zweiter Artikel zum halben Preis, vor drei Wochen abgelaufen\n\nEndet innerhalb von sieben Tagen (1)\n③ price-list.html Zeile 91: Gratis-Snack ab Mindestbestellwert, endet diesen Sonntag\n\nDie anderen 4 Angebote enden alle erst in mehr als einem Monat."} />
+
+Wenn die Liste noch nicht ganz passt, etwa weil auch Angebote ohne Datum mitgezählt wurden, klick auf **Bearbeiten**, pass den Prompt an und führ sie noch einmal aus. Sobald du zufrieden bist, klick auf **Fortsetzen**, und ab dann zählt der Zeitplan.
+
+## Prüfen, ob es funktioniert hat
+
+Zurück auf der Seite **Automatisierungen** steht bei diesem Eintrag nicht mehr **Pausiert**, bei **Nächste Ausführung** steht der nächste Montag zu deiner Uhrzeit, und **Letzte Ausführung** zeigt den Lauf, den du gerade von Hand gestartet hast.
+
+Noch eine Sache entscheidet darüber, ob sie pünktlich startet: <u>Eine Automatisierung läuft auf dem Computer, auf dem sie gespeichert ist, also muss dieser Computer eingeschaltet und Orca erreichbar sein</u>. Wenn der Laden-Computer erst um halb neun eingeschaltet wird, fällt der Durchlauf um acht Uhr aus. Im Bearbeitungsfenster gibt es das Feld **Nachholfrist**, und die App erklärt es so: War Orca oder dieser Computer zur geplanten Zeit nicht verfügbar, holt Orca eine verpasste Ausführung nach, sobald innerhalb dieses Zeitfensters wieder alles bereit ist, und ältere verpasste Durchläufe werden übersprungen. Die Auswahl reicht von **Keine Nachholfrist** bis zu zwei Tagen, wähl also etwas, das dazu passt, wann du den Rechner normalerweise einschaltest.
+
+## Kommst du nicht weiter?
+
+<Q q="In meiner Seitenleiste gibt es kein „Automatisierungen“.">
+
+Schalte unter **Einstellungen ▸ Automatisierungen** die Option **Schaltfläche „Automatisierungen“ anzeigen** ein, dann ist der Eintrag wieder in der Seitenleiste.
+
+</Q>
+<Q q="Die geplante Zeit war da, aber sie ist nicht gelaufen.">
+
+Prüf zuerst, ob sie noch auf **Pausiert** steht, und klick in dem Fall auf **Fortsetzen**. Überleg dann, ob der Computer zu dieser Uhrzeit eingeschaltet und Orca geöffnet war. Danach schau in den Ausführungsverlauf der Automatisierung: Bei jedem Lauf steht, ob er abgeschlossen, fehlgeschlagen oder übersprungen wurde und warum. Wenn der Computer häufiger später startet, verlängere die **Nachholfrist**.
+
+</Q>
+<Q q="Im Ausführungsverlauf steht, dass der Agent auf mich wartet.">
+
+Er ist an einer Stelle stehen geblieben, an der er deine Antwort braucht. Typische Fälle sind ein Agent, der zum ersten Mal in diesen Ordner wechselt und fragt, ob du dem Ordner vertraust, oder der darauf wartet, dass du eine Aktion genehmigst. Öffne diesen Lauf, antworte ihm, und er macht weiter.
+
+</Q>
+
+Sobald eine Prüfung, die nur nachschaut, rundläuft, weißt du, wie sich Automatisierungen verhalten. Wenn du später möchtest, dass eine davon Änderungen vornimmt, probier sie zuerst genauso pausiert aus. Automatisierungen und die anderen drei Wege zum Weitergehen findest du in Schritt 7 der vollständigen Anleitung: [Weiterführendes: entfernte Rechner, Orchestrierung, Automatisierungen und Bots](/de/guide/7-further/).

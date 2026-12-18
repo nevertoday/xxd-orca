@@ -1,0 +1,58 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: resume-session
+step: 6
+time: 5 Minuten
+for: Was du gestern mit einem Agenten abgesprochen hast, ist heute nach dem Öffnen deines Computers nirgends zu finden
+tldr: Finde das Gespräch von gestern im Sitzungsverlauf in der rechten Seitenleiste, klick einmal und mach mit einem Agenten weiter, der noch weiß, wo ihr stehen geblieben seid.
+description: Was beim erneuten Öffnen von Orca von selbst zurückkommt und was nicht; ein früheres Gespräch im Verlauf der Agentensitzungen nach Umfang und Stichwort finden; „In neuem Tab fortsetzen“; ein Terminal-Gespräch in der Chat-Oberfläche weiterführen oder umgekehrt; was zu tun ist, wenn es fehlt oder der Button sich nicht anklicken lässt.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Nach dieser Seite kannst du das Gespräch, das du mit einem <Term k="智能体" text="Agenten" /> (einer KI, die selbstständig Dateien bearbeitet, wie Claude Code oder Codex) halb fertig stehen gelassen hast, zurückholen und weitermachen, ohne die ganze Vorgeschichte noch einmal zu erklären.
+
+Eine Frau schreibt ein kleines Buch über die alte Straße, in der sie aufgewachsen ist. Gestern Abend haben sie und ein Agent über eine Stunde lang hin und her überlegt und die Reihenfolge von neun Kapiteln festgelegt: welches mit den Läden beginnt und welches für die Menschen bleibt. Über Nacht hat der Computer ein Systemupdate installiert und neu gestartet. Heute Morgen öffnet sich Orca mit all seinen Tabs, aber der Agent darin ist verschwunden, und wie es scheint, auch dieses Gespräch.
+
+<p><mark>Das Gespräch ist nicht verloren: Der Agent speichert alle Gespräche auf deinem Computer, Orca listet sie in der rechten Seitenleiste unter <Term k="会话历史" text="Sitzungsverlauf" /> auf, und wenn du das richtige Gespräch auswählst, bist du wieder mittendrin.</mark></p>
+
+## Zuerst: Was von selbst zurückkommt
+
+Nach einem normalen Beenden und erneuten Öffnen musst du nichts tun. Auf der offiziellen Seite [Session restore](https://orca.dev/docs/model/session-restore) steht, dass Agenten nach einem normalen Beenden im Hintergrund weiterlaufen, und der nächste Start bringt jeden <Term k="工作区" text="Arbeitsbereich" />, seine Tabs, seine geteilten Bereiche und den Text, der in den Terminals vorbeigelaufen ist, wieder zurück, bis hin zu dem Tab, den du gerade angesehen hast.
+
+Was die Kette unterbricht, ist ein Stillstand des gesamten Computers: ein Neustart, ein Systemupdate, ein Stromausfall. Das Layout und der letzte Terminal-Text kehren trotzdem zurück, aber das Agentenprogramm selbst ist weg. Genau das ist unserer Autorin passiert, und genau dann gehst du in den Sitzungsverlauf, um das Gespräch zurückzuholen.
+
+## Das Gespräch finden und fortsetzen
+
+1. Öffne die rechte Seitenleiste und wechsle zu **Agenten**. Der Titel des Bereichs lautet **Verlauf der Agentensitzungen**.
+2. Schau dir den Umfang ganz oben an: **Arbeitsbereich** listet nur Gespräche aus dem aktuellen Arbeitsbereich auf, **Projekt** deckt das gesamte <Term k="项目" text="Projekt" /> ab, und **Alle** zeigt jedes Gespräch, das auf diesem Computer gefunden wurde. Fang mit **Arbeitsbereich** an und weite die Suche aus, wenn du nichts findest.
+3. Tipp ein paar Wörter, an die du dich erinnerst, in das Suchfeld ein. Laut Dokumentation durchsucht es Titel, Ordner, <Term k="分支" text="Branch" />, Modell und Ausschnitte aus dem Gespräch; etwas wie „Kapitel drei“ oder „Läden“ reicht also völlig.
+4. Klick auf die Zeile, um sie zu öffnen. Du siehst das Erste, was du in diesem Gespräch gesagt hast, und die letzten paar Gesprächsbeiträge, genug, um sicher zu sein, dass es das richtige ist.
+5. Klick auf **In neuem Tab fortsetzen**. Orca öffnet ein neues Terminal in dem Ordner, in dem du warst, und startet den Agenten mit seinem eigenen Befehl für „beim letzten Mal weitermachen“.
+
+In der Dokumentation heißt dieser Button Resume. In der aktuellen App ist der Name länger, richte dich also nach deinem Bildschirm. Die Dokumentation erwähnt außerdem, dass du die Zeile auch direkt in den Arbeitsbereich ziehen kannst.
+
+Wenn du lieber in der jeweils anderen Ansicht weitermachen möchtest, bietet das Menü dieser Zeile **In neuem Chat fortsetzen** und **In neuem Terminal fortsetzen**: Der erste Punkt holt ein Terminal-Gespräch in die <Term k="聊天界面" text="Chat-Oberfläche" />, der zweite geht den umgekehrten Weg. Beide öffnen einen neuen Tab mit einer Kopie des Gesprächs und lassen das Original unangetastet. Laut Dokumentation hängen sie vom Agenten und vom gespeicherten Gespräch ab, sodass sie nicht bei jeder Zeile verfügbar sind. Siehe [Chat UI](https://orca.dev/docs/agents/native-chat).
+
+## Prüfen, ob es funktioniert hat
+
+Im neuen Tab ist das frühere Gespräch sichtbar, sobald der Agent gestartet ist. Wenn du ganz sicher sein willst, frag ihn:
+
+<Copy id="resume-check" code="Machen wir bei gestern weiter. Fass noch keine Dateien an. Zeig mir die Kapitelreihenfolge, auf die wir uns geeinigt haben, damit ich sie bestätigen kann, bevor wir weiterschreiben." />
+
+Wenn er antworten kann, bist du wieder drin. Für diesen Bereich musst du keinen Schalter einschalten: Laut Dokumentation liest er die Gesprächsaufzeichnungen, die jeder Agent ohnehin schon auf deinem Computer ablegt. Siehe [Agent session history](https://orca.dev/docs/agents/session-history).
+
+## Kommst du nicht weiter?
+
+<Q q="Das Gespräch von gestern steht nicht in der Liste.">
+<p>Stell den Umfang von <strong>Arbeitsbereich</strong> auf <strong>Alle</strong> um und such noch einmal. Immer noch nichts? Öffne die Ansichtsoptionen neben dem Suchfeld und prüf, ob dieser Agent dort ausgeschaltet ist oder ob <strong>Leere Sitzungen ausblenden</strong> es verbirgt. Du kannst auch oben im Bereich auf <strong>Sitzungsverlauf aktualisieren</strong> klicken, damit Orca noch einmal neu scannt.</p>
+</Q>
+<Q q="Der Button zum Fortsetzen lässt sich nicht anklicken.">
+<p>Prüf, ob der aktuelle Arbeitsbereich auf einem anderen Rechner läuft. Laut Dokumentation kann ein entfernter Arbeitsbereich zwar den lokalen Verlauf durchsuchen, aber das Fortsetzen funktioniert nur aus einem lokalen Arbeitsbereich heraus, und der Bereich weist dich darauf hin. Wechsle zu einem lokalen Arbeitsbereich und klick noch einmal.</p>
+</Q>
+<Q q="Orca sagt mir, ich soll zuerst den ursprünglichen Agenten stoppen.">
+<p>Ein noch laufender Terminal-Agent belegt dieses Gespräch. Laut Dokumentation bittet Orca dich dann, ihn zu stoppen oder zu beenden, bevor du aus dem Sitzungsverlauf heraus weitermachst. Es schließt dieses Terminal nicht zwangsweise für dich.</p>
+</Q>
+
+Ein Gespräch zurückzuholen ist Aufgabe des Sitzungsverlaufs, und ein normales Beenden und erneutes Öffnen verlangt nichts von dir. Wie ein Agent weiterläuft, während du nicht am Schreibtisch sitzt, steht in Schritt 6 der vollständigen Anleitung: [Wenn du nicht am Schreibtisch sitzt](/de/guide/6-away/).

@@ -8,7 +8,7 @@
 
 [Orca](https://orca.dev) is an open-source desktop app. It takes the AI agents you already use, like Claude Code or Codex, and runs several of them at once, each task in its own copy of the project.<br>This guide follows the official Orca docs and turns them into three lessons you can finish even if you've never learned Git.
 
-<sub>Unofficial · free · open source · Chinese and English</sub>
+<sub>Unofficial · free · open source · 10 languages</sub>
 
 </div>
 

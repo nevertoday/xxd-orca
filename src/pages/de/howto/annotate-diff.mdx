@@ -1,0 +1,49 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: annotate-diff
+step: 4
+time: Fünf Minuten
+for: Die Arbeit des Agenten passt größtenteils und du willst nur eine Zeile geändert haben, sonst nichts
+tldr: Klick im Diff auf das + neben einer Zeile, schreib deine Notiz und sende die Notizen in einem Schwung, damit der Agent nur das ändert, worauf du gezeigt hast.
+description: Eine Notiz an einer einzelnen Zeile in Orcas Diff hinterlassen. Wo du den Diff öffnest, wie das + erscheint, wie du speicherst, wie du gesammelte Notizen an einen Agenten sendest, wie du danach prüfst, ob er getan hat, worum du gebeten hast, und was hilft, wenn eine Notiz falsch ist oder der Senden-Button fehlt.
+---
+import Term from "../../../components/Term.astro";
+import Copy from "../../../components/Copy.astro";
+import Q from "../../../components/Q.astro";
+
+Eine Lehrerin bittet einen Agenten (eine KI, die selbst Dateien bearbeitet, wie Claude Code oder Codex), den Elternbrief zu einem Museumsbesuch sprachlich zu überarbeiten. Er macht seine Sache gut, bis auf Zeile 12. Im Original stand „Bitte ein Lunchpaket mitbringen“, und der Agent hat daraus hilfsbereit „Das Mittagessen wird von der Schule gestellt“ gemacht. Sie geht zurück ins Gespräch und sagt „Ändere Zeile 12 wieder zurück“, und er schreibt gleich den ganzen Absatz noch einmal neu, auch die Sätze, die schon gepasst haben. Nach dieser Seite kannst du eine Notiz genau an die Zeile heften, die er geändert hat, damit er nur diese eine Stelle anfasst und sonst nichts.
+
+<p><mark>Hefte die Notiz an die Zeile, dann bekommt der Agent „welche Datei, welche Zeile, was du gesagt hast“. Er muss nicht mehr raten, welchen Satz du meinst.</mark></p>
+
+## Wann du das brauchst
+
+Das Ergebnis passt größtenteils, nur ein oder zwei Stellen sollen geändert werden, und du möchtest nicht, dass der Agent die Gelegenheit nutzt, um alles andere ebenfalls umzuschreiben. Schreibst du im Gespräch „der Satz im dritten Absatz“, muss er den Satz erst selbst suchen, und rät er falsch, kostet dich das eine ganze Runde. Hinterlass eine <Term k="批注" text="Anmerkung" /> im <Term k="改动对比" text="Diff" /> (der Ansicht, die Vorher und Nachher nebeneinander zeigt), dann hält Orca die genaue Stelle für dich fest. Du schreibst nur noch auf, was sich ändern soll.
+
+## So geht es
+
+1. Wähl den <Term k="工作区" text="Arbeitsbereich" /> aus, in dem der Agent gearbeitet hat, öffne **Quellcodeverwaltung** in der rechten Seitenleiste und klick unter **Änderungen** auf den Elternbrief, um seinen Diff zu öffnen.
+2. Fahr mit der Maus zu Zeile 12. Neben der Zeilennummer erscheint ein **+**. Klick darauf. Steht dein Cursor schon in der Zeile, funktioniert auch `Cmd+Shift+A` (`Ctrl+Shift+A` unter Windows / Linux).
+3. Schreib deine Notiz als ganzen Satz und klick dann auf **Notiz hinzufügen**. Unter macOS speichert auch `Cmd+Enter`, und `Esc` bricht ab.
+4. Müssen auch andere Zeilen geändert werden, hinterlass dort ebenfalls Notizen. Wenn du fertig bist, klick über dem Diff auf den Button mit der Anzahl, zum Beispiel **2 Notizen senden** (in einem schmalen Fenster schrumpft er zu einem Papierflieger-Symbol mit Zahl). Wähl im Menü aus, ob du nur **Diese Datei** oder **Alle ungesendeten Notizen** senden willst, und such dir dann unter **Notizen senden an** den Agenten aus, der die Arbeit erledigt hat. Möchtest du stattdessen einen anderen starten, wähl einen aus der Liste unter **Neuer Agent**.
+
+<Copy id="h-annot-note" title="Eine Notiz für Zeile 12" code={`Setz diese Zeile wieder auf das Original „Bitte ein Lunchpaket mitbringen“ zurück. Die Schule stellt kein Mittagessen. Lass die anderen Zeilen unverändert.`} />
+
+Orca fasst jede Notiz samt ihrer Zeilennummer in einer einzigen Nachricht zusammen und schickt diese ab. Die Dokumentation empfiehlt, deine Notizen erst zu sammeln, statt sie einzeln zu senden: Einzeln geschickt bringen sie den Agenten leicht zum Hin- und Herpendeln, während ein gesammeltes Paket genau eine Denkrunde und eine Bearbeitungsrunde anstößt und viel eher auf Anhieb sitzt. Siehe die offizielle Seite [Annotate AI Diff](https://orca.dev/docs/review/annotate-ai-diff#why-batch).
+
+## So prüfst du, ob er es umgesetzt hat
+
+Warte, bis er fertig ist, und öffne den Diff erneut. Zeile 12 entspricht wieder dem Original, sollte also nicht mehr rot oder grün erscheinen, und wenn die anderen Zeilen noch genauso aussehen wie vor dem Absenden der Notiz, hat er nichts zusätzlich angefasst. Sobald die Notizen den Agenten erreicht haben, nimmt Orca sie von ihren Zeilen (in der Dokumentation steht noch, sie blieben angeheftet, aber die App arbeitet nicht mehr so). Prüf also direkt, indem du liest, was aus jeder Zeile geworden ist. Wo er etwas falsch gemacht hat, hinterlass eine neue Notiz und sende ein weiteres Paket ab, bis der ganze Diff sauber ist. Die Dokumentation fasst diesen Kreislauf als Anleitung unter [Review an AI diff line-by-line](https://orca.dev/docs/recipes/review-ai-diff) zusammen.
+
+## Kommst du nicht weiter?
+
+<Q q="Ich fahre mit der Maus über die Zeile, und es erscheint kein +.">
+<p>Prüf, ob du wirklich den Diff geöffnet hast und nicht die Datei selbst. Geh zurück zu <strong>Quellcodeverwaltung</strong> und klick unter <strong>Änderungen</strong> auf die Datei. Erst das öffnet den Diff.</p>
+</Q>
+<Q q="Ich habe die Notiz falsch geschrieben oder will sie nicht mehr.">
+<p>Solange sie noch nicht abgeschickt ist, kannst du sie jederzeit ändern. Auf der Notizkarte gibt es die Buttons <strong>Notiz bearbeiten</strong> und <strong>Notiz löschen</strong>. Pass sie an oder lösch sie und sende dann.</p>
+</Q>
+<Q q="Über dem Diff ist kein Senden-Button.">
+<p>Er erscheint erst, wenn diese Datei Notizen hat, die noch nicht gesendet wurden. Hinterlass zuerst eine an einer Zeile.</p>
+</Q>
+
+Eine einzige Notiz direkt an einer Zeile spart drei Runden „nicht dort, sondern hier“. Was du tust, sobald du den gesamten Diff gelesen hast und die Änderungen behalten möchtest, steht in [Schritt 4 der vollständigen Anleitung](/de/guide/4-review/).

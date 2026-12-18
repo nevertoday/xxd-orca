@@ -1,0 +1,59 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: second-opinion
+time: 10 minutos
+for: O agente diz que terminou e você já leu o diff, mas há partes que você não consegue julgar por conta própria
+tldr: Abra um agente diferente no mesmo espaço de trabalho, peça para ele só procurar problemas sem alterar nada e depois devolva o que ele encontrar para o primeiro agente corrigir.
+description: Depois que um agente terminar, abra um agente diferente pela barra de abas no mesmo espaço de trabalho; peça que ele apenas leia e liste cada problema, o arquivo e o motivo; devolva os achados para o agente original corrigir; por que outro agente revisa melhor do que o mesmo revisando a si próprio; por que dois agentes dizerem “tudo certo” ainda não é prova.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+
+Depois desta página, você vai ter uma lista em mãos: os pontos do trabalho do primeiro <Term k="智能体" text="agente" /> (um agente é uma IA que edita arquivos por conta própria, como o Claude Code ou o Codex) que um segundo agente acha que estão errados, item por item.
+
+Uma mãe planejando uma viagem em família pede para um agente transformar o orçamento da viagem em uma página web: uma linha por dia para hospedagem, alimentação e transporte, com um total no final. Ele diz que terminou. Ela abre o <Term k="改动对比" text="diff" /> e vê várias linhas adicionadas, e a página parece em ordem. Mas o total está correto? Algum dia foi contado duas vezes? Quarenta e poucas linhas de números são demais para ela conferir só olhando.
+
+Perguntar ao mesmo agente “você tem certeza?” não ajuda muito. Ele percorre o próprio raciocínio de novo e diz que sim.
+
+<p><mark>Peça para um agente diferente revisar o trabalho: aquele que não participou não segue a linha de raciocínio original, então vê erros que o primeiro não consegue enxergar.</mark></p>
+
+A cofundadora do Orca, Jinjing Liang, trabalha assim o tempo todo. O motivo dela é que [todo modelo deixa passar problemas](https://x.com/JinjingLiang/status/2118798029214175627), então ela nunca confia em apenas um para revisar. Ela também usa uma dupla fixa: [um agente só aponta falhas e outro só corrige](https://x.com/JinjingLiang/status/2081138921791275188), por algumas rodadas.
+
+## Como fazer
+
+Você precisa ter dois agentes diferentes instalados. Se tiver só um, veja o segundo item em “Travou?”.
+
+1. Continue no <Term k="工作区" text="espaço de trabalho" /> em que o primeiro agente trabalhou. Clique em **+** na barra de abas, digite o nome do segundo agente na caixa de busca e selecione-o. Ele abre em uma nova aba, e o primeiro continua como está. Veja a página oficial [Quick Open & Jump Palette](https://orca.dev/docs/model/quick-open).
+2. Envie isto para o segundo agente:
+
+<Copy id="second-opinion-ask" code="Outro agente acabou de concluir alterações nesta pasta e elas ainda estão sem commit. Apenas revise; não altere nenhum arquivo. Foque em conferir [[os totais do orçamento: os três itens de cada dia fecham na soma, todos os dias juntos batem com o total no final e alguma linha foi contada duas vezes?]] Liste cada problema encontrado com o arquivo e a linha, e por que você acha que está errado. Se não encontrar nada, me diga o que você verificou." />
+
+3. Quando ele listar os problemas encontrados, copie toda a resposta, volte para a aba do primeiro agente e cole ali, acrescentando: “Verifique cada item, corrija os que forem reais e depois me diga o que fez em cada um.”
+
+Os dois agentes estão no mesmo espaço de trabalho e veem os mesmos arquivos, então o segundo não precisa de mais nada da sua parte. É também por isso que o prompt (a instrução enviada ao agente) diz para não alterar nada.
+
+<Callout type="warn">
+Dois agentes no mesmo espaço de trabalho editam os mesmos arquivos, e, se os dois escreverem, um sobrescreve o outro. O agente que revisa só lê; a correção volta para o primeiro. Além disso, por padrão o Orca deixa os agentes agirem sem perguntar, e “não altere nenhum arquivo” é só uma frase que você digitou. Se isso preocupar você, aperte as permissões antes seguindo [Fazer o agente perguntar antes de agir](/pt/howto/ask-first/).
+</Callout>
+
+## Confira se funcionou
+
+O primeiro agente respondeu a cada item da lista: corrigiu ou explicou por que nenhuma correção era necessária. Abra o diff de novo, e as novas alterações devem estar apenas onde a lista apontou.
+
+Tenha uma coisa em mente. No X, @CopperForgeAI, que escreveu um longo [guia do Orca em chinês](https://x.com/CopperForgeAI/status/2108830306014998719), alerta que dois agentes dizendo “sem problemas” podem simplesmente ter deixado passar o mesmo ponto. Para os poucos números que mais importam, confira na calculadora por conta própria.
+
+## Travou?
+
+<Q q="O segundo agente começou a editar arquivos antes de eu terminar de explicar.">
+<p>Pare o agente, olhe o diff para ver no que ele mexeu e não guarde nada que você não queria. Da próxima vez, coloque “apenas revise, não altere nenhum arquivo” logo na primeira frase, ou mude as permissões para ele perguntar antes de agir.</p>
+</Q>
+<Q q="Só tenho um agente instalado.">
+<p>Ainda funciona, só que não tão bem. Abra outra aba com o mesmo agente: é uma conversa nova que não sabe como o primeiro raciocinou, o que é melhor do que pedir para o original revisar a si mesmo. Quando puder, um agente de outro fornecedor encontra mais problemas.</p>
+</Q>
+<Q q="O segundo agente listou mais de vinte itens, e muitos parecem implicância.">
+<p>Peça para ele ordenar os itens: mantenha só o que deixaria o resultado errado, os mais graves primeiro, e descarte o resto. Entregue apenas esses para o primeiro agente.</p>
+</Q>
+
+Pedir para vários agentes criarem cada um a própria versão desde o início é outro caminho. Veja [Colocar três agentes para competir na mesma tarefa](/pt/howto/race-agents/).

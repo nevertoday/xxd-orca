@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: clean-up
+step: 1
+time: 10 minutos
+for: O trabalho acabou e uma dúzia de espaços de trabalho que você não precisa mais continua parada na barra lateral
+tldr: Confira se as alterações que você quer manter já foram guardadas, selecione vários espaços de trabalho para excluir juntos e saiba como revisar as branches que o Git segura para você.
+description: O que excluir um espaço de trabalho remove, a pasta e a branch juntas, levando também as alterações sem commit; ler a janela de confirmação antes; selecionar vários com Cmd ou Shift e excluir de uma vez; escolher por tamanho e status na aba Limpeza do Gerenciador de Recursos; o que fazer com as branches que o Git se recusa a apagar; filtros e suspensão para quando você só quer uma barra lateral menos bagunçada.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Depois desta página, a barra lateral fica só com o que você ainda está fazendo, e você sabe que nenhum <Term k="工作区" text="espaço de trabalho" /> excluído levou junto algo que você queria.
+
+O evento de boas-vindas do clube foi na semana passada. A pessoa voluntária responsável pela página de inscrição abriu uma dúzia ou mais de espaços de trabalho pelo caminho: mudar o horário, trocar o cartaz, adicionar um campo para restrições alimentares, testar três paletas de cores. O evento acabou e as inscrições fecharam, mas esses espaços de trabalho continuam todos na barra lateral, com as tarefas do novo período espalhadas no meio deles.
+
+<p><mark>Organizar leva dois passos: guarde as alterações que você quer manter e só depois exclua. Excluir um espaço de trabalho remove a pasta e a <Term k="分支" text="branch" /> juntas, e as alterações que você não guardou não vão esperar por você.</mark></p>
+
+## Antes de excluir, separe em três tipos
+
+A documentação diz que excluir um espaço de trabalho remove tanto a pasta quanto a branch dele, depois de pedir confirmação. Veja [Worktrees](https://orca.dev/docs/model/worktrees). Então separe primeiro essa dúzia em três grupos:
+
+- <strong>Já guardados</strong>: as alterações entraram em um <Term k="提交" text="commit" /> e foram mescladas na linha principal. Exclua estes sem medo. O trabalho está na linha principal.
+- <strong>Testados e descartados</strong>: por exemplo, as duas paletas de cores que perderam. Quando tiver certeza de que não quer mais, exclua.
+- <strong>Ainda não guardados</strong>: há alterações lá dentro que você quer manter, ainda sem commit, ou com commit feito mas ainda não mescladas na linha principal. Não exclua ainda. Guarde antes seguindo [Fazer commit, push e abrir um PR](/pt/howto/commit-push/) e depois volte.
+
+<Callout type="warn">
+Alterações sem commit existem apenas na pasta daquele espaço de trabalho. Quando a pasta vai embora, elas somem e não têm como voltar. Se a janela de confirmação disser que alterações sem commit serão perdidas, pare, cancele e vá dar uma olhada no que são.
+</Callout>
+
+## Um de cada vez, ou vários de uma vez
+
+Para excluir um, clique com o botão direito no espaço de trabalho na barra lateral e escolha **Excluir**. Ou passe o mouse sobre ele e aperte `Cmd+Shift+Backspace` (`Ctrl+Shift+Backspace` no Windows / Linux). De qualquer jeito, a janela de confirmação aparece antes.
+
+Para excluir vários, segure `Cmd` (`Ctrl` no Windows / Linux) e clique em cada um, ou segure `Shift` e clique no primeiro e no último de uma sequência. Depois clique com o botão direito em qualquer um dos selecionados, e a ação vale para todos eles. A documentação cobre tudo isso em [Sidebar layout](https://orca.dev/docs/model/worktrees#sidebar-layout).
+
+O espaço de trabalho principal de um <Term k="项目" text="projeto" /> (a pasta que você adicionou primeiro) não pode ser excluído. O próprio menu avisa, e você pode deixá-lo como está.
+
+## Quando são tantos que fica difícil distinguir
+
+Quando os nomes foram escolhidos na pressa e só pela barra lateral não dá para saber qual é qual, use o **Gerenciador de Recursos** na barra de status, abra a aba **Limpeza** e escolha **Limpar** na linha **Workspaces**. Segundo a documentação, essa lista reúne todos os seus espaços de trabalho em um só lugar e mostra o status de cada um, quando esteve ativo pela última vez, quanto espaço ocupa, a situação no Git e qualquer revisão vinculada, como um <Term k="PR" text="PR" />. Você pode buscar, filtrar e ordenar, e marcar o que quer remover depois de olhar com calma. Veja [Resource Manager cleanup](https://orca.dev/docs/model/worktrees#resource-manager-cleanup).
+
+## As branches que o Git guarda para você
+
+Depois de excluir vários de uma vez, às vezes aparece um aviso dizendo que algumas branches locais foram mantidas. É o Git segurando algo por precaução: uma branch ainda pode ter commits que nunca chegaram à linha principal, o Git se recusa a apagá-la e o Orca mantém a branch. Clique no botão de revisão no aviso, marque as que você realmente não quer e force a exclusão delas. Deixe desmarcadas as que derem dúvida, e elas ficam no projeto. O que importa lembrar: <u>o que fica guardado é só a branch e os commits dela, e a pasta do espaço de trabalho não volta</u>. Veja a página oficial [Preserved branches](https://orca.dev/docs/model/worktrees#preserved-branches).
+
+## Quando você só quer menos bagunça
+
+Alguns espaços de trabalho precisam ficar, você só prefere não vê-los agora. O menu de filtro no topo da barra lateral tem algumas opções, como **Ocultar em suspensão**, que tiram um tipo inteiro de vista. Espaços de trabalho ocultos não são excluídos, e digitar um nome ainda os encontra. Para colocar os ociosos em suspensão, veja [Deixar agentes ociosos em suspensão](/pt/howto/sleep-agents/).
+
+## Confira se funcionou
+
+O que sobrou na barra lateral é o que você ainda está fazendo, e a página de inscrição no espaço de trabalho principal tem todas as alterações que deveria ter. A documentação acrescenta uma dica de hábito: exclua cedo os espaços de trabalho já mesclados, porque deixar dezenas parados ali só deixa a <Term k="跳转面板" text="Jump Palette" /> mais lenta.
+
+## Travou?
+
+<Q q="Depois de excluir, lembrei de algo lá dentro que eu ainda queria.">
+<p>Depende de qual tipo era. Já entrou em commit e foi mesclado na linha principal: está na linha principal e nada se perdeu. Entrou em commit, mas nunca foi mesclado: se o Git guardou a branch, os commits continuam nela, então abra o aviso, dê uma olhada e não a marque para forçar a exclusão. Nunca entrou em commit: foi embora com a pasta.</p>
+</Q>
+<Q q="Um espaço de trabalho sumiu da barra lateral, e eu não o excluí.">
+<p>Provavelmente algum filtro está escondendo esse espaço de trabalho. Um número no botão de filtro significa que há filtros ativos, e <strong>Limpar</strong> traz tudo de volta.</p>
+</Q>
+<Q q="Além de Excluir, o menu do botão direito tem Suspender, e a documentação também fala em arquivar. Qual eu uso?">
+<p>Depende do que você quer. <strong>Excluir</strong> quer dizer que você terminou com ele, e tanto a pasta quanto a branch vão embora. <strong>Suspender</strong> fecha o que está aberto naquele espaço de trabalho para liberar memória e CPU, e tudo continua lá. Quanto a arquivar, siga pelo menu da sua própria tela: se o menu do botão direito desta versão não tiver essa opção, os dois acima são os que você usa.</p>
+</Q>
+
+Depois da limpeza, a barra lateral volta a mostrar só o trabalho em andamento. Toda a vida de um espaço de trabalho, da criação até a exclusão, está no [passo 1 do guia completo](/pt/guide/1-workspaces/).

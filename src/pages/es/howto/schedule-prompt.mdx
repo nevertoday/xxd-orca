@@ -1,0 +1,75 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: schedule-prompt
+step: 7
+time: 15 minutos
+for: Hay una revisión que deberías hacer cada semana, y siempre se te pasa cuando se acumula el trabajo
+tldr: Crea una automatización para que Orca inicie un agente cada lunes por la mañana, ejecute el prompt que escribiste y guarde el resultado para que lo leas.
+description: Crear tu primera tarea programada en la página Automatizaciones de Orca; escribir primero el prompt para que solo mire, pausarla nada más crearla, probarla una vez con Ejecutar ahora y reanudarla cuando estés conforme; qué va en cada campo, qué pasa con una ejecución perdida mientras la computadora estaba apagada y cómo confirmar que quedó programada.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Al terminar esta página, Orca inicia un <Term k="智能体" text="agente" /> (una IA que edita archivos por sí sola, como Claude Code o Codex) cada lunes por la mañana, ejecuta el prompt que escribiste y deja ahí el resultado para que lo leas.
+
+La página de lista de precios de una pequeña tienda siempre tiene algunas ofertas por tiempo limitado, cada una con su fecha de finalización al lado. Las fechas pasan y nadie se acuerda de quitarlas. El mes pasado alguien señaló una oferta que había terminado semanas atrás. A la dueña le gustaría hacer una revisión cada lunes antes de abrir, pero el lunes por la mañana es justo cuando tiene más trabajo.
+
+<p><mark>Una automatización es un prompt más un horario; haz que la primera mire sin cambiar nada, pruébala una vez a mano y luego déjasela al horario.</mark></p>
+
+## Cuando llegue la hora, no estarás ahí
+
+Lo que hace una <Term k="自动化" text="automatización" /> cuando llega su hora es lo mismo que harías tú al iniciar un agente y enviarle ese prompt. La única diferencia es que no hay nadie mirando. Además, por defecto Orca inicia los agentes para que actúen sin preguntar, y un <Term k="工作区" text="espacio de trabajo" /> es una copia aislada, no un sandbox de seguridad. Por eso la documentación enseña la primera automatización con cuidado: créala desactivada, ajusta el prompt y el objetivo, ejecútala una vez a mano para ver el resultado y solo entonces actívala. Consulta [Scheduled automations](https://orca.dev/docs/cli/automations#create-a-safe-first-automation).
+
+Esa página oficial lo explica desde la línea de comandos. Más abajo, la página **Automatizaciones** de la app de escritorio hace lo mismo, con una regla añadida por este sitio: escribe el primer prompt de solo lectura, para que arme una lista y no edite archivos. Si además quieres restringir los permisos, consulta [Hacer que un agente pregunte antes de actuar](/es/howto/ask-first/).
+
+Hay tres tipos de tareas que no deben ir en un horario sin vigilancia, por muy bien que salgan las pruebas: <strong>borrar cosas, publicar cosas y gastar dinero</strong>. @Pluvio9yte traza esa misma línea en una [guía de Orca en chino para principiantes](https://x.com/Pluvio9yte/status/2128488283781116005). Haz que el agente liste lo que borraría o publicaría y espere, y deja el último clic para ti.
+
+## Crea una revisión de los lunes
+
+1. Haz clic en **Automatizaciones** en la barra lateral y luego en **Nueva automatización**.
+2. Ponle un nombre que reconozcas, como «Revisión de ofertas del lunes». En **Proyecto**, elige el que tiene la lista de precios, y en **Agente**, el agente que usas normalmente.
+3. El campo **Espacio de trabajo** ofrece dos formas de ejecución, y la propia app las explica: **Nueva ejecución** crea cada vez un espacio de trabajo nuevo a partir de la <Term k="分支" text="rama" /> seleccionada (una línea paralela del historial del proyecto), y **Worktree** se ejecuta en el espacio de trabajo que elijas. Para una revisión, con **Nueva ejecución** basta.
+4. En **Prompt**, escribe lo que quieres que haga:
+
+<Copy id="schedule-prompt-check" code="Revisa la página de la lista de precios de este proyecto y encuentra todas las ofertas que tengan fecha de finalización. Dime cuáles ya terminaron y cuáles terminan en los próximos siete días, con el archivo y el número de línea de cada una. Dame solo una lista y no modifiques ningún archivo." />
+
+5. En **Programación**, elige **Semanal** y configura el lunes y una hora antes de abrir.
+6. Haz clic en **Crear**.
+
+Una pequeña línea en la parte inferior del diálogo te advierte que, una vez guardada, se ejecutará automáticamente hasta que se ponga en pausa. Así que haz clic en **Pausa** en cuanto se cree. Eso equivale a lo que la documentación llama «desactivada mientras la ajustas».
+
+## Ejecútala tú una vez
+
+Una automatización en pausa también puede ejecutarse a mano. Haz clic en **Ejecutar ahora**; la documentación explica que está ahí para que compruebes el prompt y el objetivo sin tener que esperar a la siguiente hora programada. Cuando termine, abre esa ejecución en el historial de ejecuciones de la automatización y mira qué devolvió:
+
+<Reply code={"Listo. No modifiqué ningún archivo.\n\nYa terminaron (2)\n① price-list.html línea 48: 10 % de descuento por compra anticipada, terminó el 30 del mes pasado\n② price-list.html línea 73: segunda unidad a mitad de precio, terminó hace tres semanas\n\nTerminan en los próximos siete días (1)\n③ price-list.html línea 91: aperitivo gratis con compra mínima, termina este domingo\n\nLas otras 4 ofertas terminan dentro de más de un mes."} />
+
+Si la lista no es lo que querías, por ejemplo si incluyó ofertas sin fecha, haz clic en **Editar**, cambia el prompt y vuelve a ejecutarla. Cuando estés conforme, haz clic en **Reanudar**, y el horario empezará a contar desde ese momento.
+
+## Comprueba que funcionó
+
+De vuelta en la página **Automatizaciones**, esta automatización ya no dice **Pausada**, **Próxima ejecución** muestra el próximo lunes a tu hora y **Última ejecución** es la que acabas de iniciar a mano.
+
+Hay una cosa más que decide si puede ejecutarse a tiempo: <u>una automatización se ejecuta en la computadora donde está guardada, así que esa computadora tiene que estar encendida y con Orca disponible</u>. Si la computadora de la tienda no se enciende hasta las ocho y media, la ejecución de las ocho se pierde. El editor tiene un campo **Gracia**, y la app lo explica así: si Orca o esa computadora no estaban disponibles a la hora programada, Orca lanza una ejecución perdida si vuelve a estar disponible dentro de esa ventana, y las ejecuciones perdidas anteriores se omiten. Las opciones van desde **sin gracia** hasta dos días, así que elige una que encaje con la hora a la que sueles encender el equipo.
+
+## ¿Te atascaste?
+
+<Q q="No aparece Automatizaciones en mi barra lateral.">
+
+Activa **Botón Mostrar automatizaciones** en **Ajustes ▸ Automatizaciones** y volverá a aparecer en la barra lateral.
+
+</Q>
+<Q q="Llegó la hora y no se ejecutó.">
+
+Primero mira si sigue **Pausada** y, si es así, haz clic en **Reanudar**. Luego piensa si la computadora estaba encendida y Orca abierto a esa hora. Después abre el historial de ejecuciones de la automatización: cada ejecución indica si terminó, falló o se omitió, y por qué. Si la computadora suele encenderse tarde, amplía **Gracia**.
+
+</Q>
+<Q q="El historial de ejecuciones dice que el agente me está esperando.">
+
+Se detuvo en un punto donde necesita tu respuesta. Lo más habitual es que el agente entre por primera vez en esa carpeta y te pregunte si confías en ella, o que esté esperando a que apruebes una acción. Abre esa ejecución, respóndele y seguirá adelante.
+
+</Q>
+
+Una vez que una revisión de solo lectura funcione sin problemas, ya sabrás cómo se comportan las automatizaciones. Más adelante, cuando quieras que alguna haga cambios, pruébala primero así en pausa. Las automatizaciones y los otros tres caminos para ir más lejos están en el [paso 7 de la guía completa](/es/guide/7-further/).

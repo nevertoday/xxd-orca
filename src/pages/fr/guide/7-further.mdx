@@ -1,0 +1,92 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 7
+need: Vous avez parcouru les étapes précédentes du guide complet et vous utilisez Orca depuis quelque temps
+tldr: Vous savez ce que sont les machines distantes, l'orchestration, les automatisations et les bots, dans quels cas ils sont utiles, à quoi penser avant d'en activer un et où trouver les instructions.
+description: Quatre voies pour aller plus loin avec Orca, présentées comme une carte. Faire tourner des agents sur une autre machine (SSH et serveur Orca distant), laisser un agent en diriger plusieurs (la CLI Orca et l'orchestration), planifier un prompt selon un horaire (les automatisations) et créer un bot que vous pouvez solliciter depuis ailleurs. Pour chacune, quand elle sert, à quoi faire attention et où trouver les étapes.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+import Fig from "../../../components/Fig.astro";
+
+Une personne cherche un emploi. Son dossier de CV contient deux versions, une pour les postes d'enseignement et une pour les postes administratifs, avec une accroche différente et un niveau de détail adapté sur chaque expérience. À chaque nouvelle expérience, il faut modifier les deux, et cette personne sait déjà ouvrir deux <Term k="工作区" text="espaces de travail" /> et laisser deux agents (des IA qui modifient elles-mêmes des fichiers, comme Claude Code ou Codex) en mettre chacun une à jour.
+
+Une fois que cela devient facile, de nouvelles envies apparaissent les unes après les autres. Elle emporte son ordinateur portable aux entretiens et le travail s'arrête dès qu'elle referme l'écran, alors que le vieil ordinateur à la maison reste allumé toute la journée. Ne pourrait-elle pas formuler sa demande une seule fois pour les deux CV ? Quelque chose ne pourrait-il pas vérifier chaque lundi que les deux versions concordent toujours ? Et quand une correction lui vient à l'esprit en déplacement, ne pourrait-elle pas simplement envoyer un message pour que ce soit fait ?
+
+Orca propose une voie pour chacune de ces quatre envies. Cette page est une carte, pas un mode d'emploi. Pour chaque voie, elle indique seulement ce dont il s'agit, quand cela vaut la peine de l'emprunter et à quoi faire attention. Les étapes se trouvent dans les fiches pratiques et dans la documentation officielle.
+
+<p><mark><strong>Ces quatre voies font toutes la même chose : elles élargissent ce qu'un agent peut atteindre, sur une autre machine, à travers plusieurs assistants, sans attendre que vous lui demandiez, et depuis d'autres endroits. Plus cette portée est grande, plus vous avez intérêt à réfléchir avant d'activer quoi que ce soit.</strong></mark></p>
+
+Une règle s'applique aux quatre voies. Par défaut, Orca laisse les agents agir sans demander, et la documentation avertit elle-même qu'un espace de travail est une copie isolée, pas un bac à sable de sécurité. Quand un agent travaille devant vous, vous pouvez garder un œil dessus. Sur une autre machine, en pleine nuit ou quand quelqu'un d'autre le lance, personne ne regarde. Pour que les agents demandent d'abord votre accord, le réglage s'appelle **Autorisations** sous **Paramètres ▸ Agents** (certaines versions l'intitulent **Permissions des agents**). Consultez la fiche pratique [Demander votre accord avant qu'un agent agisse](/fr/howto/ask-first/).
+
+## Le faire tourner sur un autre ordinateur
+
+La documentation énumère plusieurs solutions sur la page [Ways to run Orca](https://orca.dev/docs/ways-to-run). Deux d'entre elles comptent pour la plupart des gens.
+
+Si Orca est aussi installé sur le vieil ordinateur à la maison, utilisez un <Term k="远程 Orca 服务器" text="serveur Orca distant" />. Cet ordinateur conserve les projets, les espaces de travail et les agents, et le portable ne sert plus que d'écran et de clavier, si bien que lorsque vous refermez le portable, l'autre continue. Sur le vieil ordinateur, allez dans **Paramètres ▸ Serveurs Orca distants**, choisissez **Partager cet ordinateur** et cliquez sur **Créer un lien**. Sur le portable, choisissez **Ajouter un serveur** et collez le **Lien d'accès**. L'autre solution est <Term k="SSH" text="SSH" /> (le moyen habituel de se connecter à un autre ordinateur à distance), pour une machine qui fait déjà tourner un serveur SSH, comme un hôte Linux loué. Vous n'installez pas l'application Orca dessus. Vous l'ajoutez dans Orca et vous la sélectionnez sous **Exécuter sur** au moment de créer un espace de travail.
+
+À quoi faire attention :
+
+- Le lien d'accès est la clé de cet ordinateur. La documentation indique de le traiter comme un mot de passe et de ne l'envoyer qu'à l'appareil que vous voulez appairer.
+- Gardez les deux ordinateurs sur un réseau privé que vous contrôlez (la documentation recommande Tailscale, ou votre réseau domestique), et n'exposez pas directement le port d'Orca sur l'Internet public.
+- Les agents et leurs connexions doivent se trouver sur la machine qui effectue le travail. Être connecté sur le portable ne compte pas. Cette machine doit aussi rester allumée et en ligne.
+- Les serveurs Orca distants sont en bêta. Et Orca ne vend pas d'hébergement : à distance signifie toujours une machine à vous.
+
+Les étapes se trouvent dans la fiche pratique [Faire tourner des agents sur un autre ordinateur](/fr/howto/remote-machine/), et les pages officielles sont [Remote Orca Servers](https://orca.dev/docs/remote-servers) et [SSH worktrees](https://orca.dev/docs/ssh).
+
+<Fig id="g7-where" />
+
+## Laisser un agent en diriger plusieurs
+
+Tout ce que vous faites en cliquant dans Orca, comme créer un espace de travail, ouvrir un terminal ou ouvrir une page web, un agent peut le faire aussi. Il passe pour cela par la <Term k="Orca CLI" text="CLI Orca" />, la commande `orca` (`orca-ide` sous Linux). Orca fournit également quelques « skills », et une fois installés dans un agent, celui-ci sait comment utiliser ces commandes. Consultez les pages officielles [Orca CLI overview](https://orca.dev/docs/cli/overview) et [Skills registry & MCP](https://orca.dev/docs/cli/skills).
+
+L'<Term k="编排" text="orchestration" /> repose là-dessus. Un agent joue le rôle de coordinateur. Il découpe une grosse tâche en plusieurs parties et confie chacune à un agent, qui peut travailler dans son propre espace de travail. Ces agents rendent compte au coordinateur une fois leur travail terminé, et c'est à lui qu'ils s'adressent d'abord quand ils ont des questions. Avec les deux CV, vous diriez une seule fois au coordinateur « ajoute cette expérience », et il organiserait la suite des deux côtés.
+
+Selon la documentation, cela convient lorsque vous devez savoir qui est responsable de chaque partie, suivre l'avancement de chacune ou gérer des parties qui dépendent les unes des autres. Si vous voulez simplement que deux agents fassent chacun une version, ouvrir vous-même deux espaces de travail suffit. Consultez [Mettre trois agents en concurrence sur la même tâche](/fr/howto/race-agents/). À quoi faire attention : l'orchestration est expérimentale et doit d'abord être activée dans les paramètres. De plus, un agent envoyé sur une tâche s'arrête dès qu'il rencontre une action qui demande une autorisation, que seule une personne peut accorder par défaut : ce n'est donc pas « on lance et on n'y pense plus ». Consultez la page officielle [Orchestration](https://orca.dev/docs/cli/orchestration).
+
+Le même jeu de commandes inclut aussi le « computer use », qui permet à un agent d'utiliser d'autres applications de bureau sur l'ordinateur. C'est en version bêta et cela demande des autorisations que vous devez accorder vous-même dans le système. Consultez la page officielle [Computer use](https://orca.dev/docs/cli/computer-use).
+
+## Planifier l'exécution d'un prompt
+
+Une <Term k="自动化" text="automatisation" /> associe un prompt à un horaire : toutes les heures, tous les jours, les jours ouvrés, chaque semaine, ou selon une règle plus précise. À l'heure dite, Orca démarre un agent pour exécuter ce prompt. La page **Automatisations** dans la barre latérale répertorie chaque horaire et indique comment s'est passée sa dernière exécution. Cela convient aux tâches répétitives, sans urgence, dont vous pouvez lire le résultat plus tard, comme vérifier chaque lundi que les dates et les coordonnées des deux CV concordent et dresser la liste des écarts.
+
+Ce à quoi il faut faire attention, c'est que vous ne serez pas devant votre écran au moment où elle s'exécutera. La documentation conseille donc de laisser votre première automatisation désactivée le temps de régler le prompt et la cible, de l'exécuter une fois à la main pour voir le résultat, et de ne l'activer qu'ensuite. En ligne de commande, c'est l'option `--disabled` ; dans l'application de bureau, cliquez sur **Pause** juste après l'avoir créée, essayez-la avec **Exécuter maintenant**, puis cliquez sur **Reprendre**. Ce site ajoute un conseil de plus : commencez par un prompt en lecture seule (« liste », « résume ») et ne le laissez pas modifier de fichiers dès le premier jour. Une automatisation s'exécute sur la machine sur laquelle elle est enregistrée. Consultez la fiche pratique [Planifier l'exécution d'un prompt](/fr/howto/schedule-prompt/) et la page officielle [Scheduled automations](https://orca.dev/docs/cli/automations).
+
+## Créer un bot à solliciter depuis ailleurs
+
+Un <Term k="Bot" text="bot" /> est un agent doté d'un nom, d'une mémoire et d'un rôle permanent. Il réside dans un dossier sur un ordinateur et s'appuie sur Claude Code, Codex ou un autre agent pris en charge que vous y avez installé et connecté. Les demandes peuvent venir de son chat dans Orca, de Slack, de GitHub ou de Linear, ou encore d'une planification. Pour commencer, cliquez sur **+** dans la section **Bots** de la barre latérale et choisissez **Nouveau bot**.
+
+Envoyer un message depuis l'extérieur pour dire « remplace le numéro de téléphone sur la version enseignement », c'est cette voie. C'est aussi celle des quatre qui va le plus loin, et la documentation y consacre toute une page, [Bot security](https://orca.dev/docs/bots/security). Lisez-la avant de commencer. Voici les points les plus importants :
+
+<Callout type="warn">
+<ul>
+<li>Un bot fonctionne avec vos propres accès. Sur son ordinateur, il peut accéder à vos fichiers, vos commandes et vos comptes, et une fois GitHub connecté, il commente et pousse en votre nom.</li>
+<li>Sauf si vous avez modifié le paramètre d'autorisation du chat, les nouvelles conversations avec un bot démarrent en <strong>Accès complet</strong> : il ne s'arrête pas pour demander avant d'exécuter des commandes ou de modifier des fichiers. Avant de laisser d'autres personnes le solliciter, ou de le laisser lire des e-mails et des messages venus de l'extérieur, passez-le sur <strong>Demander l’approbation</strong> dans ses paramètres. Certains agents ne proposent pas un tel mode, si bien que leurs bots tournent toujours en accès complet, et la documentation recommande alors de choisir un agent qui en dispose, comme Claude Code ou Codex.</li>
+<li>Par défaut, vous êtes la seule personne à pouvoir le solliciter (<strong>Qui peut solliciter le bot</strong> indique <strong>Vous seul</strong>). Toute personne que vous ajoutez utilise vos accès sur votre ordinateur. La documentation le formule ainsi : n'ajoutez que des personnes à qui vous feriez confiance devant votre clavier.</li>
+<li>Un bot ne fonctionne que tant que son ordinateur est éveillé et en ligne. Les demandes provenant de Slack, GitHub et Linear attendent jusqu'à un jour.</li>
+<li>Les e-mails, messages et fichiers écrits par d'autres personnes peuvent contenir des formulations destinées à l'orienter. La documentation le dit sans détour : un modèle peut toujours se laisser tromper.</li>
+</ul>
+</Callout>
+
+Les étapes se trouvent dans la fiche pratique [Créer votre premier bot](/fr/howto/first-bot/) et dans la documentation officielle [Bots quickstart](https://orca.dev/docs/bots). Si vous ne savez pas quoi lui confier, Orca propose 24 modèles ; consultez [Créer un bot à partir d'un modèle](/fr/howto/bot-templates/). Une fois qu'il a plusieurs tâches en main, consultez [Suivre ce que fait un bot](/fr/howto/bot-items/), et si vous avez plusieurs projets, commencez par [Confier plusieurs projets à un même bot](/fr/howto/bot-many-projects/). Pour permettre à d'autres personnes de le solliciter depuis Slack, GitHub ou Linear, consultez [Permettre à d'autres personnes de solliciter votre bot depuis Slack](/fr/howto/bot-connectors/).
+
+Rien ne presse pour emprunter l'une de ces voies. Ce que les étapes précédentes ont montré (un ordinateur, quelques espaces de travail, vérifier avant de garder) vous mènera déjà loin. Revenez sur cette page quand quelque chose commence vraiment à vous gêner. Et chaque fois que vous en activez une, reposez-vous la question du début : que peut-il atteindre maintenant, et qui peut le mettre en route ?
+
+## Un blocage ?
+
+<Q q="SSH ou serveur Orca distant : lequel choisir ?">
+<p>Cela dépend de la machine. S'il s'agit d'un ordinateur que vous utilisez déjà et sur lequel vous pouvez installer Orca, choisissez un serveur Orca distant. Vous n'avez pas besoin de serveur SSH ni d'un autre compte utilisateur. S'il fait déjà tourner un serveur SSH, comme un hôte Linux, utilisez SSH, et vous n'installez pas l'application Orca dessus. Le tableau comparatif officiel figure sur <a href="https://orca.dev/docs/ways-to-run">Ways to run Orca</a>.</p>
+</Q>
+<Q q="Il n'y a pas de section Bots dans ma barre latérale.">
+<p>Les bots sont activés par défaut. Si vous ne les voyez pas, activez <strong>Activer les bots</strong> sous <strong>Paramètres ▸ Bots</strong>. Désactiver cette option ne fait que masquer les bots et arrêter les nouveaux messages ainsi que les exécutions d'automatisations. Leurs dossiers, leur mémoire et leurs chats restent en place.</p>
+</Q>
+<Q q="L'heure prévue est passée et mon automatisation ne s'est pas lancée.">
+<p>Sur la page <strong>Automatisations</strong>, vérifiez qu'elle est activée, puis consultez son historique d'exécutions, qui indique si chaque passage a réussi, échoué ou été ignoré. Pour tester le prompt tout de suite, cliquez sur <strong>Exécuter maintenant</strong>.</p>
+</Q>
+<Q q="J'ai envoyé le lien d'accès à la mauvaise personne.">
+<p>Sur l'ordinateur que vous avez partagé, ouvrez <strong>Partager cet ordinateur</strong> sous <strong>Paramètres ▸ Serveurs Orca distants</strong> et révoquez ce lien. Tout appareil qui l'utilise est immédiatement déconnecté.</p>
+</Q>
+
+<Checkpoint id="guide-7" items={["Je sais dire quel type de problème résout chacun de ces éléments : machines distantes, orchestration, automatisations et bots", "Je sais que les agents agissent par défaut sans demander, et que ces quatre voies élargissent ce qu'ils peuvent atteindre", "Je sais qu'un bot fonctionne avec mes accès, qu'il démarre par défaut les nouvelles conversations en Accès complet et que je suis par défaut la seule personne à pouvoir le solliciter"]} />

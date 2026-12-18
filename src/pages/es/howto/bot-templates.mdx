@@ -1,0 +1,108 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: bot-templates
+step: 7
+time: 15 minutos
+for: Quieres un bot, pero no sabes qué pedirle que haga ni cómo redactar la primera petición
+tldr: Crea un bot a partir de una de las 24 plantillas listas para usar, ten presente que las programaciones de una plantilla empiezan desactivadas y aprende las cuatro cosas que indica una buena primera petición.
+description: "Cómo crear un bot de Orca a partir de una plantilla integrada: dónde están las plantillas, cómo elegir una primera tarea, qué responder en el primer chat, por qué la programación no se ejecuta al principio, cómo informan las plantillas antes de actuar, cuándo informa cada una de las 24 plantillas oficiales y las cuatro cosas que debes especificar cuando escribes tu propia tarea."
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Al terminar esta página tendrás un <Term k="Bot" text="bot" /> creado a partir de una plantilla: la tarea ya venía escrita, activaste su programación por tu cuenta y cada mañana de lunes a viernes te deja una lista en su chat.
+
+Abriste un <Term k="工作区" text="espacio de trabajo" /> para cada una de tres o cuatro tareas, dejaste a un <Term k="智能体" text="agente" /> trabajando en cada uno y, dos días después, ya no recuerdas cuáles terminaron sin que nadie los mirara y cuáles solo están ocupando espacio. Una tarea de «revisar todo cada cierto tiempo» como esa es justo el trabajo de un bot, y Orca ya la escribió por ti.
+
+<p><mark>Una plantilla es una descripción de tarea que ya viene escrita; sus programaciones empiezan desactivadas, y solo se ejecuta a su hora después de que le dices dónde mirar y las activas por tu cuenta.</mark></p>
+
+Si todavía no has creado un bot, lee primero [Crear tu primer bot](/es/howto/first-bot/). Ahí se explican cuatro cosas que conviene saber antes de crear uno.
+
+## Abre las plantillas
+
+1. En la sección **Bots** de la barra lateral, haz clic en **+**, elige **Nuevo bot** y luego **Explorar plantillas**.
+2. La documentación indica que Orca incluye 24 plantillas. Empieza con una que mira cosas dentro del propio Orca: **Trabajo sin revisar**, que enumera el trabajo terminado por agentes que aún no tiene revisión ni pull request.
+3. Ponle un nombre y una imagen, y comprueba en qué computadora y con qué agente se ejecuta.
+4. Haz clic en **Crear**. No se crea nada hasta que lo hagas.
+
+## Qué responder en el primer chat
+
+La documentación explica que una plantilla trae un propósito y, en algunos casos, capacidades y programaciones. Sus <Term k="自动化" text="automatizaciones" /> y conectores no quedan enlazados al crearla; se configuran en el primer chat, una vez que le dices qué proyecto o canal usar. Así que, cuando te pregunte, simplemente respóndele:
+
+<Copy id="bot-templates-first" code="Mira mi proyecto [[Práctica de tarjeta personal]] en Orca. No borres nada ni abras pull requests por mí. Solo enumera lo que terminó y todavía no se ha revisado." />
+
+<Reply code={"Revisé los espacios de trabajo dentro de Práctica de tarjeta personal y no cambié nada.\n\nHay dos terminados y sin revisar:\n1. «Nuevos colores»: el agente terminó ayer por la tarde, 2 archivos cambiados, sin commit.\n2. «Agregar código QR»: terminó hace dos días, con commit hecho, sin pull request.\n\n¿Quieres esta lista de lunes a viernes a las 9:00? Esa programación ahora mismo está desactivada."} />
+
+## Activa la programación
+
+Las programaciones de una plantilla empiezan desactivadas. La documentación lo explica así: actívalas desde el panel del bot una vez que le hayas indicado qué repositorio o canal usar. A partir de ahí, esa entrada en el panel muestra cuándo será la próxima ejecución, y puedes pausarla en el mismo lugar cuando ya no la quieras.
+
+<Callout type="tip" title="Las plantillas primero informan y después actúan">
+La documentación dice que la mayoría de las plantillas informan lo que encontraron y preguntan antes de cambiar nada. Lo que pregunta espera bajo <strong>Te necesita</strong> en <strong>Inicio</strong> del bot hasta que respondas. Puedes ampliar lo que hace por su cuenta desde el chat. Para ver qué hace cumplir Orca y qué solo se le indica al bot, lee la página oficial <a href="https://orca.dev/docs/bots/security">Bot security</a>.
+</Callout>
+
+## Las 24 plantillas y cuándo informa cada una
+
+Los horarios de abajo son los predeterminados que figuran en la página oficial [Bot use cases](https://orca.dev/docs/bots/use-cases); puedes cambiarlos en el chat cuando el bot ya exista.
+
+<strong>Tu propio trabajo</strong>
+
+- **Trabajo sin revisar**: trabajo terminado por agentes que aún no tiene revisión ni pull request. De lunes a viernes a las 9:00.
+- **Limpiar espacios**: espacios de trabajo terminados o abandonados; elimina solo los que tú elijas. Los viernes a las 16:00.
+- **Respuestas pendientes**: preguntas dirigidas a ti sin respuesta en Slack y Linear, y cosas que dijiste que harías. Todos los días a las 16:00.
+- **Resumen de correos**: correos que necesitan una respuesta tuya. La documentación aclara que nunca envía correos. De lunes a viernes a las 9:00 y a las 14:00.
+- **Preparar reuniones**: los issues, pull requests y documentos de los que trata una reunión. 15 minutos antes de cada reunión.
+
+<strong>Seguimiento para un grupo pequeño</strong>
+
+- **Notas de la diaria**: lo que hicieron ayer tú y tus agentes y lo que sigue. De lunes a viernes a las 9:00.
+- **Resumen de proyectos**: qué cambió, qué está bloqueado y qué requiere una decisión. Los viernes a las 15:00.
+- **Resumen de feedback**: comentarios de Slack agrupados por temas, con citas y recuentos. Los lunes a las 9:00.
+- **Redactar specs**: convierte un hilo de Slack o un documento en una especificación de una página. Cuando se lo pidas.
+
+<strong>En torno a un repositorio de código</strong>
+
+La página oficial [Bot use cases](https://orca.dev/docs/bots/use-cases) explica seis de ellas paso a paso: Investigación de errores, Fallos de CI, Revisión de PR, Notas de la versión, Actualizar los docs y Vigilar despliegues. Las demás son Reportes de errores, Triaje de GitHub, Triaje de soporte, Limpieza del backlog, Actualizaciones de dependencias, Revisión de seguridad, Preparar la versión, Notas de incidentes y Relevo de guardia. La mayoría necesita tener conectado GitHub, Slack o Linear primero; consulta [Dejar que otras personas hablen con tu bot desde Slack](/es/howto/bot-connectors/).
+
+## Ninguna plantilla encaja: escribe tú la primera petición
+
+Elige **Empezar de cero** y díselo en el primer chat. La documentación indica que una buena primera petición nombra cuatro cosas:
+
+- <strong>Cuándo</strong>: una programación, un evento o simplemente «ahora».
+- <strong>Qué hacer</strong>: una tarea, en una frase.
+- <strong>Dónde informar</strong>: el chat del bot, un canal de Slack, o el issue o pull request en el que se lo pidieron.
+- <strong>Qué necesita de ti</strong>: sobre qué debe preguntarte antes de actuar.
+
+<Copy id="bot-templates-own" code="[[Todos los lunes a las 9:00]], revisa los archivos agregados la semana pasada a la carpeta Registros de clientes y dime en cuáles falta rellenar la persona de contacto. Con decírmelo en este chat está bien. No modifiques ningún archivo; pregúntame antes de cambiar nada." />
+
+## Comprueba que funcionó
+
+Aparece debajo de **Bots** en la barra lateral; su panel muestra la programación activada, con la hora de la próxima ejecución; y cuando llega esa hora con la computadora activa, aparece una lista nueva en su chat.
+
+## ¿Te atascaste?
+
+<Q q="Llegó la hora y no se ejecutó.">
+
+Comprueba primero si la programación sigue desactivada: las programaciones que vienen con una plantilla empiezan desactivadas hasta que las activas. Después revisa la computadora: un bot solo funciona mientras su computadora está activa y conectada, y lo mismo ocurre con sus programaciones. Un Mac entra en reposo cuando cierras la tapa.
+
+</Q>
+<Q q="Dice que algo que necesita la tarea no está conectado.">
+
+Muchas plantillas leen información de GitHub, Slack, Linear o Google, y primero hay que agregar esas conexiones desde la pestaña **Conectores** del bot. El bot también puede mostrarte en el chat una tarjeta para conectar, y nada queda conectado hasta que la completes. Antes de hacerlo, lee [Dejar que otras personas hablen con tu bot desde Slack](/es/howto/bot-connectors/): ese paso amplía aquello a lo que el bot puede acceder.
+
+</Q>
+<Q q="La plantilla hace casi lo que quiero, pero no del todo.">
+
+Díselo en el chat: «solo este proyecto», «que sea los lunes y los jueves», «si encuentras algo, no lo toques, pregúntame». Guarda en su memoria lo que aprende, así que la siguiente ejecución parte de la versión corregida.
+
+</Q>
+<Q q="Ya tengo un bot en otra app de bots.">
+
+En la sección **Bots**, haz clic en **+**, elige **Nuevo bot** y luego **Importar desde otra app…**. El nuevo bot lee el anterior y te muestra un plan: qué se trae, qué cambia y qué se queda atrás. No se configura nada hasta que lo apruebes. La documentación indica que las automatizaciones importadas llegan en pausa, que los archivos de claves e inicio de sesión se omiten y que vuelves a conectar cada servicio en Orca. Tienes los detalles en la página oficial [Import a bot](https://orca.dev/docs/bots/import).
+
+</Q>
+
+Ya sabes que la tarea de un bot no tiene por qué inventarse desde cero: mira primero las plantillas, adapta una si encaja y, si ninguna sirve, indica tú esas cuatro cosas. Cuando quieras que otras personas también puedan preguntarle, ve a [Dejar que otras personas hablen con tu bot desde Slack](/es/howto/bot-connectors/).

@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: missing-files
+step: 1
+time: 10 minutos
+for: Todo funciona en la carpeta original, pero en un espacio de trabajo nuevo la página no se abre y los comandos dicen que falta algo
+tldr: Agrega dos archivos pequeños al proyecto que le indiquen a Orca qué traer a cada espacio de trabajo nuevo, y a los nuevos ya no les faltarán dependencias ni .env.
+description: Por qué a un espacio de trabajo nuevo le faltan cosas, es decir, las dependencias y .env que nunca se entregaron a Git; tres formas de traerlos, el ajuste Rutas compartidas de worktree, sharedDirectories en orca.yaml (una copia compartida) y .worktreeinclude (una copia propia por espacio de trabajo); la versión más pequeña de cada archivo; hacer que un agente lo configure; las reglas se leen desde la carpeta principal y se aplican solo a los espacios de trabajo recién creados.
+---
+import Callout from "../../../components/Callout.astro";
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+import Copy from "../../../components/Copy.astro";
+import Reply from "../../../components/Reply.astro";
+
+Después de esta página, cada <Term k="工作区" text="espacio de trabajo" /> que crees funciona en cuanto lo abres, y dejas de quedarte mirando un «módulo no encontrado» en rojo.
+
+El dueño de una tienda de barrio tiene una página con la lista de precios que le preparó un amigo. En la carpeta original, un solo comando muestra una vista previa. Hoy abrió un espacio de trabajo nuevo para intentar poner los postres en su propia columna, y el agente volvió con esto:
+
+<Reply code={"La vista previa no arranca: dice que faltan dependencias.\nAdemás, no encuentro ningún archivo .env en esta carpeta. ¿Cómo estaba configurado antes?"} />
+
+No tocó nada. ¿Cómo puede faltar algo solo porque el espacio de trabajo es nuevo?
+
+<p><mark>Un espacio de trabajo nuevo copia solo los archivos que <Term k="Git" text="Git" /> rastrea. Las dependencias y `.env` se mantienen fuera de Git a propósito, así que no vienen solos, y tú le dices a Orca una vez que los traiga también.</mark></p>
+
+## Qué falta
+
+Primero conoce estas dos cosas. Las <strong>dependencias</strong> son las piezas ya listas, escritas por otras personas, que el proyecto necesita para funcionar. Una vez instaladas, suelen guardarse en una carpeta con un nombre como `node_modules`, que es grande y se puede volver a instalar en cualquier momento, así que no vale la pena que Git la rastree. <strong>`.env`</strong> es un archivo pequeño con ajustes para esta computadora, que suele incluir contraseñas y claves que no deben hacerse públicas, así que también se deja fuera de Git a propósito.
+
+La página oficial [Worktrees](https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files) lo dice con claridad: un espacio de trabajo recién creado es una copia limpia, y las dependencias, las cachés y los secretos locales que viven en rutas que Git ignora faltan hasta que los vuelves a crear.
+
+## Tres formas de traerlos
+
+La documentación ofrece tres, y se pueden combinar:
+
+1. <strong>Indícalo en los ajustes del proyecto.</strong> Abre Ajustes, busca este <Term k="项目" text="proyecto" /> y agrega cada ruta en **Rutas compartidas de worktree**. Este es un ajuste personal y no viaja con el proyecto.
+2. <strong>Enumera en `orca.yaml` las carpetas para compartir.</strong> En un espacio de trabajo nuevo, esa carpeta es un enlace hacia la carpeta principal, así que todos usan la misma copia. Viene bien para las dependencias, que son grandes y se pueden volver a instalar.
+3. <strong>Enumera en `.worktreeinclude` lo que quieres copiar.</strong> Cada espacio de trabajo nuevo recibe su propia copia, y cambiarla no afecta a nadie más. Viene bien para `.env`, que es pequeño e importante.
+
+Los dos últimos son archivos de texto en el nivel superior de la carpeta del proyecto. La documentación sugiere hacer commit de ambos en Git para que las reglas viajen con el proyecto. Los secretos en sí siguen estando únicamente en los archivos ignorados y no entran con ellos en Git.
+
+La versión más pequeña, siguiendo el ejemplo de la documentación:
+
+```yaml
+# orca.yaml
+worktree:
+  sharedDirectories:
+    - node_modules
+```
+
+```text
+# .worktreeinclude
+.env
+```
+
+Es posible que la carpeta de dependencias de tu proyecto no se llame `node_modules`, así que escribe su nombre real. En `.worktreeinclude` va una ruta por línea, escrita por completo. La documentación indica que todavía no se admiten patrones comodín con `*`.
+
+## Haz que un agente lo configure
+
+No tienes que escribirlos tú. Este es justo el tipo de trabajo para encargarle a un <Term k="智能体" text="agente" /> (una IA que edita archivos por sí sola, como Claude Code o Codex). Vuelve a la <strong>carpeta original</strong> del proyecto (en la barra lateral es el espacio de trabajo principal del proyecto) y dile:
+
+<Copy id="missing-setup" code="A los nuevos espacios de trabajo de Orca para este proyecto les faltan las dependencias y .env. Por favor, revisa qué carpetas y archivos de aquí están ignorados por Git pero hacen falta al ejecutarse, y luego escribe worktree.sharedDirectories en orca.yaml y un archivo .worktreeinclude en el nivel superior del proyecto. Comparte las carpetas grandes de dependencias y copia archivos como .env. No me leas lo que hay dentro de .env ni lo escribas en ningún otro sitio; usa solo su nombre de archivo. Cuando termines, dime qué líneas agregaste." />
+
+<Callout type="warn">
+No pegues las contraseñas y claves de `.env` en lo que le dices a un agente, ni le envíes capturas de pantalla de ellas a nadie. Esta configuración solo necesita el nombre del archivo, nunca su contenido.
+</Callout>
+
+## Comprueba que funcionó
+
+Las reglas actúan solo en el momento en que se <strong>crea</strong> un espacio de trabajo. A los espacios de trabajo que ya están abiertos no se les agrega nada después. Así que crea uno nuevo y haz la prueba: ejecuta allí la vista previa otra vez y, si la página se abre, es que los archivos llegaron. También puedes simplemente preguntarle al agente en el nuevo espacio de trabajo si esta carpeta tiene un `.env` y la carpeta de dependencias.
+
+## ¿Te atascaste?
+
+<Q q="Los archivos ya están escritos, pero un espacio de trabajo nuevo sigue sin tener nada.">
+<p>La documentación enumera varias cosas que tienen que coincidir. Las reglas y lo que se va a traer se leen desde la <strong>carpeta principal</strong>, la que agregaste originalmente a Orca, así que editar las reglas en algún otro espacio de trabajo no cuenta. Cada ruta tiene que existir en la carpeta principal y estar realmente ignorada por Git. <code>sharedDirectories</code> solo admite carpetas. Para comprobar si una ruta está ignorada, el comando que da la documentación es <code>git check-ignore -- path</code>, y cualquier salida significa que sí.</p>
+</Q>
+<Q q="Volví a instalar las dependencias en un espacio de trabajo y los demás también cambiaron.">
+<p>Eso es lo que significa compartir: <code>sharedDirectories</code> le da a cada espacio de trabajo un enlace, y todos miran la misma copia en la carpeta principal. Si quieres una copia por espacio de trabajo, usa <code>.worktreeinclude</code>. La documentación sí señala que las carpetas de dependencias muy grandes es mejor compartirlas, o volver a instalarlas al crear el espacio de trabajo.</p>
+</Q>
+<Q q="Prefiero no compartir. ¿Se pueden instalar las dependencias automáticamente en cada espacio de trabajo nuevo?">
+<p>Sí. <code>orca.yaml</code> también puede incluir un script de configuración que se ejecuta cuando se crea un espacio de trabajo. La página oficial <a href="https://orca.dev/docs/model/worktrees#shared-directories--gitignored-files">Worktrees</a> muestra un ejemplo del archivo. Un agente puede escribirlo por ti a partir de esa misma página.</p>
+</Q>
+
+Configura esto una vez y cada espacio de trabajo nuevo llegará con lo que necesita. Por qué un espacio de trabajo es una «copia limpia» desde el principio está en el [paso 1 de la guía completa](/es/guide/1-workspaces/).

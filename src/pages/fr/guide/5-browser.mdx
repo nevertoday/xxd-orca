@@ -1,0 +1,78 @@
+---
+layout: ../../../layouts/Guide.astro
+step: 5
+need: Les trois leçons pour débutants terminées, et un espace de travail avec une page web que vous pouvez ouvrir
+tldr: Ouvrez la page juste à côté de l'espace de travail et cliquez sur l'élément qui pose problème pour le transmettre à l'agent, au lieu de décrire « ce bouton à droite ».
+description: Le navigateur intégré d'Orca. Chaque espace de travail possède ses propres onglets de navigateur ; comment en ouvrir un, le recharger et l'afficher à la largeur d'un téléphone ; cliquer sur un élément de la page pour le transmettre à l'agent (la documentation appelle cela « Design Mode ») ; les profils de navigateur et les connexions ; et les blocages habituels.
+---
+import Term from "../../../components/Term.astro";
+import Callout from "../../../components/Callout.astro";
+import Copy from "../../../components/Copy.astro";
+import Quiz from "../../../components/Quiz.astro";
+import Q from "../../../components/Q.astro";
+import Checkpoint from "../../../components/Checkpoint.astro";
+
+Une bénévole s'occupe de la page d'inscription de son club. Des gens se plaignent : le bouton « Envoyer » tout en bas est gris pâle et semble désactivé, et plusieurs ont cru que les inscriptions étaient closes. Elle demande à un agent (une IA qui modifie elle-même les fichiers, comme Claude Code ou Codex) de faire ressortir le bouton, et il lui répond que c'est fait.
+
+Elle passe sur son navigateur habituel, retrouve le fichier et recharge la page. Le bouton est toujours gris. Celui qui est devenu bleu, c'est « Voir les détails de l'événement » en haut de la page. Rien d'étonnant : la page comporte trois boutons, et pour préciser duquel elle parle en disant « ce bouton », elle devrait rédiger tout un paragraphe sur sa position, son libellé et sa couleur. Et l'agent devrait encore deviner.
+
+<p><mark><strong>Laissez-le voir la même page que vous : ouvrez la page juste à côté de l'espace de travail, et quand quelque chose ne va pas, cliquez dessus.</strong></mark></p>
+
+## Chaque espace de travail a son propre navigateur
+
+Orca dispose d'un <Term k="内置浏览器" text="navigateur intégré" />. C'est un vrai navigateur, avec une barre d'adresse, les boutons précédent et suivant et un historique, logé dans un onglet d'Orca. Il existe deux façons de l'ouvrir. Cliquez sur **+** dans la barre d'onglets, choisissez **Nouvel onglet de navigateur** et saisissez une adresse. Ou faites un clic droit sur le fichier de la page dans l'**Explorateur** de la barre latérale droite et choisissez **Ouvrir dans le navigateur Orca**.
+
+La grande différence avec un navigateur ordinaire, c'est que les onglets appartiennent à l'<Term k="工作区" text="espace de travail" />. La bénévole a la page d'inscription ouverte dans son espace de travail « corriger le bouton ». Lorsqu'elle passe à l'espace de travail « réécrire la présentation de l'événement », elle y trouve les onglets propres à cet espace, et quand elle revient, la page d'inscription est toujours là, défilée exactement au même endroit. Deux espaces de travail, deux séries de modifications, deux vues de la page, sans jamais rien mélanger. Consultez la page officielle [Per-worktree browser](https://orca.dev/docs/browser/overview).
+
+Faites glisser l'onglet du navigateur vers un bord de la fenêtre pour le placer à côté de la conversation avec l'agent. C'est le <Term k="分屏" text="volet scindé" /> présenté à [l'étape 3](/fr/guide/3-chat-terminal/). L'agent modifie quelque chose, vous cliquez sur recharger et vous voyez le résultat. Faites un clic droit sur le bouton de rechargement pour accéder à **Recharger** et **Rechargement forcé**. Le second ignore le cache, ce qui aide lorsque vous avez modifié un style et que vous ne voyez aucune différence.
+
+La plupart des gens ouvriront une page d'inscription sur un téléphone. Le menu du navigateur propose **Taille de la zone d'affichage**, qui permet d'afficher uniquement cet onglet à la largeur et à la hauteur de votre choix, afin de voir la mise en page sur téléphone sans rétrécir toute la fenêtre.
+
+## Pointer plutôt que décrire
+
+Revenons à ce bouton gris. La documentation appelle cette fonctionnalité « Design Mode », tout comme ce site : le <Term k="设计模式" text="mode Design" />. Dans l'application, vous ne trouverez aucun bouton portant ce nom. Il s'agit d'une icône dans la barre d'outils du navigateur dont l'infobulle indique **Annoter, capturer ou dessiner**. Elle ouvre trois outils :
+
+- **Annoter** : cliquez sur un élément de la page et écrivez ce que vous voulez modifier. Vous pouvez en sélectionner plusieurs ; vos notes s'accumulent et partent vers l'agent en une seule fois.
+- **Capturer** : cliquez sur un élément pour copier son contexte, puis collez-le dans votre message à l'agent.
+- **Dessiner** : entourez des zones, tracez des flèches et écrivez sur une capture d'écran de la page, puis collez l'image annotée dans votre message à l'agent.
+
+Tant que la barre d'outils est ouverte, appuyez sur `A`, `G` ou `D` pour passer d'un outil à l'autre, puis cliquez sur × à l'extrémité droite ou appuyez sur `Esc` lorsque vous avez terminé.
+
+Il suffit à la bénévole de choisir **Annoter**, de placer le curseur sur « Envoyer » (les éléments sont mis en surbrillance au survol), de cliquer et d'écrire une phrase :
+
+<Copy id="g5-ask" title="Une fois le bouton sélectionné, vous pouvez dire" code={`Ce bouton est gris pâle et les gens pensent qu'il n'est pas cliquable. Donne-lui le même bleu que le titre de la page, avec du texte blanc. Ne touche pas aux autres boutons.`} />
+
+Fini les « tout en bas » ou « au milieu à droite », car ce qui est transmis est l'élément qu'elle a sélectionné, et non sa description. Pour le mode Design, la documentation énumère : le HTML propre à l'élément, les styles qui lui sont réellement appliqués (couleurs, polices, espacements) et une capture d'écran recadrée sur cet élément. L'application actuelle répartit cela entre trois outils, et ce que chacun transmet n'est pas tout à fait identique ; fiez-vous donc à ce qui s'affiche avant d'envoyer. L'agent effectue la modification, vous rechargez la page et vous cliquez à nouveau sur ce même bouton pour vérifier. Consultez les pages officielles [Design Mode](https://orca.dev/docs/browser/design-mode) et [Fix a UI bug with Design Mode](https://orca.dev/docs/recipes/design-mode-fix). La version étape par étape figure dans la fiche pratique [Mode Design : pointer un bouton sur la page pour le faire corriger](/fr/howto/design-mode/).
+
+<Callout type="warn">
+Ce que vous transmettez peut inclure du texte visible sur la page. Si la page d'inscription affiche déjà de vrais noms et des coordonnées, jetez d'abord un œil à ce qui est sur le point d'être envoyé. L'application vous rappelle d'ailleurs de le vérifier.
+</Callout>
+
+<Quiz q="Une page comporte trois boutons et vous voulez que l'agent ne modifie que celui du milieu. Quelle méthode laisse le moins de place à l'erreur ?" options={["Décrire où se trouve le bouton et à quoi il ressemble", "Sélectionner le bouton dans le navigateur intégré, puis indiquer quoi modifier", "Lui recopier les libellés des trois boutons"]} answer={2} why="Même avec une description très précise, l'agent doit deviner duquel vous parlez. <strong>Lorsque vous sélectionnez un élément, c'est cet élément même qu'il reçoit</strong>, il n'a donc plus besoin de deviner." />
+
+Autre chose : les agents peuvent eux aussi piloter ce navigateur. Via <Term k="Orca CLI" text="Orca CLI" />, un agent peut ouvrir une adresse, cliquer sur des boutons, remplir des formulaires et prendre des captures d'écran, directement dans les onglets que vous avez sous les yeux.
+
+## Connexions et profils
+
+Certaines pages ne s'affichent qu'après connexion. Le navigateur intégré peut disposer de plusieurs profils, chacun avec ses propres connexions et son propre cache, isolés les uns des autres. Cliquez sur **Ajouter un profil** dans **Paramètres ▸ Navigateur** pour en créer un, puis changez de profil depuis la barre d'outils du navigateur. Vous pouvez aussi importer les connexions déjà enregistrées dans Chrome ou Edge. Les connexions Google ne sont pas importées ; vous devrez donc vous reconnecter à Google dans Orca. Consultez la page officielle [Browser-use profiles](https://orca.dev/docs/browser/profiles).
+
+Gardez une chose en tête : lorsqu'un agent pilote le navigateur, il utilise les connexions du profil actif. Dans le profil avec lequel un agent travaille, ne laissez donc que les connexions nécessaires à sa tâche.
+
+Voilà pour cette étape : ne décrivez pas une page web avec des mots, placez la page elle-même devant l'agent. L'étape suivante explique quoi faire [quand vous n'êtes pas devant votre ordinateur](/fr/guide/6-away/).
+
+## Un blocage ?
+
+<Q q="Il dit que c'est terminé, mais la page n'a pas changé.">
+<p>Commencez par recharger la page. Si rien ne bouge, faites un clic droit sur le bouton de rechargement et choisissez <strong>Rechargement forcé</strong>, qui ignore le cache et relit tout. Vérifiez ensuite que vous êtes bien dans l'espace de travail où l'agent a travaillé : chaque espace de travail est une copie distincte, la même page ouverte dans un autre espace ne changera donc pas.</p>
+</Q>
+<Q q="Je ne trouve pas de bouton appelé Design Mode.">
+<p>L'application n'utilise pas ce nom ; c'est ainsi que la documentation appelle cette fonctionnalité. Cherchez l'icône dans la barre d'outils du navigateur dont l'infobulle indique <strong>Annoter, capturer ou dessiner</strong>.</p>
+</Q>
+<Q q="Je clique sur un lien dans le terminal et il s'ouvre dans mon navigateur habituel.">
+<p>Le choix d'ouvrir les liens dans Orca ou dans le navigateur du système se règle dans <strong>Paramètres ▸ Navigateur</strong>. Consultez la page officielle <a href="https://orca.dev/docs/browser/overview#link-routing">Link routing</a>.</p>
+</Q>
+<Q q="J'ai changé d'espace de travail et la page qui était ouverte a disparu.">
+<p>Elle n'est pas perdue. Les onglets du navigateur appartiennent à l'espace de travail ; revenez donc au premier espace de travail et vous la retrouverez exactement là où vous l'avez laissée.</p>
+</Q>
+
+<Checkpoint id="guide-5" items={["J'ai ouvert le navigateur intégré dans un espace de travail et je sais que ses onglets n'appartiennent qu'à cet espace", "J'ai sélectionné un élément sur une page et je l'ai transmis à l'agent avec une phrase", "Je sais qu'un agent qui pilote le navigateur utilise les connexions du profil actif"]} />

@@ -1,0 +1,185 @@
+{
+  "ui": {
+    "label": "Diagramm",
+    "replay": "Noch einmal ansehen"
+  },
+  "l1-chain": {
+    "steps": [
+      {
+        "t": "Projekt",
+        "d": "ein neuer Ordner zum Üben"
+      },
+      {
+        "t": "Agent",
+        "d": "die KI, die du installiert hast"
+      },
+      {
+        "t": "Ein Satz",
+        "d": "sag ihm, was er tun soll"
+      },
+      {
+        "t": "Ansehen",
+        "d": "das Ergebnis direkt daneben öffnen"
+      },
+      {
+        "t": "Version speichern",
+        "d": "zufrieden? Einmal committen"
+      }
+    ],
+    "loop": "Noch nicht ganz richtig? Sag noch einen Satz, dann überarbeitet er es",
+    "cap": "Diese Lektion von links nach rechts: Du sagst, was zu tun ist, er macht es, du schaust"
+  },
+  "l2-collide": {
+    "a": {
+      "who": "Zwei Agenten, ein Ordner",
+      "steps": [
+        "Beide arbeiten in denselben Dateien",
+        "Einer ergänzt einen Dark Mode, einer einen Abschnitt",
+        "Beide bearbeiten dieselbe Datei"
+      ],
+      "end": "Das spätere Speichern überschreibt das frühere"
+    },
+    "b": {
+      "who": "Je ein eigener Arbeitsbereich",
+      "steps": [
+        "Jede Aufgabe hat ihre eigene Kopie",
+        "Einer ergänzt einen Dark Mode, einer einen Abschnitt",
+        "Jeder bearbeitet seine eigene Kopie"
+      ],
+      "end": "Beide Änderungen bleiben erhalten, und du wählst aus"
+    },
+    "cap": "Dieselben zwei Aufgaben gleichzeitig. Der einzige Unterschied ist, ob beide eigene Dateien haben"
+  },
+  "l2-status": {
+    "layers": [
+      {
+        "t": "Ladesymbol",
+        "d": "Er arbeitet. Lass ihn einfach machen"
+      },
+      {
+        "t": "Bernsteinfarbenes Fragezeichen",
+        "d": "Er hat angehalten und wartet auf dich: Er braucht dein Okay oder hat eine Frage gestellt"
+      },
+      {
+        "t": "Grün",
+        "d": "Fertig. Schau dir das Ergebnis an"
+      },
+      {
+        "t": "Roter Punkt",
+        "d": "Blockiert, unterbrochen oder fehlgeschlagen"
+      },
+      {
+        "t": "Grauer Punkt",
+        "d": "Im Leerlauf, tut gerade nichts"
+      }
+    ],
+    "cap": "Von den fünf Symbolen ist das Fragezeichen am wichtigsten: Es geht erst weiter, wenn du antwortest"
+  },
+  "l3-review": {
+    "steps": [
+      {
+        "t": "Diff lesen",
+        "d": "Rot wurde entfernt, Grün kam hinzu"
+      },
+      {
+        "t": "Notiz hinterlassen",
+        "d": "an der Zeile, die dir nicht gefällt"
+      },
+      {
+        "t": "Zurückschicken",
+        "d": "er überarbeitet es nach deinen Notizen"
+      },
+      {
+        "t": "Committen",
+        "d": "zufrieden? Eine Version speichern"
+      }
+    ],
+    "gate": "du entscheidest",
+    "loop": "Immer noch nicht richtig? Noch einmal lesen, Notiz hinterlassen und zurückschicken",
+    "cap": "Ob du es behältst, entscheidest am Ende immer du"
+  },
+  "g1-tree": {
+    "root": {
+      "t": "Projekt",
+      "d": "der Ordner, den du zu Orca hinzugefügt hast",
+      "tag": "Hauptlinie"
+    },
+    "kids": [
+      {
+        "t": "preise-aktualisieren",
+        "tag": "eigener Branch"
+      },
+      {
+        "t": "neues-layout",
+        "tag": "eigener Branch"
+      },
+      {
+        "t": "öffnungszeiten-ergänzen",
+        "tag": "eigener Branch"
+      }
+    ],
+    "note": "Jeder Arbeitsbereich hat seinen eigenen Ordner und Branch, zweigt von der Hauptlinie ab und sieht die Änderungen der anderen nicht",
+    "cap": "Ein Projekt kann mehrere Arbeitsbereiche gleichzeitig haben, einen pro Aufgabe"
+  },
+  "g7-where": {
+    "layers": [
+      {
+        "t": "Dieser Computer",
+        "d": "Der Standard. Klapp den Deckel zu, und die Arbeit stoppt"
+      },
+      {
+        "t": "Ein Rechner über SSH",
+        "d": "Der Arbeitsbereich liegt dort, während das Fenster vor dir bleibt"
+      },
+      {
+        "t": "Ein entfernter Orca-Server",
+        "d": "Auf diesem Rechner bleibt Orca aktiv und läuft weiter, wenn du es bei dir beendest"
+      },
+      {
+        "t": "Ein Cloud-Rechner pro Arbeitsbereich",
+        "d": "Einer pro Arbeitsbereich, über dein eigenes Cloud-Konto"
+      }
+    ],
+    "cap": "Nach unten hin weiter weg von deinem Laptop, und es macht immer weniger aus, wenn du den Deckel zuklappst"
+  },
+  "g0-whose": {
+    "layers": [
+      {
+        "t": "Du",
+        "d": "Du sagst, was zu tun ist, und entscheidest, was du behältst"
+      },
+      {
+        "t": "Der Agent",
+        "d": "Von dir installiert und angemeldet, mit deinem eigenen Abo"
+      },
+      {
+        "t": "Orca",
+        "d": "Gibt jeder Aufgabe eine Kopie, startet deinen Agenten, behält seinen Status im Blick und stellt die Änderungen übersichtlich dar"
+      },
+      {
+        "t": "Dein Computer",
+        "d": "Standardmäßig läuft alles auf diesem Rechner"
+      }
+    ],
+    "cap": "Nur eine der vier Ebenen ist Orca. Es liefert weder den Agenten noch den Rechner"
+  },
+  "g4-ladder": {
+    "high": "Nur auf deinem Computer",
+    "low": "Andere können es sehen",
+    "rungs": [
+      {
+        "t": "Commit",
+        "d": "Als Version gespeichert, noch auf deinem Computer"
+      },
+      {
+        "t": "Push",
+        "d": "Ins Online-Repository hochgeladen, von jedem Computer aus erreichbar"
+      },
+      {
+        "t": "PR öffnen",
+        "d": "Andere um einen Blick bitten und in die Hauptlinie übernehmen, sobald sie zustimmen"
+      }
+    ],
+    "cap": "Drei getrennte Schritte: Committen heißt nicht, dass es schon jemand gesehen hat"
+  }
+}

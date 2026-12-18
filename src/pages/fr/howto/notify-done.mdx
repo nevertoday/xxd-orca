@@ -1,0 +1,52 @@
+---
+layout: ../../../layouts/HowTo.astro
+slug: notify-done
+step: 6
+time: Cinq minutes
+for: Vous confiez une tâche à un agent, vous passez à autre chose, et à votre retour il a fini depuis longtemps ou vous attend
+tldr: Activez les alertes « terminé » et « besoin de vous » sous Notifications dans Paramètres, envoyez une notification de test et vérifiez que votre ordinateur vous prévient vraiment.
+description: Faire en sorte qu'Orca vous prévienne quand un agent a terminé ou attend une réponse. À quoi ressemble une notification, ce que fait chaque interrupteur sous Paramètres ▸ Notifications, comment changer le son, comment envoyer une notification de test pour vérifier la réception ; rattraper votre retard depuis la cloche et le flux à votre retour ; et que faire quand rien n'arrive ou quand c'est trop bruyant.
+---
+import Term from "../../../components/Term.astro";
+import Q from "../../../components/Q.astro";
+
+Avant une réunion, un employé de bureau demande à un agent (une IA qui modifie elle-même des fichiers, comme Claude Code ou Codex) de transformer les douze comptes rendus de réunion du trimestre dernier en un résumé d'une page. La réunion dure une heure. De retour à son bureau, il découvre que l'agent s'est arrêté quatre minutes après son départ pour demander « Faut-il inclure les chiffres du même trimestre de l'année dernière ? » et qu'il attend depuis. Après cette page, votre ordinateur émet un son quand un agent a terminé ou attend une réponse de votre part.
+
+<p><mark>Il existe deux sortes d'alertes, chacune avec son propre interrupteur : « J'ai fini » et « Je vous attends ». C'est la seconde que vous voulez le moins manquer.</mark></p>
+
+## Quand vous en aurez besoin
+
+Vous avez deux ou trois <Term k="工作区" text="espaces de travail" /> ouverts en même temps, ou bien vous confiez une tâche avant de passer à vos e-mails ou à une réunion. Orca sait si l'agent à l'intérieur est en train de travailler ou s'il est devenu inactif ; dès qu'un agent passe de l'état actif à inactif, il peut donc envoyer une <Term k="通知" text="notification" /> : une notification système apparaît, un son retentit et l'espace de travail reçoit un repère. Consultez la page officielle [Notifications & Inbox](https://orca.dev/docs/notifications#agent-finished-pings). Cette page a pour but de confirmer que ces alertes vous parviennent vraiment, puis de les régler à un niveau supportable.
+
+## Comment faire
+
+Ouvrez **Paramètres ▸ Notifications** et parcourez la liste :
+
+- **Tâche d'agent terminée** : vous avertit lorsqu'un agent a fini et redevient inactif.
+- **L'agent attend une saisie** : vous avertit lorsqu'il attend votre approbation pour quelque chose ou qu'il a une question. C'est celle que l'homme en réunion a manquée, et il vaut mieux la laisser activée.
+- **Sonnerie du terminal** : vous avertit lorsqu'un terminal en arrière-plan déclenche sa propre sonnerie. Désactivez-la si vous n'en avez pas besoin.
+- **Masquer quand la fenêtre est active** : lorsqu'elle est activée, aucune notification n'apparaît si l'espace de travail concerné est déjà sous vos yeux.
+
+Plus bas se trouve **Son de notification**. Choisissez-en un dans la sélection intégrée d'Orca, ou cliquez sur **Choisir un fichier personnalisé** pour utiliser votre propre fichier audio. Les formats mentionnés dans la documentation sont MP3, WAV, OGG, M4A, AAC et FLAC. Choisissez quelque chose qui ne ressemble en rien à vos e-mails ni à vos applications de messagerie, afin de savoir tout de suite que c'est un agent qui vous appelle.
+
+## Comment vérifier que cela a fonctionné
+
+Sur la même page, cliquez sur **Envoyer une notification de test**. Une notification d'Orca devrait apparaître à l'écran accompagnée d'un son. Si c'est le cas, la voie entre Orca et votre système est bien ouverte.
+
+Faites ensuite un essai réel. Confiez à un agent une petite tâche qui prend une minute ou deux et passez sur une autre fenêtre. Vous devriez entendre le son dès qu'il s'arrête. De retour dans Orca, la cloche en haut de la fenêtre contient un élément non lu, et un clic dessus vous amène dans cet espace de travail et ce volet. Sous macOS, le nombre de notifications non lues s'affiche aussi sur l'icône d'Orca dans le Dock.
+
+Après une longue absence, les notifications s'accumulent. Vous pouvez faire un clic droit sur l'une d'elles dans la cloche pour la marquer comme non lue et vous en occuper plus tard. La barre latérale comporte aussi un endroit qui rassemble tout ce qu'ont fait les agents, ce que la documentation appelle le flux Agents ([Agents feed](https://orca.dev/docs/activity)) : qui a terminé, qui attend et ce que chacun a dit en dernier, par ordre chronologique. Pour être joignable quand vous êtes loin de l'ordinateur, il vous faut votre téléphone, ce qui fait l'objet de la fiche pratique [Suivre l'avancement et répondre depuis votre téléphone](/fr/howto/phone/).
+
+## Un blocage ?
+
+<Q q="J'ai cliqué sur « Envoyer une notification de test » et rien n'est apparu.">
+<p>Il est très probable que votre système n'autorise pas les notifications d'Orca. L'application elle-même indique que si aucune bannière n'est apparue sur macOS, il faut chercher Orca dans les réglages de notifications du système et autoriser les notifications. Sur les autres systèmes, vérifiez également l'entrée d'Orca dans les réglages de notifications du système, puis refaites un test.</p>
+</Q>
+<Q q="J'étais juste devant Orca et je n'ai reçu aucune notification quand il a terminé.">
+<p>Vérifiez si <strong>Masquer quand la fenêtre est active</strong> est activé. Cela veut dire : l'espace de travail est déjà sous vos yeux, donc Orca ne vous dérange pas. Désactivez cette option si vous voulez une notification à chaque fois.</p>
+</Q>
+<Q q="Trop de notifications. Cela sonne tout l'après-midi.">
+<p>Désactivez-les par type. Si vous voulez seulement savoir quand un agent vous attend, gardez <strong>L'agent attend une saisie</strong> et désactivez <strong>Tâche d'agent terminée</strong> ainsi que <strong>Sonnerie du terminal</strong>. Pour ceux qui ont terminé, rattrapez votre retard dans le flux de la barre latérale à votre retour.</p>
+</Q>
+
+Les notifications couvrent les moments où vous êtes encore devant l'ordinateur, mais sans avoir les yeux sur Orca. Ce qui se passe une fois que vous vous éloignez se trouve à [l'étape 6 du guide complet](/fr/guide/6-away/).
